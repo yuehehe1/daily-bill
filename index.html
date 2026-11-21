@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日交账" />
+  <title>每日交账核算单</title>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --primary: #007aff;
+      --primary-dark: #0062cc;
+      --text: #1c1c1e;
+      --sub: #8e8e93;
+      --border: #e5e5ea;
+      --danger: #ff3b30;
+      --success: #34c759;
+      --warn-bg: #fff8e6;
+      --warn-text: #9a6700;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .date-text {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    /* Segmented Control */
+    .segment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #e5e5ea;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 16px;
+      gap: 3px;
+    }
+
+    .segment button {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #636366;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .segment button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+    }
+
+    .summary-card.primary {
+      background: linear-gradient(135deg, #007aff 0%, #0066d6 100%);
+      color: #ffffff;
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .summary-card.primary .summary-label {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .summary-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: -0.5px;
+      word-break: break-all;
+    }
+
+    .summary-value .unit {
+      font-size: 14px;
+      font-weight: 500;
+      margin-left: 2px;
+    }
+
+    .summary-sub {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .summary-card.primary .summary-sub {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .negative-warning {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .negative-warning.show {
+      display: block;
+    }
+
+    /* Form Groups */
+    .section-title {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 600;
+      margin: 14px 0 8px 6px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row-left {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .row-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .row-hint {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      text-align: right;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      padding: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-wrap input::placeholder {
+      color: #c7c7cc;
+      font-weight: 400;
+    }
+
+    .input-unit {
+      font-size: 14px;
+      color: var(--sub);
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(242, 242, 247, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 14px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      background: #e5e5ea;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      background: rgba(28, 28, 30, 0.9);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📌 每日交账核算单</h1>
+      <span class="date-text" id="dateText"></span>
+    </div>
+
+    <div class="segment" role="tablist">
+      <button type="button" class="active" data-mode="noon">中午交账</button>
+      <button type="button" data-mode="evening">晚上单独结</button>
+      <button type="button" data-mode="all">全天一起结</button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label" id="cardIncomeLabel">办卡总收入</div>
+        <div class="summary-value"><span id="cardIncomeVal">0</span><span class="unit">元</span></div>
+        <div class="summary-sub" id="cardIncomeSub">自动倒推</div>
+      </div>
+      <div class="summary-card primary">
+        <div class="summary-label">最后应交总数</div>
+        <div class="summary-value"><span id="handoverVal">0</span><span class="unit">元</span></div>
+        <div class="summary-sub" id="totalRevenueSub">营业总收入：0 元</div>
+      </div>
+    </div>
+
+    <div class="negative-warning" id="warnBox"></div>
+
+    <!-- 钱箱盘点 -->
+    <div class="section-title">钱箱盘点</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-left">
+          <span class="row-label">现金盘点总额</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" inputmode="decimal" id="cashTotal" placeholder="0" />
+          <span class="input-unit">元</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-left">
+          <span class="row-label">固定底金</span>
+          <span class="row-hint">保留钱箱</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" inputmode="decimal" id="baseFund" value="500" placeholder="500" />
+          <span class="input-unit">元</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 早上交接（中午交账 / 全天一起结显示） -->
+    <div id="morningSection">
+      <div class="section-title">早上交接</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-left">
+            <span class="row-label">早上零钱</span>
+          </div>
+          <div class="input-wrap">
+            <input type="number" inputmode="decimal" id="morningCash" placeholder="0" />
+            <span class="input-unit">元</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <span class="row-label">早上办卡</span>
+            <span class="row-hint">偶尔有才填</span>
+          </div>
+          <div class="input-wrap">
+            <input type="number" inputmode="decimal" id="morningCard" placeholder="选填" />
+            <span class="input-unit">元</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 本餐 / 中晚明细 -->
+    <div class="section-title" id="detailSectionTitle">中午收支明细</div>
+    <div class="card">
+      <div class="row" id="rowNoonCash">
+        <div class="row-left">
+          <span class="row-label">中午零钱</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" inputmode="decimal" id="noonCash" placeholder="0" />
+          <span class="input-unit">元</span>
+        </div>
+      </div>
+      <div class="row hidden" id="rowEveningCash">
+        <div class="row-left">
+          <span class="row-label">晚上零钱</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" inputmode="decimal" id="eveningCash" placeholder="0" />
+          <span class="input-unit">元</span>
+        </div>
+      </div>
+      <div class="row" id="rowJianbei">
+        <div class="row-left">
+          <span class="row-label">建北订饭</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" inputmode="decimal" id="jianbei" placeholder="0" />
+          <span class="input-unit">元</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-left">
+          <span class="row-label">退卡退现金</span>
+          <span class="row-hint">现金支出</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" inputmode="decimal" id="refund" placeholder="0" />
+          <span class="input-unit">元</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="btn btn-secondary" id="clearBtn">清空重填</button>
+      <button type="button" class="btn btn-primary" id="copyBtn">一键复制核算单</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script>
+    const STORAGE_KEY = 'daily_reconciliation_v3';
+    const FIELD_IDS = ['cashTotal', 'baseFund', 'morningCash', 'morningCard', 'noonCash', 'eveningCash', 'jianbei', 'refund'];
+
+    let currentMode = 'noon';
+    let state = {
+      date: getTodayKey(),
+      mode: 'noon',
+      data: {
+        noon: { baseFund: '500' },
+        evening: { baseFund: '500' },
+        all: { baseFund: '500' }
+      }
+    };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getFormattedDate() {
+      const d = new Date();
+      const weeks = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${weeks[d.getDay()]}`;
+    }
+
+    function num(val) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function round2(n) {
+      return Math.round((n + Number.EPSILON) * 100) / 100;
+    }
+
+    function fmt(n) {
+      const r = round2(n);
+      return r.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === getTodayKey() && parsed.data) {
+            state = parsed;
+            currentMode = state.mode || 'noon';
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        state.date = getTodayKey();
+        state.mode = currentMode;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyModeUI() {
+      document.querySelectorAll('.segment button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === currentMode);
+      });
+
+      const morningSection = document.getElementById('morningSection');
+      const rowNoonCash = document.getElementById('rowNoonCash');
+      const rowEveningCash = document.getElementById('rowEveningCash');
+      const rowJianbei = document.getElementById('rowJianbei');
+      const detailTitle = document.getElementById('detailSectionTitle');
+      const cardLabel = document.getElementById('cardIncomeLabel');
+
+      if (currentMode === 'noon') {
+        morningSection.classList.remove('hidden');
+        rowNoonCash.classList.remove('hidden');
+        rowEveningCash.classList.add('hidden');
+        rowJianbei.classList.remove('hidden');
+        detailTitle.textContent = '中午收支明细';
+        cardLabel.textContent = '办卡总收入';
+      } else if (currentMode === 'evening') {
+        morningSection.classList.add('hidden');
+        rowNoonCash.classList.add('hidden');
+        rowEveningCash.classList.remove('hidden');
+        rowJianbei.classList.add('hidden');
+        detailTitle.textContent = '晚上收支明细';
+        cardLabel.textContent = '晚上办卡收入';
+      } else {
+        morningSection.classList.remove('hidden');
+        rowNoonCash.classList.remove('hidden');
+        rowEveningCash.classList.remove('hidden');
+        rowJianbei.classList.remove('hidden');
+        detailTitle.textContent = '中晚收支明细';
+        cardLabel.textContent = '全天办卡总收入';
+      }
+
+      const modeData = state.data[currentMode] || { baseFund: '500' };
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === 'baseFund') {
+          el.value = modeData[id] !== undefined ? modeData[id] : '500';
+        } else {
+          el.value = modeData[id] || '';
+        }
+      });
+
+      calculate();
+    }
+
+    function calculate() {
+      const rawCashTotal = document.getElementById('cashTotal').value.trim();
+      const cashTotal = num(rawCashTotal);
+      const baseFund = num(document.getElementById('baseFund').value);
+      const morningCash = num(document.getElementById('morningCash').value);
+      const rawMorningCard = document.getElementById('morningCard').value.trim();
+      const morningCard = num(rawMorningCard);
+      const noonCash = num(document.getElementById('noonCash').value);
+      const eveningCash = num(document.getElementById('eveningCash').value);
+      const jianbei = num(document.getElementById('jianbei').value);
+      const refund = num(document.getElementById('refund').value);
+
+      const hasCashTotal = rawCashTotal !== '';
+      const handover = hasCashTotal ? round2(cashTotal - baseFund) : 0;
+      const totalRevenue = hasCashTotal ? round2(handover + refund) : 0;
+
+      let cardIncome = 0;
+      if (hasCashTotal) {
+        if (currentMode === 'noon') {
+          cardIncome = round2(totalRevenue - morningCash - noonCash - jianbei);
+        } else if (currentMode === 'evening') {
+          cardIncome = round2(totalRevenue - eveningCash);
+        } else {
+          cardIncome = round2(totalRevenue - morningCash - noonCash - eveningCash - jianbei);
+        }
+      }
+
+      document.getElementById('cardIncomeVal').textContent = fmt(cardIncome);
+      document.getElementById('handoverVal').textContent = fmt(handover);
+      document.getElementById('totalRevenueSub').textContent = `营业总收入：${fmt(totalRevenue)} 元`;
+
+      const cardSub = document.getElementById('cardIncomeSub');
+      if (!hasCashTotal) {
+        cardSub.textContent = '填入盘点总额后自动算出';
+      } else if (currentMode === 'noon' && rawMorningCard !== '' && morningCard > 0) {
+        const noonCard = round2(cardIncome - morningCard);
+        cardSub.textContent = `早 ${fmt(morningCard)} + 中 ${fmt(noonCard)}`;
+      } else if (currentMode === 'all' && rawMorningCard !== '' && morningCard > 0) {
+        const restCard = round2(cardIncome - morningCard);
+        cardSub.textContent = `早 ${fmt(morningCard)} + 中晚 ${fmt(restCard)}`;
+      } else {
+        cardSub.textContent = '由盘点总额自动倒推';
+      }
+
+      const warnBox = document.getElementById('warnBox');
+      const warnings = [];
+      if (hasCashTotal && handover < 0) {
+        warnings.push('盘点总额低于保留底金，请核对钱箱金额。');
+      }
+      if (hasCashTotal && cardIncome < 0) {
+        warnings.push('倒推出的办卡收入为负数，请检查零钱、订饭或盘点金额是否填多。');
+      }
+      if (hasCashTotal && (currentMode === 'noon' || currentMode === 'all') && rawMorningCard !== '' && morningCard > cardIncome && cardIncome >= 0) {
+        warnings.push('早上办卡金额大于总办卡收入，请核对数字。');
+      }
+
+      if (warnings.length > 0) {
+        warnBox.textContent = '⚠️ ' + warnings.join(' ');
+        warnBox.classList.add('show');
+      } else {
+        warnBox.classList.remove('show');
+      }
+
+      return {
+        hasCashTotal, cashTotal, baseFund, morningCash, rawMorningCard, morningCard,
+        noonCash, eveningCash, jianbei, refund, handover, totalRevenue, cardIncome
+      };
+    }
+
+    function buildCopyText() {
+      const r = calculate();
+      const modeName = currentMode === 'noon' ? '中午交账' : (currentMode === 'evening' ? '晚上单独结' : '全天一起结');
+      const lines = [
+        `📌 每日交账核算单（${modeName}）`,
+        `日期：${getFormattedDate()}`,
+        `• 现金盘点总额：${fmt(r.cashTotal)} 元`,
+        `• 固定底金（保留钱箱）：${fmt(r.baseFund)} 元`,
+        `• 营业收入明细：`
+      ];
+
+      if (currentMode === 'noon') {
+        lines.push(`  - 早上零钱：${fmt(r.morningCash)} 元`);
+        lines.push(`  - 建北订饭：${fmt(r.jianbei)} 元`);
+        lines.push(`  - 中午零钱：${fmt(r.noonCash)} 元`);
+        if (r.rawMorningCard !== '' && r.morningCard > 0) {
+          const noonCard = round2(r.cardIncome - r.morningCard);
+          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元（早上办卡 ${fmt(r.morningCard)} 元 + 中午办卡 ${fmt(noonCard)} 元）`);
+        } else {
+          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元`);
+        }
+      } else if (currentMode === 'evening') {
+        lines.push(`  - 晚上零钱：${fmt(r.eveningCash)} 元`);
+        lines.push(`  - 晚上办卡收入：${fmt(r.cardIncome)} 元`);
+      } else {
+        lines.push(`  - 早上零钱：${fmt(r.morningCash)} 元`);
+        lines.push(`  - 中午零钱：${fmt(r.noonCash)} 元`);
+        lines.push(`  - 晚上零钱：${fmt(r.eveningCash)} 元`);
+        lines.push(`  - 建北订饭：${fmt(r.jianbei)} 元`);
+        if (r.rawMorningCard !== '' && r.morningCard > 0) {
+          const restCard = round2(r.cardIncome - r.morningCard);
+          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元（早上办卡 ${fmt(r.morningCard)} 元 + 中晚办卡 ${fmt(restCard)} 元）`);
+        } else {
+          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元`);
+        }
+      }
+
+      lines.push(`  - 营业总收入：${fmt(r.totalRevenue)} 元`);
+      lines.push(`• 现金支出明细：`);
+      lines.push(`  - 退卡退现金：${fmt(r.refund)} 元`);
+      lines.push(`• 最后交账核算：`);
+      lines.push(`  - 最后要交出来的总数：${fmt(r.handover)} 元`);
+      lines.push(`  （验算：盘点总额 ${fmt(r.cashTotal)} - 保留底金 ${fmt(r.baseFund)} = ${fmt(r.handover)} 元；或 营业总收入 ${fmt(r.totalRevenue)} - 退卡 ${fmt(r.refund)} = ${fmt(r.handover)} 元）`);
+
+      return lines.join('\n');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制到剪贴板，可直接发微信');
+          return;
+        } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制到剪贴板，可直接发微信');
+      } catch (e) {
+        showToast('复制失败，请手动截图');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Init
+    document.getElementById('dateText').textContent = getFormattedDate();
+    loadState();
+    applyModeUI();
+
+    document.querySelectorAll('.segment button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        saveState();
+        applyModeUI();
+      });
+    });
+
+    FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        if (!state.data[currentMode]) state.data[currentMode] = {};
+        state.data[currentMode][id] = el.value;
+        saveState();
+        calculate();
+      });
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      state.data[currentMode] = { baseFund: '500' };
+      saveState();
+      applyModeUI();
+      showToast('已清空当前页');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const text = buildCopyText();
+      copyText(text);
+    });
+  </script>
+</body>
+</html>
