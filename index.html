@@ -5,21 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f2f2f7" />
   <meta name="apple-mobile-web-app-title" content="每日交账" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <title>每日交账核算单</title>
   <style>
     :root {
       --bg: #f2f2f7;
       --card: #ffffff;
       --primary: #007aff;
-      --primary-dark: #0062cc;
+      --primary-soft: #eef5ff;
       --text: #1c1c1e;
       --sub: #8e8e93;
       --border: #e5e5ea;
-      --danger: #ff3b30;
       --success: #34c759;
+      --success-soft: #eafaf0;
+      --danger: #ff3b30;
+      --amber: #b25e00;
+      --amber-bg: #fff4e5;
+      --amber-border: #ffd591;
       --warn-bg: #fff8e6;
       --warn-text: #9a6700;
+      --ledger-bg: #fffdf7;
+      --ledger-line: #e8e1d1;
     }
 
     * {
@@ -27,132 +37,302 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #f2f2f7 !important;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      width: 100%;
+      min-height: 100%;
+      background-color: #f2f2f7 !important;
       color: var(--text);
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
 
     .container {
-      max-width: 520px;
+      width: 100%;
+      max-width: 960px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 20px;
     }
 
+    /* Clean single-line header */
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 14px;
-      padding: 0 4px;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      gap: 8px;
     }
 
     .header h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .date-text {
       font-size: 13px;
       color: var(--sub);
       font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* Segmented Control */
-    .segment {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #e5e5ea;
-      border-radius: 10px;
-      padding: 3px;
-      margin-bottom: 16px;
-      gap: 3px;
-    }
-
-    .segment button {
-      border: none;
-      background: transparent;
-      padding: 8px 4px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #636366;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .segment button.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Summary Cards */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .summary-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    /* Quick status strip */
+    .quick-strip {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 92px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .summary-card.primary {
-      background: linear-gradient(135deg, #007aff 0%, #0066d6 100%);
-      color: #ffffff;
+    .quick-strip:empty {
+      display: none;
     }
 
-    .summary-label {
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-link:active {
+      opacity: 0.75;
+    }
+
+    .pill-noon {
+      background: var(--success-soft);
+      border-color: #b7eb8f;
+      color: #1e7e34;
+    }
+
+    .pill-vault {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* Day Finished Card (replaces working area after evening settles) */
+    .done-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 26px 18px 22px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035);
+      margin-bottom: 14px;
+    }
+
+    .done-icon {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .done-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .done-sub {
       font-size: 13px;
       color: var(--sub);
-      font-weight: 500;
+      margin: 0 0 18px;
+      line-height: 1.5;
     }
 
-    .summary-card.primary .summary-label {
-      color: rgba(255, 255, 255, 0.85);
+    .done-bills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .summary-value {
-      font-size: 28px;
-      font-weight: 700;
-      margin-top: 6px;
-      letter-spacing: -0.5px;
-      word-break: break-all;
-    }
-
-    .summary-value .unit {
+    .done-bill-btn {
+      border: 1px solid #d1e3ff;
+      background: var(--primary-soft);
+      color: var(--primary);
       font-size: 14px;
-      font-weight: 500;
-      margin-left: 2px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 12px;
+      cursor: pointer;
     }
 
-    .summary-sub {
+    .done-bill-btn:active {
+      opacity: 0.78;
+    }
+
+    /* Ledger Preview Card */
+    .ledger-card {
+      background: var(--ledger-bg);
+      border: 1px solid var(--ledger-line);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .ledger-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid #d8ceb8;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8a6d3b;
+      background: #f5eedc;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .ledger-top-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-top-line span.in {
+      color: #1e7e34;
+    }
+
+    .ledger-top-line span.out {
+      color: #cf1322;
+    }
+
+    /* Unobtrusive inline morning trigger right inside ledger top line */
+    .morning-inline-btn {
+      border: 1px solid #dfd5c0;
+      background: #faf5e8;
+      color: #8a6d3b;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .morning-inline-btn:active {
+      opacity: 0.7;
+    }
+
+    .ledger-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 2px;
+      border-bottom: 1px dashed var(--ledger-line);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row-name {
+      color: #4a453c;
+      font-weight: 500;
+    }
+
+    .ledger-row-sub {
       font-size: 12px;
       color: var(--sub);
-      margin-top: 4px;
-      min-height: 16px;
+      margin-left: 4px;
     }
 
-    .summary-card.primary .summary-sub {
-      color: rgba(255, 255, 255, 0.82);
+    .ledger-row-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .negative-warning {
+    .ledger-row-val.out {
+      color: #cf1322;
+    }
+
+    .ledger-footer {
+      margin-top: 8px;
+      padding-top: 9px;
+      border-top: 1.5px solid #d8ceb8;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .ledger-footer-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ledger-footer-sub {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .ledger-footer-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .banner-warn {
       display: none;
       background: var(--warn-bg);
       color: var(--warn-text);
@@ -160,20 +340,64 @@
       font-weight: 500;
       padding: 10px 14px;
       border-radius: 12px;
-      margin-bottom: 14px;
-      line-height: 1.4;
+      margin-bottom: 12px;
+      line-height: 1.45;
     }
 
-    .negative-warning.show {
+    .banner-warn.show {
       display: block;
     }
 
-    /* Form Groups */
+    /* Unified Single Working Panel */
+    .panel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 2px 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 10px;
+      background: #e5e5ea;
+      color: #636366;
+    }
+
+    .panel-badge.evening {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .stage-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 12px;
+      }
+    }
+
     .section-title {
       font-size: 13px;
       color: var(--sub);
       font-weight: 600;
-      margin: 14px 0 8px 6px;
+      margin: 2px 0 6px 6px;
     }
 
     .card {
@@ -183,23 +407,111 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
     }
 
+    /* Prominent Cash Total Box */
+    .cash-total-card {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.12);
+      margin-bottom: 10px;
+    }
+
+    .cash-total-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cash-total-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .cash-total-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cash-total-hint {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .cash-total-input-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      background: #f4f8ff;
+      border: 1.5px solid #b8d6ff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      min-width: 140px;
+      max-width: 210px;
+      flex: 1;
+    }
+
+    .cash-total-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      text-align: right;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+    }
+
+    .cash-total-input-wrap input::placeholder {
+      color: #a8c7fa;
+      font-weight: 600;
+    }
+
+    .cash-total-unit {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 5px;
+      flex-shrink: 0;
+    }
+
+    .row-group {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .row-group:last-child {
+      border-bottom: none;
+    }
+
     .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-
-    .row:last-child {
-      border-bottom: none;
+      padding: 12px 16px;
+      gap: 10px;
     }
 
     .row-left {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
+    }
+
+    .row-label-wrap {
+      display: flex;
+      flex-direction: column;
     }
 
     .row-label {
@@ -212,6 +524,47 @@
       font-size: 12px;
       color: var(--sub);
       margin-top: 2px;
+    }
+
+    .label-input {
+      border: none;
+      border-bottom: 1px dashed #c7c7cc;
+      outline: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      padding: 0 0 2px 0;
+      width: 124px;
+      font-family: inherit;
+    }
+
+    .label-input:focus {
+      border-bottom-color: var(--primary);
+    }
+
+    .label-input::placeholder {
+      color: #c7c7cc;
+      font-weight: 400;
+    }
+
+    .add-log-btn {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 122, 255, 0.28);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .add-log-btn:active {
+      transform: scale(0.95);
+      opacity: 0.85;
     }
 
     .input-wrap {
@@ -235,6 +588,10 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .input-wrap input[readonly] {
+      color: var(--primary);
+    }
+
     .input-wrap input::placeholder {
       color: #c7c7cc;
       font-weight: 400;
@@ -247,37 +604,127 @@
       flex-shrink: 0;
     }
 
+    .log-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 16px 12px;
+    }
+
+    .log-list.empty {
+      display: none;
+    }
+
+    .log-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f2f2f7;
+      color: #3a3a3c;
+      font-size: 13px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 12px;
+    }
+
+    .log-chip .chip-time {
+      color: var(--sub);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-chip .chip-amount {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .log-chip .chip-note {
+      color: var(--sub);
+      font-size: 12px;
+    }
+
+    .log-chip .chip-del {
+      border: none;
+      background: #d1d1d6;
+      color: #ffffff;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 16px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-top: 14px;
+    }
+
+    .stage-action-btn:active {
+      opacity: 0.85;
+    }
+
+    /* Subtle low-key footer tools */
+    .footer-tools {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #d1d1d6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .subtle-btn {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .subtle-btn:active {
+      background: #e5e5ea;
+    }
+
+    .subtle-btn.copy-link {
+      color: #5a7fa6;
+    }
+
+    .subtle-btn.clear-link {
+      color: #9a9aa0;
+    }
+
+    .footer-divider {
+      color: #d1d1d6;
+      font-size: 12px;
+    }
+
     .hidden {
       display: none !important;
-    }
-
-    /* Bottom Action Bar */
-    .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(242, 242, 247, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      z-index: 20;
-    }
-
-    .bottom-inner {
-      max-width: 520px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 10px;
     }
 
     .btn {
       border: none;
       border-radius: 13px;
-      padding: 14px 12px;
-      font-size: 16px;
+      padding: 12px 12px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.15s ease;
@@ -296,6 +743,363 @@
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-mask.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--sub);
+      text-align: center;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .modal-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 10px;
+      background: #f9f9fb;
+    }
+
+    .modal-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .modal-input.amount-hero {
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      padding: 14px 12px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .modal-note-toggle {
+      display: block;
+      margin: 0 auto 12px;
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-size: 12px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .modal-note-toggle:active {
+      color: var(--primary);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .modal-actions.single {
+      grid-template-columns: 1fr;
+    }
+
+    .morning-modal-card {
+      background: #f9f9fb;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .morning-modal-card .row {
+      padding: 11px 14px;
+    }
+
+    .archive-preview {
+      background: var(--ledger-bg);
+      border: 1px solid var(--ledger-line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Redesigned clean ledger bill view inside archiveModal */
+    .bill-card {
+      background: var(--ledger-bg);
+      border: 1px solid var(--ledger-line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .bill-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid #d8ceb8;
+    }
+
+    .bill-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #f5eedc;
+      color: #6b532b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-tag.in {
+      background: var(--success-soft);
+      color: #1e7e34;
+    }
+
+    .bill-tag.out {
+      background: #fff1f0;
+      color: #cf1322;
+    }
+
+    .bill-row {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--ledger-line);
+    }
+
+    .bill-row:last-child {
+      border-bottom: none;
+    }
+
+    .bill-row-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .bill-row-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #3a352d;
+    }
+
+    .bill-row-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bill-row-val.out {
+      color: #cf1322;
+    }
+
+    .bill-row-detail {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-total {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1.5px solid #d8ceb8;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .bill-total-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bill-total-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bill-total-sub {
+      font-size: 11px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .bill-total-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* History list modal */
+    #historyModal {
+      z-index: 55;
+    }
+
+    .history-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .history-status.done {
+      background: var(--success-soft);
+      color: #1e7e34;
+    }
+
+    .history-status.keep {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    /* Pending Vault List inside Modal */
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .vault-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f9f9fb;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .vault-item:active {
+      background: #f0f0f5;
+    }
+
+    .vault-item-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vault-item-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .vault-item-hint {
+      font-size: 11px;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    #archiveModal {
+      z-index: 60;
+    }
+
+    .vault-item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vault-item-amount {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vault-del-btn {
+      border: none;
+      background: #e5e5ea;
+      color: #636366;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 22px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .vault-total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .vault-total-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .vault-total-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Toast */
@@ -326,157 +1130,360 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>📌 每日交账核算单</h1>
+      <h1>📌 每日交账</h1>
       <span class="date-text" id="dateText"></span>
     </div>
 
-    <div class="segment" role="tablist">
-      <button type="button" class="active" data-mode="noon">中午交账</button>
-      <button type="button" data-mode="evening">晚上单独结</button>
-      <button type="button" data-mode="all">全天一起结</button>
+    <!-- 顶部小快捷条 -->
+    <div class="quick-strip" id="quickStrip"></div>
+
+    <!-- 今日全部结完的清爽结束画面（不再显示补记和空白输入框） -->
+    <div class="done-card hidden" id="doneCard">
+      <div class="done-icon">✅</div>
+      <h2 class="done-title">今日账目已结完</h2>
+      <p class="done-sub" id="doneSubText">中午和晚上账目都已归档，明天打开会自动开启新一天。</p>
+      <div class="done-bills" id="doneBills"></div>
     </div>
 
-    <div class="summary-grid">
-      <div class="summary-card">
-        <div class="summary-label" id="cardIncomeLabel">办卡总收入</div>
-        <div class="summary-value"><span id="cardIncomeVal">0</span><span class="unit">元</span></div>
-        <div class="summary-sub" id="cardIncomeSub">自动倒推</div>
+    <!-- 主记账工作区（中午 / 晚上显示，结完后隐藏） -->
+    <div id="workingArea">
+      <!-- 账本抄写预览卡 -->
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <span class="ledger-tag" id="ledgerStageTag">账本抄写顺序 · 中午</span>
+          <div class="ledger-top-line" id="ledgerTopLine"></div>
+        </div>
+
+        <div class="ledger-rows" id="ledgerRowsContainer"></div>
+
+        <div class="ledger-footer">
+          <div>
+            <span class="ledger-footer-label" id="ledgerFooterLabel">中午结余（应交）</span>
+            <span class="ledger-footer-sub" id="ledgerFooterSub">盘点 0 - 底金 500</span>
+          </div>
+          <div class="ledger-footer-val"><span id="ledgerSurplusVal">0</span><span style="font-size:14px;font-weight:600;margin-left:2px;">元</span></div>
+        </div>
       </div>
-      <div class="summary-card primary">
-        <div class="summary-label">最后应交总数</div>
-        <div class="summary-value"><span id="handoverVal">0</span><span class="unit">元</span></div>
-        <div class="summary-sub" id="totalRevenueSub">营业总收入：0 元</div>
+
+      <div class="banner-warn" id="warnBox"></div>
+
+      <div class="panel-bar">
+        <span class="panel-title" id="panelTitle">中午记账与核算</span>
+        <span class="panel-badge" id="panelBadge">中午时段</span>
       </div>
+
+      <div class="stage-grid">
+        <!-- 左列：当前时段经手收支明细 -->
+        <div>
+          <div class="card">
+            <div class="row-group">
+              <div class="row">
+                <div class="row-left">
+                  <div class="row-label-wrap">
+                    <span class="row-label" id="cashInLabel">中午零钱收入</span>
+                  </div>
+                  <button type="button" class="add-log-btn" id="addCashInBtn">+ 记一笔</button>
+                </div>
+                <div class="input-wrap">
+                  <input type="number" inputmode="decimal" id="cashIn" placeholder="0" />
+                  <span class="input-unit">元</span>
+                </div>
+              </div>
+              <div class="log-list empty" id="logs_cashIn"></div>
+            </div>
+
+            <div class="row-group">
+              <div class="row">
+                <div class="row-left">
+                  <div class="row-label-wrap">
+                    <span class="row-label" id="refundLabel">中午退卡支出</span>
+                    <span class="row-hint">小数硬币仅记录，不计入纸币算账</span>
+                  </div>
+                  <button type="button" class="add-log-btn" id="addRefundBtn">+ 记一笔</button>
+                </div>
+                <div class="input-wrap">
+                  <input type="number" inputmode="decimal" id="refund" placeholder="0" />
+                  <span class="input-unit">元</span>
+                </div>
+              </div>
+              <div class="log-list empty" id="logs_refund"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右列：醒目手里现金框 -->
+        <div>
+          <div class="section-title">手里总现金</div>
+          <div class="cash-total-card" style="margin-bottom:0;">
+            <div class="cash-total-top">
+              <div>
+                <span class="cash-total-badge">关键盘点</span>
+                <div class="cash-total-label" id="cashTotalLabel">现在手里现金总数</div>
+                <div class="cash-total-hint" id="cashTotalHint">钱箱实际清点总金额</div>
+              </div>
+              <div class="cash-total-input-wrap">
+                <input type="number" inputmode="decimal" id="cashTotal" placeholder="0" />
+                <span class="cash-total-unit">元</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 流程结账按钮 -->
+      <button type="button" class="stage-action-btn" id="stageActionBtn">中午结完 / 进入晚上 →</button>
     </div>
 
-    <div class="negative-warning" id="warnBox"></div>
-
-    <!-- 钱箱盘点 -->
-    <div class="section-title">钱箱盘点</div>
-    <div class="card">
-      <div class="row">
-        <div class="row-left">
-          <span class="row-label">现金盘点总额</span>
-        </div>
-        <div class="input-wrap">
-          <input type="number" inputmode="decimal" id="cashTotal" placeholder="0" />
-          <span class="input-unit">元</span>
-        </div>
-      </div>
-      <div class="row">
-        <div class="row-left">
-          <span class="row-label">固定底金</span>
-          <span class="row-hint">保留钱箱</span>
-        </div>
-        <div class="input-wrap">
-          <input type="number" inputmode="decimal" id="baseFund" value="500" placeholder="500" />
-          <span class="input-unit">元</span>
-        </div>
-      </div>
+    <!-- 低调的底部工具区 -->
+    <div class="footer-tools">
+      <button type="button" class="subtle-btn copy-link" id="copyBtn">复制账本格式</button>
+      <span class="footer-divider" id="copyDivider">|</span>
+      <button type="button" class="subtle-btn copy-link" id="openBaseFundBtn">底金 500</button>
+      <span class="footer-divider">|</span>
+      <button type="button" class="subtle-btn copy-link" id="openVaultFooterBtn">待交留存明细</button>
+      <span class="footer-divider">|</span>
+      <button type="button" class="subtle-btn copy-link" id="openHistoryFooterBtn">历史账单</button>
+      <span class="footer-divider">|</span>
+      <button type="button" class="subtle-btn clear-link" id="clearBtn">清空今日重填</button>
     </div>
+  </div>
 
-    <!-- 早上交接（中午交账 / 全天一起结显示） -->
-    <div id="morningSection">
-      <div class="section-title">早上交接</div>
-      <div class="card">
-        <div class="row">
-          <div class="row-left">
-            <span class="row-label">早上零钱</span>
-          </div>
-          <div class="input-wrap">
-            <input type="number" inputmode="decimal" id="morningCash" placeholder="0" />
-            <span class="input-unit">元</span>
+  <!-- 早上交接弹窗（从账本顶部第一横小按钮点开，平时完全不占版面） -->
+  <div class="modal-mask" id="morningModal">
+    <div class="modal-box">
+      <h3 class="modal-title">早上交接与订饭（选填）</h3>
+      <div class="morning-modal-card">
+        <div class="row-group">
+          <div class="row">
+            <div class="row-left">
+              <div class="row-label-wrap">
+                <span class="row-label">早上零钱（收）</span>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <input type="number" inputmode="decimal" id="morningCash" placeholder="0" />
+              <span class="input-unit">元</span>
+            </div>
           </div>
         </div>
-        <div class="row">
-          <div class="row-left">
-            <span class="row-label">早上办卡</span>
-            <span class="row-hint">偶尔有才填</span>
+        <div class="row-group">
+          <div class="row">
+            <div class="row-left">
+              <div class="row-label-wrap">
+                <span class="row-label">早上退钱（退）</span>
+                <span class="row-hint">小数硬币不计入纸币算账</span>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <input type="number" inputmode="decimal" id="morningRefund" placeholder="0" />
+              <span class="input-unit">元</span>
+            </div>
           </div>
-          <div class="input-wrap">
-            <input type="number" inputmode="decimal" id="morningCard" placeholder="选填" />
-            <span class="input-unit">元</span>
+        </div>
+        <div class="row-group">
+          <div class="row">
+            <div class="row-left">
+              <div class="row-label-wrap">
+                <span class="row-label">早上办卡</span>
+                <span class="row-hint">偶尔有才填（计入早上收）</span>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <input type="number" inputmode="decimal" id="morningCard" placeholder="选填" />
+              <span class="input-unit">元</span>
+            </div>
+          </div>
+        </div>
+        <div class="row-group" id="rowJianbei">
+          <div class="row">
+            <div class="row-left">
+              <div class="row-label-wrap">
+                <input type="text" class="label-input" id="jianbeiLabel" value="建北订饭" placeholder="其他收入名称" />
+                <span class="row-hint">点击名称可修改（参与中午算账）</span>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <input type="number" inputmode="decimal" id="jianbei" placeholder="0" />
+              <span class="input-unit">元</span>
+            </div>
+          </div>
+        </div>
+        <div class="row-group">
+          <div class="row">
+            <div class="row-left">
+              <div class="row-label-wrap">
+                <input type="text" class="label-input" id="sundayLeftoverLabel" value="周日遗留" placeholder="其他项名称" />
+                <span class="row-hint">点击名称可修改（小数硬币不计入算账）</span>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <input type="number" inputmode="decimal" id="sundayLeftover" placeholder="选填" />
+              <span class="input-unit">元</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- 本餐 / 中晚明细 -->
-    <div class="section-title" id="detailSectionTitle">中午收支明细</div>
-    <div class="card">
-      <div class="row" id="rowNoonCash">
-        <div class="row-left">
-          <span class="row-label">中午零钱</span>
-        </div>
-        <div class="input-wrap">
-          <input type="number" inputmode="decimal" id="noonCash" placeholder="0" />
-          <span class="input-unit">元</span>
-        </div>
-      </div>
-      <div class="row hidden" id="rowEveningCash">
-        <div class="row-left">
-          <span class="row-label">晚上零钱</span>
-        </div>
-        <div class="input-wrap">
-          <input type="number" inputmode="decimal" id="eveningCash" placeholder="0" />
-          <span class="input-unit">元</span>
-        </div>
-      </div>
-      <div class="row" id="rowJianbei">
-        <div class="row-left">
-          <span class="row-label">建北订饭</span>
-        </div>
-        <div class="input-wrap">
-          <input type="number" inputmode="decimal" id="jianbei" placeholder="0" />
-          <span class="input-unit">元</span>
-        </div>
-      </div>
-      <div class="row">
-        <div class="row-left">
-          <span class="row-label">退卡退现金</span>
-          <span class="row-hint">现金支出</span>
-        </div>
-        <div class="input-wrap">
-          <input type="number" inputmode="decimal" id="refund" placeholder="0" />
-          <span class="input-unit">元</span>
-        </div>
+      <div class="modal-actions single">
+        <button type="button" class="btn btn-primary" id="closeMorningModalBtn">填好了</button>
       </div>
     </div>
   </div>
 
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <button type="button" class="btn btn-secondary" id="clearBtn">清空重填</button>
-      <button type="button" class="btn btn-primary" id="copyBtn">一键复制核算单</button>
+  <!-- 固定底金设置弹窗（从最底部低调入口点开） -->
+  <div class="modal-mask" id="baseFundModal">
+    <div class="modal-box">
+      <h3 class="modal-title">设置固定底金</h3>
+      <p class="modal-desc">保留在钱箱里的底金金额（默认 500 元）</p>
+      <input type="number" inputmode="decimal" class="modal-input amount-hero" id="baseFund" value="500" placeholder="500" />
+      <div class="modal-actions single">
+        <button type="button" class="btn btn-primary" id="closeBaseFundModalBtn">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结账交接确认弹窗（中午 / 晚上通用） -->
+  <div class="modal-mask" id="settleModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="settleModalTitle">这笔钱交账了吗？</h3>
+      <p class="modal-desc" id="settleModalDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="settleKeepBtn">没交（存入待交）</button>
+        <button type="button" class="btn btn-primary" id="settleDoneBtn">已交给老板</button>
+      </div>
+      <button type="button" class="modal-note-toggle" id="settleCancelBtn" style="margin:10px auto 0;font-size:14px;padding:6px 16px;">取消，先不结账</button>
+    </div>
+  </div>
+
+  <!-- 待交留存总账弹窗 -->
+  <div class="modal-mask" id="vaultModal">
+    <div class="modal-box">
+      <h3 class="modal-title">待交留存（未给老板的钱）</h3>
+      <div class="vault-total-bar">
+        <span class="vault-total-label">累计待交合计</span>
+        <span class="vault-total-val"><span id="vaultTotalVal">0</span><span style="font-size:13px;margin-left:2px;">元</span></span>
+      </div>
+      <div class="vault-list" id="vaultListContainer"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="closeVaultBtn">关闭</button>
+        <button type="button" class="btn btn-primary" id="clearVaultBtn">老板已收 · 全部交清</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 清空今日二次确认弹窗 -->
+  <div class="modal-mask" id="clearConfirmModal">
+    <div class="modal-box">
+      <h3 class="modal-title">确定清空今天记账页面吗？</h3>
+      <p class="modal-desc">会重置回到中午时段并清空今天填的数字（已存入「待交留存」的跨天账款不会被误删）。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelClearBtn">取消</button>
+        <button type="button" class="btn btn-danger" id="confirmClearBtn">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 近15天历史账单弹窗 -->
+  <div class="modal-mask" id="historyModal">
+    <div class="modal-box">
+      <h3 class="modal-title">近 15 天历史账单</h3>
+      <p class="modal-desc" style="margin-bottom:10px;">自动保存最近 15 天已结账单，点任意一条查看详单</p>
+      <div class="vault-list" id="historyListContainer"></div>
+      <div class="modal-actions single">
+        <button type="button" class="btn btn-secondary" id="closeHistoryBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 查看已归档账单弹窗（中午 / 晚上） -->
+  <div class="modal-mask" id="archiveModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="archiveModalTitle">今日已结账单</h3>
+      <div id="archiveRichView" class="bill-card hidden"></div>
+      <div class="archive-preview hidden" id="archivePreviewText">暂无记录</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="closeArchiveBtn">关闭</button>
+        <button type="button" class="btn btn-primary" id="copyArchiveBtn">复制账单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 记一笔弹窗 -->
+  <div class="modal-mask" id="logModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle">记一笔</h3>
+      <input type="number" inputmode="decimal" step="any" class="modal-input amount-hero" id="modalAmount" placeholder="0" />
+      <input type="text" class="modal-input hidden" id="modalNote" placeholder="输入备注（如：退卡人名）" />
+      <button type="button" class="modal-note-toggle" id="modalNoteToggle">+ 添加备注（选填）</button>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancel">取消</button>
+        <button type="button" class="btn btn-primary" id="modalConfirm">记上</button>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast">已复制到剪贴板</div>
 
   <script>
-    const STORAGE_KEY = 'daily_reconciliation_v3';
-    const FIELD_IDS = ['cashTotal', 'baseFund', 'morningCash', 'morningCard', 'noonCash', 'eveningCash', 'jianbei', 'refund'];
+    const STORAGE_KEY = 'daily_reconciliation_v18';
+    const VAULT_KEY = 'daily_reconciliation_vault_v1';
+    const HISTORY_KEY = 'daily_reconciliation_history_v1';
+    const HISTORY_DAYS = 15;
+    const FIELD_IDS = [
+      'cashTotal', 'baseFund', 'morningCash', 'morningRefund', 'morningCard',
+      'cashIn', 'jianbeiLabel', 'jianbei', 'sundayLeftoverLabel', 'sundayLeftover', 'refund'
+    ];
+    const LOG_FIELDS = ['cashIn', 'refund'];
 
-    let currentMode = 'noon';
     let state = {
       date: getTodayKey(),
-      mode: 'noon',
+      phase: 'noon',           // 'noon' | 'evening' | 'done'
+      noonArchiveText: '',
+      eveningArchiveText: '',
+      noonArchiveSnapshot: null,
+      eveningArchiveSnapshot: null,
       data: {
-        noon: { baseFund: '500' },
-        evening: { baseFund: '500' },
-        all: { baseFund: '500' }
+        cashTotal: '',
+        baseFund: '500',
+        morningCash: '',
+        morningRefund: '',
+        morningCard: '',
+        cashIn: '',
+        jianbeiLabel: '建北订饭',
+        jianbei: '',
+        sundayLeftoverLabel: '周日遗留',
+        sundayLeftover: '',
+        refund: ''
+      },
+      logs: {
+        cashIn: [],
+        refund: []
       }
     };
+
+    let vault = [];
+    let historyList = [];
+    let activeLogField = null;
+    let activeArchiveText = '';
 
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function getFormattedDate() {
+    function getNowTime() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function getHeaderDate() {
       const d = new Date();
       const weeks = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${weeks[d.getDay()]}`;
+      return `${d.getMonth() + 1}/${d.getDate()} ${weeks[d.getDay()]}`;
+    }
+
+    function getShortDate() {
+      const d = new Date();
+      return `${d.getMonth() + 1}月${d.getDate()}日`;
     }
 
     function num(val) {
@@ -493,14 +1500,57 @@
       return r.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
     }
 
+    function getBillOnlyRefund() {
+      const list = Array.isArray(state.logs.refund) ? state.logs.refund : [];
+      if (list.length > 0) {
+        return list.reduce((acc, item) => acc + Math.floor(Math.max(0, num(item.amount))), 0);
+      }
+      return Math.floor(Math.max(0, num(document.getElementById('refund').value)));
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.date === getTodayKey() && parsed.data) {
-            state = parsed;
-            currentMode = state.mode || 'noon';
+            state = Object.assign(state, parsed);
+            state.data = Object.assign({
+              cashTotal: '',
+              baseFund: '500',
+              morningCash: '',
+              morningRefund: '',
+              morningCard: '',
+              cashIn: '',
+              jianbeiLabel: '建北订饭',
+              jianbei: '',
+              sundayLeftoverLabel: '周日遗留',
+        sundayLeftover: '',
+              refund: ''
+            }, parsed.data);
+            state.logs = Object.assign({
+              cashIn: [],
+              refund: []
+            }, parsed.logs || {});
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const vRaw = localStorage.getItem(VAULT_KEY);
+        if (vRaw) {
+          const vParsed = JSON.parse(vRaw);
+          if (Array.isArray(vParsed)) vault = vParsed;
+        }
+      } catch (e) {}
+
+      try {
+        const hRaw = localStorage.getItem(HISTORY_KEY);
+        if (hRaw) {
+          const hParsed = JSON.parse(hRaw);
+          if (Array.isArray(hParsed)) {
+            historyList = pruneHistory(hParsed);
+            saveHistory();
           }
         }
       } catch (e) {}
@@ -509,113 +1559,540 @@
     function saveState() {
       try {
         state.date = getTodayKey();
-        state.mode = currentMode;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
 
-    function applyModeUI() {
-      document.querySelectorAll('.segment button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === currentMode);
+    function saveVault() {
+      try {
+        localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+      } catch (e) {}
+    }
+
+    function getVaultTotal() {
+      return round2(vault.reduce((acc, item) => acc + num(item.amount), 0));
+    }
+
+    function pruneHistory(list) {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const cutoff = now.getTime() - HISTORY_DAYS * 86400000;
+      return list.filter(item => {
+        if (!item || !item.dateKey) return false;
+        const parts = item.dateKey.split('-');
+        if (parts.length !== 3) return false;
+        const t = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getTime();
+        return Number.isFinite(t) && t >= cutoff;
       });
+    }
 
-      const morningSection = document.getElementById('morningSection');
-      const rowNoonCash = document.getElementById('rowNoonCash');
-      const rowEveningCash = document.getElementById('rowEveningCash');
-      const rowJianbei = document.getElementById('rowJianbei');
-      const detailTitle = document.getElementById('detailSectionTitle');
-      const cardLabel = document.getElementById('cardIncomeLabel');
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList));
+      } catch (e) {}
+    }
 
-      if (currentMode === 'noon') {
-        morningSection.classList.remove('hidden');
-        rowNoonCash.classList.remove('hidden');
-        rowEveningCash.classList.add('hidden');
-        rowJianbei.classList.remove('hidden');
-        detailTitle.textContent = '中午收支明细';
-        cardLabel.textContent = '办卡总收入';
-      } else if (currentMode === 'evening') {
-        morningSection.classList.add('hidden');
-        rowNoonCash.classList.add('hidden');
-        rowEveningCash.classList.remove('hidden');
-        rowJianbei.classList.add('hidden');
-        detailTitle.textContent = '晚上收支明细';
-        cardLabel.textContent = '晚上办卡收入';
+    function upsertHistoryItem(id, dateKey, label, phase, status, amount, text, snapshot) {
+      const entry = {
+        id,
+        dateKey,
+        label,
+        phase,
+        status,
+        amount: round2(num(amount)),
+        text,
+        snapshot,
+        updatedAt: Date.now()
+      };
+      const idx = historyList.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        historyList[idx] = entry;
       } else {
-        morningSection.classList.remove('hidden');
-        rowNoonCash.classList.remove('hidden');
-        rowEveningCash.classList.remove('hidden');
-        rowJianbei.classList.remove('hidden');
-        detailTitle.textContent = '中晚收支明细';
-        cardLabel.textContent = '全天办卡总收入';
+        historyList.unshift(entry);
+      }
+      historyList = pruneHistory(historyList);
+      historyList.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      saveHistory();
+    }
+
+    function upsertVaultItem(id, label, amount, detail = '', snapshot = null) {
+      const cleanAmt = round2(num(amount));
+      if (cleanAmt <= 0) return;
+      const idx = vault.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        vault[idx].amount = cleanAmt;
+        vault[idx].label = label;
+        if (detail) vault[idx].detail = detail;
+        if (snapshot) vault[idx].snapshot = snapshot;
+      } else {
+        vault.push({ id, label, amount: cleanAmt, detail, snapshot });
+      }
+      saveVault();
+    }
+
+    function removeVaultItem(id) {
+      const before = vault.length;
+      vault = vault.filter(x => x.id !== id);
+      if (vault.length !== before) {
+        saveVault();
+      }
+    }
+
+    function buildBillSnapshot() {
+      const r = calculate();
+      const shortDate = getShortDate();
+      const mapLogs = (field) => (Array.isArray(state.logs[field]) ? state.logs[field] : []).map(i => ({
+        amount: num(i.amount),
+        note: i.note || ''
+      }));
+      return {
+        phase: state.phase,
+        shortDate,
+        morningInTotal: r.morningInTotal,
+        morningRefund: r.morningRefund,
+        morningCard: r.morningCard,
+        sundayLeftover: r.sundayLeftover,
+        sundayLabel: r.sundayLabel,
+        jianbei: r.jianbei,
+        otherLabel: r.otherLabel,
+        cashIn: r.cashIn,
+        cashInLogs: mapLogs('cashIn'),
+        cardOnly: r.cardOnly,
+        refund: r.refund,
+        refundLogs: mapLogs('refund'),
+        billRefund: getBillOnlyRefund(),
+        cashTotal: r.cashTotal,
+        baseFund: r.baseFund,
+        needTopUp: r.needTopUp,
+        topUp: r.topUp,
+        shiftSurplus: r.shiftSurplus,
+        surplus: r.surplus
+      };
+    }
+
+    function formatSnapshotLogs(logs) {
+      if (!Array.isArray(logs) || logs.length === 0) return '';
+      return logs.map(i => `${fmt(i.amount)}${i.note ? '[' + i.note + ']' : ''}`).join(' + ');
+    }
+
+    function renderRichBill(snap) {
+      const metaTags = [];
+      metaTags.push(`<span class="bill-tag">${escapeHtml(snap.shortDate)}</span>`);
+      if (snap.phase === 'noon') {
+        if (snap.sundayLeftover > 0) {
+          metaTags.push(`<span class="bill-tag in">${escapeHtml(snap.sundayLabel)} ${fmt(snap.sundayLeftover)}</span>`);
+        }
+        metaTags.push(`<span class="bill-tag in">早上收 ${fmt(snap.morningInTotal)}</span>`);
+        metaTags.push(`<span class="bill-tag out">早上退 ${fmt(snap.morningRefund)}</span>`);
+        if (snap.morningCard > 0) {
+          metaTags.push(`<span class="bill-tag in">早办卡 ${fmt(snap.morningCard)}</span>`);
+        }
+        if (snap.jianbei > 0) {
+          metaTags.push(`<span class="bill-tag in">${escapeHtml(snap.otherLabel)} ${fmt(snap.jianbei)}</span>`);
+        }
+      } else {
+        metaTags.push(`<span class="bill-tag">晚上独立核算</span>`);
       }
 
-      const modeData = state.data[currentMode] || { baseFund: '500' };
+      const cashInDetail = formatSnapshotLogs(snap.cashInLogs);
+      const refundDetail = formatSnapshotLogs(snap.refundLogs);
+      let refundSub = refundDetail ? `明细：${refundDetail}` : '';
+      if (snap.refund !== snap.billRefund) {
+        refundSub = refundSub ? `${refundSub}（算账按 ${fmt(snap.billRefund)} 元）` : `算账按 ${fmt(snap.billRefund)} 元`;
+      }
+
+      const isNoon = snap.phase === 'noon';
+      const rows = [
+        {
+          name: isNoon ? '中午零钱收入' : '晚上零钱收入',
+          val: `${fmt(snap.cashIn)} 元`,
+          detail: cashInDetail ? `明细：${cashInDetail}` : '',
+          out: false
+        },
+        {
+          name: isNoon ? '办卡收入' : '晚上办卡收入',
+          val: `${fmt(snap.cardOnly)} 元`,
+          detail: '',
+          out: false
+        },
+        {
+          name: isNoon ? '退卡支出' : '晚上退卡支出',
+          val: `${fmt(snap.refund)} 元`,
+          detail: refundSub,
+          out: true
+        }
+      ];
+
+      if (snap.needTopUp) {
+        rows.push({
+          name: '⚠️ 补足底金',
+          val: `${fmt(snap.topUp)} 元`,
+          detail: `原底金 ${fmt(snap.baseFund)} → 补齐 500`,
+          out: true
+        });
+      }
+
+      const rowsHtml = rows.map(row => `
+        <div class="bill-row">
+          <div class="bill-row-main">
+            <span class="bill-row-name">${escapeHtml(row.name)}</span>
+            <span class="bill-row-val ${row.out ? 'out' : ''}">${escapeHtml(row.val)}</span>
+          </div>
+          ${row.detail ? `<div class="bill-row-detail">${escapeHtml(row.detail)}</div>` : ''}
+        </div>
+      `).join('');
+
+      const totalLabel = isNoon
+        ? (snap.needTopUp ? '中午结余（实交）' : '中午结余（应交）')
+        : (snap.needTopUp ? '晚上结余（实交）' : '晚上结余（应交）');
+      const totalSub = snap.needTopUp
+        ? `本班结余 ${fmt(snap.shiftSurplus)} - 补底金 ${fmt(snap.topUp)}（留 500）`
+        : `手里 ${fmt(snap.cashTotal)} - 底金 ${fmt(snap.baseFund)}`;
+
+      return `
+        <div class="bill-meta">${metaTags.join('')}</div>
+        <div>${rowsHtml}</div>
+        <div class="bill-total">
+          <div class="bill-total-left">
+            <span class="bill-total-label">${escapeHtml(totalLabel)}</span>
+            <span class="bill-total-sub">${escapeHtml(totalSub)}</span>
+          </div>
+          <div class="bill-total-val">${fmt(snap.surplus)}<span style="font-size:14px;font-weight:600;margin-left:2px;">元</span></div>
+        </div>
+      `;
+    }
+
+    function openArchiveModal(title, text, snapshot = null) {
+      activeArchiveText = text || '';
+      document.getElementById('archiveModalTitle').textContent = title;
+      const richEl = document.getElementById('archiveRichView');
+      const plainEl = document.getElementById('archivePreviewText');
+      if (snapshot) {
+        richEl.innerHTML = renderRichBill(snapshot);
+        richEl.classList.remove('hidden');
+        plainEl.classList.add('hidden');
+      } else {
+        plainEl.textContent = text || '暂无记录';
+        plainEl.classList.remove('hidden');
+        richEl.classList.add('hidden');
+      }
+      document.getElementById('archiveModal').classList.add('show');
+    }
+
+    function renderQuickStrip() {
+      const strip = document.getElementById('quickStrip');
+      strip.innerHTML = '';
+
+      if (state.phase !== 'done') {
+        if (state.noonArchiveText) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill-link pill-noon';
+          btn.textContent = '📄 中午账单';
+          btn.addEventListener('click', () => openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot));
+          strip.appendChild(btn);
+        }
+
+        if (state.eveningArchiveText) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill-link pill-noon';
+          btn.textContent = '📄 晚上账单';
+          btn.addEventListener('click', () => openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot));
+          strip.appendChild(btn);
+        }
+      }
+
+      const vTotal = getVaultTotal();
+      if (vault.length > 0 && vTotal > 0) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-link pill-vault';
+        btn.textContent = `💰 待交留存：${fmt(vTotal)} 元（${vault.length}笔）`;
+        btn.addEventListener('click', openVaultModal);
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderDoneCard() {
+      const vTotal = getVaultTotal();
+      const subEl = document.getElementById('doneSubText');
+      if (vault.length > 0 && vTotal > 0) {
+        subEl.textContent = `今日账目已结完，当前共有 ${fmt(vTotal)} 元待交留存；明天打开会自动开启新一天。`;
+      } else {
+        subEl.textContent = '今日中午和晚上账目都已结清，明天打开会自动开启新一天。';
+      }
+
+      const billsWrap = document.getElementById('doneBills');
+      billsWrap.innerHTML = '';
+
+      if (state.noonArchiveText) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'done-bill-btn';
+        b.textContent = '📄 查看中午账单';
+        b.addEventListener('click', () => openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot));
+        billsWrap.appendChild(b);
+      }
+      if (state.eveningArchiveText) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'done-bill-btn';
+        b.textContent = '📄 查看晚上账单';
+        b.addEventListener('click', () => openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot));
+        billsWrap.appendChild(b);
+      }
+    }
+
+    function renderLogsForField(field) {
+      const list = Array.isArray(state.logs[field]) ? state.logs[field] : [];
+      const container = document.getElementById('logs_' + field);
+      const inputEl = document.getElementById(field);
+      if (!container || !inputEl) return;
+
+      container.innerHTML = '';
+      if (list.length === 0) {
+        container.classList.add('empty');
+        inputEl.readOnly = false;
+      } else {
+        container.classList.remove('empty');
+        inputEl.readOnly = true;
+        let sum = 0;
+        list.forEach((item, idx) => {
+          sum = round2(sum + num(item.amount));
+          const chip = document.createElement('span');
+          chip.className = 'log-chip';
+          const timeHtml = item.time ? `<span class="chip-time">${escapeHtml(item.time)}</span>` : '';
+          const noteHtml = item.note ? `<span class="chip-note">· ${escapeHtml(item.note)}</span>` : '';
+          chip.innerHTML = `${timeHtml}<span class="chip-amount">${fmt(item.amount)}元</span>${noteHtml}<button type="button" class="chip-del" aria-label="删除">×</button>`;
+          chip.querySelector('.chip-del').addEventListener('click', () => {
+            list.splice(idx, 1);
+            if (list.length === 0) {
+              state.data[field] = '';
+              inputEl.value = '';
+            }
+            saveState();
+            renderLogsForField(field);
+            calculate();
+          });
+          container.appendChild(chip);
+        });
+        inputEl.value = String(sum);
+        state.data[field] = String(sum);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function syncPhaseUI() {
+      renderQuickStrip();
+
+      const doneCard = document.getElementById('doneCard');
+      const workingArea = document.getElementById('workingArea');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyDivider = document.getElementById('copyDivider');
+
+      if (state.phase === 'done') {
+        doneCard.classList.remove('hidden');
+        workingArea.classList.add('hidden');
+        copyBtn.classList.add('hidden');
+        copyDivider.classList.add('hidden');
+        renderDoneCard();
+        return;
+      }
+
+      doneCard.classList.add('hidden');
+      workingArea.classList.remove('hidden');
+      copyBtn.classList.remove('hidden');
+      copyDivider.classList.remove('hidden');
+
+      const panelTitle = document.getElementById('panelTitle');
+      const panelBadge = document.getElementById('panelBadge');
+      const cashInLabel = document.getElementById('cashInLabel');
+      const refundLabel = document.getElementById('refundLabel');
+      const cashTotalLabel = document.getElementById('cashTotalLabel');
+      const cashTotalHint = document.getElementById('cashTotalHint');
+      const rowJianbei = document.getElementById('rowJianbei');
+      const actionBtn = document.getElementById('stageActionBtn');
+
+      panelBadge.classList.remove('evening');
+
+      if (state.phase === 'noon') {
+        panelTitle.textContent = '中午记账与核算';
+        panelBadge.textContent = '中午时段';
+        cashInLabel.textContent = '中午零钱收入';
+        refundLabel.textContent = '中午退卡支出';
+        cashTotalLabel.textContent = '现在手里现金总数';
+        cashTotalHint.textContent = '钱箱实际清点总金额';
+        rowJianbei.classList.remove('hidden');
+        actionBtn.textContent = '中午结完 / 进入晚上 →';
+      } else {
+        panelTitle.textContent = '晚上记账与核算';
+        panelBadge.textContent = '晚上独立核算（从底金起算）';
+        panelBadge.classList.add('evening');
+        cashInLabel.textContent = '晚上零钱收入';
+        refundLabel.textContent = '晚上退卡支出';
+        cashTotalLabel.textContent = '晚上手里现金总数';
+        cashTotalHint.textContent = '晚上钱箱清点总金额（不含中午已结走部分）';
+        rowJianbei.classList.add('hidden');
+        actionBtn.textContent = '晚上结完 / 存入待交或交清 ✓';
+      }
+    }
+
+    function populateFields() {
       FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
         if (id === 'baseFund') {
-          el.value = modeData[id] !== undefined ? modeData[id] : '500';
+          el.value = state.data[id] !== undefined && state.data[id] !== '' ? state.data[id] : '500';
+        } else if (id === 'jianbeiLabel') {
+          el.value = state.data[id] !== undefined ? state.data[id] : '建北订饭';
+        } else if (id === 'sundayLeftoverLabel') {
+          el.value = state.data[id] !== undefined ? state.data[id] : '周日遗留';
         } else {
-          el.value = modeData[id] || '';
+          el.value = state.data[id] || '';
         }
       });
-
+      LOG_FIELDS.forEach(renderLogsForField);
+      syncPhaseUI();
       calculate();
+    }
+
+    function formatLedgerLogInline(field) {
+      const list = Array.isArray(state.logs[field]) ? state.logs[field] : [];
+      if (list.length === 0) return '';
+      const parts = list.map(i => {
+        const n = i.note ? `[${i.note}]` : '';
+        return `${fmt(i.amount)}${n}`;
+      });
+      return `（${parts.join(' + ')}）`;
+    }
+
+    function addLedgerRow(container, name, valText, subText = '', isOut = false) {
+      const row = document.createElement('div');
+      row.className = 'ledger-row';
+      const subHtml = subText ? `<span class="ledger-row-sub">${escapeHtml(subText)}</span>` : '';
+      row.innerHTML = `
+        <div><span class="ledger-row-name">${escapeHtml(name)}</span>${subHtml}</div>
+        <div class="ledger-row-val ${isOut ? 'out' : ''}">${escapeHtml(valText)}</div>
+      `;
+      container.appendChild(row);
     }
 
     function calculate() {
       const rawCashTotal = document.getElementById('cashTotal').value.trim();
       const cashTotal = num(rawCashTotal);
-      const baseFund = num(document.getElementById('baseFund').value);
+      const baseFund = num(document.getElementById('baseFund').value.trim());
+      const baseBtn = document.getElementById('openBaseFundBtn');
+      if (baseBtn) baseBtn.textContent = `底金 ${fmt(baseFund)}`;
+
       const morningCash = num(document.getElementById('morningCash').value);
-      const rawMorningCard = document.getElementById('morningCard').value.trim();
-      const morningCard = num(rawMorningCard);
-      const noonCash = num(document.getElementById('noonCash').value);
-      const eveningCash = num(document.getElementById('eveningCash').value);
-      const jianbei = num(document.getElementById('jianbei').value);
+      const morningRefund = num(document.getElementById('morningRefund').value);
+      const billMorningRefund = Math.floor(Math.max(0, morningRefund));
+      const morningCard = num(document.getElementById('morningCard').value);
+      const morningInTotal = round2(morningCash + morningCard);
+
+      const cashIn = num(document.getElementById('cashIn').value);
+      const jianbei = state.phase === 'noon' ? num(document.getElementById('jianbei').value) : 0;
+      const sundayLeftover = state.phase === 'noon' ? num(document.getElementById('sundayLeftover').value) : 0;
+      const billSundayLeftover = Math.floor(Math.max(0, sundayLeftover));
       const refund = num(document.getElementById('refund').value);
+      const billRefund = getBillOnlyRefund();
+      const otherLabel = (document.getElementById('jianbeiLabel').value || '').trim() || '建北订饭';
+      const sundayLabel = (document.getElementById('sundayLeftoverLabel').value || '').trim() || '周日遗留';
 
-      const hasCashTotal = rawCashTotal !== '';
-      const handover = hasCashTotal ? round2(cashTotal - baseFund) : 0;
-      const totalRevenue = hasCashTotal ? round2(handover + refund) : 0;
+      const hasTotal = rawCashTotal !== '';
+      const TARGET_BASE = 500;
+      const needTopUp = baseFund < TARGET_BASE;
+      const topUp = needTopUp ? round2(TARGET_BASE - baseFund) : 0;
+      const shiftSurplus = hasTotal ? round2(cashTotal - baseFund) : 0;
+      const surplus = hasTotal ? (needTopUp ? round2(cashTotal - TARGET_BASE) : shiftSurplus) : 0;
 
-      let cardIncome = 0;
-      if (hasCashTotal) {
-        if (currentMode === 'noon') {
-          cardIncome = round2(totalRevenue - morningCash - noonCash - jianbei);
-        } else if (currentMode === 'evening') {
-          cardIncome = round2(totalRevenue - eveningCash);
+      const ledgerStageTag = document.getElementById('ledgerStageTag');
+      const ledgerTopLine = document.getElementById('ledgerTopLine');
+      const ledgerRows = document.getElementById('ledgerRowsContainer');
+      const ledgerFooterLabel = document.getElementById('ledgerFooterLabel');
+      const ledgerFooterSub = document.getElementById('ledgerFooterSub');
+      const ledgerSurplusVal = document.getElementById('ledgerSurplusVal');
+
+      ledgerRows.innerHTML = '';
+      let cardOnly = 0;
+
+      if (state.phase === 'noon') {
+        cardOnly = hasTotal
+          ? round2(shiftSurplus + billMorningRefund + billRefund - morningInTotal - cashIn - jianbei - billSundayLeftover - morningCard)
+          : 0;
+
+        ledgerStageTag.textContent = '账本抄写顺序 · 中午';
+        const hasMorningData = morningInTotal > 0 || morningRefund > 0 || morningCard > 0 || jianbei > 0 || sundayLeftover > 0;
+        const earlyCardPart = morningCard > 0 ? ` ｜ 早办卡：<span class="in">${fmt(morningCard)}</span>` : '';
+        const sundayPart = sundayLeftover > 0 ? ` ｜ ${escapeHtml(sundayLabel)}：<span class="in">${fmt(sundayLeftover)}</span>` : '';
+        const otherPart = jianbei > 0 ? ` ｜ ${escapeHtml(otherLabel)}：<span class="in">${fmt(jianbei)}</span>` : '';
+        const btnLabel = hasMorningData ? '改早上' : '+ 填早上';
+        ledgerTopLine.innerHTML = `<span>日期：${getShortDate()}${sundayPart} ｜ 早上收：<span class="in">${fmt(morningInTotal)}</span> ｜ 退：<span class="out">${fmt(morningRefund)}</span>${earlyCardPart}${otherPart}</span><button type="button" class="morning-inline-btn" id="openMorningInlineBtn">${btnLabel}</button>`;
+        const inlineBtn = document.getElementById('openMorningInlineBtn');
+        if (inlineBtn) inlineBtn.addEventListener('click', openMorningModal);
+
+        const cashInDetail = formatLedgerLogInline('cashIn');
+        const refundDetail = formatLedgerLogInline('refund');
+        let noonRefundSub = refundDetail || '（中午经手）';
+        if (refund !== billRefund) {
+          noonRefundSub = refundDetail ? `${refundDetail}（算账按 ${fmt(billRefund)} 元）` : `（算账按 ${fmt(billRefund)} 元）`;
+        }
+        addLedgerRow(ledgerRows, '中午零钱收入', `${fmt(cashIn)} 元`, cashInDetail, false);
+        addLedgerRow(ledgerRows, '办卡收入', `${fmt(cardOnly)} 元`, hasTotal ? '（中午经手）' : '（填盘点后自动算出）', false);
+        addLedgerRow(ledgerRows, '退卡支出', `${fmt(refund)} 元`, noonRefundSub, true);
+
+        if (needTopUp) {
+          addLedgerRow(ledgerRows, '⚠️ 补足底金', `${fmt(topUp)} 元`, `（原底金 ${fmt(baseFund)} → 补齐 500）`, true);
+          ledgerFooterLabel.textContent = '中午结余（实交）';
+          ledgerFooterSub.textContent = hasTotal
+            ? `本班结余 ${fmt(shiftSurplus)} - 补底金 ${fmt(topUp)}（留 500）`
+            : `填入手里现金后自动扣减补底金 ${fmt(topUp)} 元`;
         } else {
-          cardIncome = round2(totalRevenue - morningCash - noonCash - eveningCash - jianbei);
+          ledgerFooterLabel.textContent = '中午结余（应交）';
+          ledgerFooterSub.textContent = hasTotal ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}` : '填入手里现金后自动算出';
+        }
+      } else {
+        cardOnly = hasTotal ? round2(shiftSurplus + billRefund - cashIn) : 0;
+
+        ledgerStageTag.textContent = '账本抄写顺序 · 晚上';
+        ledgerTopLine.innerHTML = `<span>日期：${getShortDate()} ｜ <span style="color:var(--sub);font-weight:500;">晚上独立核算</span></span>`;
+
+        const cashInDetail = formatLedgerLogInline('cashIn');
+        const refundDetail = formatLedgerLogInline('refund');
+        let eveRefundSub = refundDetail;
+        if (refund !== billRefund) {
+          eveRefundSub = refundDetail ? `${refundDetail}（算账按 ${fmt(billRefund)} 元）` : `（算账按 ${fmt(billRefund)} 元）`;
+        }
+        addLedgerRow(ledgerRows, '晚上零钱收入', `${fmt(cashIn)} 元`, cashInDetail, false);
+        addLedgerRow(ledgerRows, '晚上办卡收入', `${fmt(cardOnly)} 元`, hasTotal ? '' : '（填盘点后自动算出）', false);
+        addLedgerRow(ledgerRows, '晚上退卡支出', `${fmt(refund)} 元`, eveRefundSub, true);
+
+        if (needTopUp) {
+          addLedgerRow(ledgerRows, '⚠️ 补足底金', `${fmt(topUp)} 元`, `（原底金 ${fmt(baseFund)} → 补齐 500）`, true);
+          ledgerFooterLabel.textContent = '晚上结余（实交）';
+          ledgerFooterSub.textContent = hasTotal
+            ? `本班结余 ${fmt(shiftSurplus)} - 补底金 ${fmt(topUp)}（留 500）`
+            : `填入晚上现金后自动扣减补底金 ${fmt(topUp)} 元`;
+        } else {
+          ledgerFooterLabel.textContent = '晚上结余（应交）';
+          ledgerFooterSub.textContent = hasTotal ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}` : '填入晚上现金后自动算出';
         }
       }
 
-      document.getElementById('cardIncomeVal').textContent = fmt(cardIncome);
-      document.getElementById('handoverVal').textContent = fmt(handover);
-      document.getElementById('totalRevenueSub').textContent = `营业总收入：${fmt(totalRevenue)} 元`;
-
-      const cardSub = document.getElementById('cardIncomeSub');
-      if (!hasCashTotal) {
-        cardSub.textContent = '填入盘点总额后自动算出';
-      } else if (currentMode === 'noon' && rawMorningCard !== '' && morningCard > 0) {
-        const noonCard = round2(cardIncome - morningCard);
-        cardSub.textContent = `早 ${fmt(morningCard)} + 中 ${fmt(noonCard)}`;
-      } else if (currentMode === 'all' && rawMorningCard !== '' && morningCard > 0) {
-        const restCard = round2(cardIncome - morningCard);
-        cardSub.textContent = `早 ${fmt(morningCard)} + 中晚 ${fmt(restCard)}`;
-      } else {
-        cardSub.textContent = '由盘点总额自动倒推';
-      }
+      ledgerSurplusVal.textContent = fmt(surplus);
 
       const warnBox = document.getElementById('warnBox');
       const warnings = [];
-      if (hasCashTotal && handover < 0) {
-        warnings.push('盘点总额低于保留底金，请核对钱箱金额。');
+      if (state.phase !== 'done' && hasTotal && surplus < 0) {
+        warnings.push(needTopUp ? '手里现金不足 500 元，尚不够补足底金，请核对钱箱金额。' : '手里现金低于固定底金，请核对钱箱金额。');
       }
-      if (hasCashTotal && cardIncome < 0) {
-        warnings.push('倒推出的办卡收入为负数，请检查零钱、订饭或盘点金额是否填多。');
-      }
-      if (hasCashTotal && (currentMode === 'noon' || currentMode === 'all') && rawMorningCard !== '' && morningCard > cardIncome && cardIncome >= 0) {
-        warnings.push('早上办卡金额大于总办卡收入，请核对数字。');
+      if (state.phase !== 'done' && hasTotal && cardOnly < 0) {
+        warnings.push('办卡收入倒推为负数，请核对零钱、退卡或手里现金。');
       }
 
       if (warnings.length > 0) {
@@ -626,55 +2103,58 @@
       }
 
       return {
-        hasCashTotal, cashTotal, baseFund, morningCash, rawMorningCard, morningCard,
-        noonCash, eveningCash, jianbei, refund, handover, totalRevenue, cardIncome
+        hasTotal, cashTotal, baseFund, needTopUp, topUp, shiftSurplus, morningInTotal, morningRefund, morningCard,
+        cashIn, jianbei, sundayLeftover, sundayLabel, otherLabel, refund, surplus, cardOnly
       };
+    }
+
+    function formatLogDetail(field) {
+      const list = Array.isArray(state.logs[field]) ? state.logs[field] : [];
+      if (list.length === 0) return '';
+      if (list.length === 1 && !list[0].note && !list[0].time) return '';
+      const parts = list.map(i => {
+        const t = i.time ? `${i.time} ` : '';
+        const n = i.note ? `[${i.note}]` : '';
+        return `${t}${fmt(i.amount)}元${n}`;
+      });
+      return `（${parts.join(' + ')}）`;
     }
 
     function buildCopyText() {
       const r = calculate();
-      const modeName = currentMode === 'noon' ? '中午交账' : (currentMode === 'evening' ? '晚上单独结' : '全天一起结');
-      const lines = [
-        `📌 每日交账核算单（${modeName}）`,
-        `日期：${getFormattedDate()}`,
-        `• 现金盘点总额：${fmt(r.cashTotal)} 元`,
-        `• 固定底金（保留钱箱）：${fmt(r.baseFund)} 元`,
-        `• 营业收入明细：`
-      ];
+      const shortDate = getShortDate();
 
-      if (currentMode === 'noon') {
-        lines.push(`  - 早上零钱：${fmt(r.morningCash)} 元`);
-        lines.push(`  - 建北订饭：${fmt(r.jianbei)} 元`);
-        lines.push(`  - 中午零钱：${fmt(r.noonCash)} 元`);
-        if (r.rawMorningCard !== '' && r.morningCard > 0) {
-          const noonCard = round2(r.cardIncome - r.morningCard);
-          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元（早上办卡 ${fmt(r.morningCard)} 元 + 中午办卡 ${fmt(noonCard)} 元）`);
+      if (state.phase === 'noon') {
+        const earlyCardStr = r.morningCard > 0 ? `  ｜  早办卡：${fmt(r.morningCard)} 元` : '';
+        const sundayStr = r.sundayLeftover > 0 ? `  ｜  ${r.sundayLabel}：${fmt(r.sundayLeftover)} 元` : '';
+        const otherStr = r.jianbei > 0 ? `  ｜  ${r.otherLabel}：${fmt(r.jianbei)} 元` : '';
+        const lines = [
+          `${shortDate}${sundayStr}  ｜  早上收：${fmt(r.morningInTotal)} 元  ｜  退：${fmt(r.morningRefund)} 元${earlyCardStr}${otherStr}`,
+          `• 中午零钱收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
+          `• 办卡收入（中午经手）：${fmt(r.cardOnly)} 元`,
+          `• 退卡支出（中午经手）：${fmt(r.refund)} 元${formatLogDetail('refund')}`
+        ];
+        if (r.needTopUp) {
+          lines.push(`• 补足底金：${fmt(r.topUp)} 元（原底金 ${fmt(r.baseFund)} → 补齐 500）`);
+          lines.push(`• 中午结余（实交）：${fmt(r.surplus)} 元（本班结余 ${fmt(r.shiftSurplus)} - 补底金 ${fmt(r.topUp)}）`);
         } else {
-          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元`);
+          lines.push(`• 中午结余（应交）：${fmt(r.surplus)} 元（手里现金 ${fmt(r.cashTotal)} - 底金 ${fmt(r.baseFund)}）`);
         }
-      } else if (currentMode === 'evening') {
-        lines.push(`  - 晚上零钱：${fmt(r.eveningCash)} 元`);
-        lines.push(`  - 晚上办卡收入：${fmt(r.cardIncome)} 元`);
-      } else {
-        lines.push(`  - 早上零钱：${fmt(r.morningCash)} 元`);
-        lines.push(`  - 中午零钱：${fmt(r.noonCash)} 元`);
-        lines.push(`  - 晚上零钱：${fmt(r.eveningCash)} 元`);
-        lines.push(`  - 建北订饭：${fmt(r.jianbei)} 元`);
-        if (r.rawMorningCard !== '' && r.morningCard > 0) {
-          const restCard = round2(r.cardIncome - r.morningCard);
-          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元（早上办卡 ${fmt(r.morningCard)} 元 + 中晚办卡 ${fmt(restCard)} 元）`);
-        } else {
-          lines.push(`  - 办卡收入：${fmt(r.cardIncome)} 元`);
-        }
+        return lines.join('\n');
       }
 
-      lines.push(`  - 营业总收入：${fmt(r.totalRevenue)} 元`);
-      lines.push(`• 现金支出明细：`);
-      lines.push(`  - 退卡退现金：${fmt(r.refund)} 元`);
-      lines.push(`• 最后交账核算：`);
-      lines.push(`  - 最后要交出来的总数：${fmt(r.handover)} 元`);
-      lines.push(`  （验算：盘点总额 ${fmt(r.cashTotal)} - 保留底金 ${fmt(r.baseFund)} = ${fmt(r.handover)} 元；或 营业总收入 ${fmt(r.totalRevenue)} - 退卡 ${fmt(r.refund)} = ${fmt(r.handover)} 元）`);
-
+      const lines = [
+        `${shortDate} 晚上`,
+        `• 晚上零钱收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
+        `• 晚上办卡收入：${fmt(r.cardOnly)} 元`,
+        `• 晚上退卡支出：${fmt(r.refund)} 元${formatLogDetail('refund')}`
+      ];
+      if (r.needTopUp) {
+        lines.push(`• 补足底金：${fmt(r.topUp)} 元（原底金 ${fmt(r.baseFund)} → 补齐 500）`);
+        lines.push(`• 晚上结余（实交）：${fmt(r.surplus)} 元（本班结余 ${fmt(r.shiftSurplus)} - 补底金 ${fmt(r.topUp)}）`);
+      } else {
+        lines.push(`• 晚上结余（应交）：${fmt(r.surplus)} 元（手里现金 ${fmt(r.cashTotal)} - 底金 ${fmt(r.baseFund)}）`);
+      }
       return lines.join('\n');
     }
 
@@ -683,14 +2163,14 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
     }
 
     async function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
           await navigator.clipboard.writeText(text);
-          showToast('已复制到剪贴板，可直接发微信');
+          showToast('已按账本格式复制，可直接粘贴');
           return;
         } catch (e) {}
       }
@@ -703,47 +2183,454 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('已复制到剪贴板，可直接发微信');
+        showToast('已按账本格式复制，可直接粘贴');
       } catch (e) {
         showToast('复制失败，请手动截图');
       }
       document.body.removeChild(ta);
     }
 
-    // Init
-    document.getElementById('dateText').textContent = getFormattedDate();
-    loadState();
-    applyModeUI();
-
-    document.querySelectorAll('.segment button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentMode = btn.dataset.mode;
-        saveState();
-        applyModeUI();
-      });
+    // Morning modal handlers
+    const morningModal = document.getElementById('morningModal');
+    function openMorningModal() {
+      morningModal.classList.add('show');
+      document.getElementById('morningCash').focus();
+    }
+    function closeMorningModal() {
+      document.getElementById('morningCash').blur();
+      document.getElementById('morningRefund').blur();
+      document.getElementById('morningCard').blur();
+      document.getElementById('jianbei').blur();
+      document.getElementById('jianbeiLabel').blur();
+      document.getElementById('sundayLeftover').blur();
+      document.getElementById('sundayLeftoverLabel').blur();
+      morningModal.classList.remove('show');
+    }
+    document.getElementById('closeMorningModalBtn').addEventListener('click', closeMorningModal);
+    morningModal.addEventListener('click', (e) => {
+      if (e.target === morningModal) closeMorningModal();
     });
+
+    // Base fund modal handlers
+    const baseFundModal = document.getElementById('baseFundModal');
+    const baseFundInput = document.getElementById('baseFund');
+    function openBaseFundModal() {
+      baseFundModal.classList.add('show');
+      baseFundInput.focus();
+    }
+    function closeBaseFundModal() {
+      baseFundInput.blur();
+      baseFundModal.classList.remove('show');
+    }
+    document.getElementById('openBaseFundBtn').addEventListener('click', openBaseFundModal);
+    document.getElementById('closeBaseFundModalBtn').addEventListener('click', closeBaseFundModal);
+    baseFundModal.addEventListener('click', (e) => {
+      if (e.target === baseFundModal) closeBaseFundModal();
+    });
+    baseFundInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') closeBaseFundModal();
+    });
+
+    // Settle Modal (Noon & Evening)
+    const settleModal = document.getElementById('settleModal');
+    const settleTitle = document.getElementById('settleModalTitle');
+    const settleDesc = document.getElementById('settleModalDesc');
+    const settleKeepBtn = document.getElementById('settleKeepBtn');
+    const settleDoneBtn = document.getElementById('settleDoneBtn');
+
+    function openSettleModal() {
+      const r = calculate();
+      const existingVault = getVaultTotal();
+
+      if (state.phase === 'noon') {
+        settleTitle.textContent = '中午这笔钱交账了吗？';
+        if (r.hasTotal && r.surplus > 0) {
+          settleDesc.innerHTML = `中午结余 <strong>${fmt(r.surplus)} 元</strong>（已从钱箱结出）。<br />点「已交给老板」会清空页面进入晚上，并确保不会误存进待交留存。`;
+        } else {
+          settleDesc.innerHTML = `进入晚上后页面会清空，晚上从固定底金重新独立算账。`;
+        }
+        settleKeepBtn.textContent = '没交（存入待交）';
+        settleDoneBtn.textContent = '已交给老板';
+      } else {
+        settleTitle.textContent = '晚上这笔钱交账了吗？';
+        const previewSum = round2(existingVault + (r.surplus > 0 ? r.surplus : 0));
+        if (r.hasTotal && r.surplus > 0) {
+          const extraLine = existingVault > 0
+            ? `<br />若存入待交，连同之前留存的 ${fmt(existingVault)} 元，一共留存 <strong>${fmt(previewSum)} 元</strong> 等老板来拿。`
+            : `<br />没给老板就先存入「待交留存」，等老板哪天来了再一起给。`;
+          settleDesc.innerHTML = `晚上结余 <strong>${fmt(r.surplus)} 元</strong>。${extraLine}`;
+        } else {
+          settleDesc.innerHTML = `还没填入晚上手里现金总数，填入后再结账更准确。`;
+        }
+        settleKeepBtn.textContent = '没交（存入待交）';
+        settleDoneBtn.textContent = '已交给老板';
+      }
+      settleModal.classList.add('show');
+    }
+
+    function closeSettleModal() {
+      settleModal.classList.remove('show');
+    }
+
+    function clearCurrentInputs(nextPhase) {
+      const keepBase = num(state.data.baseFund) < 500 ? '500' : (state.data.baseFund || '500');
+      const keepLabel = state.data.jianbeiLabel || '建北订饭';
+      const keepSundayLabel = state.data.sundayLeftoverLabel || '周日遗留';
+      state.phase = nextPhase;
+      state.data = {
+        cashTotal: '',
+        baseFund: keepBase,
+        morningCash: '',
+        morningRefund: '',
+        morningCard: '',
+        cashIn: '',
+        jianbeiLabel: keepLabel,
+        jianbei: '',
+        sundayLeftoverLabel: keepSundayLabel,
+        sundayLeftover: '',
+        refund: ''
+      };
+      state.logs = {
+        cashIn: [],
+        refund: []
+      };
+      saveState();
+      populateFields();
+    }
+
+    document.getElementById('stageActionBtn').addEventListener('click', openSettleModal);
+
+    settleKeepBtn.addEventListener('click', () => {
+      const r = calculate();
+      const todayKey = getTodayKey();
+      const shortDate = getShortDate();
+      const snap = buildBillSnapshot();
+      const copyStr = buildCopyText();
+
+      if (state.phase === 'noon') {
+        state.noonArchiveText = copyStr;
+        state.noonArchiveSnapshot = snap;
+        upsertHistoryItem(`${todayKey}_noon`, todayKey, `${shortDate} 中午`, 'noon', '待交', r.surplus, copyStr, snap);
+        if (r.hasTotal && r.surplus > 0) {
+          upsertVaultItem(`${todayKey}_noon`, `${shortDate} 中午`, r.surplus, copyStr, snap);
+        }
+        closeSettleModal();
+        clearCurrentInputs('evening');
+        showToast(`中午已存待交，当前累计待交 ${fmt(getVaultTotal())} 元`);
+      } else {
+        state.eveningArchiveText = copyStr;
+        state.eveningArchiveSnapshot = snap;
+        upsertHistoryItem(`${todayKey}_evening`, todayKey, `${shortDate} 晚上`, 'evening', '待交', r.surplus, copyStr, snap);
+        if (r.hasTotal && r.surplus > 0) {
+          upsertVaultItem(`${todayKey}_evening`, `${shortDate} 晚上`, r.surplus, copyStr, snap);
+        }
+        closeSettleModal();
+        clearCurrentInputs('done');
+        showToast(`今日已结完，累计留存 ${fmt(getVaultTotal())} 元`);
+      }
+    });
+
+    settleDoneBtn.addEventListener('click', () => {
+      const r = calculate();
+      const todayKey = getTodayKey();
+      const shortDate = getShortDate();
+      const snap = buildBillSnapshot();
+      const copyStr = buildCopyText();
+
+      if (state.phase === 'noon') {
+        state.noonArchiveText = copyStr;
+        state.noonArchiveSnapshot = snap;
+        upsertHistoryItem(`${todayKey}_noon`, todayKey, `${shortDate} 中午`, 'noon', '已交', r.surplus, copyStr, snap);
+        removeVaultItem(`${todayKey}_noon`);
+        closeSettleModal();
+        clearCurrentInputs('evening');
+        showToast('中午已交给老板，已清出晚上页面');
+      } else {
+        if (r.hasTotal || r.cashIn > 0 || r.refund > 0) {
+          state.eveningArchiveText = copyStr;
+          state.eveningArchiveSnapshot = snap;
+          upsertHistoryItem(`${todayKey}_evening`, todayKey, `${shortDate} 晚上`, 'evening', '已交', r.surplus, copyStr, snap);
+        }
+        removeVaultItem(`${todayKey}_evening`);
+        closeSettleModal();
+        clearCurrentInputs('done');
+        showToast('今日账目已全部结完');
+      }
+    });
+
+    document.getElementById('settleCancelBtn').addEventListener('click', closeSettleModal);
+    settleModal.addEventListener('click', (e) => {
+      if (e.target === settleModal) closeSettleModal();
+    });
+
+    // Pending Handover Vault Modal
+    const vaultModal = document.getElementById('vaultModal');
+
+    function renderVaultModal() {
+      document.getElementById('vaultTotalVal').textContent = fmt(getVaultTotal());
+      const container = document.getElementById('vaultListContainer');
+      container.innerHTML = '';
+
+      if (vault.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:var(--sub);font-size:13px;padding:12px 0;">目前没有未交给老板的留存账款</div>';
+        return;
+      }
+
+      vault.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'vault-item';
+        const hintHtml = item.detail ? '<span class="vault-item-hint">点此查看账单 ›</span>' : '';
+        el.innerHTML = `
+          <div class="vault-item-left">
+            <span class="vault-item-label">${escapeHtml(item.label)}</span>
+            ${hintHtml}
+          </div>
+          <div class="vault-item-right">
+            <span class="vault-item-amount">${fmt(item.amount)} 元</span>
+            <button type="button" class="vault-del-btn" aria-label="删除">×</button>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (item.detail) {
+            openArchiveModal(`${item.label} 账单`, item.detail, item.snapshot || null);
+          } else {
+            showToast('早期留存记录未保存明细');
+          }
+        });
+        el.querySelector('.vault-del-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          vault.splice(idx, 1);
+          saveVault();
+          renderVaultModal();
+          renderQuickStrip();
+          if (state.phase === 'done') renderDoneCard();
+        });
+        container.appendChild(el);
+      });
+    }
+
+    function openVaultModal() {
+      renderVaultModal();
+      vaultModal.classList.add('show');
+    }
+
+    document.getElementById('openVaultFooterBtn').addEventListener('click', openVaultModal);
+    document.getElementById('closeVaultBtn').addEventListener('click', () => {
+      vaultModal.classList.remove('show');
+    });
+    document.getElementById('clearVaultBtn').addEventListener('click', () => {
+      if (vault.length === 0) {
+        vaultModal.classList.remove('show');
+        return;
+      }
+      vault = [];
+      saveVault();
+      renderVaultModal();
+      renderQuickStrip();
+      if (state.phase === 'done') renderDoneCard();
+      vaultModal.classList.remove('show');
+      showToast('待交留存已全部清零');
+    });
+    vaultModal.addEventListener('click', (e) => {
+      if (e.target === vaultModal) vaultModal.classList.remove('show');
+    });
+
+    // Clear confirm modal handlers
+    const clearConfirmModal = document.getElementById('clearConfirmModal');
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      clearConfirmModal.classList.add('show');
+    });
+    document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      clearConfirmModal.classList.remove('show');
+    });
+    document.getElementById('confirmClearBtn').addEventListener('click', () => {
+      const keepLabel = state.data.jianbeiLabel || '建北订饭';
+      const keepSundayLabel = state.data.sundayLeftoverLabel || '周日遗留';
+      state.phase = 'noon';
+      state.noonArchiveText = '';
+      state.eveningArchiveText = '';
+      state.noonArchiveSnapshot = null;
+      state.eveningArchiveSnapshot = null;
+      state.data = {
+        cashTotal: '',
+        baseFund: '500',
+        morningCash: '',
+        morningRefund: '',
+        morningCard: '',
+        cashIn: '',
+        jianbeiLabel: keepLabel,
+        jianbei: '',
+        sundayLeftoverLabel: keepSundayLabel,
+        sundayLeftover: '',
+        refund: ''
+      };
+      state.logs = {
+        cashIn: [],
+        refund: []
+      };
+      saveState();
+      clearConfirmModal.classList.remove('show');
+      populateFields();
+      showToast('已重置到中午并清空');
+    });
+    clearConfirmModal.addEventListener('click', (e) => {
+      if (e.target === clearConfirmModal) clearConfirmModal.classList.remove('show');
+    });
+
+    // 15-day History modal handlers
+    const historyModal = document.getElementById('historyModal');
+
+    function renderHistoryModal() {
+      historyList = pruneHistory(historyList);
+      const container = document.getElementById('historyListContainer');
+      container.innerHTML = '';
+
+      if (historyList.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:var(--sub);font-size:13px;padding:16px 0;">暂无历史账单，结账后会自动保存 15 天</div>';
+        return;
+      }
+
+      historyList.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'vault-item';
+        const statusCls = item.status === '已交' ? 'done' : 'keep';
+        el.innerHTML = `
+          <div class="vault-item-left">
+            <span class="vault-item-label">${escapeHtml(item.label)}<span class="history-status ${statusCls}">${escapeHtml(item.status || '已结')}</span></span>
+            <span class="vault-item-hint">点此查看详单 ›</span>
+          </div>
+          <div class="vault-item-right">
+            <span class="vault-item-amount" style="color:var(--primary);">${fmt(item.amount)} 元</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          openArchiveModal(`${item.label} 账单`, item.text, item.snapshot || null);
+        });
+        container.appendChild(el);
+      });
+    }
+
+    function openHistoryModal() {
+      renderHistoryModal();
+      historyModal.classList.add('show');
+    }
+
+    document.getElementById('openHistoryFooterBtn').addEventListener('click', openHistoryModal);
+    document.getElementById('closeHistoryBtn').addEventListener('click', () => {
+      historyModal.classList.remove('show');
+    });
+    historyModal.addEventListener('click', (e) => {
+      if (e.target === historyModal) historyModal.classList.remove('show');
+    });
+
+    // Archive modal handlers
+    const archiveModal = document.getElementById('archiveModal');
+    document.getElementById('closeArchiveBtn').addEventListener('click', () => {
+      archiveModal.classList.remove('show');
+    });
+    document.getElementById('copyArchiveBtn').addEventListener('click', () => {
+      if (activeArchiveText) {
+        copyText(activeArchiveText);
+      }
+      archiveModal.classList.remove('show');
+    });
+    archiveModal.addEventListener('click', (e) => {
+      if (e.target === archiveModal) archiveModal.classList.remove('show');
+    });
+
+    // Log modal handlers (synchronous focus for immediate iOS numeric keypad)
+    const modal = document.getElementById('logModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalAmount = document.getElementById('modalAmount');
+    const modalNote = document.getElementById('modalNote');
+    const modalNoteToggle = document.getElementById('modalNoteToggle');
+
+    function openLogModal(field) {
+      activeLogField = field;
+      const title = field === 'cashIn'
+        ? (state.phase === 'noon' ? '中午零钱' : '晚上零钱')
+        : (state.phase === 'noon' ? '中午退卡支出' : '晚上退卡支出');
+      modalTitle.textContent = `记一笔 · ${title}`;
+      modalAmount.value = '';
+      modalNote.value = '';
+      modalNote.classList.add('hidden');
+      modalNoteToggle.classList.remove('hidden');
+      modal.classList.add('show');
+      modalAmount.focus();
+    }
+
+    function closeLogModal() {
+      modalAmount.blur();
+      modalNote.blur();
+      modal.classList.remove('show');
+      activeLogField = null;
+    }
+
+    function confirmLogModal() {
+      const val = num(modalAmount.value);
+      if (!activeLogField || val <= 0) {
+        showToast('请输入大于 0 的金额');
+        modalAmount.focus();
+        return;
+      }
+      if (!Array.isArray(state.logs[activeLogField])) state.logs[activeLogField] = [];
+      const currentInputVal = num(document.getElementById(activeLogField).value);
+      if (state.logs[activeLogField].length === 0 && currentInputVal > 0) {
+        state.logs[activeLogField].push({ amount: currentInputVal, note: '', time: '' });
+      }
+      state.logs[activeLogField].push({ amount: val, note: modalNote.value.trim(), time: getNowTime() });
+      saveState();
+      renderLogsForField(activeLogField);
+      calculate();
+      closeLogModal();
+    }
+
+    modalNoteToggle.addEventListener('click', () => {
+      modalNote.classList.remove('hidden');
+      modalNoteToggle.classList.add('hidden');
+      modalNote.focus();
+    });
+
+    document.getElementById('addCashInBtn').addEventListener('click', () => openLogModal('cashIn'));
+    document.getElementById('addRefundBtn').addEventListener('click', () => openLogModal('refund'));
+
+    document.getElementById('modalCancel').addEventListener('click', closeLogModal);
+    document.getElementById('modalConfirm').addEventListener('click', confirmLogModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeLogModal();
+    });
+    modalAmount.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmLogModal();
+    });
+    modalNote.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmLogModal();
+    });
+
+    document.getElementById('dateText').textContent = getHeaderDate();
+    loadState();
+    populateFields();
 
     FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener('input', () => {
-        if (!state.data[currentMode]) state.data[currentMode] = {};
-        state.data[currentMode][id] = el.value;
+        if (el.readOnly) return;
+        state.data[id] = el.value;
         saveState();
         calculate();
       });
-    });
-
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      state.data[currentMode] = { baseFund: '500' };
-      saveState();
-      applyModeUI();
-      showToast('已清空当前页');
     });
 
     document.getElementById('copyBtn').addEventListener('click', () => {
       const text = buildCopyText();
       copyText(text);
     });
+
+    // Register Service Worker for offline support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
