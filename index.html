@@ -212,6 +212,23 @@
       flex-wrap: wrap;
     }
 
+    .settle-bill-btn {
+      width: 100%;
+      border: 1px solid #d1e3ff;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .settle-bill-btn:active {
+      opacity: 0.78;
+    }
+
     .ledger-tag {
       font-size: 12px;
       font-weight: 700;
@@ -1180,7 +1197,7 @@
               <div class="row">
                 <div class="row-left">
                   <div class="row-label-wrap">
-                    <span class="row-label" id="cashInLabel">中午零钱收入</span>
+                    <span class="row-label" id="cashInLabel">中午打饭收入</span>
                   </div>
                   <button type="button" class="add-log-btn" id="addCashInBtn">+ 记一笔</button>
                 </div>
@@ -1346,6 +1363,7 @@
     <div class="modal-box">
       <h3 class="modal-title" id="settleModalTitle">这笔钱交账了吗？</h3>
       <p class="modal-desc" id="settleModalDesc"></p>
+      <button type="button" class="settle-bill-btn" id="settleViewBillBtn">📋 查看抄账单</button>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="settleKeepBtn">没交（存入待交）</button>
         <button type="button" class="btn btn-primary" id="settleDoneBtn">已交给老板</button>
@@ -1704,7 +1722,7 @@
       const isNoon = snap.phase === 'noon';
       const rows = [
         {
-          name: isNoon ? '中午零钱收入' : '晚上零钱收入',
+          name: isNoon ? '中午打饭收入' : '晚上打饭收入',
           val: `${fmt(snap.cashIn)} 元`,
           detail: cashInDetail ? `明细：${cashInDetail}` : '',
           out: false
@@ -1924,7 +1942,7 @@
       if (state.phase === 'noon') {
         panelTitle.textContent = '中午记账与核算';
         panelBadge.textContent = '中午时段';
-        cashInLabel.textContent = '中午零钱收入';
+        cashInLabel.textContent = '中午打饭收入';
         refundLabel.textContent = '中午退卡支出';
         cashTotalLabel.textContent = '现在手里现金总数';
         cashTotalHint.textContent = '钱箱实际清点总金额';
@@ -1934,7 +1952,7 @@
         panelTitle.textContent = '晚上记账与核算';
         panelBadge.textContent = '晚上独立核算（从底金起算）';
         panelBadge.classList.add('evening');
-        cashInLabel.textContent = '晚上零钱收入';
+        cashInLabel.textContent = '晚上打饭收入';
         refundLabel.textContent = '晚上退卡支出';
         cashTotalLabel.textContent = '晚上手里现金总数';
         cashTotalHint.textContent = '晚上钱箱清点总金额（不含中午已结走部分）';
@@ -2042,7 +2060,7 @@
         if (refund !== billRefund) {
           noonRefundSub = refundDetail ? `${refundDetail}（算账按 ${fmt(billRefund)} 元）` : `（算账按 ${fmt(billRefund)} 元）`;
         }
-        addLedgerRow(ledgerRows, '中午零钱收入', `${fmt(cashIn)} 元`, cashInDetail, false);
+        addLedgerRow(ledgerRows, '中午打饭收入', `${fmt(cashIn)} 元`, cashInDetail, false);
         addLedgerRow(ledgerRows, '办卡收入', `${fmt(cardOnly)} 元`, hasTotal ? '（中午经手）' : '（填盘点后自动算出）', false);
         addLedgerRow(ledgerRows, '退卡支出', `${fmt(refund)} 元`, noonRefundSub, true);
 
@@ -2068,7 +2086,7 @@
         if (refund !== billRefund) {
           eveRefundSub = refundDetail ? `${refundDetail}（算账按 ${fmt(billRefund)} 元）` : `（算账按 ${fmt(billRefund)} 元）`;
         }
-        addLedgerRow(ledgerRows, '晚上零钱收入', `${fmt(cashIn)} 元`, cashInDetail, false);
+        addLedgerRow(ledgerRows, '晚上打饭收入', `${fmt(cashIn)} 元`, cashInDetail, false);
         addLedgerRow(ledgerRows, '晚上办卡收入', `${fmt(cardOnly)} 元`, hasTotal ? '' : '（填盘点后自动算出）', false);
         addLedgerRow(ledgerRows, '晚上退卡支出', `${fmt(refund)} 元`, eveRefundSub, true);
 
@@ -2092,7 +2110,7 @@
         warnings.push(needTopUp ? '手里现金不足 500 元，尚不够补足底金，请核对钱箱金额。' : '手里现金低于固定底金，请核对钱箱金额。');
       }
       if (state.phase !== 'done' && hasTotal && cardOnly < 0) {
-        warnings.push('办卡收入倒推为负数，请核对零钱、退卡或手里现金。');
+        warnings.push('办卡收入倒推为负数，请核对打饭收入、退卡或手里现金。');
       }
 
       if (warnings.length > 0) {
@@ -2130,7 +2148,7 @@
         const otherStr = r.jianbei > 0 ? `  ｜  ${r.otherLabel}：${fmt(r.jianbei)} 元` : '';
         const lines = [
           `${shortDate}${sundayStr}  ｜  早上收：${fmt(r.morningInTotal)} 元  ｜  退：${fmt(r.morningRefund)} 元${earlyCardStr}${otherStr}`,
-          `• 中午零钱收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
+          `• 中午打饭收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
           `• 办卡收入（中午经手）：${fmt(r.cardOnly)} 元`,
           `• 退卡支出（中午经手）：${fmt(r.refund)} 元${formatLogDetail('refund')}`
         ];
@@ -2145,7 +2163,7 @@
 
       const lines = [
         `${shortDate} 晚上`,
-        `• 晚上零钱收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
+        `• 晚上打饭收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
         `• 晚上办卡收入：${fmt(r.cardOnly)} 元`,
         `• 晚上退卡支出：${fmt(r.refund)} 元${formatLogDetail('refund')}`
       ];
@@ -2548,7 +2566,7 @@
     function openLogModal(field) {
       activeLogField = field;
       const title = field === 'cashIn'
-        ? (state.phase === 'noon' ? '中午零钱' : '晚上零钱')
+        ? (state.phase === 'noon' ? '中午打饭收入' : '晚上打饭收入')
         : (state.phase === 'noon' ? '中午退卡支出' : '晚上退卡支出');
       modalTitle.textContent = `记一笔 · ${title}`;
       modalAmount.value = '';
@@ -2618,6 +2636,11 @@
         saveState();
         calculate();
       });
+    });
+
+    document.getElementById('settleViewBillBtn').addEventListener('click', () => {
+      const title = state.phase === 'noon' ? '中午抄账单' : '晚上抄账单';
+      openArchiveModal(title, buildCopyText(), buildBillSnapshot());
     });
 
     document.getElementById('copyBtn').addEventListener('click', () => {
