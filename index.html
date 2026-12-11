@@ -90,26 +90,28 @@
       padding-right: var(--safe-right);
     }
 
-    /* Standalone 100vh lock: prevents bottom gap under black-translucent status bar */
+    /* Standalone lock: covers both 100% physical height and 100vh without EVER shrinking upward */
     @media (display-mode: standalone), (display-mode: fullscreen) {
       html, body, #app {
         height: 100vh;
+        height: max(100%, 100vh);
       }
     }
     html.is-standalone,
     html.is-standalone body,
     html.is-standalone #app {
       height: 100vh;
+      height: max(100%, 100vh);
     }
 
-    /* Fixed non-scrolling header prevents accidental outer drag/float */
+    /* Balanced full-height chrome container: top breathing room + capped bottom padding */
     .app-chrome {
       width: 100%;
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      padding: 8px 14px calc(10px + var(--safe-bottom));
+      padding: 12px 14px max(10px, min(var(--safe-bottom), 20px));
       overflow: hidden;
     }
 
@@ -307,9 +309,13 @@
     }
 
     /* ============================================================
-       MAIN WORKSPACE — DEFAULT SINGLE-COLUMN FLEX COCKPIT
-       (Covers Outer Screen 466x678, Inner Portrait 669x951, Inner Left/Right Split 315x669 & 470x669)
-       Notice: +记打饭 / -记退卡 ALWAYS sit in the bottom thumb zone!
+       MAIN WORKSPACE — DEFAULT SINGLE-COLUMN ONE-SCREEN COCKPIT
+       Works seamlessly on:
+       - Inner RIGHT Split (usable ~385 x 669)
+       - Inner LEFT Split  (usable ~470 x 669)
+       - Outer Screen      (usable ~466 x 678)
+       - Inner Portrait    (usable ~669 x 951)
+       Order: Board -> Scrollable Timeline -> Cash Drawer -> +记打饭/-记退卡 -> Settle
        ============================================================ */
     #workingArea {
       width: 100%;
@@ -350,11 +356,10 @@
       overflow: hidden;
     }
 
-    /* Right column order: Timeline (top, flex:1 scrollable) -> Cash Drawer -> +记打饭/-记退卡 -> Settle */
     .timeline-card {
       order: 1;
       flex: 1;
-      min-height: 68px;
+      min-height: 76px;
       width: 100%;
       background: var(--card);
       border: 1px solid rgba(15, 23, 42, 0.055);
@@ -388,11 +393,15 @@
     }
 
     /* ============================================================
-       LAYOUT MODE 1: WIDE INNER LANDSCAPE (w >= 720 && h >= 500, e.g. 951x669)
-       Full-bleed 2-column cockpit; +记打饭/-记退卡 pinned at BOTTOM right!
+       MODE 1: INNER FULL LANDSCAPE (contentW >= 660 && h >= 500, e.g. 867 x 669)
+       Balanced top & bottom spacing, full-bleed 2-column cockpit!
        ============================================================ */
     #app.mode-wide .app-chrome {
-      padding: 10px 18px calc(12px + var(--safe-bottom));
+      padding: 16px 18px max(12px, min(var(--safe-bottom), 18px));
+    }
+
+    #app.mode-wide .topbar {
+      margin-bottom: 12px;
     }
 
     #app.mode-wide .workspace {
@@ -421,7 +430,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px 18px 15px;
+      padding: 16px 18px 16px;
     }
 
     #app.mode-wide .hero-block {
@@ -433,26 +442,34 @@
     }
 
     #app.mode-wide .hero-num {
-      font-size: 48px;
+      font-size: 50px;
     }
 
     #app.mode-wide .settle-desktop-slot { display: block; }
     #app.mode-wide .settle-mobile-slot { display: none; }
 
+    #app.mode-wide .settle-btn {
+      height: 54px;
+      font-size: 16px;
+    }
+
     #app.mode-wide .big-action-btn {
-      padding: 16px 16px;
-      border-radius: 17px;
-      max-height: 68px;
+      height: 54px;
+      padding: 0 16px;
+      border-radius: 16px;
+    }
+
+    #app.mode-wide .footer-bar {
+      margin-top: 8px;
+      padding-top: 7px;
     }
 
     /* ============================================================
-       LAYOUT MODE 2: SHORT-WIDE INNER SPLIT (w >= 540 && h < 540, e.g. 669x465 / 951x340)
-       Ultra-compact 2-column split cockpit so NOTHING clips vertically!
+       MODE 2: SHORT-WIDE TOP/BOTTOM SPLIT (contentW >= 500 && h < 520)
        ============================================================ */
     #app.mode-short-wide .app-chrome {
-      padding: 6px 12px calc(8px + var(--safe-bottom));
+      padding: 8px 12px max(8px, min(var(--safe-bottom), 14px));
     }
-
     #app.mode-short-wide .topbar { margin-bottom: 6px; }
     #app.mode-short-wide .brand-title { font-size: 16px; }
     #app.mode-short-wide .top-btn { padding: 4px 9px; font-size: 12px; }
@@ -496,53 +513,74 @@
     #app.mode-short-wide .kpi-val { font-size: 16px; }
     #app.mode-short-wide .drawer-trigger { padding: 9px 12px; border-radius: 13px; }
     #app.mode-short-wide .drawer-hint { display: none; }
-    #app.mode-short-wide .big-action-btn { padding: 11px 12px; border-radius: 13px; }
+    #app.mode-short-wide .big-action-btn { height: 42px; padding: 0 12px; border-radius: 12px; }
     #app.mode-short-wide .settle-btn { height: 42px; font-size: 14px; border-radius: 12px; }
     #app.mode-short-wide .settle-desktop-slot { display: block; }
     #app.mode-short-wide .settle-mobile-slot { display: none; }
-    #app.mode-short-wide .footer-bar { margin-top: 6px; padding-top: 6px; }
+    #app.mode-short-wide .footer-bar { margin-top: 5px; padding-top: 5px; }
 
     /* ============================================================
-       LAYOUT MODE 3: INNER SPLIT & OUTER SINGLE-COLUMN TUNING
-       - is-mid-h: 50/50 split (470x669) & outer screen (466x678) & 1/3 split (315x669)
-       - is-narrow: 1/3 split (w <= 390px)
+       MODE 3: LEFT & RIGHT SPLIT SCREEN + OUTER SCREEN COMPACT VERTICAL BUDGET
+       (Single column, h <= 740px — guarantees ALL 6 sections fit 100% with ZERO cutoff!)
        ============================================================ */
-    #app.is-mid-h .board-card {
-      padding: 10px 12px;
-      border-radius: 17px;
+    #app.is-mid-h .app-chrome {
+      padding: 10px 12px max(8px, min(var(--safe-bottom), 16px));
     }
-    #app.is-mid-h .board-top { padding-bottom: 7px; }
-    #app.is-mid-h .hero-block { padding: 8px 4px 7px; }
-    #app.is-mid-h .hero-label { margin-bottom: 2px; }
-    #app.is-mid-h .hero-num { font-size: 34px; }
-    #app.is-mid-h .hero-yen { font-size: 18px; }
-    #app.is-mid-h .hero-amount { margin-bottom: 2px; }
-    #app.is-mid-h .kpi-grid { padding-top: 8px; gap: 6px; }
-    #app.is-mid-h .kpi-tile { padding: 7px 4px; border-radius: 12px; }
-    #app.is-mid-h .kpi-val { font-size: 17px; }
-    #app.is-mid-h .drawer-trigger { padding: 10px 13px; border-radius: 14px; }
-    #app.is-mid-h .drawer-val { font-size: 19px; }
-    #app.is-mid-h .big-action-btn { padding: 13px 13px; border-radius: 15px; }
-    #app.is-mid-h .settle-btn { height: 44px; font-size: 15px; border-radius: 13px; }
-    #app.is-mid-h .footer-bar { margin-top: 6px; padding-top: 6px; }
+    #app.is-mid-h .topbar { margin-bottom: 6px; }
+    #app.is-mid-h .workspace,
+    #app.is-mid-h .col-left,
+    #app.is-mid-h .col-right { gap: 7px; }
+    #app.is-mid-h .board-card {
+      padding: 9px 11px;
+      border-radius: 16px;
+    }
+    #app.is-mid-h .board-top { padding-bottom: 6px; }
+    #app.is-mid-h .hero-block { padding: 7px 4px 6px; }
+    #app.is-mid-h .hero-label { margin-bottom: 1px; font-size: 11px; }
+    #app.is-mid-h .hero-num { font-size: 32px; }
+    #app.is-mid-h .hero-yen { font-size: 17px; }
+    #app.is-mid-h .hero-amount { margin-bottom: 1px; }
+    #app.is-mid-h .hero-sub { font-size: 11px; }
+    #app.is-mid-h .kpi-grid { padding-top: 7px; gap: 6px; }
+    #app.is-mid-h .kpi-tile { padding: 6px 4px; border-radius: 11px; }
+    #app.is-mid-h .kpi-title { font-size: 10px; margin-bottom: 2px; }
+    #app.is-mid-h .kpi-val { font-size: 16px; }
+    #app.is-mid-h .kpi-sub { font-size: 10px; margin-top: 1px; }
+    #app.is-mid-h .timeline-card { padding: 8px 11px; border-radius: 14px; }
+    #app.is-mid-h .timeline-head { margin-bottom: 4px; }
+    #app.is-mid-h .tl-item { padding: 5px 0; }
+    #app.is-mid-h .drawer-trigger { padding: 9px 12px; border-radius: 13px; }
+    #app.is-mid-h .drawer-hint { display: none; }
+    #app.is-mid-h .drawer-val { font-size: 18px; }
+    #app.is-mid-h .big-action-btn { height: 48px; padding: 0 12px; border-radius: 14px; }
+    #app.is-mid-h .settle-btn { height: 42px; font-size: 15px; border-radius: 13px; }
+    #app.is-mid-h .footer-bar { margin-top: 5px; padding-top: 5px; }
 
-    /* Ultra-narrow 1/3 split screen (<= 390px wide, e.g. 315x669) */
+    /* ============================================================
+       RIGHT-SIDE SPLIT & NARROW SPLIT HORIZONTAL TUNING (Based on TRUE contentW after safe-area!)
+       Right 50/50 split has contentW ~385px -> triggers is-narrow cleanly!
+       ============================================================ */
     #app.is-narrow .app-chrome {
-      padding: 6px 9px calc(8px + var(--safe-bottom));
+      padding: 10px 10px max(8px, min(var(--safe-bottom), 16px));
     }
     #app.is-narrow .brand-title { font-size: 16px; }
     #app.is-narrow .date-label { display: none; }
-    #app.is-narrow .top-btn { font-size: 12px; padding: 5px 8px; }
+    #app.is-narrow .top-btn { font-size: 12px; padding: 5px 9px; }
     #app.is-narrow .board-meta { font-size: 12px; }
     #app.is-narrow .soft-btn { font-size: 11px; padding: 5px 8px; }
-    #app.is-narrow .kpi-title { font-size: 10px; }
-    #app.is-narrow .kpi-val { font-size: 16px; }
-    #app.is-narrow .big-action-btn { padding: 12px 9px; border-radius: 13px; }
-    #app.is-narrow .big-action-text { font-size: 14px; }
+    #app.is-narrow .big-action-text { font-size: 15px; }
     #app.is-narrow .big-action-count { font-size: 11px; padding: 2px 6px; }
     #app.is-narrow .drawer-title { font-size: 14px; }
-    #app.is-narrow .drawer-hint { display: none; }
-    #app.is-narrow .drawer-val { font-size: 18px; }
+
+    /* Ultra-narrow 1/3 split (contentW <= 310px, e.g. right 1/3 split ~235px) */
+    #app.is-x-narrow .brand-title { font-size: 15px; }
+    #app.is-x-narrow .phase-pill { font-size: 11px; padding: 2px 6px; }
+    #app.is-x-narrow .ver-reset-btn { padding: 2px 5px; font-size: 10px; }
+    #app.is-x-narrow .top-btn { font-size: 11px; padding: 4px 7px; }
+    #app.is-x-narrow .big-action-btn { padding: 0 8px; }
+    #app.is-x-narrow .big-action-text { font-size: 13px; }
+    #app.is-x-narrow .big-action-count { display: none; }
+    #app.is-x-narrow .drawer-badge { display: none; }
 
     /* Main Dashboard Card */
     .board-card {
@@ -731,8 +769,8 @@
       color: var(--amber);
       font-size: 12px;
       font-weight: 500;
-      padding: 8px 12px;
-      border-radius: 12px;
+      padding: 7px 11px;
+      border-radius: 11px;
       line-height: 1.4;
       flex-shrink: 0;
     }
@@ -747,19 +785,18 @@
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 10px;
+      gap: 9px;
     }
 
     .big-action-btn {
       align-self: start;
-      height: auto;
-      max-height: 68px;
+      height: 52px;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-radius: 16px;
-      padding: 15px 14px;
+      border-radius: 15px;
+      padding: 0 14px;
       cursor: pointer;
       min-width: 0;
     }
@@ -1003,13 +1040,13 @@
     /* Footer */
     .footer-bar {
       width: 100%;
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 7px;
+      padding-top: 6px;
       border-top: 1px dashed var(--line);
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       flex-shrink: 0;
       touch-action: none;
@@ -1021,7 +1058,7 @@
       color: #64748b;
       font-size: 12px;
       font-weight: 500;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -1058,7 +1095,7 @@
       padding:
         12px
         calc(14px + var(--safe-right))
-        calc(12px + var(--safe-bottom))
+        max(12px, var(--safe-bottom))
         calc(14px + var(--safe-left));
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
       transform: translate3d(0, 0, 0);
@@ -1124,12 +1161,12 @@
       width: 100%;
     }
 
-    /* Dual-column bottom sheet for Wide Inner Screen AND Short-Wide Split Screen */
+    /* Dual-column bottom sheet ONLY when true contentW is wide enough */
     body.sheet-wide .keypad-sheet {
       padding:
         12px
         calc(18px + var(--safe-right))
-        calc(12px + var(--safe-bottom))
+        max(12px, var(--safe-bottom))
         calc(18px + var(--safe-left));
     }
 
@@ -1378,7 +1415,7 @@
     }
 
     /* ============================================================
-       STANDARD MODALS (Safe-top & safe-bottom aware)
+       STANDARD MODALS (Safe-top, safe-left, safe-right, safe-bottom aware)
        ============================================================ */
     .modal-mask {
       position: fixed;
@@ -1389,7 +1426,11 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: calc(12px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+      padding:
+        calc(12px + var(--safe-top))
+        calc(14px + var(--safe-right))
+        calc(14px + var(--safe-bottom))
+        calc(14px + var(--safe-left));
       z-index: 50;
       overflow-y: auto;
     }
@@ -1600,7 +1641,7 @@
       color: #ffffff;
       padding: 9px 18px;
       border-radius: 11px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -1608,6 +1649,9 @@
       z-index: 120;
       text-align: center;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -1618,13 +1662,13 @@
 </head>
 <body>
   <div id="app">
-    <div class="app-chrome">
+    <div class="app-chrome" id="appChrome">
       <!-- 顶部栏 -->
       <header class="topbar">
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.4</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.5</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -1644,7 +1688,7 @@
         <div class="done-bills" id="doneBills"></div>
       </section>
 
-      <!-- 主收银工作区（全态适配：内屏横屏 / 内屏竖屏 / 内屏左右分屏 / 内屏上下分屏 / 外屏） -->
+      <!-- 主收银工作区（按真实可用内容宽高动态适配：内屏全屏 / 左分屏 / 右分屏 / 窄分屏 / 上下分屏 / 外屏） -->
       <main id="workingArea">
         <div class="workspace">
           <!-- 左栏 / 上半区：主账目看板 -->
@@ -1694,7 +1738,7 @@
             </div>
           </div>
 
-          <!-- 右栏 / 下半区：流水明细（上，内滚） -> 钱箱盘点 -> +记打饭 / -记退卡（下，方便拇指操作） -->
+          <!-- 右栏 / 下半区：流水明细（上，内滚） -> 钱箱盘点 -> +记打饭 / -记退卡（下，底部拇指区） -->
           <div class="col-right">
             <section class="timeline-card" id="timelineCard">
               <div class="timeline-head">
@@ -1737,7 +1781,7 @@
         </div>
       </main>
 
-      <!-- 低调底部工具栏 -->
+      <!-- 底部精简工具栏 -->
       <footer class="footer-bar">
         <button type="button" class="footer-link" id="copyBtn">复制账本格式</button>
         <button type="button" class="footer-link muted" id="clearBtn">清空今日重填</button>
@@ -2009,9 +2053,10 @@
     let morningRenameTarget = null;
 
     // ============================================================
-    // IPHONE DUO PWA ANTI-SINKING, ANTI-FLOATING & SPLIT-SCREEN ENGINE
+    // IPHONE DUO PWA ANTI-SINKING, ANTI-FLOATING & LEFT/RIGHT SPLIT ENGINE
     // ============================================================
     const appEl = document.getElementById('app');
+    const appChrome = document.getElementById('appChrome');
     const widthHeightCache = new Map();
 
     function detectStandaloneMode() {
@@ -2033,32 +2078,40 @@
       const h = Math.max(window.innerHeight, vvH);
       const offsetTop = vv ? vv.offsetTop : 0;
       const pageTop = vv ? vv.pageTop : 0;
-      return { w, h, offsetTop, pageTop };
+      // TRUE usable content width AFTER subtracting safe-area-inset-left & safe-area-inset-right!
+      // Critical for iPhone Duo RIGHT-side split screen where right clock/battery takes ~84pt.
+      const chromeRect = appChrome ? appChrome.getBoundingClientRect() : null;
+      const cw = (chromeRect && chromeRect.width > 80) ? Math.round(chromeRect.width) : w;
+      return { w, h, cw, offsetTop, pageTop };
     }
 
-    function updateLayoutModes(w, h) {
-      // 1. Short-Wide Split Screen (e.g. inner portrait top/bottom split 669x465 or 951x340)
-      const isShortWide = w >= 540 && h < 540;
-      // 2. Full Inner Landscape (e.g. 951x669)
-      const isWide = w >= 720 && h >= 540;
-      // 3. Single-column mid-height (e.g. 50/50 split 470x669, 2/3 split 625x669, outer 466x678, 1/3 split 315x669)
+    function updateLayoutModes(cw, h) {
+      // 1. Short-Wide Top/Bottom Split (usable width >= 500 && height < 520)
+      const isShortWide = cw >= 500 && h < 520;
+      // 2. Full Inner Landscape (usable width >= 660 && height >= 520, e.g. 867x669)
+      const isWide = cw >= 660 && h >= 520;
+      // 3. Single-column mid-height (Left/Right split 669pt high, Outer 678pt high)
       const isMidH = !isWide && !isShortWide && h <= 740;
-      // 4. Ultra-narrow 1/3 split (<= 390px)
-      const isNarrow = !isWide && !isShortWide && w <= 390;
+      // 4. Right 50/50 split (~385pt usable) & narrow splits (usable width <= 420)
+      const isNarrow = !isWide && !isShortWide && cw <= 420;
+      // 5. Right 1/3 split (usable width <= 310)
+      const isXNarrow = !isWide && !isShortWide && cw <= 310;
 
       appEl.classList.toggle('mode-wide', isWide);
       appEl.classList.toggle('mode-short-wide', isShortWide);
       appEl.classList.toggle('is-mid-h', isMidH);
       appEl.classList.toggle('is-narrow', isNarrow);
+      appEl.classList.toggle('is-x-narrow', isXNarrow);
 
-      document.body.classList.toggle('sheet-wide', isWide || isShortWide || (w >= 620 && h < 700));
-      document.body.classList.toggle('sheet-short', h < 540);
+      document.body.classList.toggle('sheet-wide', isWide || isShortWide || (cw >= 580 && h < 700));
+      document.body.classList.toggle('sheet-short', h < 520);
 
-      if (isWide) return '内屏全屏';
+      if (isWide) return '内屏双栏';
       if (isShortWide) return '上下分屏';
-      if (isNarrow) return '窄分屏';
-      if (w >= 540 && h > 740) return '内屏竖屏';
-      if (isMidH) return '分屏/外屏';
+      if (isXNarrow) return '极窄分屏';
+      if (isNarrow) return '右分屏/窄屏';
+      if (cw >= 540 && h > 740) return '内屏竖屏';
+      if (isMidH) return '左分屏/外屏';
       return '标准屏';
     }
 
@@ -2078,8 +2131,8 @@
 
     function checkAndHealViewport(allowReflow) {
       detectStandaloneMode();
-      const { w, h, offsetTop, pageTop } = getRealViewportMetrics();
-      updateLayoutModes(w, h);
+      const { w, h, cw, offsetTop, pageTop } = getRealViewportMetrics();
+      updateLayoutModes(cw, h);
 
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
       const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
@@ -2093,7 +2146,9 @@
       const cachedH = widthHeightCache.get(widthBucket) || h;
       const gap = cachedH - h;
 
-      const rectTop = Math.round(appEl.getBoundingClientRect().top);
+      const appRect = appEl.getBoundingClientRect();
+      const rectTop = Math.round(appRect.top);
+      const heightShortfall = Math.round(h - appRect.height);
 
       if (window.scrollY !== 0 || document.documentElement.scrollTop !== 0 || document.body.scrollTop !== 0) {
         window.scrollTo(0, 0);
@@ -2101,7 +2156,7 @@
         document.body.scrollTop = 0;
       }
 
-      if (allowReflow && ((gap > 4 && gap < 240) || Math.abs(offsetTop) > 2 || Math.abs(pageTop) > 2 || Math.abs(rectTop) > 2)) {
+      if (allowReflow && ((gap > 4 && gap < 240) || Math.abs(offsetTop) > 2 || Math.abs(pageTop) > 2 || Math.abs(rectTop) > 2 || heightShortfall > 4)) {
         forceReflowPreserveScroll();
       }
     }
@@ -2141,10 +2196,10 @@
 
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => {
-        const { w, h } = getRealViewportMetrics();
-        updateLayoutModes(w, h);
+        const { cw, h } = getRealViewportMetrics();
+        updateLayoutModes(cw, h);
       });
-      ro.observe(appEl);
+      ro.observe(appChrome);
     }
 
     // Manual Reset Button (Spec Section V.4)
@@ -2154,10 +2209,10 @@
       }
       widthHeightCache.clear();
       detectStandaloneMode();
-      const { w, h } = getRealViewportMetrics();
-      const modeName = updateLayoutModes(w, h);
       forceReflowPreserveScroll();
-      showToast(`界面已归位 · ${modeName} ${w}×${h}`);
+      const { w, h, cw } = getRealViewportMetrics();
+      const modeName = updateLayoutModes(cw, h);
+      showToast(`已归位 · ${modeName} (${cw}/${w}×${h})`);
     });
 
     // ============================================================
@@ -2985,7 +3040,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1700);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
     }
 
     async function copyText(text) {
