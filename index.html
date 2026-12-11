@@ -15,6 +15,8 @@
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
       --bg: #f4f7f9;
       --card: #ffffff;
       --tile: #f8fafc;
@@ -57,7 +59,7 @@
       overscroll-behavior: none;
     }
 
-    /* All inputs >= 16px to prevent iOS Safari focus zoom */
+    /* All inputs >= 16px to prevent iOS auto-zoom on focus */
     input, textarea, select {
       font-size: 16px;
       font-family: inherit;
@@ -84,8 +86,8 @@
       overflow: hidden;
       overscroll-behavior: none;
       padding-top: var(--safe-top);
-      padding-left: env(safe-area-inset-left, 0px);
-      padding-right: env(safe-area-inset-right, 0px);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
     }
 
     /* Standalone 100vh lock: prevents bottom gap under black-translucent status bar */
@@ -100,24 +102,15 @@
       height: 100vh;
     }
 
-    /* Inner scrollable container */
-    .scroll-y {
+    /* Fixed non-scrolling header prevents accidental outer drag/float */
+    .app-chrome {
+      width: 100%;
       flex: 1;
       min-height: 0;
-      width: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-    }
-
-    .app-inner {
-      width: 100%;
-      max-width: none;
-      min-height: 100%;
       display: flex;
       flex-direction: column;
-      padding: 10px 14px calc(14px + var(--safe-bottom));
+      padding: 8px 14px calc(10px + var(--safe-bottom));
+      overflow: hidden;
     }
 
     /* Top Bar */
@@ -125,16 +118,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
       flex-shrink: 0;
       width: 100%;
+      touch-action: none;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
       flex-wrap: nowrap;
       overflow: hidden;
@@ -142,7 +136,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--ink);
@@ -152,7 +146,7 @@
     .phase-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--emerald-soft);
       color: var(--emerald);
@@ -165,7 +159,7 @@
       color: #7c3aed;
     }
 
-    /* Manual viewport reset button (must be <button type="button">) */
+    /* Manual viewport reset button (Spec Section V.4: must be <button type="button">) */
     .ver-reset-btn {
       border: 1px solid var(--line);
       background: var(--card);
@@ -185,7 +179,7 @@
     }
 
     .date-label {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       font-weight: 500;
       white-space: nowrap;
@@ -204,10 +198,10 @@
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--ink-2);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 11px;
+      padding: 6px 10px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -229,7 +223,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-shrink: 0;
       width: 100%;
     }
@@ -244,8 +238,8 @@
       color: var(--emerald);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 10px;
+      padding: 4px 10px;
+      border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -260,19 +254,19 @@
       justify-content: center;
       background: var(--card);
       border-radius: 22px;
-      padding: 32px 20px;
+      padding: 28px 20px;
       text-align: center;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .done-circle {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--emerald-soft);
       color: var(--emerald);
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -282,13 +276,13 @@
 
     .done-title {
       margin: 0 0 6px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .done-sub {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
@@ -312,142 +306,243 @@
       cursor: pointer;
     }
 
-    /* Main Working Area */
+    /* ============================================================
+       MAIN WORKSPACE — DEFAULT SINGLE-COLUMN FLEX COCKPIT
+       (Covers Outer Screen 466x678, Inner Portrait 669x951, Inner Left/Right Split 315x669 & 470x669)
+       Notice: +记打饭 / -记退卡 ALWAYS sit in the bottom thumb zone!
+       ============================================================ */
     #workingArea {
       width: 100%;
-      flex: 1 0 auto;
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
-    /* Outer Screen / Split Screen default: full-width vertical flex */
     .workspace {
       width: 100%;
-      flex: 1 0 auto;
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      overflow: hidden;
     }
 
-    .col-left, .col-right {
+    .col-left {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
       min-width: 0;
     }
 
     .col-right {
-      flex: 1 0 auto;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Right column order: Timeline (top, flex:1 scrollable) -> Cash Drawer -> +记打饭/-记退卡 -> Settle */
+    .timeline-card {
+      order: 1;
+      flex: 1;
+      min-height: 68px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(15, 23, 42, 0.055);
+      border-radius: 16px;
+      padding: 10px 13px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-trigger {
+      order: 2;
+      flex-shrink: 0;
+    }
+
+    .action-row {
+      order: 3;
+      flex-shrink: 0;
+    }
+
+    .settle-mobile-slot {
+      order: 4;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .settle-desktop-slot {
+      display: none;
+      flex-shrink: 0;
     }
 
     /* ============================================================
-       INNER SCREEN (WIDE >= 620px):
-       Full-width dual-column flex; +记打饭/-记退卡 placed at BOTTOM right for thumb comfort!
+       LAYOUT MODE 1: WIDE INNER LANDSCAPE (w >= 720 && h >= 500, e.g. 951x669)
+       Full-bleed 2-column cockpit; +记打饭/-记退卡 pinned at BOTTOM right!
        ============================================================ */
-    #app.is-wide .app-inner {
-      height: 100%;
+    #app.mode-wide .app-chrome {
       padding: 10px 18px calc(12px + var(--safe-bottom));
     }
 
-    #app.is-wide #workingArea {
-      flex: 1;
-      min-height: 0;
-    }
-
-    #app.is-wide .workspace {
-      flex: 1;
-      min-height: 0;
+    #app.mode-wide .workspace {
       flex-direction: row;
       align-items: stretch;
       gap: 14px;
     }
 
-    #app.is-wide .col-left {
+    #app.mode-wide .col-left {
       flex: 1.04;
+      height: 100%;
       min-height: 0;
       gap: 12px;
+      flex-shrink: 1;
     }
 
-    #app.is-wide .col-right {
+    #app.mode-wide .col-right {
       flex: 0.96;
+      height: 100%;
       min-height: 0;
       gap: 12px;
     }
 
-    #app.is-wide .board-card {
+    #app.mode-wide .board-card {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      padding: 16px 18px 15px;
     }
 
-    #app.is-wide .hero-block {
+    #app.mode-wide .hero-block {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 18px 8px;
+      padding: 16px 8px;
     }
 
-    #app.is-wide .hero-num {
+    #app.mode-wide .hero-num {
       font-size: 48px;
     }
 
-    /* Reorder right column on inner screen so +记打饭 / -记退卡 sit right at the bottom under thumbs */
-    #app.is-wide .timeline-card {
-      order: 1;
-      flex: 1;
-      min-height: 140px;
-      overflow: hidden;
+    #app.mode-wide .settle-desktop-slot { display: block; }
+    #app.mode-wide .settle-mobile-slot { display: none; }
+
+    #app.mode-wide .big-action-btn {
+      padding: 16px 16px;
+      border-radius: 17px;
+      max-height: 68px;
     }
 
-    #app.is-wide .timeline-list {
-      flex: 1;
+    /* ============================================================
+       LAYOUT MODE 2: SHORT-WIDE INNER SPLIT (w >= 540 && h < 540, e.g. 669x465 / 951x340)
+       Ultra-compact 2-column split cockpit so NOTHING clips vertically!
+       ============================================================ */
+    #app.mode-short-wide .app-chrome {
+      padding: 6px 12px calc(8px + var(--safe-bottom));
+    }
+
+    #app.mode-short-wide .topbar { margin-bottom: 6px; }
+    #app.mode-short-wide .brand-title { font-size: 16px; }
+    #app.mode-short-wide .top-btn { padding: 4px 9px; font-size: 12px; }
+    #app.mode-short-wide .workspace {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 10px;
+    }
+    #app.mode-short-wide .col-left {
+      flex: 1.04;
+      height: 100%;
       min-height: 0;
-      max-height: none;
+      gap: 8px;
+      flex-shrink: 1;
     }
-
-    #app.is-wide .drawer-trigger {
-      order: 2;
-      flex-shrink: 0;
+    #app.mode-short-wide .col-right {
+      flex: 0.96;
+      height: 100%;
+      min-height: 0;
+      gap: 8px;
     }
-
-    #app.is-wide .action-row {
-      order: 3;
-      flex-shrink: 0;
+    #app.mode-short-wide .board-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 16px;
     }
+    #app.mode-short-wide .board-top { padding-bottom: 6px; }
+    #app.mode-short-wide .hero-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6px 4px;
+    }
+    #app.mode-short-wide .hero-num { font-size: 32px; }
+    #app.mode-short-wide .kpi-grid { padding-top: 7px; gap: 6px; }
+    #app.mode-short-wide .kpi-tile { padding: 6px 4px; border-radius: 11px; }
+    #app.mode-short-wide .kpi-val { font-size: 16px; }
+    #app.mode-short-wide .drawer-trigger { padding: 9px 12px; border-radius: 13px; }
+    #app.mode-short-wide .drawer-hint { display: none; }
+    #app.mode-short-wide .big-action-btn { padding: 11px 12px; border-radius: 13px; }
+    #app.mode-short-wide .settle-btn { height: 42px; font-size: 14px; border-radius: 12px; }
+    #app.mode-short-wide .settle-desktop-slot { display: block; }
+    #app.mode-short-wide .settle-mobile-slot { display: none; }
+    #app.mode-short-wide .footer-bar { margin-top: 6px; padding-top: 6px; }
 
-    #app.is-wide .big-action-btn {
-      padding: 17px 16px;
+    /* ============================================================
+       LAYOUT MODE 3: INNER SPLIT & OUTER SINGLE-COLUMN TUNING
+       - is-mid-h: 50/50 split (470x669) & outer screen (466x678) & 1/3 split (315x669)
+       - is-narrow: 1/3 split (w <= 390px)
+       ============================================================ */
+    #app.is-mid-h .board-card {
+      padding: 10px 12px;
       border-radius: 17px;
     }
+    #app.is-mid-h .board-top { padding-bottom: 7px; }
+    #app.is-mid-h .hero-block { padding: 8px 4px 7px; }
+    #app.is-mid-h .hero-label { margin-bottom: 2px; }
+    #app.is-mid-h .hero-num { font-size: 34px; }
+    #app.is-mid-h .hero-yen { font-size: 18px; }
+    #app.is-mid-h .hero-amount { margin-bottom: 2px; }
+    #app.is-mid-h .kpi-grid { padding-top: 8px; gap: 6px; }
+    #app.is-mid-h .kpi-tile { padding: 7px 4px; border-radius: 12px; }
+    #app.is-mid-h .kpi-val { font-size: 17px; }
+    #app.is-mid-h .drawer-trigger { padding: 10px 13px; border-radius: 14px; }
+    #app.is-mid-h .drawer-val { font-size: 19px; }
+    #app.is-mid-h .big-action-btn { padding: 13px 13px; border-radius: 15px; }
+    #app.is-mid-h .settle-btn { height: 44px; font-size: 15px; border-radius: 13px; }
+    #app.is-mid-h .footer-bar { margin-top: 6px; padding-top: 6px; }
 
-    .settle-desktop-slot { display: none; }
-    .settle-mobile-slot { display: block; margin-top: auto; }
-
-    #app.is-wide .settle-desktop-slot { display: block; flex-shrink: 0; }
-    #app.is-wide .settle-mobile-slot { display: none; }
-
-    /* Ultra-Narrow Split-Screen Compact Mode (<= 370px) */
-    #app.is-compact .app-inner {
-      padding: 8px 10px calc(12px + var(--safe-bottom));
+    /* Ultra-narrow 1/3 split screen (<= 390px wide, e.g. 315x669) */
+    #app.is-narrow .app-chrome {
+      padding: 6px 9px calc(8px + var(--safe-bottom));
     }
-
-    #app.is-compact .brand-title { font-size: 16px; }
-    #app.is-compact .date-label { display: none; }
-    #app.is-compact .top-btn { font-size: 12px; padding: 5px 9px; }
-    #app.is-compact .board-card { padding: 12px 12px 11px; border-radius: 18px; }
-    #app.is-compact .hero-block { padding: 11px 4px; }
-    #app.is-compact .hero-num { font-size: 36px; }
-    #app.is-compact .kpi-grid { gap: 6px; padding-top: 9px; }
-    #app.is-compact .kpi-tile { padding: 8px 4px; border-radius: 12px; }
-    #app.is-compact .kpi-val { font-size: 17px; }
-    #app.is-compact .big-action-btn { padding: 13px 10px; border-radius: 14px; }
-    #app.is-compact .big-action-text { font-size: 15px; }
-    #app.is-compact .big-action-count { font-size: 11px; padding: 2px 6px; }
-    #app.is-compact .drawer-trigger { padding: 11px 12px; border-radius: 14px; }
-    #app.is-compact .drawer-val { font-size: 19px; }
+    #app.is-narrow .brand-title { font-size: 16px; }
+    #app.is-narrow .date-label { display: none; }
+    #app.is-narrow .top-btn { font-size: 12px; padding: 5px 8px; }
+    #app.is-narrow .board-meta { font-size: 12px; }
+    #app.is-narrow .soft-btn { font-size: 11px; padding: 5px 8px; }
+    #app.is-narrow .kpi-title { font-size: 10px; }
+    #app.is-narrow .kpi-val { font-size: 16px; }
+    #app.is-narrow .big-action-btn { padding: 12px 9px; border-radius: 13px; }
+    #app.is-narrow .big-action-text { font-size: 14px; }
+    #app.is-narrow .big-action-count { font-size: 11px; padding: 2px 6px; }
+    #app.is-narrow .drawer-title { font-size: 14px; }
+    #app.is-narrow .drawer-hint { display: none; }
+    #app.is-narrow .drawer-val { font-size: 18px; }
 
     /* Main Dashboard Card */
     .board-card {
@@ -463,9 +558,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -474,19 +569,12 @@
       font-weight: 600;
       color: var(--ink-2);
       font-variant-numeric: tabular-nums;
-      line-height: 1.45;
+      line-height: 1.4;
       min-width: 0;
     }
 
-    .board-meta .in {
-      color: var(--emerald);
-      font-weight: 700;
-    }
-
-    .board-meta .out {
-      color: var(--coral);
-      font-weight: 700;
-    }
+    .board-meta .in { color: var(--emerald); font-weight: 700; }
+    .board-meta .out { color: var(--coral); font-weight: 700; }
 
     .board-tools {
       display: flex;
@@ -507,15 +595,8 @@
       white-space: nowrap;
     }
 
-    .soft-btn:active {
-      background: #e2e8f0;
-    }
-
-    .soft-btn.active {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
-
+    .soft-btn:active { background: #e2e8f0; }
+    .soft-btn.active { background: var(--emerald-soft); color: var(--emerald); }
     .soft-btn.warn {
       background: var(--amber-soft);
       color: var(--amber);
@@ -525,7 +606,7 @@
     /* Center Hero Balance */
     .hero-block {
       text-align: center;
-      padding: 14px 6px 13px;
+      padding: 14px 6px 12px;
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -542,7 +623,7 @@
       justify-content: center;
       gap: 3px;
       line-height: 1.08;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .hero-yen {
@@ -569,13 +650,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      margin-top: 8px;
-      padding: 4px 11px;
+      margin-top: 6px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--amber-soft);
       border: 1px solid var(--amber-line);
       color: var(--amber);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       align-self: center;
@@ -589,35 +670,30 @@
       align-content: start;
       align-items: start;
       gap: 8px;
-      padding-top: 11px;
+      padding-top: 10px;
       width: 100%;
     }
 
     .kpi-tile {
       align-self: start;
       height: auto;
-      max-height: 88px;
+      max-height: 86px;
       background: var(--tile);
       border: 1px solid var(--line-soft);
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 9px 6px;
       text-align: center;
       min-width: 0;
     }
 
-    .kpi-tile.clickable {
-      cursor: pointer;
-    }
-
-    .kpi-tile.clickable:active {
-      background: #eef2f6;
-    }
+    .kpi-tile.clickable { cursor: pointer; }
+    .kpi-tile.clickable:active { background: #eef2f6; }
 
     .kpi-title {
       font-size: 11px;
       color: #64748b;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -640,7 +716,7 @@
     .kpi-sub {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -653,16 +729,15 @@
       background: var(--amber-soft);
       border: 1px solid var(--amber-line);
       color: var(--amber);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 10px 13px;
-      border-radius: 13px;
-      line-height: 1.45;
+      padding: 8px 12px;
+      border-radius: 12px;
+      line-height: 1.4;
+      flex-shrink: 0;
     }
 
-    .warn-box.show {
-      display: block;
-    }
+    .warn-box.show { display: block; }
 
     /* Primary Thumb Action Row (+ 记打饭 / - 记退卡) — Spec Section IV grid protection */
     .action-row {
@@ -689,9 +764,7 @@
       min-width: 0;
     }
 
-    .big-action-btn:active {
-      opacity: 0.86;
-    }
+    .big-action-btn:active { opacity: 0.86; }
 
     .big-action-btn.cash-in {
       border: none;
@@ -739,16 +812,14 @@
       gap: 10px;
       background: var(--card);
       border: 1.5px solid var(--blue-line);
-      border-radius: 16px;
-      padding: 13px 15px;
+      border-radius: 15px;
+      padding: 12px 14px;
       cursor: pointer;
       text-align: left;
       box-shadow: 0 2px 10px rgba(37, 99, 235, 0.05);
     }
 
-    .drawer-trigger:active {
-      background: var(--blue-soft);
-    }
+    .drawer-trigger:active { background: var(--blue-soft); }
 
     .drawer-left {
       display: flex;
@@ -794,7 +865,7 @@
     }
 
     .drawer-val {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--blue);
       font-variant-numeric: tabular-nums;
@@ -813,37 +884,17 @@
       font-weight: 600;
     }
 
-    /* Timeline Card */
-    .timeline-card {
-      width: 100%;
-      flex: 1 0 auto;
-      background: var(--card);
-      border: 1px solid rgba(15, 23, 42, 0.055);
-      border-radius: 18px;
-      padding: 13px 15px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-      display: flex;
-      flex-direction: column;
-    }
-
+    /* Timeline internals */
     .timeline-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       flex-shrink: 0;
     }
 
-    .timeline-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    .timeline-count {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .timeline-title { font-size: 13px; font-weight: 700; color: #64748b; }
+    .timeline-count { font-size: 12px; color: var(--muted); }
 
     .timeline-empty {
       flex: 1;
@@ -853,15 +904,23 @@
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      padding: 14px 4px;
+      padding: 6px 4px;
+    }
+
+    .scroll-y {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
     }
 
     .timeline-list {
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
     }
 
     .tl-item {
@@ -869,15 +928,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed var(--line-soft);
       flex-shrink: 0;
     }
 
-    .tl-item:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
+    .tl-item:last-child { border-bottom: none; padding-bottom: 2px; }
 
     .tl-left {
       display: flex;
@@ -897,12 +953,7 @@
     .tl-tag.in { background: var(--emerald-soft); color: var(--emerald); }
     .tl-tag.out { background: var(--coral-soft); color: var(--coral); }
 
-    .tl-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
+    .tl-meta { display: flex; flex-direction: column; min-width: 0; }
     .tl-note {
       font-size: 13px;
       font-weight: 600;
@@ -911,27 +962,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .tl-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    .tl-time {
-      font-size: 11px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tl-right {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-shrink: 0;
-    }
-
-    .tl-amt {
-      font-size: 15px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
+    .tl-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .tl-amt { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .tl-amt.in { color: var(--emerald); }
     .tl-amt.out { color: var(--coral); }
 
@@ -948,7 +982,6 @@
       padding: 0;
       cursor: pointer;
     }
-
     .tl-del:active { background: #e2e8f0; }
 
     /* Settle Primary Button */
@@ -956,7 +989,7 @@
       width: 100%;
       border: none;
       border-radius: 15px;
-      height: 50px;
+      height: 48px;
       font-size: 16px;
       font-weight: 700;
       background: var(--ink);
@@ -965,15 +998,13 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
 
-    .settle-btn:active {
-      opacity: 0.88;
-    }
+    .settle-btn:active { opacity: 0.88; }
 
     /* Footer */
     .footer-bar {
       width: 100%;
-      margin-top: 10px;
-      padding-top: 9px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed var(--line);
       display: flex;
       justify-content: center;
@@ -981,15 +1012,16 @@
       gap: 16px;
       flex-wrap: wrap;
       flex-shrink: 0;
+      touch-action: none;
     }
 
     .footer-link {
       border: none;
       background: transparent;
       color: #64748b;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -1013,12 +1045,10 @@
       justify-content: center;
       padding-top: var(--safe-top);
       z-index: 65;
-      touch-action: manipulation;
+      touch-action: none;
     }
 
-    .sheet-mask.show {
-      display: flex;
-    }
+    .sheet-mask.show { display: flex; }
 
     .keypad-sheet {
       width: 100%;
@@ -1026,36 +1056,28 @@
       background: var(--card);
       border-radius: 22px 22px 0 0;
       padding:
-        14px
-        calc(14px + env(safe-area-inset-right, 0px))
-        calc(14px + var(--safe-bottom))
-        calc(14px + env(safe-area-inset-left, 0px));
+        12px
+        calc(14px + var(--safe-right))
+        calc(12px + var(--safe-bottom))
+        calc(14px + var(--safe-left));
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
       transform: translate3d(0, 0, 0);
       will-change: transform;
       max-height: 92%;
       overflow-y: auto;
+      touch-action: manipulation;
     }
 
     .sheet-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 8px;
     }
 
-    .sheet-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .sheet-head-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .sheet-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .sheet-head-right { display: flex; align-items: center; gap: 8px; }
 
     .sheet-pill-btn {
       border: 1px solid var(--line);
@@ -1098,47 +1120,61 @@
     .sheet-body-grid {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       width: 100%;
     }
 
-    body.is-wide-body .keypad-sheet {
+    /* Dual-column bottom sheet for Wide Inner Screen AND Short-Wide Split Screen */
+    body.sheet-wide .keypad-sheet {
       padding:
-        16px
-        calc(20px + env(safe-area-inset-right, 0px))
-        calc(16px + var(--safe-bottom))
-        calc(20px + env(safe-area-inset-left, 0px));
+        12px
+        calc(18px + var(--safe-right))
+        calc(12px + var(--safe-bottom))
+        calc(18px + var(--safe-left));
     }
 
-    body.is-wide-body .sheet-body-grid {
+    body.sheet-wide .sheet-body-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       grid-auto-rows: max-content;
       align-content: start;
       align-items: stretch;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    body.sheet-short .kp-btn {
+      height: 40px;
+      font-size: 18px;
+      border-radius: 10px;
+    }
+
+    body.sheet-short .m-row {
+      padding: 5px 9px;
+    }
+
+    body.sheet-short .sheet-val {
+      font-size: 26px;
     }
 
     .sheet-col {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
-    body.is-wide-body .sheet-display {
+    body.sheet-wide .sheet-display {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin-bottom: 0;
     }
 
     .sheet-display {
       background: var(--tile);
       border: 1.5px solid var(--line);
-      border-radius: 15px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 9px 14px;
       text-align: right;
     }
 
@@ -1166,16 +1202,14 @@
       width: 100%;
       border: 1.5px solid var(--line);
       border-radius: 11px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       font-size: 16px;
       outline: none;
       background: #ffffff;
       color: var(--ink);
     }
 
-    .sheet-note-input:focus {
-      border-color: var(--blue);
-    }
+    .sheet-note-input:focus { border-color: var(--blue); }
 
     .quick-pills {
       display: grid;
@@ -1194,16 +1228,13 @@
       color: var(--emerald);
       font-size: 14px;
       font-weight: 800;
-      padding: 9px 2px;
-      border-radius: 11px;
+      padding: 8px 2px;
+      border-radius: 10px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
     }
 
-    .quick-pill.is-pressed {
-      background: var(--emerald);
-      color: #ffffff;
-    }
+    .quick-pill.is-pressed { background: var(--emerald); color: #ffffff; }
 
     /* Fast Keypad Grid */
     .kp-grid {
@@ -1212,7 +1243,7 @@
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 7px;
+      gap: 6px;
       width: 100%;
     }
 
@@ -1221,10 +1252,10 @@
       border: none;
       background: #f1f5f9;
       color: var(--ink);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      height: 52px;
-      border-radius: 13px;
+      height: 50px;
+      border-radius: 12px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
       display: flex;
@@ -1232,116 +1263,39 @@
       justify-content: center;
     }
 
-    .kp-btn.is-pressed {
-      background: #cbd5e1 !important;
-    }
+    .kp-btn.is-pressed { background: #cbd5e1 !important; }
+    .kp-btn.fn { background: #e2e8f0; color: var(--ink-2); font-size: 16px; }
+    .kp-btn.op { background: var(--blue-soft); color: var(--blue); font-size: 23px; font-weight: 800; }
+    .kp-btn.op.is-pressed { background: #bfdbfe !important; }
+    .kp-btn.again { background: #e0f2fe; color: #0369a1; font-size: 15px; font-weight: 800; }
+    .kp-btn.again.is-pressed { background: #bae6fd !important; }
+    .kp-btn.confirm-in { background: var(--emerald); color: #ffffff; font-size: 16px; font-weight: 800; }
+    .kp-btn.confirm-in.is-pressed { background: var(--emerald-dark) !important; }
+    .kp-btn.confirm-out { background: var(--coral); color: #ffffff; font-size: 16px; font-weight: 800; }
+    .kp-btn.confirm-out.is-pressed { background: #be123c !important; }
+    .kp-btn.confirm-blue { background: var(--blue); color: #ffffff; font-size: 16px; font-weight: 800; }
+    .kp-btn.confirm-blue.is-pressed { background: #1d4ed8 !important; }
 
-    .kp-btn.fn {
-      background: #e2e8f0;
-      color: var(--ink-2);
-      font-size: 17px;
-    }
-
-    .kp-btn.op {
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .kp-btn.op.is-pressed {
-      background: #bfdbfe !important;
-    }
-
-    .kp-btn.again {
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .kp-btn.again.is-pressed {
-      background: #bae6fd !important;
-    }
-
-    .kp-btn.confirm-in {
-      background: var(--emerald);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .kp-btn.confirm-in.is-pressed {
-      background: var(--emerald-dark) !important;
-    }
-
-    .kp-btn.confirm-out {
-      background: var(--coral);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .kp-btn.confirm-out.is-pressed {
-      background: #be123c !important;
-    }
-
-    .kp-btn.confirm-blue {
-      background: var(--blue);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .kp-btn.confirm-blue.is-pressed {
-      background: #1d4ed8 !important;
-    }
-
-    /* ============================================================
-       MORNING HANDOVER INTEGRATED CALCULATOR SHEET
-       ============================================================ */
-    .morning-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    /* Morning Handover Integrated Calculator */
+    .morning-grid { display: flex; flex-direction: column; gap: 5px; }
 
     .m-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 11px;
-      border-radius: 12px;
+      padding: 7px 11px;
+      border-radius: 11px;
       background: var(--tile);
       border: 1.5px solid transparent;
       cursor: pointer;
     }
 
-    .m-row.active {
-      background: var(--emerald-bg);
-      border-color: var(--emerald);
-    }
+    .m-row.active { background: var(--emerald-bg); border-color: var(--emerald); }
+    .m-row.active.is-out { background: var(--coral-soft); border-color: var(--coral); }
 
-    .m-row.active.is-out {
-      background: var(--coral-soft);
-      border-color: var(--coral);
-    }
-
-    .m-row-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .m-row-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
+    .m-row-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .m-row-name { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
     .m-row-hint {
       font-size: 11px;
       color: var(--muted);
@@ -1363,7 +1317,7 @@
     }
 
     .m-row-val {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -1371,14 +1325,8 @@
       flex-shrink: 0;
     }
 
-    .m-row-val.zero {
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .m-row-val.out {
-      color: var(--coral);
-    }
+    .m-row-val.zero { color: #cbd5e1; font-weight: 600; }
+    .m-row-val.out { color: var(--coral); }
 
     .m-calc-bar {
       display: flex;
@@ -1386,20 +1334,14 @@
       justify-content: space-between;
       gap: 8px;
       background: #f1f5f9;
-      border-radius: 11px;
-      padding: 8px 12px;
-      min-height: 38px;
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-height: 36px;
     }
 
-    .m-calc-active-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-2);
-      white-space: nowrap;
-    }
-
+    .m-calc-active-name { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
     .m-calc-expr {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -1409,21 +1351,11 @@
       white-space: nowrap;
     }
 
-    .m-kp-grid .kp-btn {
-      height: 46px;
-      font-size: 20px;
-    }
+    .m-kp-grid .kp-btn { height: 44px; font-size: 19px; }
+    body.sheet-wide .m-kp-grid .kp-btn { height: 48px; }
+    body.sheet-short .m-kp-grid .kp-btn { height: 38px; font-size: 17px; }
 
-    body.is-wide-body .m-kp-grid .kp-btn {
-      height: 50px;
-    }
-
-    .rename-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
+    .rename-bar { display: flex; gap: 6px; margin-bottom: 8px; }
     .rename-bar input {
       flex: 1;
       min-width: 0;
@@ -1433,7 +1365,6 @@
       font-size: 16px;
       outline: none;
     }
-
     .rename-bar button {
       border: none;
       background: var(--blue);
@@ -1458,41 +1389,26 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: calc(12px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+      padding: calc(12px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
       z-index: 50;
       overflow-y: auto;
     }
 
-    .modal-mask.show {
-      display: flex;
-    }
+    .modal-mask.show { display: flex; }
 
     .modal-card {
       width: 100%;
       max-width: 440px;
       background: var(--card);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
       max-height: 86%;
       overflow-y: auto;
     }
 
-    .modal-title {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--ink);
-    }
-
-    .modal-desc {
-      margin: 0 0 16px;
-      font-size: 13px;
-      color: #64748b;
-      text-align: center;
-      line-height: 1.55;
-    }
+    .modal-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; text-align: center; color: var(--ink); }
+    .modal-desc { margin: 0 0 14px; font-size: 13px; color: #64748b; text-align: center; line-height: 1.55; }
 
     .btn-grid {
       display: grid;
@@ -1504,15 +1420,13 @@
       margin-top: 8px;
     }
 
-    .btn-grid.single {
-      grid-template-columns: 1fr;
-    }
+    .btn-grid.single { grid-template-columns: 1fr; }
 
     .m-btn {
       align-self: start;
       border: none;
       border-radius: 12px;
-      height: 46px;
+      height: 44px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -1531,7 +1445,7 @@
       color: var(--blue);
       font-size: 14px;
       font-weight: 600;
-      height: 44px;
+      height: 42px;
       border-radius: 12px;
       cursor: pointer;
       margin-bottom: 10px;
@@ -1539,7 +1453,7 @@
 
     .text-cancel-btn {
       display: block;
-      margin: 12px auto 0;
+      margin: 10px auto 0;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -1556,19 +1470,14 @@
       background: var(--amber-soft);
       border: 1px solid var(--amber-line);
       border-radius: 13px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       margin-bottom: 12px;
     }
 
     .vault-banner-label { font-size: 14px; font-weight: 700; color: var(--amber); }
     .vault-banner-val { font-size: 22px; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; }
 
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .list-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 
     .list-card {
       display: flex;
@@ -1577,7 +1486,7 @@
       background: var(--tile);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       cursor: pointer;
     }
 
@@ -1618,7 +1527,7 @@
       background: var(--tile);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 14px;
     }
 
@@ -1626,7 +1535,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       margin-bottom: 8px;
       border-bottom: 1px solid var(--line);
     }
@@ -1644,20 +1553,10 @@
     .meta-tag.in { background: var(--emerald-soft); color: var(--emerald); }
     .meta-tag.out { background: var(--coral-soft); color: var(--coral); }
 
-    .bill-sheet-row {
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--line);
-    }
-
+    .bill-sheet-row { padding: 7px 0; border-bottom: 1px dashed var(--line); }
     .bill-sheet-row:last-child { border-bottom: none; }
 
-    .bill-sheet-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
+    .bill-sheet-main { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .bill-sheet-name { font-size: 14px; font-weight: 600; color: var(--ink); }
     .bill-sheet-val { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
     .bill-sheet-val.out { color: var(--coral); }
@@ -1719,136 +1618,134 @@
 </head>
 <body>
   <div id="app">
-    <div class="scroll-y" id="mainScroll">
-      <div class="app-inner">
-        <!-- 顶部栏 -->
-        <header class="topbar">
-          <div class="topbar-left">
-            <h1 class="brand-title">每日交账</h1>
-            <span class="phase-pill" id="phasePill">中午</span>
-            <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.3</button>
-            <span class="date-label" id="dateText"></span>
-          </div>
-          <div class="topbar-right">
-            <button type="button" class="top-btn" id="openVaultTopBtn">待交</button>
-            <button type="button" class="top-btn" id="openHistoryTopBtn">历史</button>
-          </div>
-        </header>
+    <div class="app-chrome">
+      <!-- 顶部栏 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="brand-title">每日交账</h1>
+          <span class="phase-pill" id="phasePill">中午</span>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.4</button>
+          <span class="date-label" id="dateText"></span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="top-btn" id="openVaultTopBtn">待交</button>
+          <button type="button" class="top-btn" id="openHistoryTopBtn">历史</button>
+        </div>
+      </header>
 
-        <!-- 今日已结账单快捷条 -->
-        <div class="quick-strip" id="quickStrip"></div>
+      <!-- 今日已结账单快捷条 -->
+      <div class="quick-strip" id="quickStrip"></div>
 
-        <!-- 今日全部结完画面 -->
-        <section class="done-card hidden" id="doneCard">
-          <div class="done-circle">✓</div>
-          <h2 class="done-title">今日账目已结完</h2>
-          <p class="done-sub" id="doneSubText">中午和晚上账目都已归档，明天打开会自动开启新一天。</p>
-          <div class="done-bills" id="doneBills"></div>
-        </section>
+      <!-- 今日全部结完画面 -->
+      <section class="done-card hidden" id="doneCard">
+        <div class="done-circle">✓</div>
+        <h2 class="done-title">今日账目已结完</h2>
+        <p class="done-sub" id="doneSubText">中午和晚上账目都已归档，明天打开会自动开启新一天。</p>
+        <div class="done-bills" id="doneBills"></div>
+      </section>
 
-        <!-- 主收银工作区（外屏/分屏全宽单列；内屏全宽双栏，记打饭/退卡置底方便拇指点按） -->
-        <main id="workingArea">
-          <div class="workspace">
-            <!-- 左栏：主账目看板 + 宽屏结账按钮 -->
-            <div class="col-left">
-              <section class="board-card">
-                <div class="board-top">
-                  <div class="board-meta" id="boardMetaLine"></div>
-                  <div class="board-tools">
-                    <button type="button" class="soft-btn" id="openMorningBtn">+ 填早上</button>
-                    <button type="button" class="soft-btn" id="openBaseFundBtn">底金 500</button>
-                  </div>
+      <!-- 主收银工作区（全态适配：内屏横屏 / 内屏竖屏 / 内屏左右分屏 / 内屏上下分屏 / 外屏） -->
+      <main id="workingArea">
+        <div class="workspace">
+          <!-- 左栏 / 上半区：主账目看板 -->
+          <div class="col-left">
+            <section class="board-card">
+              <div class="board-top">
+                <div class="board-meta" id="boardMetaLine"></div>
+                <div class="board-tools">
+                  <button type="button" class="soft-btn" id="openMorningBtn">+ 填早上</button>
+                  <button type="button" class="soft-btn" id="openBaseFundBtn">底金 500</button>
                 </div>
-
-                <div class="hero-block">
-                  <div class="hero-label" id="heroLabel">中午结余（应交）</div>
-                  <div class="hero-amount">
-                    <span class="hero-yen">¥</span>
-                    <span class="hero-num" id="heroSurplusVal">0</span>
-                  </div>
-                  <div class="hero-sub" id="heroSub">点「钱箱盘点」后自动算出</div>
-                  <div class="topup-pill hidden" id="topupPill"></div>
-                </div>
-
-                <div class="kpi-grid">
-                  <div class="kpi-tile clickable" id="kpiCashInTile">
-                    <div class="kpi-title" id="kpiCashInLabel">中午打饭收入</div>
-                    <div class="kpi-val in" id="kpiCashInVal">0</div>
-                    <div class="kpi-sub" id="kpiCashInSub">0 笔</div>
-                  </div>
-                  <div class="kpi-tile">
-                    <div class="kpi-title">办卡收入</div>
-                    <div class="kpi-val" id="kpiCardVal">0</div>
-                    <div class="kpi-sub" id="kpiCardSub">填盘点算出</div>
-                  </div>
-                  <div class="kpi-tile clickable" id="kpiRefundTile">
-                    <div class="kpi-title">退卡支出</div>
-                    <div class="kpi-val out" id="kpiRefundVal">0</div>
-                    <div class="kpi-sub" id="kpiRefundSub">0 笔</div>
-                  </div>
-                </div>
-              </section>
-
-              <div class="warn-box" id="warnBox"></div>
-
-              <div class="settle-desktop-slot">
-                <button type="button" class="settle-btn" id="stageActionBtnDesktop">中午结完 / 进入晚上 →</button>
               </div>
+
+              <div class="hero-block">
+                <div class="hero-label" id="heroLabel">中午结余（应交）</div>
+                <div class="hero-amount">
+                  <span class="hero-yen">¥</span>
+                  <span class="hero-num" id="heroSurplusVal">0</span>
+                </div>
+                <div class="hero-sub" id="heroSub">点「钱箱盘点」后自动算出</div>
+                <div class="topup-pill hidden" id="topupPill"></div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-tile clickable" id="kpiCashInTile">
+                  <div class="kpi-title" id="kpiCashInLabel">中午打饭收入</div>
+                  <div class="kpi-val in" id="kpiCashInVal">0</div>
+                  <div class="kpi-sub" id="kpiCashInSub">0 笔</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-title">办卡收入</div>
+                  <div class="kpi-val" id="kpiCardVal">0</div>
+                  <div class="kpi-sub" id="kpiCardSub">填盘点算出</div>
+                </div>
+                <div class="kpi-tile clickable" id="kpiRefundTile">
+                  <div class="kpi-title">退卡支出</div>
+                  <div class="kpi-val out" id="kpiRefundVal">0</div>
+                  <div class="kpi-sub" id="kpiRefundSub">0 笔</div>
+                </div>
+              </div>
+            </section>
+
+            <div class="warn-box" id="warnBox"></div>
+
+            <div class="settle-desktop-slot">
+              <button type="button" class="settle-btn" id="stageActionBtnDesktop">中午结完 / 进入晚上 →</button>
             </div>
+          </div>
 
-            <!-- 右栏：外屏按 操作->盘点->流水 排列；内屏自动按 流水(上)->盘点(中)->记打饭/退卡(底) 排列 -->
-            <div class="col-right">
-              <div class="action-row">
-                <button type="button" class="big-action-btn cash-in" id="openCashInKpBtn">
-                  <span class="big-action-text">+ 记打饭</span>
-                  <span class="big-action-count" id="cashInBtnCount">0笔</span>
-                </button>
-                <button type="button" class="big-action-btn refund" id="openRefundKpBtn">
-                  <span class="big-action-text">- 记退卡</span>
-                  <span class="big-action-count" id="refundBtnCount">0笔</span>
-                </button>
+          <!-- 右栏 / 下半区：流水明细（上，内滚） -> 钱箱盘点 -> +记打饭 / -记退卡（下，方便拇指操作） -->
+          <div class="col-right">
+            <section class="timeline-card" id="timelineCard">
+              <div class="timeline-head">
+                <span class="timeline-title" id="timelineTitle">本班流水明细</span>
+                <span class="timeline-count" id="timelineCount">共 0 笔</span>
               </div>
+              <div class="timeline-empty" id="timelineEmpty">暂无流水，点下方「+ 记打饭」或「- 记退卡」开始记账</div>
+              <div class="timeline-list scroll-y" id="timelineList"></div>
+            </section>
 
-              <button type="button" class="drawer-trigger" id="openDrawerKpBtn">
-                <div class="drawer-left">
-                  <div class="drawer-title">
-                    <span id="drawerTitle">钱箱盘点</span>
-                    <span class="drawer-badge">计算器连加</span>
-                  </div>
-                  <div class="drawer-hint" id="drawerHint">清点手里现金总数，支持 + / - 计算</div>
+            <button type="button" class="drawer-trigger" id="openDrawerKpBtn">
+              <div class="drawer-left">
+                <div class="drawer-title">
+                  <span id="drawerTitle">钱箱盘点</span>
+                  <span class="drawer-badge">计算器连加</span>
                 </div>
-                <div class="drawer-right">
-                  <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
-                  <span class="drawer-arrow">›</span>
-                </div>
+                <div class="drawer-hint" id="drawerHint">清点手里现金总数，支持 + / - 计算</div>
+              </div>
+              <div class="drawer-right">
+                <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
+                <span class="drawer-arrow">›</span>
+              </div>
+            </button>
+
+            <div class="action-row">
+              <button type="button" class="big-action-btn cash-in" id="openCashInKpBtn">
+                <span class="big-action-text">+ 记打饭</span>
+                <span class="big-action-count" id="cashInBtnCount">0笔</span>
               </button>
+              <button type="button" class="big-action-btn refund" id="openRefundKpBtn">
+                <span class="big-action-text">- 记退卡</span>
+                <span class="big-action-count" id="refundBtnCount">0笔</span>
+              </button>
+            </div>
 
-              <section class="timeline-card" id="timelineCard">
-                <div class="timeline-head">
-                  <span class="timeline-title" id="timelineTitle">本班流水明细</span>
-                  <span class="timeline-count" id="timelineCount">共 0 笔</span>
-                </div>
-                <div class="timeline-empty" id="timelineEmpty">暂无流水，点「+ 记打饭」或「- 记退卡」开始记账</div>
-                <div class="timeline-list scroll-y" id="timelineList"></div>
-              </section>
-
-              <div class="settle-mobile-slot">
-                <button type="button" class="settle-btn" id="stageActionBtnMobile">中午结完 / 进入晚上 →</button>
-              </div>
+            <div class="settle-mobile-slot">
+              <button type="button" class="settle-btn" id="stageActionBtnMobile">中午结完 / 进入晚上 →</button>
             </div>
           </div>
-        </main>
+        </div>
+      </main>
 
-        <!-- 低调底部工具栏 -->
-        <footer class="footer-bar">
-          <button type="button" class="footer-link" id="copyBtn">复制账本格式</button>
-          <button type="button" class="footer-link muted" id="clearBtn">清空今日重填</button>
-        </footer>
-      </div>
+      <!-- 低调底部工具栏 -->
+      <footer class="footer-bar">
+        <button type="button" class="footer-link" id="copyBtn">复制账本格式</button>
+        <button type="button" class="footer-link muted" id="clearBtn">清空今日重填</button>
+      </footer>
     </div>
   </div>
 
-  <!-- 1. 通用高速收银计算器抽屉（记打饭 / 记退卡 / 钱箱盘点 / 改底金 四合一） -->
+  <!-- 1. 通用高速收银计算器抽屉 -->
   <div class="sheet-mask" id="keypadSheetMask">
     <div class="keypad-sheet">
       <div class="sheet-head">
@@ -1869,7 +1766,6 @@
 
           <input type="text" class="sheet-note-input hidden" id="kpNoteInput" placeholder="输入备注（如：退卡人名），点记上一起保存" />
 
-          <!-- 打饭常用金额一键秒加 -->
           <div class="quick-pills" id="kpQuickPills">
             <button type="button" class="quick-pill" data-amt="6">¥6</button>
             <button type="button" class="quick-pill" data-amt="10">¥10</button>
@@ -1880,7 +1776,6 @@
         </div>
 
         <div class="sheet-col">
-          <!-- 4×4 高速计算器键盘 -->
           <div class="kp-grid" id="mainKpGrid">
             <button type="button" class="kp-btn" data-key="7">7</button>
             <button type="button" class="kp-btn" data-key="8">8</button>
@@ -2114,7 +2009,7 @@
     let morningRenameTarget = null;
 
     // ============================================================
-    // IPHONE DUO PWA ANTI-SINKING & ANTI-FLOATING ENGINE (Strict Spec)
+    // IPHONE DUO PWA ANTI-SINKING, ANTI-FLOATING & SPLIT-SCREEN ENGINE
     // ============================================================
     const appEl = document.getElementById('app');
     const widthHeightCache = new Map();
@@ -2127,6 +2022,7 @@
         )) ||
         window.navigator.standalone === true;
       document.documentElement.classList.toggle('is-standalone', isStandalone);
+      return isStandalone;
     }
 
     function getRealViewportMetrics() {
@@ -2136,15 +2032,34 @@
       const vvH = vv ? Math.round(vv.height) : 0;
       const h = Math.max(window.innerHeight, vvH);
       const offsetTop = vv ? vv.offsetTop : 0;
-      return { w, h, offsetTop };
+      const pageTop = vv ? vv.pageTop : 0;
+      return { w, h, offsetTop, pageTop };
     }
 
-    function updateLayoutClasses(w) {
-      const isWide = w >= 620;
-      const isCompact = w <= 370;
-      appEl.classList.toggle('is-wide', isWide);
-      appEl.classList.toggle('is-compact', isCompact);
-      document.body.classList.toggle('is-wide-body', isWide);
+    function updateLayoutModes(w, h) {
+      // 1. Short-Wide Split Screen (e.g. inner portrait top/bottom split 669x465 or 951x340)
+      const isShortWide = w >= 540 && h < 540;
+      // 2. Full Inner Landscape (e.g. 951x669)
+      const isWide = w >= 720 && h >= 540;
+      // 3. Single-column mid-height (e.g. 50/50 split 470x669, 2/3 split 625x669, outer 466x678, 1/3 split 315x669)
+      const isMidH = !isWide && !isShortWide && h <= 740;
+      // 4. Ultra-narrow 1/3 split (<= 390px)
+      const isNarrow = !isWide && !isShortWide && w <= 390;
+
+      appEl.classList.toggle('mode-wide', isWide);
+      appEl.classList.toggle('mode-short-wide', isShortWide);
+      appEl.classList.toggle('is-mid-h', isMidH);
+      appEl.classList.toggle('is-narrow', isNarrow);
+
+      document.body.classList.toggle('sheet-wide', isWide || isShortWide || (w >= 620 && h < 700));
+      document.body.classList.toggle('sheet-short', h < 540);
+
+      if (isWide) return '内屏全屏';
+      if (isShortWide) return '上下分屏';
+      if (isNarrow) return '窄分屏';
+      if (w >= 540 && h > 740) return '内屏竖屏';
+      if (isMidH) return '分屏/外屏';
+      return '标准屏';
     }
 
     function forceReflowPreserveScroll() {
@@ -2161,13 +2076,11 @@
       document.body.scrollTop = 0;
     }
 
-    // Self-healing check: no unconditional forced reflow on cold start
     function checkAndHealViewport(allowReflow) {
       detectStandaloneMode();
-      const { w, h, offsetTop } = getRealViewportMetrics();
-      updateLayoutClasses(w);
+      const { w, h, offsetTop, pageTop } = getRealViewportMetrics();
+      updateLayoutModes(w, h);
 
-      // Don't fight active keyboard input
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
       const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
       if (isTyping) return;
@@ -2180,30 +2093,33 @@
       const cachedH = widthHeightCache.get(widthBucket) || h;
       const gap = cachedH - h;
 
+      const rectTop = Math.round(appEl.getBoundingClientRect().top);
+
       if (window.scrollY !== 0 || document.documentElement.scrollTop !== 0 || document.body.scrollTop !== 0) {
         window.scrollTo(0, 0);
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       }
 
-      if (allowReflow && ((gap > 4 && gap < 240) || Math.abs(offsetTop) > 2)) {
+      if (allowReflow && ((gap > 4 && gap < 240) || Math.abs(offsetTop) > 2 || Math.abs(pageTop) > 2 || Math.abs(rectTop) > 2)) {
         forceReflowPreserveScroll();
       }
     }
 
-    let healTimer = null;
+    let healTimer1 = null;
+    let healTimer2 = null;
     function scheduleHealCheck() {
       checkAndHealViewport(true);
-      clearTimeout(healTimer);
-      healTimer = setTimeout(() => {
-        checkAndHealViewport(true);
-      }, 140);
+      clearTimeout(healTimer1);
+      clearTimeout(healTimer2);
+      healTimer1 = setTimeout(() => checkAndHealViewport(true), 120);
+      healTimer2 = setTimeout(() => checkAndHealViewport(true), 360);
     }
 
     window.addEventListener('resize', () => scheduleHealCheck());
     window.addEventListener('orientationchange', () => {
       widthHeightCache.clear();
-      setTimeout(() => checkAndHealViewport(true), 120);
+      scheduleHealCheck();
     });
     window.addEventListener('pageshow', () => scheduleHealCheck());
     window.addEventListener('focus', () => scheduleHealCheck());
@@ -2215,9 +2131,9 @@
     });
 
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', () => checkAndHealViewport(true));
+      window.visualViewport.addEventListener('resize', () => scheduleHealCheck());
       window.visualViewport.addEventListener('scroll', () => {
-        if (Math.abs(window.visualViewport.offsetTop) > 2) {
+        if (Math.abs(window.visualViewport.offsetTop) > 2 || Math.abs(window.visualViewport.pageTop) > 2) {
           checkAndHealViewport(true);
         }
       });
@@ -2225,23 +2141,23 @@
 
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => {
-        const { w } = getRealViewportMetrics();
-        updateLayoutClasses(w);
+        const { w, h } = getRealViewportMetrics();
+        updateLayoutModes(w, h);
       });
       ro.observe(appEl);
     }
 
-    // Manual Reset Button (Strict Spec Section V.4)
+    // Manual Reset Button (Spec Section V.4)
     document.getElementById('resetViewportBtn').addEventListener('click', () => {
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
       widthHeightCache.clear();
       detectStandaloneMode();
-      const { w } = getRealViewportMetrics();
-      updateLayoutClasses(w);
+      const { w, h } = getRealViewportMetrics();
+      const modeName = updateLayoutModes(w, h);
       forceReflowPreserveScroll();
-      showToast('界面已归位');
+      showToast(`界面已归位 · ${modeName} ${w}×${h}`);
     });
 
     // ============================================================
@@ -3069,7 +2985,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1700);
     }
 
     async function copyText(text) {
@@ -3775,7 +3691,7 @@
       copyText(text);
     });
 
-    // Cold-start Init (no unconditional forced reflow on cold start!)
+    // Cold-start Init (strictly no unconditional forced reflow on cold start)
     document.getElementById('dateText').textContent = getHeaderDate();
     checkAndHealViewport(false);
     loadState();
