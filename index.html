@@ -1312,14 +1312,23 @@
     .kp-btn.confirm-blue.is-pressed { background: #1d4ed8 !important; }
 
     /* ============================================================
-       LUXURY CASH DRAWER COUNT SHEET (钱箱盘点 · 豪华加大版)
+       LUXURY CASH DRAWER COUNT SHEET (钱箱盘点 · 精致收银台版 v6.7)
        ============================================================ */
     .drawer-sheet {
-      background: #f8fafc;
-      border-top: 2px solid rgba(245, 198, 108, 0.55);
+      background: #eef2f6;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 28px 28px 0 0;
-      padding-top: 16px;
+      padding-top: 10px;
       padding-bottom: max(16px, var(--safe-bottom));
+      box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .drawer-grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 0 auto 12px;
     }
 
     .drawer-sheet-head {
@@ -1327,13 +1336,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .drawer-head-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -1341,7 +1350,7 @@
       font-size: 18px;
       font-weight: 800;
       color: var(--ink);
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
       white-space: nowrap;
     }
 
@@ -1349,27 +1358,46 @@
       display: inline-flex;
       background: #e2e8f0;
       padding: 3px;
-      border-radius: 12px;
+      border-radius: 11px;
       gap: 2px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
     .drawer-seg-btn {
       border: none;
       background: transparent;
-      color: #475569;
-      font-size: 13px;
+      color: #64748b;
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 9px;
+      padding: 5px 12px;
+      border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .drawer-seg-btn.active {
-      background: #0f172a;
-      color: #f5c66c;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     }
+
+    .drawer-close-btn {
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+      color: #64748b;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 19px;
+      line-height: 30px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .drawer-close-btn:active { background: #e2e8f0; }
 
     .drawer-body-grid {
       display: flex;
@@ -1378,27 +1406,37 @@
       width: 100%;
     }
 
+    /* Wide / Inner Screen: left vault card stretches FLUSH top-to-bottom with right keypad */
     body.sheet-wide .drawer-body-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
-      grid-auto-rows: max-content;
-      align-content: start;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
       align-items: stretch;
       gap: 16px;
     }
 
-    /* Executive Dark Obsidian + Champagne Gold Vault Display Card */
+    body.sheet-wide .drawer-body-grid > .sheet-col {
+      height: 100%;
+    }
+
+    /* Refined Obsidian + Champagne Gold Vault Card */
     .lux-vault-card {
-      background: linear-gradient(145deg, #0b1220 0%, #162238 55%, #0f172a 100%);
-      border: 1px solid rgba(245, 198, 108, 0.36);
+      flex: 1;
+      height: 100%;
+      background:
+        radial-gradient(120% 90% at 100% 0%, rgba(245, 198, 108, 0.11) 0%, rgba(245, 198, 108, 0) 55%),
+        linear-gradient(155deg, #111827 0%, #172033 52%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 22px;
-      padding: 16px 18px 15px;
+      padding: 18px 20px 16px;
       color: #ffffff;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.22),
+        0 2px 6px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .lux-top {
@@ -1411,41 +1449,47 @@
     .lux-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 12px;
-      font-weight: 700;
-      color: #f5c66c;
-      background: rgba(245, 198, 108, 0.13);
-      border: 1px solid rgba(245, 198, 108, 0.28);
-      padding: 4px 10px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #f3d088;
+      background: rgba(243, 208, 136, 0.1);
+      border: 1px solid rgba(243, 208, 136, 0.22);
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
     .lux-clear-btn {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1;
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 9px;
+      padding: 4px 11px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
-    .lux-clear-btn:active { background: rgba(255, 255, 255, 0.18); }
+    .lux-clear-btn:active { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
 
     .lux-amount-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       text-align: right;
-      padding: 4px 2px;
+      padding: 6px 2px;
     }
 
     .lux-expr {
-      font-size: 13px;
+      font-size: 12px;
       color: #94a3b8;
       min-height: 18px;
       font-variant-numeric: tabular-nums;
       word-break: break-all;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      letter-spacing: 0.1px;
     }
 
     .lux-total-row {
@@ -1453,107 +1497,132 @@
       align-items: baseline;
       justify-content: flex-end;
       gap: 6px;
-      line-height: 1.05;
+      line-height: 1.02;
     }
 
     .lux-yen {
       font-size: 24px;
-      font-weight: 700;
-      color: #f5c66c;
+      font-weight: 600;
+      color: #f3d088;
+      opacity: 0.92;
     }
 
     .lux-total-num {
-      font-size: 46px;
+      font-size: 48px;
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: -1.2px;
+      letter-spacing: -1.6px;
       font-variant-numeric: tabular-nums;
     }
 
+    body.sheet-wide .lux-total-num {
+      font-size: 54px;
+    }
+
+    /* Clean hairline-divided live accounting strip (no clunky nested boxes) */
     .lux-live-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-auto-rows: max-content;
       align-content: start;
-      align-items: start;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .lux-stat {
-      align-self: start;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 8px 6px;
+      align-self: center;
+      padding: 2px 6px;
       text-align: center;
       min-width: 0;
+      position: relative;
+    }
+
+    .lux-stat:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16%;
+      bottom: 16%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .lux-stat-label {
       font-size: 11px;
+      font-weight: 500;
       color: #94a3b8;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .lux-stat-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      color: #f1f5f9;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .lux-stat-val.gold { color: #f5c66c; }
+    .lux-stat-val.gold { color: #f3d088; }
     .lux-stat-val.emerald { color: #34d399; }
     .lux-stat-val.danger { color: #fb7185; }
 
-    /* Quick Banknote Add Strip in Calculator Mode */
+    /* Refined Monochrome Tactile Banknote Pills with Subtle Accent Dots */
     .bill-quick-strip {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 6px;
+      gap: 7px;
     }
 
     .bill-chip {
       align-self: start;
-      height: 40px;
+      height: 38px;
       border-radius: 11px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid rgba(15, 23, 42, 0.07);
       background: #ffffff;
-      color: var(--ink);
+      color: #1e293b;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1.5px 0 rgba(15, 23, 42, 0.04);
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
     }
 
-    .bill-chip.b100 { border-color: #fecdd3; color: #be123c; background: #fff1f2; }
-    .bill-chip.b50 { border-color: #a7f3d0; color: #047857; background: #ecfdf5; }
-    .bill-chip.b20 { border-color: #fde68a; color: #b45309; background: #fffbeb; }
-    .bill-chip.b10 { border-color: #bfdbfe; color: #1d4ed8; background: #eff6ff; }
-    .bill-chip.b5 { border-color: #ddd6fe; color: #6d28d9; background: #f5f3ff; }
-    .bill-chip.b1 { border-color: #d9f99d; color: #3f6212; background: #f7fee7; }
+    .bill-chip::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .bill-chip.b100::before { background: #e11d48; }
+    .bill-chip.b50::before { background: #059669; }
+    .bill-chip.b20::before { background: #d97706; }
+    .bill-chip.b10::before { background: #2563eb; }
+    .bill-chip.b5::before { background: #7c3aed; }
+    .bill-chip.b1::before { background: #65a30d; }
 
     .bill-chip.is-pressed {
-      transform: scale(0.96);
-      filter: brightness(0.92);
+      background: #e2e8f0;
+      transform: translateY(1px);
+      box-shadow: none;
     }
 
-    /* Oversized Luxurious 4x4 Drawer Keypad */
+    /* Precision Tactile 4x4 Drawer Keypad */
     .lux-kp-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1568,57 +1637,62 @@
       align-self: start;
       border: 1px solid rgba(15, 23, 42, 0.06);
       background: #ffffff;
-      color: var(--ink);
-      font-size: 25px;
-      font-weight: 700;
-      height: 60px;
-      border-radius: 15px;
+      color: #0f172a;
+      font-size: 24px;
+      font-weight: 600;
+      height: 58px;
+      border-radius: 14px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 0 rgba(15, 23, 42, 0.04);
     }
 
     .lux-kp-btn.is-pressed {
       background: #e2e8f0 !important;
-      transform: scale(0.97);
+      transform: translateY(1px);
+      box-shadow: none !important;
     }
 
     .lux-kp-btn.fn {
       background: #e2e8f0;
-      color: var(--ink-2);
+      border-color: rgba(15, 23, 42, 0.04);
+      color: #334155;
       font-size: 18px;
-      box-shadow: none;
+      font-weight: 700;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
     }
 
     .lux-kp-btn.op {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: var(--blue);
-      font-size: 26px;
-      font-weight: 800;
+      background: #e8effa;
+      border-color: rgba(37, 99, 235, 0.14);
+      color: #1d4ed8;
+      font-size: 25px;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.06), 0 2px 0 rgba(37, 99, 235, 0.05);
     }
 
     .lux-kp-btn.confirm-lux {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border: 1px solid rgba(245, 198, 108, 0.45);
-      color: #f5c66c;
+      background: linear-gradient(155deg, #111827 0%, #1e293b 100%);
+      border: 1px solid rgba(243, 208, 136, 0.35);
+      color: #f3d088;
       font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
     }
 
     .lux-kp-btn.confirm-lux.is-pressed {
       background: #020617 !important;
     }
 
-    /* Denomination Counter Mode (面额点钞) */
+    /* Refined Denomination Counter Mode (面额点钞) */
     .denom-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .denom-row {
@@ -1627,38 +1701,49 @@
       justify-content: space-between;
       gap: 8px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 8px 11px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 13px;
+      padding: 7px 11px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
     .denom-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
     }
 
     .denom-tag {
       width: 56px;
-      height: 32px;
-      border-radius: 9px;
-      font-size: 14px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 800;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
 
-    .denom-tag.b100 { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
-    .denom-tag.b50 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .denom-tag.b20 { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .denom-tag.b10 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .denom-tag.b5 { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
-    .denom-tag.b1 { background: #f7fee7; color: #3f6212; border: 1px solid #d9f99d; }
+    .denom-tag::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .denom-tag.b100::before { background: #e11d48; }
+    .denom-tag.b50::before { background: #059669; }
+    .denom-tag.b20::before { background: #d97706; }
+    .denom-tag.b10::before { background: #2563eb; }
+    .denom-tag.b5::before { background: #7c3aed; }
+    .denom-tag.b1::before { background: #65a30d; }
 
     .denom-sub {
       font-size: 14px;
@@ -1681,12 +1766,12 @@
       border: 1px solid #e2e8f0;
       background: #f8fafc;
       color: var(--ink);
-      height: 36px;
-      min-width: 36px;
+      height: 34px;
+      min-width: 34px;
       padding: 0 8px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1700,19 +1785,19 @@
     }
 
     .denom-btn.jump {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: var(--blue);
+      background: #eef4ff;
+      border-color: rgba(37, 99, 235, 0.18);
+      color: #1d4ed8;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .denom-btn.is-pressed { opacity: 0.72; transform: scale(0.95); }
 
     .denom-cnt {
-      min-width: 30px;
+      min-width: 28px;
       text-align: center;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -1726,10 +1811,10 @@
     }
 
     .denom-confirm-btn {
-      height: 50px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
+      height: 48px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -1740,14 +1825,14 @@
     }
 
     .denom-confirm-btn.ok {
-      border: 1px solid rgba(245, 198, 108, 0.45);
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f5c66c;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(243, 208, 136, 0.35);
+      background: linear-gradient(155deg, #111827 0%, #1e293b 100%);
+      color: #f3d088;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
     }
 
-    body.sheet-short .lux-vault-card { padding: 11px 14px; gap: 8px; }
-    body.sheet-short .lux-total-num { font-size: 32px; }
+    body.sheet-short .lux-vault-card { padding: 12px 15px; gap: 8px; }
+    body.sheet-short .lux-total-num { font-size: 34px; }
     body.sheet-short .lux-kp-btn { height: 44px; font-size: 20px; border-radius: 11px; }
     body.sheet-short .bill-chip { height: 32px; font-size: 12px; }
     body.sheet-short .denom-row { padding: 5px 9px; }
@@ -2109,7 +2194,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.6</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.7</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2291,6 +2376,7 @@
   <!-- 2. 钱箱盘点 · 豪华收银台专属抽屉（黑金看板 + 实时试算 + 大号计算器 + 面额点钞） -->
   <div class="sheet-mask" id="drawerSheetMask">
     <div class="keypad-sheet drawer-sheet">
+      <div class="drawer-grabber"></div>
       <div class="drawer-sheet-head">
         <div class="drawer-head-left">
           <span class="drawer-head-title" id="luxDrawerTitle">钱箱盘点</span>
@@ -2299,7 +2385,7 @@
             <button type="button" class="drawer-seg-btn" id="tabDrawerDenom">面额点钞</button>
           </div>
         </div>
-        <button type="button" class="sheet-close-btn" id="closeDrawerSheetBtn" aria-label="关闭">×</button>
+        <button type="button" class="drawer-close-btn" id="closeDrawerSheetBtn" aria-label="关闭">×</button>
       </div>
 
       <div class="drawer-body-grid">
