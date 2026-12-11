@@ -17,6 +17,8 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
+      --pad-left-eff: max(12px, var(--safe-left));
+      --pad-right-eff: max(12px, var(--safe-right));
       --bg: #f4f7f9;
       --card: #ffffff;
       --tile: #f8fafc;
@@ -38,6 +40,9 @@
       --amber: #b45309;
       --amber-soft: #fffbeb;
       --amber-line: #fde68a;
+      --gold: #f5c66c;
+      --gold-soft: rgba(245, 198, 108, 0.16);
+      --gold-line: rgba(245, 198, 108, 0.34);
     }
 
     * {
@@ -72,7 +77,18 @@
       -webkit-user-select: none;
     }
 
-    /* Mandatory PWA Shell: pinned to physical edges, safe-area inset inside */
+    /* Invisible safe-area probe to measure exact iOS safe-area-inset-left/right in px */
+    #safeProbe {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      width: env(safe-area-inset-right, 0px);
+      height: env(safe-area-inset-left, 0px);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Mandatory PWA Shell: pinned to physical edges, NO doubled horizontal padding */
     #app {
       position: fixed;
       top: 0;
@@ -86,11 +102,11 @@
       overflow: hidden;
       overscroll-behavior: none;
       padding-top: var(--safe-top);
-      padding-left: var(--safe-left);
-      padding-right: var(--safe-right);
+      padding-left: 0;
+      padding-right: 0;
     }
 
-    /* Standalone lock: covers both 100% physical height and 100vh without EVER shrinking upward */
+    /* Standalone lock: covers both 100% physical height and 100vh without shrinking upward */
     @media (display-mode: standalone), (display-mode: fullscreen) {
       html, body, #app {
         height: 100vh;
@@ -104,14 +120,17 @@
       height: max(100%, 100vh);
     }
 
-    /* Balanced full-height chrome container: top breathing room + capped bottom padding */
+    /* Single-source horizontal padding: avoids safe-area + chrome padding doubling on right split screen! */
     .app-chrome {
       width: 100%;
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      padding: 12px 14px max(10px, min(var(--safe-bottom), 20px));
+      padding-top: 12px;
+      padding-bottom: max(10px, min(var(--safe-bottom), 20px));
+      padding-left: var(--pad-left-eff);
+      padding-right: var(--pad-right-eff);
       overflow: hidden;
     }
 
@@ -310,12 +329,6 @@
 
     /* ============================================================
        MAIN WORKSPACE — DEFAULT SINGLE-COLUMN ONE-SCREEN COCKPIT
-       Works seamlessly on:
-       - Inner RIGHT Split (usable ~385 x 669)
-       - Inner LEFT Split  (usable ~470 x 669)
-       - Outer Screen      (usable ~466 x 678)
-       - Inner Portrait    (usable ~669 x 951)
-       Order: Board -> Scrollable Timeline -> Cash Drawer -> +记打饭/-记退卡 -> Settle
        ============================================================ */
     #workingArea {
       width: 100%;
@@ -393,11 +406,11 @@
     }
 
     /* ============================================================
-       MODE 1: INNER FULL LANDSCAPE (contentW >= 660 && h >= 500, e.g. 867 x 669)
-       Balanced top & bottom spacing, full-bleed 2-column cockpit!
+       MODE 1: INNER FULL LANDSCAPE (cw >= 660 && h >= 520)
        ============================================================ */
     #app.mode-wide .app-chrome {
-      padding: 16px 18px max(12px, min(var(--safe-bottom), 18px));
+      padding-top: 15px;
+      padding-bottom: max(12px, min(var(--safe-bottom), 18px));
     }
 
     #app.mode-wide .topbar {
@@ -465,10 +478,11 @@
     }
 
     /* ============================================================
-       MODE 2: SHORT-WIDE TOP/BOTTOM SPLIT (contentW >= 500 && h < 520)
+       MODE 2: SHORT-WIDE TOP/BOTTOM SPLIT (cw >= 500 && h < 520)
        ============================================================ */
     #app.mode-short-wide .app-chrome {
-      padding: 8px 12px max(8px, min(var(--safe-bottom), 14px));
+      padding-top: 8px;
+      padding-bottom: max(8px, min(var(--safe-bottom), 14px));
     }
     #app.mode-short-wide .topbar { margin-bottom: 6px; }
     #app.mode-short-wide .brand-title { font-size: 16px; }
@@ -521,10 +535,10 @@
 
     /* ============================================================
        MODE 3: LEFT & RIGHT SPLIT SCREEN + OUTER SCREEN COMPACT VERTICAL BUDGET
-       (Single column, h <= 740px — guarantees ALL 6 sections fit 100% with ZERO cutoff!)
        ============================================================ */
     #app.is-mid-h .app-chrome {
-      padding: 10px 12px max(8px, min(var(--safe-bottom), 16px));
+      padding-top: 10px;
+      padding-bottom: max(8px, min(var(--safe-bottom), 16px));
     }
     #app.is-mid-h .topbar { margin-bottom: 6px; }
     #app.is-mid-h .workspace,
@@ -556,13 +570,7 @@
     #app.is-mid-h .settle-btn { height: 42px; font-size: 15px; border-radius: 13px; }
     #app.is-mid-h .footer-bar { margin-top: 5px; padding-top: 5px; }
 
-    /* ============================================================
-       RIGHT-SIDE SPLIT & NARROW SPLIT HORIZONTAL TUNING (Based on TRUE contentW after safe-area!)
-       Right 50/50 split has contentW ~385px -> triggers is-narrow cleanly!
-       ============================================================ */
-    #app.is-narrow .app-chrome {
-      padding: 10px 10px max(8px, min(var(--safe-bottom), 16px));
-    }
+    /* Right-side split & narrow split horizontal tuning */
     #app.is-narrow .brand-title { font-size: 16px; }
     #app.is-narrow .date-label { display: none; }
     #app.is-narrow .top-btn { font-size: 12px; padding: 5px 9px; }
@@ -572,7 +580,7 @@
     #app.is-narrow .big-action-count { font-size: 11px; padding: 2px 6px; }
     #app.is-narrow .drawer-title { font-size: 14px; }
 
-    /* Ultra-narrow 1/3 split (contentW <= 310px, e.g. right 1/3 split ~235px) */
+    /* Ultra-narrow 1/3 split (cw <= 310px) */
     #app.is-x-narrow .brand-title { font-size: 15px; }
     #app.is-x-narrow .phase-pill { font-size: 11px; padding: 2px 6px; }
     #app.is-x-narrow .ver-reset-btn { padding: 2px 5px; font-size: 10px; }
@@ -777,7 +785,7 @@
 
     .warn-box.show { display: block; }
 
-    /* Primary Thumb Action Row (+ 记打饭 / - 记退卡) — Spec Section IV grid protection */
+    /* Primary Thumb Action Row (SWAPPED: Left -记退卡 / Right +记打饭) */
     .action-row {
       width: 100%;
       display: grid;
@@ -840,23 +848,23 @@
       color: var(--coral);
     }
 
-    /* Cash Drawer Count Trigger Card */
+    /* Upgraded Sleek Cash Drawer Trigger Card */
     .drawer-trigger {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--card);
-      border: 1.5px solid var(--blue-line);
-      border-radius: 15px;
-      padding: 12px 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px 15px;
       cursor: pointer;
       text-align: left;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.05);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
     }
 
-    .drawer-trigger:active { background: var(--blue-soft); }
+    .drawer-trigger:active { background: #f1f5f9; }
 
     .drawer-left {
       display: flex;
@@ -867,7 +875,7 @@
 
     .drawer-title {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
       display: flex;
       align-items: center;
@@ -880,8 +888,8 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
-      background: var(--blue-soft);
-      color: var(--blue);
+      background: #0f172a;
+      color: #f5c66c;
       white-space: nowrap;
     }
 
@@ -902,22 +910,22 @@
     }
 
     .drawer-val {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      color: var(--blue);
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .drawer-val.empty {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--blue);
     }
 
     .drawer-arrow {
       font-size: 18px;
-      color: #93c5fd;
+      color: #94a3b8;
       font-weight: 600;
     }
 
@@ -1076,7 +1084,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.52);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1091,16 +1099,15 @@
       width: 100%;
       max-width: none;
       background: var(--card);
-      border-radius: 22px 22px 0 0;
-      padding:
-        12px
-        calc(14px + var(--safe-right))
-        max(12px, var(--safe-bottom))
-        calc(14px + var(--safe-left));
-      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
+      border-radius: 24px 24px 0 0;
+      padding-top: 14px;
+      padding-bottom: max(14px, var(--safe-bottom));
+      padding-left: var(--pad-left-eff);
+      padding-right: var(--pad-right-eff);
+      box-shadow: 0 -10px 34px rgba(15, 23, 42, 0.22);
       transform: translate3d(0, 0, 0);
       will-change: transform;
-      max-height: 92%;
+      max-height: 94%;
       overflow-y: auto;
       touch-action: manipulation;
     }
@@ -1109,11 +1116,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
-    .sheet-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .sheet-title { font-size: 16px; font-weight: 800; color: var(--ink); }
     .sheet-head-right { display: flex; align-items: center; gap: 8px; }
 
     .sheet-pill-btn {
@@ -1144,11 +1151,11 @@
       border: none;
       background: #f1f5f9;
       color: #64748b;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      font-size: 18px;
-      line-height: 28px;
+      font-size: 19px;
+      line-height: 30px;
       text-align: center;
       padding: 0;
       cursor: pointer;
@@ -1157,30 +1164,21 @@
     .sheet-body-grid {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
-    }
-
-    /* Dual-column bottom sheet ONLY when true contentW is wide enough */
-    body.sheet-wide .keypad-sheet {
-      padding:
-        12px
-        calc(18px + var(--safe-right))
-        max(12px, var(--safe-bottom))
-        calc(18px + var(--safe-left));
     }
 
     body.sheet-wide .sheet-body-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
       grid-auto-rows: max-content;
       align-content: start;
       align-items: stretch;
-      gap: 12px;
+      gap: 16px;
     }
 
     body.sheet-short .kp-btn {
-      height: 40px;
+      height: 42px;
       font-size: 18px;
       border-radius: 10px;
     }
@@ -1196,7 +1194,7 @@
     .sheet-col {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -1210,8 +1208,8 @@
     .sheet-display {
       background: var(--tile);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 9px 14px;
+      border-radius: 15px;
+      padding: 10px 14px;
       text-align: right;
     }
 
@@ -1224,7 +1222,7 @@
     }
 
     .sheet-val {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 800;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -1239,7 +1237,7 @@
       width: 100%;
       border: 1.5px solid var(--line);
       border-radius: 11px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 16px;
       outline: none;
       background: #ffffff;
@@ -1263,10 +1261,10 @@
       border: 1px solid var(--emerald-soft);
       background: var(--emerald-bg);
       color: var(--emerald);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
-      padding: 8px 2px;
-      border-radius: 10px;
+      padding: 10px 2px;
+      border-radius: 11px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
     }
@@ -1280,7 +1278,7 @@
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
     }
 
@@ -1289,10 +1287,10 @@
       border: none;
       background: #f1f5f9;
       color: var(--ink);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
-      height: 50px;
-      border-radius: 12px;
+      height: 52px;
+      border-radius: 13px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
       display: flex;
@@ -1301,8 +1299,8 @@
     }
 
     .kp-btn.is-pressed { background: #cbd5e1 !important; }
-    .kp-btn.fn { background: #e2e8f0; color: var(--ink-2); font-size: 16px; }
-    .kp-btn.op { background: var(--blue-soft); color: var(--blue); font-size: 23px; font-weight: 800; }
+    .kp-btn.fn { background: #e2e8f0; color: var(--ink-2); font-size: 17px; }
+    .kp-btn.op { background: var(--blue-soft); color: var(--blue); font-size: 24px; font-weight: 800; }
     .kp-btn.op.is-pressed { background: #bfdbfe !important; }
     .kp-btn.again { background: #e0f2fe; color: #0369a1; font-size: 15px; font-weight: 800; }
     .kp-btn.again.is-pressed { background: #bae6fd !important; }
@@ -1312,6 +1310,448 @@
     .kp-btn.confirm-out.is-pressed { background: #be123c !important; }
     .kp-btn.confirm-blue { background: var(--blue); color: #ffffff; font-size: 16px; font-weight: 800; }
     .kp-btn.confirm-blue.is-pressed { background: #1d4ed8 !important; }
+
+    /* ============================================================
+       LUXURY CASH DRAWER COUNT SHEET (钱箱盘点 · 豪华加大版)
+       ============================================================ */
+    .drawer-sheet {
+      background: #f8fafc;
+      border-top: 2px solid rgba(245, 198, 108, 0.55);
+      border-radius: 28px 28px 0 0;
+      padding-top: 16px;
+      padding-bottom: max(16px, var(--safe-bottom));
+    }
+
+    .drawer-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .drawer-head-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .drawer-seg {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .drawer-seg-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .drawer-seg-btn.active {
+      background: #0f172a;
+      color: #f5c66c;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+
+    .drawer-body-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    body.sheet-wide .drawer-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    /* Executive Dark Obsidian + Champagne Gold Vault Display Card */
+    .lux-vault-card {
+      background: linear-gradient(145deg, #0b1220 0%, #162238 55%, #0f172a 100%);
+      border: 1px solid rgba(245, 198, 108, 0.36);
+      border-radius: 22px;
+      padding: 16px 18px 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lux-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lux-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f5c66c;
+      background: rgba(245, 198, 108, 0.13);
+      border: 1px solid rgba(245, 198, 108, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lux-clear-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .lux-clear-btn:active { background: rgba(255, 255, 255, 0.18); }
+
+    .lux-amount-wrap {
+      text-align: right;
+      padding: 4px 2px;
+    }
+
+    .lux-expr {
+      font-size: 13px;
+      color: #94a3b8;
+      min-height: 18px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+      margin-bottom: 2px;
+    }
+
+    .lux-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 6px;
+      line-height: 1.05;
+    }
+
+    .lux-yen {
+      font-size: 24px;
+      font-weight: 700;
+      color: #f5c66c;
+    }
+
+    .lux-total-num {
+      font-size: 46px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -1.2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lux-live-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .lux-stat {
+      align-self: start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .lux-stat-label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lux-stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lux-stat-val.gold { color: #f5c66c; }
+    .lux-stat-val.emerald { color: #34d399; }
+    .lux-stat-val.danger { color: #fb7185; }
+
+    /* Quick Banknote Add Strip in Calculator Mode */
+    .bill-quick-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      gap: 6px;
+    }
+
+    .bill-chip {
+      align-self: start;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bill-chip.b100 { border-color: #fecdd3; color: #be123c; background: #fff1f2; }
+    .bill-chip.b50 { border-color: #a7f3d0; color: #047857; background: #ecfdf5; }
+    .bill-chip.b20 { border-color: #fde68a; color: #b45309; background: #fffbeb; }
+    .bill-chip.b10 { border-color: #bfdbfe; color: #1d4ed8; background: #eff6ff; }
+    .bill-chip.b5 { border-color: #ddd6fe; color: #6d28d9; background: #f5f3ff; }
+    .bill-chip.b1 { border-color: #d9f99d; color: #3f6212; background: #f7fee7; }
+
+    .bill-chip.is-pressed {
+      transform: scale(0.96);
+      filter: brightness(0.92);
+    }
+
+    /* Oversized Luxurious 4x4 Drawer Keypad */
+    .lux-kp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .lux-kp-btn {
+      align-self: start;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 25px;
+      font-weight: 700;
+      height: 60px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .lux-kp-btn.is-pressed {
+      background: #e2e8f0 !important;
+      transform: scale(0.97);
+    }
+
+    .lux-kp-btn.fn {
+      background: #e2e8f0;
+      color: var(--ink-2);
+      font-size: 18px;
+      box-shadow: none;
+    }
+
+    .lux-kp-btn.op {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .lux-kp-btn.confirm-lux {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(245, 198, 108, 0.45);
+      color: #f5c66c;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
+    }
+
+    .lux-kp-btn.confirm-lux.is-pressed {
+      background: #020617 !important;
+    }
+
+    /* Denomination Counter Mode (面额点钞) */
+    .denom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .denom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 11px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .denom-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .denom-tag {
+      width: 56px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .denom-tag.b100 { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .denom-tag.b50 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .denom-tag.b20 { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .denom-tag.b10 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .denom-tag.b5 { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .denom-tag.b1 { background: #f7fee7; color: #3f6212; border: 1px solid #d9f99d; }
+
+    .denom-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .denom-sub.zero { color: #cbd5e1; font-weight: 500; }
+
+    .denom-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .denom-btn {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 8px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .denom-btn.plus {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .denom-btn.jump {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .denom-btn.is-pressed { opacity: 0.72; transform: scale(0.95); }
+
+    .denom-cnt {
+      min-width: 30px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .denom-confirm-bar {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+
+    .denom-confirm-btn {
+      height: 50px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .denom-confirm-btn.reset {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink-2);
+    }
+
+    .denom-confirm-btn.ok {
+      border: 1px solid rgba(245, 198, 108, 0.45);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f5c66c;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+    }
+
+    body.sheet-short .lux-vault-card { padding: 11px 14px; gap: 8px; }
+    body.sheet-short .lux-total-num { font-size: 32px; }
+    body.sheet-short .lux-kp-btn { height: 44px; font-size: 20px; border-radius: 11px; }
+    body.sheet-short .bill-chip { height: 32px; font-size: 12px; }
+    body.sheet-short .denom-row { padding: 5px 9px; }
+    body.sheet-short .denom-btn { height: 30px; min-width: 30px; }
 
     /* Morning Handover Integrated Calculator */
     .morning-grid { display: flex; flex-direction: column; gap: 5px; }
@@ -1388,8 +1828,8 @@
       white-space: nowrap;
     }
 
-    .m-kp-grid .kp-btn { height: 44px; font-size: 19px; }
-    body.sheet-wide .m-kp-grid .kp-btn { height: 48px; }
+    .m-kp-grid .kp-btn { height: 46px; font-size: 19px; }
+    body.sheet-wide .m-kp-grid .kp-btn { height: 50px; }
     body.sheet-short .m-kp-grid .kp-btn { height: 38px; font-size: 17px; }
 
     .rename-bar { display: flex; gap: 6px; margin-bottom: 8px; }
@@ -1415,7 +1855,7 @@
     }
 
     /* ============================================================
-       STANDARD MODALS (Safe-top, safe-left, safe-right, safe-bottom aware)
+       STANDARD MODALS (Safe-area aware, no doubled right border)
        ============================================================ */
     .modal-mask {
       position: fixed;
@@ -1426,11 +1866,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding:
-        calc(12px + var(--safe-top))
-        calc(14px + var(--safe-right))
-        calc(14px + var(--safe-bottom))
-        calc(14px + var(--safe-left));
+      padding-top: calc(12px + var(--safe-top));
+      padding-bottom: calc(14px + var(--safe-bottom));
+      padding-left: var(--pad-left-eff);
+      padding-right: var(--pad-right-eff);
       z-index: 50;
       overflow-y: auto;
     }
@@ -1661,6 +2100,8 @@
   </style>
 </head>
 <body>
+  <div id="safeProbe" aria-hidden="true"></div>
+
   <div id="app">
     <div class="app-chrome" id="appChrome">
       <!-- 顶部栏 -->
@@ -1668,7 +2109,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.5</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.6</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -1688,7 +2129,7 @@
         <div class="done-bills" id="doneBills"></div>
       </section>
 
-      <!-- 主收银工作区（按真实可用内容宽高动态适配：内屏全屏 / 左分屏 / 右分屏 / 窄分屏 / 上下分屏 / 外屏） -->
+      <!-- 主收银工作区 -->
       <main id="workingArea">
         <div class="workspace">
           <!-- 左栏 / 上半区：主账目看板 -->
@@ -1738,14 +2179,14 @@
             </div>
           </div>
 
-          <!-- 右栏 / 下半区：流水明细（上，内滚） -> 钱箱盘点 -> +记打饭 / -记退卡（下，底部拇指区） -->
+          <!-- 右栏 / 下半区：流水明细（上，内滚） -> 钱箱盘点 -> 左[- 记退卡] / 右[+ 记打饭] -->
           <div class="col-right">
             <section class="timeline-card" id="timelineCard">
               <div class="timeline-head">
                 <span class="timeline-title" id="timelineTitle">本班流水明细</span>
                 <span class="timeline-count" id="timelineCount">共 0 笔</span>
               </div>
-              <div class="timeline-empty" id="timelineEmpty">暂无流水，点下方「+ 记打饭」或「- 记退卡」开始记账</div>
+              <div class="timeline-empty" id="timelineEmpty">暂无流水，点下方「- 记退卡」或「+ 记打饭」开始记账</div>
               <div class="timeline-list scroll-y" id="timelineList"></div>
             </section>
 
@@ -1753,9 +2194,9 @@
               <div class="drawer-left">
                 <div class="drawer-title">
                   <span id="drawerTitle">钱箱盘点</span>
-                  <span class="drawer-badge">计算器连加</span>
+                  <span class="drawer-badge">点钞 / 连加</span>
                 </div>
-                <div class="drawer-hint" id="drawerHint">清点手里现金总数，支持 + / - 计算</div>
+                <div class="drawer-hint" id="drawerHint">实时试算应交结余与办卡，支持按面额点钞</div>
               </div>
               <div class="drawer-right">
                 <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
@@ -1763,14 +2204,15 @@
               </div>
             </button>
 
+            <!-- 已对调位置：左「- 记退卡」，右「+ 记打饭」 -->
             <div class="action-row">
-              <button type="button" class="big-action-btn cash-in" id="openCashInKpBtn">
-                <span class="big-action-text">+ 记打饭</span>
-                <span class="big-action-count" id="cashInBtnCount">0笔</span>
-              </button>
               <button type="button" class="big-action-btn refund" id="openRefundKpBtn">
                 <span class="big-action-text">- 记退卡</span>
                 <span class="big-action-count" id="refundBtnCount">0笔</span>
+              </button>
+              <button type="button" class="big-action-btn cash-in" id="openCashInKpBtn">
+                <span class="big-action-text">+ 记打饭</span>
+                <span class="big-action-count" id="cashInBtnCount">0笔</span>
               </button>
             </div>
 
@@ -1789,7 +2231,7 @@
     </div>
   </div>
 
-  <!-- 1. 通用高速收银计算器抽屉 -->
+  <!-- 1. 通用高速收银计算器抽屉（记打饭 / 记退卡 / 改底金） -->
   <div class="sheet-mask" id="keypadSheetMask">
     <div class="keypad-sheet">
       <div class="sheet-head">
@@ -1846,7 +2288,183 @@
     </div>
   </div>
 
-  <!-- 2. 早上交接专属计算器抽屉 -->
+  <!-- 2. 钱箱盘点 · 豪华收银台专属抽屉（黑金看板 + 实时试算 + 大号计算器 + 面额点钞） -->
+  <div class="sheet-mask" id="drawerSheetMask">
+    <div class="keypad-sheet drawer-sheet">
+      <div class="drawer-sheet-head">
+        <div class="drawer-head-left">
+          <span class="drawer-head-title" id="luxDrawerTitle">钱箱盘点</span>
+          <div class="drawer-seg">
+            <button type="button" class="drawer-seg-btn active" id="tabDrawerCalc">计算器</button>
+            <button type="button" class="drawer-seg-btn" id="tabDrawerDenom">面额点钞</button>
+          </div>
+        </div>
+        <button type="button" class="sheet-close-btn" id="closeDrawerSheetBtn" aria-label="关闭">×</button>
+      </div>
+
+      <div class="drawer-body-grid">
+        <!-- 左/上：黑金实时核算总览卡 -->
+        <div class="sheet-col">
+          <div class="lux-vault-card">
+            <div class="lux-top">
+              <span class="lux-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
+              <button type="button" class="lux-clear-btn" id="luxQuickClearBtn">归零重算</button>
+            </div>
+
+            <div class="lux-amount-wrap">
+              <div class="lux-expr" id="luxExpr">支持下方点面额或按 + / − 连算</div>
+              <div class="lux-total-row">
+                <span class="lux-yen">¥</span>
+                <span class="lux-total-num" id="luxTotalDisplay">0</span>
+              </div>
+            </div>
+
+            <div class="lux-live-strip">
+              <div class="lux-stat">
+                <div class="lux-stat-label">当前底金</div>
+                <div class="lux-stat-val" id="luxLiveBase">¥500</div>
+              </div>
+              <div class="lux-stat">
+                <div class="lux-stat-label" id="luxLiveSurplusLabel">预计应交</div>
+                <div class="lux-stat-val gold" id="luxLiveSurplus">¥0</div>
+              </div>
+              <div class="lux-stat">
+                <div class="lux-stat-label">倒推办卡</div>
+                <div class="lux-stat-val emerald" id="luxLiveCard">¥0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右/下：模式切换区（计算器模式 / 面额点钞模式） -->
+        <div class="sheet-col">
+          <!-- 模式A：快速面额累加条 + 超大号 4×4 收银键盘 -->
+          <div id="drawerCalcPanel" class="sheet-col">
+            <div class="bill-quick-strip" id="luxBillChips">
+              <button type="button" class="bill-chip b100" data-add="100">+100</button>
+              <button type="button" class="bill-chip b50" data-add="50">+50</button>
+              <button type="button" class="bill-chip b20" data-add="20">+20</button>
+              <button type="button" class="bill-chip b10" data-add="10">+10</button>
+              <button type="button" class="bill-chip b5" data-add="5">+5</button>
+              <button type="button" class="bill-chip b1" data-add="1">+1</button>
+            </div>
+
+            <div class="lux-kp-grid" id="luxKpGrid">
+              <button type="button" class="lux-kp-btn" data-dkey="7">7</button>
+              <button type="button" class="lux-kp-btn" data-dkey="8">8</button>
+              <button type="button" class="lux-kp-btn" data-dkey="9">9</button>
+              <button type="button" class="lux-kp-btn fn" data-dkey="back">⌫</button>
+
+              <button type="button" class="lux-kp-btn" data-dkey="4">4</button>
+              <button type="button" class="lux-kp-btn" data-dkey="5">5</button>
+              <button type="button" class="lux-kp-btn" data-dkey="6">6</button>
+              <button type="button" class="lux-kp-btn op" data-dkey="+">+</button>
+
+              <button type="button" class="lux-kp-btn" data-dkey="1">1</button>
+              <button type="button" class="lux-kp-btn" data-dkey="2">2</button>
+              <button type="button" class="lux-kp-btn" data-dkey="3">3</button>
+              <button type="button" class="lux-kp-btn op" data-dkey="-">−</button>
+
+              <button type="button" class="lux-kp-btn fn" data-dkey="clear">C</button>
+              <button type="button" class="lux-kp-btn" data-dkey="0">0</button>
+              <button type="button" class="lux-kp-btn" data-dkey=".">.</button>
+              <button type="button" class="lux-kp-btn confirm-lux" data-dkey="confirm">确认盘点</button>
+            </div>
+          </div>
+
+          <!-- 模式B：人民币面额点钞台 -->
+          <div id="drawerDenomPanel" class="sheet-col hidden">
+            <div class="denom-list" id="denomList">
+              <div class="denom-row" data-denom="100">
+                <div class="denom-left">
+                  <span class="denom-tag b100">¥100</span>
+                  <span class="denom-sub zero" id="dSub_100">0 元</span>
+                </div>
+                <div class="denom-ctrl">
+                  <button type="button" class="denom-btn" data-act="dec">−</button>
+                  <span class="denom-cnt" id="dCnt_100">0</span>
+                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                </div>
+              </div>
+
+              <div class="denom-row" data-denom="50">
+                <div class="denom-left">
+                  <span class="denom-tag b50">¥50</span>
+                  <span class="denom-sub zero" id="dSub_50">0 元</span>
+                </div>
+                <div class="denom-ctrl">
+                  <button type="button" class="denom-btn" data-act="dec">−</button>
+                  <span class="denom-cnt" id="dCnt_50">0</span>
+                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                </div>
+              </div>
+
+              <div class="denom-row" data-denom="20">
+                <div class="denom-left">
+                  <span class="denom-tag b20">¥20</span>
+                  <span class="denom-sub zero" id="dSub_20">0 元</span>
+                </div>
+                <div class="denom-ctrl">
+                  <button type="button" class="denom-btn" data-act="dec">−</button>
+                  <span class="denom-cnt" id="dCnt_20">0</span>
+                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                </div>
+              </div>
+
+              <div class="denom-row" data-denom="10">
+                <div class="denom-left">
+                  <span class="denom-tag b10">¥10</span>
+                  <span class="denom-sub zero" id="dSub_10">0 元</span>
+                </div>
+                <div class="denom-ctrl">
+                  <button type="button" class="denom-btn" data-act="dec">−</button>
+                  <span class="denom-cnt" id="dCnt_10">0</span>
+                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                </div>
+              </div>
+
+              <div class="denom-row" data-denom="5">
+                <div class="denom-left">
+                  <span class="denom-tag b5">¥5</span>
+                  <span class="denom-sub zero" id="dSub_5">0 元</span>
+                </div>
+                <div class="denom-ctrl">
+                  <button type="button" class="denom-btn" data-act="dec">−</button>
+                  <span class="denom-cnt" id="dCnt_5">0</span>
+                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                </div>
+              </div>
+
+              <div class="denom-row" data-denom="1">
+                <div class="denom-left">
+                  <span class="denom-tag b1">¥1</span>
+                  <span class="denom-sub zero" id="dSub_1">0 元</span>
+                </div>
+                <div class="denom-ctrl">
+                  <button type="button" class="denom-btn" data-act="dec">−</button>
+                  <span class="denom-cnt" id="dCnt_1">0</span>
+                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="denom-confirm-bar">
+              <button type="button" class="denom-confirm-btn reset" id="denomResetBtn">清空张数</button>
+              <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">确认盘点入账</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 早上交接专属计算器抽屉 -->
   <div class="sheet-mask" id="morningSheetMask">
     <div class="keypad-sheet">
       <div class="sheet-head">
@@ -2012,6 +2630,7 @@
     const HISTORY_KEY = 'daily_reconciliation_history_v1';
     const HISTORY_DAYS = 15;
     const MORNING_FIELDS = ['morningCash', 'morningRefund', 'morningCard', 'jianbei', 'sundayLeftover'];
+    const DENOMS = [100, 50, 20, 10, 5, 1];
 
     let state = {
       date: getTodayKey(),
@@ -2043,9 +2662,14 @@
     let historyList = [];
     let activeArchiveText = '';
 
-    // Main keypad state ('cashIn' | 'refund' | 'cashTotal' | 'baseFund')
+    // Generic keypad state ('cashIn' | 'refund' | 'baseFund')
     let kpMode = 'cashIn';
     let kpExprStr = '';
+
+    // Luxury Cash Drawer Count Sheet state
+    let drawerTab = 'calc'; // 'calc' | 'denom'
+    let drawerExprStr = '';
+    let denomCounts = { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 };
 
     // Morning integrated calculator state
     let morningActiveField = 'morningCash';
@@ -2053,10 +2677,11 @@
     let morningRenameTarget = null;
 
     // ============================================================
-    // IPHONE DUO PWA ANTI-SINKING, ANTI-FLOATING & LEFT/RIGHT SPLIT ENGINE
+    // IPHONE DUO PWA ANTI-SINKING, ANTI-FLOATING & RIGHT-BORDER TRIM ENGINE
     // ============================================================
     const appEl = document.getElementById('app');
     const appChrome = document.getElementById('appChrome');
+    const safeProbe = document.getElementById('safeProbe');
     const widthHeightCache = new Map();
 
     function detectStandaloneMode() {
@@ -2070,6 +2695,30 @@
       return isStandalone;
     }
 
+    function syncEffectiveEdgePadding(w) {
+      const rect = safeProbe ? safeProbe.getBoundingClientRect() : { width: 0, height: 0 };
+      const safeRight = Math.round(rect.width || 0);
+      const safeLeft = Math.round(rect.height || 0);
+      const isCompactEdge = w <= 520;
+      const baseEdge = isCompactEdge ? 10 : 16;
+
+      // On iPhone Duo right-side split screen (or landscape), safeRight is often 60-84pt
+      // while the vertical clock/battery column only needs ~56pt. Never double-pad!
+      let effLeft = safeLeft > 0 ? Math.max(baseEdge, safeLeft - 8) : baseEdge;
+      let effRight = baseEdge;
+      if (safeRight > 20) {
+        // Trim excess dead border beyond the ~56pt vertical status column while staying clear of icons
+        effRight = Math.max(58, safeRight - 18);
+        if (safeRight < 58) effRight = safeRight + 2;
+      } else if (safeRight > 0) {
+        effRight = Math.max(baseEdge, safeRight + 4);
+      }
+
+      document.documentElement.style.setProperty('--pad-left-eff', effLeft + 'px');
+      document.documentElement.style.setProperty('--pad-right-eff', effRight + 'px');
+      return { safeLeft, safeRight, effLeft, effRight };
+    }
+
     function getRealViewportMetrics() {
       const vv = window.visualViewport;
       const w = Math.round((vv && vv.width) ? vv.width : window.innerWidth);
@@ -2078,24 +2727,17 @@
       const h = Math.max(window.innerHeight, vvH);
       const offsetTop = vv ? vv.offsetTop : 0;
       const pageTop = vv ? vv.pageTop : 0;
-      // TRUE usable content width AFTER subtracting safe-area-inset-left & safe-area-inset-right!
-      // Critical for iPhone Duo RIGHT-side split screen where right clock/battery takes ~84pt.
-      const chromeRect = appChrome ? appChrome.getBoundingClientRect() : null;
-      const cw = (chromeRect && chromeRect.width > 80) ? Math.round(chromeRect.width) : w;
-      return { w, h, cw, offsetTop, pageTop };
+      const { effLeft, effRight } = syncEffectiveEdgePadding(w);
+      const cw = Math.max(200, w - effLeft - effRight);
+      return { w, h, cw, effLeft, effRight, offsetTop, pageTop };
     }
 
     function updateLayoutModes(cw, h) {
-      // 1. Short-Wide Top/Bottom Split (usable width >= 500 && height < 520)
       const isShortWide = cw >= 500 && h < 520;
-      // 2. Full Inner Landscape (usable width >= 660 && height >= 520, e.g. 867x669)
       const isWide = cw >= 660 && h >= 520;
-      // 3. Single-column mid-height (Left/Right split 669pt high, Outer 678pt high)
       const isMidH = !isWide && !isShortWide && h <= 740;
-      // 4. Right 50/50 split (~385pt usable) & narrow splits (usable width <= 420)
-      const isNarrow = !isWide && !isShortWide && cw <= 420;
-      // 5. Right 1/3 split (usable width <= 310)
-      const isXNarrow = !isWide && !isShortWide && cw <= 310;
+      const isNarrow = !isWide && !isShortWide && cw <= 430;
+      const isXNarrow = !isWide && !isShortWide && cw <= 315;
 
       appEl.classList.toggle('mode-wide', isWide);
       appEl.classList.toggle('mode-short-wide', isShortWide);
@@ -2199,7 +2841,7 @@
         const { cw, h } = getRealViewportMetrics();
         updateLayoutModes(cw, h);
       });
-      ro.observe(appChrome);
+      ro.observe(appEl);
     }
 
     // Manual Reset Button (Spec Section V.4)
@@ -2210,9 +2852,9 @@
       widthHeightCache.clear();
       detectStandaloneMode();
       forceReflowPreserveScroll();
-      const { w, h, cw } = getRealViewportMetrics();
+      const { w, h, cw, effRight } = getRealViewportMetrics();
       const modeName = updateLayoutModes(cw, h);
-      showToast(`已归位 · ${modeName} (${cw}/${w}×${h})`);
+      showToast(`已归位 · ${modeName} ${cw}/${w}×${h} 右${effRight}`);
     });
 
     // ============================================================
@@ -2805,7 +3447,7 @@
         phasePill.textContent = '中午';
         openMorningBtn.classList.remove('hidden');
         drawerTitle.textContent = '钱箱盘点';
-        drawerHint.textContent = '清点手里现金总数，支持 + / - 计算';
+        drawerHint.textContent = '实时试算应交结余与办卡，支持按面额点钞';
         btnDesktop.textContent = '中午结完 / 进入晚上 →';
         btnMobile.textContent = '中午结完 / 进入晚上 →';
       } else {
@@ -2813,7 +3455,7 @@
         phasePill.classList.add('evening');
         openMorningBtn.classList.add('hidden');
         drawerTitle.textContent = '晚上钱箱盘点';
-        drawerHint.textContent = '清点晚上手里总现金（不含中午已结走部分）';
+        drawerHint.textContent = '清点晚上现金（不含中午已结走部分），支持点钞';
         btnDesktop.textContent = '晚上结完 / 存入待交或交清 ✓';
         btnMobile.textContent = '晚上结完 / 存入待交或交清 ✓';
       }
@@ -2828,6 +3470,35 @@
       renderTimeline();
       syncPhaseUI();
       calculate();
+    }
+
+    // Pure helper to preview surplus & cardOnly for ANY candidate cashTotal
+    function computeShiftNumbers(candidateCashTotal) {
+      const rawBase = String(state.data.baseFund !== undefined && state.data.baseFund !== '' ? state.data.baseFund : '500').trim();
+      const baseFund = num(rawBase);
+      const TARGET_BASE = 500;
+      const needTopUp = baseFund < TARGET_BASE;
+      const topUp = needTopUp ? round2(TARGET_BASE - baseFund) : 0;
+
+      const morningCash = num(state.data.morningCash);
+      const morningRefund = num(state.data.morningRefund);
+      const billMorningRefund = Math.floor(Math.max(0, morningRefund));
+      const morningCard = num(state.data.morningCard);
+      const morningInTotal = round2(morningCash + morningCard);
+
+      const cashIn = getFieldTotal('cashIn');
+      const jianbei = state.phase === 'noon' ? num(state.data.jianbei) : 0;
+      const sundayLeftover = state.phase === 'noon' ? num(state.data.sundayLeftover) : 0;
+      const billSundayLeftover = Math.floor(Math.max(0, sundayLeftover));
+      const billRefund = getBillOnlyRefund();
+
+      const shiftSurplus = round2(candidateCashTotal - baseFund);
+      const surplus = needTopUp ? round2(candidateCashTotal - TARGET_BASE) : shiftSurplus;
+      const cardOnly = state.phase === 'noon'
+        ? round2(shiftSurplus + billMorningRefund + billRefund - morningInTotal - cashIn - jianbei - billSundayLeftover - morningCard)
+        : round2(shiftSurplus + billRefund - cashIn);
+
+      return { baseFund, needTopUp, topUp, shiftSurplus, surplus, cardOnly };
     }
 
     function calculate() {
@@ -3068,7 +3739,7 @@
     }
 
     // ============================================================
-    // 1. ULTRA-FAST MAIN CALCULATOR SHEET
+    // 1. ULTRA-FAST MAIN CALCULATOR SHEET (打饭 / 退卡 / 底金)
     // ============================================================
     const keypadSheetMask = document.getElementById('keypadSheetMask');
     const kpTitle = document.getElementById('kpTitle');
@@ -3087,9 +3758,7 @@
         kpExpr.textContent = formatExprPretty(kpExprStr);
         kpDisplay.textContent = `= ¥ ${fmt(val)}`;
       } else {
-        if (kpMode === 'cashTotal') {
-          kpExpr.textContent = '支持按 + / − 连算（如 500 + 200 + 79）';
-        } else if (kpMode === 'baseFund') {
+        if (kpMode === 'baseFund') {
           kpExpr.textContent = '默认 500 元；小于 500 结账时自动提醒补齐';
         } else if (kpMode === 'refund') {
           kpExpr.textContent = '小数硬币仅记录，不计入纸币算账';
@@ -3133,17 +3802,6 @@
         kpRow3RightBtn.classList.add('again');
         kpConfirmBtn.textContent = '记上';
         kpConfirmBtn.classList.add('confirm-out');
-      } else if (mode === 'cashTotal') {
-        kpExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
-        kpTitle.textContent = state.phase === 'noon' ? '钱箱现金盘点' : '晚上钱箱现金盘点';
-        kpDisplay.classList.add('blue');
-        kpNoteToggle.classList.add('hidden');
-        kpQuickPills.classList.add('hidden');
-        kpRow3RightBtn.textContent = '−';
-        kpRow3RightBtn.setAttribute('data-key', '-');
-        kpRow3RightBtn.classList.add('op');
-        kpConfirmBtn.textContent = '完成';
-        kpConfirmBtn.classList.add('confirm-blue');
       } else if (mode === 'baseFund') {
         kpExprStr = state.data.baseFund !== undefined && state.data.baseFund !== '' ? String(state.data.baseFund) : '500';
         kpTitle.textContent = '设置当前钱箱底金';
@@ -3208,29 +3866,6 @@
     });
 
     function handleKpCommit(keepOpen) {
-      if (kpMode === 'cashTotal') {
-        const cleaned = kpExprStr.trim();
-        if (cleaned === '') {
-          state.data.cashTotal = '';
-          saveState();
-          calculate();
-          closeKeypad();
-          showToast('已清空钱箱盘点');
-          return;
-        }
-        const total = evalAddSub(cleaned);
-        if (total < 0) {
-          showToast('现金总数不能为负数');
-          return;
-        }
-        state.data.cashTotal = String(total);
-        saveState();
-        calculate();
-        closeKeypad();
-        showToast(`钱箱盘点 ¥${fmt(total)}`);
-        return;
-      }
-
       if (kpMode === 'baseFund') {
         const total = kpExprStr.trim() === '' ? 500 : evalAddSub(kpExprStr);
         if (total < 0) {
@@ -3273,7 +3908,7 @@
           handleKpCommit(true);
           return;
         }
-        const allowMinus = kpMode === 'cashTotal' || kpMode === 'baseFund';
+        const allowMinus = kpMode === 'baseFund';
         kpExprStr = appendCalcKey(kpExprStr, key, allowMinus);
         renderKeypadDisplay();
       });
@@ -3283,11 +3918,220 @@
     document.getElementById('openRefundKpBtn').addEventListener('click', () => openKeypad('refund'));
     document.getElementById('kpiCashInTile').addEventListener('click', () => openKeypad('cashIn'));
     document.getElementById('kpiRefundTile').addEventListener('click', () => openKeypad('refund'));
-    document.getElementById('openDrawerKpBtn').addEventListener('click', () => openKeypad('cashTotal'));
     document.getElementById('openBaseFundBtn').addEventListener('click', () => openKeypad('baseFund'));
 
     // ============================================================
-    // 2. MORNING HANDOVER INTEGRATED CALCULATOR SHEET
+    // 2. LUXURY CASH DRAWER COUNT SHEET (钱箱盘点 · 豪华加大版)
+    // ============================================================
+    const drawerSheetMask = document.getElementById('drawerSheetMask');
+    const luxDrawerTitle = document.getElementById('luxDrawerTitle');
+    const luxShiftBadge = document.getElementById('luxShiftBadge');
+    const luxExprEl = document.getElementById('luxExpr');
+    const luxTotalDisplay = document.getElementById('luxTotalDisplay');
+    const luxLiveBase = document.getElementById('luxLiveBase');
+    const luxLiveSurplusLabel = document.getElementById('luxLiveSurplusLabel');
+    const luxLiveSurplus = document.getElementById('luxLiveSurplus');
+    const luxLiveCard = document.getElementById('luxLiveCard');
+    const tabDrawerCalc = document.getElementById('tabDrawerCalc');
+    const tabDrawerDenom = document.getElementById('tabDrawerDenom');
+    const drawerCalcPanel = document.getElementById('drawerCalcPanel');
+    const drawerDenomPanel = document.getElementById('drawerDenomPanel');
+
+    function getDenomSum() {
+      return DENOMS.reduce((acc, d) => acc + d * (denomCounts[d] || 0), 0);
+    }
+
+    function getDenomSummaryExpr() {
+      const parts = [];
+      DENOMS.forEach(d => {
+        const c = denomCounts[d] || 0;
+        if (c > 0) parts.push(`${d}×${c}`);
+      });
+      return parts.length > 0 ? parts.join(' + ') : '点下方各面额 + / +5 累加张数';
+    }
+
+    function renderDrawerSheet() {
+      const isCalc = drawerTab === 'calc';
+      tabDrawerCalc.classList.toggle('active', isCalc);
+      tabDrawerDenom.classList.toggle('active', !isCalc);
+      drawerCalcPanel.classList.toggle('hidden', !isCalc);
+      drawerDenomPanel.classList.toggle('hidden', isCalc);
+
+      let currentVal = 0;
+      let hasValue = false;
+
+      if (isCalc) {
+        hasValue = drawerExprStr.trim() !== '';
+        currentVal = hasValue ? evalAddSub(drawerExprStr) : 0;
+        if (hasOperator(drawerExprStr)) {
+          luxExprEl.textContent = formatExprPretty(drawerExprStr);
+          luxTotalDisplay.textContent = fmt(currentVal);
+        } else {
+          luxExprEl.textContent = hasValue ? '支持点上方 +100/+50 或按 + / − 连算' : '输入手里现金总数，或切到「面额点钞」';
+          luxTotalDisplay.textContent = hasValue ? drawerExprStr : '0';
+        }
+      } else {
+        currentVal = getDenomSum();
+        hasValue = currentVal > 0;
+        luxExprEl.textContent = getDenomSummaryExpr();
+        luxTotalDisplay.textContent = fmt(currentVal);
+
+        DENOMS.forEach(d => {
+          const c = denomCounts[d] || 0;
+          const cntEl = document.getElementById('dCnt_' + d);
+          const subEl = document.getElementById('dSub_' + d);
+          if (cntEl) cntEl.textContent = String(c);
+          if (subEl) {
+            subEl.textContent = `${fmt(d * c)} 元`;
+            subEl.classList.toggle('zero', c === 0);
+          }
+        });
+      }
+
+      // Live real-time accounting preview inside dark vault card
+      const preview = computeShiftNumbers(hasValue ? currentVal : 0);
+      luxLiveBase.textContent = `¥${fmt(preview.baseFund)}`;
+      luxLiveSurplusLabel.textContent = preview.needTopUp ? '预计实交' : '预计应交';
+
+      if (!hasValue) {
+        luxLiveSurplus.textContent = '—';
+        luxLiveSurplus.className = 'lux-stat-val gold';
+        luxLiveCard.textContent = '—';
+        luxLiveCard.className = 'lux-stat-val emerald';
+      } else {
+        luxLiveSurplus.textContent = `¥${fmt(preview.surplus)}`;
+        luxLiveSurplus.className = `lux-stat-val ${preview.surplus < 0 ? 'danger' : 'gold'}`;
+        luxLiveCard.textContent = `¥${fmt(preview.cardOnly)}`;
+        luxLiveCard.className = `lux-stat-val ${preview.cardOnly < 0 ? 'danger' : 'emerald'}`;
+      }
+    }
+
+    function openDrawerSheet() {
+      luxDrawerTitle.textContent = state.phase === 'noon' ? '钱箱盘点' : '晚上钱箱盘点';
+      luxShiftBadge.textContent = state.phase === 'noon' ? '✦ 中午钱箱现金' : '✦ 晚上钱箱现金';
+      drawerExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
+      drawerTab = 'calc';
+      renderDrawerSheet();
+      drawerSheetMask.classList.add('show');
+    }
+
+    function closeDrawerSheet() {
+      drawerSheetMask.classList.remove('show');
+      setTimeout(() => checkAndHealViewport(true), 80);
+    }
+
+    function commitDrawerValue(rawVal, isEmpty) {
+      if (isEmpty) {
+        state.data.cashTotal = '';
+        saveState();
+        calculate();
+        closeDrawerSheet();
+        showToast('已清空钱箱盘点');
+        return;
+      }
+      if (rawVal < 0) {
+        showToast('现金总数不能为负数');
+        return;
+      }
+      state.data.cashTotal = String(round2(rawVal));
+      saveState();
+      calculate();
+      closeDrawerSheet();
+      showToast(`钱箱盘点已更新 ¥${fmt(rawVal)}`);
+    }
+
+    document.getElementById('openDrawerKpBtn').addEventListener('click', openDrawerSheet);
+    document.getElementById('closeDrawerSheetBtn').addEventListener('click', closeDrawerSheet);
+    drawerSheetMask.addEventListener('click', (e) => {
+      if (e.target === drawerSheetMask) closeDrawerSheet();
+    });
+
+    tabDrawerCalc.addEventListener('click', () => {
+      if (drawerTab === 'denom') {
+        const dSum = getDenomSum();
+        if (dSum > 0) drawerExprStr = String(dSum);
+      }
+      drawerTab = 'calc';
+      renderDrawerSheet();
+    });
+
+    tabDrawerDenom.addEventListener('click', () => {
+      drawerTab = 'denom';
+      renderDrawerSheet();
+    });
+
+    document.getElementById('luxQuickClearBtn').addEventListener('click', () => {
+      if (drawerTab === 'calc') {
+        drawerExprStr = '';
+      } else {
+        DENOMS.forEach(d => { denomCounts[d] = 0; });
+      }
+      renderDrawerSheet();
+    });
+
+    // Quick banknote add chips (+100 / +50 / +20 / +10 / +5 / +1)
+    document.querySelectorAll('#luxBillChips .bill-chip').forEach(btn => {
+      bindFastTap(btn, () => {
+        const addVal = btn.getAttribute('data-add');
+        if (!drawerExprStr) {
+          drawerExprStr = addVal;
+        } else {
+          const lastChar = drawerExprStr.slice(-1);
+          if (lastChar === '+' || lastChar === '-') {
+            drawerExprStr += addVal;
+          } else {
+            drawerExprStr += '+' + addVal;
+          }
+        }
+        renderDrawerSheet();
+      });
+    });
+
+    // Oversized 4x4 Drawer Keypad
+    document.querySelectorAll('#luxKpGrid .lux-kp-btn').forEach(btn => {
+      bindFastTap(btn, () => {
+        const key = btn.getAttribute('data-dkey');
+        if (key === 'confirm') {
+          const cleaned = drawerExprStr.trim();
+          if (cleaned === '') {
+            commitDrawerValue(0, true);
+          } else {
+            commitDrawerValue(evalAddSub(cleaned), false);
+          }
+          return;
+        }
+        drawerExprStr = appendCalcKey(drawerExprStr, key, true);
+        renderDrawerSheet();
+      });
+    });
+
+    // Denomination Counter Controls
+    document.querySelectorAll('#denomList .denom-row').forEach(row => {
+      const denom = Number(row.getAttribute('data-denom'));
+      row.querySelectorAll('.denom-btn').forEach(btn => {
+        bindFastTap(btn, () => {
+          const act = btn.getAttribute('data-act');
+          const cur = denomCounts[denom] || 0;
+          if (act === 'dec') denomCounts[denom] = Math.max(0, cur - 1);
+          if (act === 'inc') denomCounts[denom] = cur + 1;
+          if (act === 'inc5') denomCounts[denom] = cur + 5;
+          renderDrawerSheet();
+        });
+      });
+    });
+
+    document.getElementById('denomResetBtn').addEventListener('click', () => {
+      DENOMS.forEach(d => { denomCounts[d] = 0; });
+      renderDrawerSheet();
+    });
+
+    document.getElementById('denomConfirmBtn').addEventListener('click', () => {
+      const sum = getDenomSum();
+      commitDrawerValue(sum, sum === 0);
+    });
+
+    // ============================================================
+    // 3. MORNING HANDOVER INTEGRATED CALCULATOR SHEET
     // ============================================================
     const morningSheetMask = document.getElementById('morningSheetMask');
     const mCalcActiveName = document.getElementById('mCalcActiveName');
@@ -3427,7 +4271,7 @@
     });
 
     // ============================================================
-    // 3. SETTLE / VAULT / HISTORY / ARCHIVE MODALS
+    // 4. SETTLE / VAULT / HISTORY / ARCHIVE MODALS
     // ============================================================
     const settleModal = document.getElementById('settleModal');
     const settleTitle = document.getElementById('settleModalTitle');
@@ -3491,6 +4335,7 @@
         cashIn: [],
         refund: []
       };
+      DENOMS.forEach(d => { denomCounts[d] = 0; });
       saveState();
       populateFields();
     }
@@ -3666,6 +4511,7 @@
         cashIn: [],
         refund: []
       };
+      DENOMS.forEach(d => { denomCounts[d] = 0; });
       saveState();
       clearConfirmModal.classList.remove('show');
       populateFields();
