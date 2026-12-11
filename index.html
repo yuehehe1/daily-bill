@@ -2158,6 +2158,195 @@
     #historyModal { z-index: 55; }
     #archiveModal { z-index: 60; }
 
+
+    /* v6.9: Done Card Reopen Actions */
+    .done-reopen-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .done-reopen-btn {
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: var(--tile);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .done-reopen-btn.primary {
+      background: linear-gradient(155deg, #111827 0%, #1e293b 100%);
+      color: #f3d088;
+      border-color: rgba(243, 208, 136, 0.35);
+    }
+
+    .done-reopen-btn:active { opacity: 0.85; }
+
+    /* v6.9: Clickable Timeline Item (No X button, tap row to inspect/delete) */
+    .tl-item.clickable {
+      cursor: pointer;
+      padding: 8px 4px;
+      border-radius: 10px;
+      transition: background 0.12s ease;
+    }
+
+    .tl-item.clickable:active {
+      background: #f1f5f9;
+    }
+
+    .tl-chevron {
+      font-size: 16px;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-left: 2px;
+    }
+
+    /* v6.9: Archive Status & Handover Traceability Bar */
+    .archive-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .archive-status-bar.pending {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      color: var(--amber);
+    }
+
+    .archive-status-bar.done {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .archive-handover-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      height: 46px;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(155deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.22);
+    }
+
+    .archive-handover-btn:active { opacity: 0.88; }
+
+    /* v6.9: Denomination History Reference Strip */
+    .denom-history-box {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 13px;
+      padding: 8px 10px;
+    }
+
+    .denom-history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .denom-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 92px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .denom-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .denom-hist-item:active { background: #e2e8f0; }
+
+    .denom-hist-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .denom-hist-top {
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .denom-hist-detail {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .denom-hist-apply {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    /* v6.9: Log Detail Modal Card */
+    .log-detail-box {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .log-detail-label { color: #64748b; font-weight: 600; }
+    .log-detail-val { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .log-detail-val.in { color: var(--emerald); font-size: 20px; font-weight: 800; }
+    .log-detail-val.out { color: var(--coral); font-size: 20px; font-weight: 800; }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -2197,7 +2386,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.8</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.9</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2215,6 +2404,10 @@
         <h2 class="done-title">今日账目已结完</h2>
         <p class="done-sub" id="doneSubText">中午和晚上账目都已归档，明天打开会自动开启新一天。</p>
         <div class="done-bills" id="doneBills"></div>
+        <div class="done-reopen-row" id="doneReopenRow">
+          <button type="button" class="done-reopen-btn primary" id="reopenEveningBtn">✎ 修改晚上账目</button>
+          <button type="button" class="done-reopen-btn" id="reopenNoonBtn">✎ 修改中午账目</button>
+        </div>
       </section>
 
       <!-- 主收银工作区 -->
@@ -2547,6 +2740,14 @@
               <button type="button" class="denom-confirm-btn reset" id="denomResetBtn">清空张数</button>
               <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">确认盘点入账</button>
             </div>
+
+            <div class="denom-history-box hidden" id="denomHistoryBox">
+              <div class="denom-history-head">
+                <span>本班点钞参考记录（点按可回填）</span>
+                <span id="denomHistoryCount">0 条</span>
+              </div>
+              <div class="denom-history-list" id="denomHistoryList"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -2702,11 +2903,25 @@
   <div class="modal-mask" id="archiveModal">
     <div class="modal-card">
       <h3 class="modal-title" id="archiveModalTitle">抄账单</h3>
+      <div id="archiveStatusBar" class="archive-status-bar hidden"></div>
       <div id="archiveRichView" class="bill-sheet hidden"></div>
       <div id="archivePreviewText" class="plain-bill-box hidden">暂无记录</div>
+      <button type="button" class="archive-handover-btn hidden" id="archiveMarkPaidBtn">✓ 已交给老板（移出待交）</button>
       <div class="btn-grid">
         <button type="button" class="m-btn secondary" id="closeArchiveBtn">关闭</button>
         <button type="button" class="m-btn blue" id="copyArchiveBtn">复制账单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流水单笔详情与删除弹窗（防止误触删除） -->
+  <div class="modal-mask" id="logDetailModal" style="z-index: 62;">
+    <div class="modal-card">
+      <h3 class="modal-title" id="logDetailTitle">流水明细</h3>
+      <div class="log-detail-box" id="logDetailBox"></div>
+      <div class="btn-grid">
+        <button type="button" class="m-btn secondary" id="closeLogDetailBtn">关闭</button>
+        <button type="button" class="m-btn danger" id="deleteLogDetailBtn">删除这笔记录</button>
       </div>
     </div>
   </div>
@@ -2744,12 +2959,18 @@
       logs: {
         cashIn: [],
         refund: []
-      }
+      },
+      denomCounts: { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 },
+      denomHistory: [],
+      noonBackup: null,
+      eveningBackup: null
     };
 
     let vault = [];
     let historyList = [];
     let activeArchiveText = '';
+    let activeArchiveMeta = null;
+    let activeLogTarget = null;
     // Anti-ghost-click guard: blocks synthetic iOS click-through for 420ms after closing a bottom sheet
     let sheetCloseGuardUntil = 0;
     function armSheetCloseGuard() {
@@ -2978,6 +3199,10 @@
       return `${d.getMonth() + 1}月${d.getDate()}日`;
     }
 
+    function getFullTimeLabel() {
+      return `${getShortDate()} ${getNowTime()}`;
+    }
+
     function num(val) {
       const n = parseFloat(val);
       return Number.isFinite(n) ? n : 0;
@@ -3118,6 +3343,11 @@
               cashIn: [],
               refund: []
             }, parsed.logs || {});
+            state.denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, parsed.denomCounts || {});
+            denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, state.denomCounts);
+            state.denomHistory = Array.isArray(parsed.denomHistory) ? parsed.denomHistory : [];
+            state.noonBackup = parsed.noonBackup || null;
+            state.eveningBackup = parsed.eveningBackup || null;
           }
         }
       } catch (e) {}
@@ -3178,13 +3408,14 @@
       } catch (e) {}
     }
 
-    function upsertHistoryItem(id, dateKey, label, phase, status, amount, text, snapshot) {
+    function upsertHistoryItem(id, dateKey, label, phase, status, amount, text, snapshot, settledAt = '') {
       const entry = {
         id,
         dateKey,
         label,
         phase,
         status,
+        settledAt: settledAt || (status === '已交' ? getFullTimeLabel() : ''),
         amount: round2(num(amount)),
         text,
         snapshot,
@@ -3222,6 +3453,23 @@
       if (vault.length !== before) {
         saveVault();
       }
+    }
+
+    function markBillAsPaid(id) {
+      const paidTime = getFullTimeLabel();
+      removeVaultItem(id);
+      const hIdx = historyList.findIndex(x => x.id === id);
+      if (hIdx >= 0) {
+        historyList[hIdx].status = '已交';
+        historyList[hIdx].settledAt = paidTime;
+        historyList[hIdx].updatedAt = Date.now();
+        saveHistory();
+      }
+      renderTopAndQuickStrip();
+      if (state.phase === 'done') renderDoneCard();
+      if (vaultModal.classList.contains('show')) renderVaultModal();
+      if (historyModal.classList.contains('show')) renderHistoryModal();
+      return paidTime;
     }
 
     function addLogEntry(field, amount, note = '') {
@@ -3274,7 +3522,7 @@
       merged.forEach(entry => {
         const isIn = entry.type === 'cashIn';
         const el = document.createElement('div');
-        el.className = 'tl-item';
+        el.className = 'tl-item clickable';
         const noteText = entry.item.note ? escapeHtml(entry.item.note) : (isIn ? '打饭收款' : '退卡支出');
         const timeText = entry.item.time ? escapeHtml(entry.item.time) : '刚刚';
         el.innerHTML = `
@@ -3287,20 +3535,11 @@
           </div>
           <div class="tl-right">
             <span class="tl-amt ${isIn ? 'in' : 'out'}">${isIn ? '+' : '-'}¥${fmt(entry.item.amount)}</span>
-            <button type="button" class="tl-del" aria-label="删除">×</button>
+            <span class="tl-chevron">›</span>
           </div>
         `;
-        el.querySelector('.tl-del').addEventListener('click', () => {
-          const targetArr = state.logs[entry.type];
-          targetArr.splice(entry.idx, 1);
-          if (targetArr.length === 0) {
-            state.data[entry.type] = '';
-          } else {
-            state.data[entry.type] = String(round2(targetArr.reduce((acc, i) => acc + num(i.amount), 0)));
-          }
-          saveState();
-          renderTimeline();
-          calculate();
+        el.addEventListener('click', () => {
+          openLogDetailModal(entry.type, entry.idx);
         });
         listEl.appendChild(el);
       });
@@ -3430,9 +3669,32 @@
       `;
     }
 
-    function openArchiveModal(title, text, snapshot = null) {
+    function openArchiveModal(title, text, snapshot = null, meta = null) {
       activeArchiveText = text || '';
+      activeArchiveMeta = meta || null;
       document.getElementById('archiveModalTitle').textContent = title;
+
+      const statusBar = document.getElementById('archiveStatusBar');
+      const paidBtn = document.getElementById('archiveMarkPaidBtn');
+      const inVault = meta && meta.id ? vault.some(v => v.id === meta.id) : false;
+      const isPending = (meta && meta.status === '待交') || inVault;
+
+      if (meta && (isPending || meta.status === '已交')) {
+        if (isPending) {
+          statusBar.className = 'archive-status-bar pending';
+          statusBar.innerHTML = '<span>⏳ 状态：待交留存（未给老板）</span><span>可随时点下方交账</span>';
+          paidBtn.classList.remove('hidden');
+        } else {
+          statusBar.className = 'archive-status-bar done';
+          const tsText = meta.settledAt ? `交账时间：${escapeHtml(meta.settledAt)}` : '已交给老板';
+          statusBar.innerHTML = `<span>✓ 状态：已交老板</span><span>${tsText}</span>`;
+          paidBtn.classList.add('hidden');
+        }
+      } else {
+        statusBar.className = 'archive-status-bar hidden';
+        paidBtn.classList.add('hidden');
+      }
+
       const richEl = document.getElementById('archiveRichView');
       const plainEl = document.getElementById('archivePreviewText');
       if (snapshot) {
@@ -4086,6 +4348,7 @@
             subEl.classList.toggle('zero', c === 0);
           }
         });
+        renderDenomHistory();
       }
 
       // Live real-time accounting preview inside dark vault card
@@ -4167,6 +4430,7 @@
         drawerExprStr = '';
       } else {
         DENOMS.forEach(d => { denomCounts[d] = 0; });
+        persistDenomCounts();
       }
       renderDrawerSheet();
     });
@@ -4207,6 +4471,65 @@
       });
     });
 
+    function persistDenomCounts() {
+      state.denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, denomCounts);
+      saveState();
+    }
+
+    function recordDenomHistory(sum) {
+      if (sum <= 0) return;
+      if (!Array.isArray(state.denomHistory)) state.denomHistory = [];
+      const snapshotCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, denomCounts);
+      const latest = state.denomHistory[0];
+      const sameAsLatest = latest && latest.total === sum && DENOMS.every(d => (latest.counts[d] || 0) === (snapshotCounts[d] || 0));
+      if (!sameAsLatest) {
+        state.denomHistory.unshift({
+          time: getNowTime(),
+          total: sum,
+          counts: snapshotCounts
+        });
+        if (state.denomHistory.length > 10) state.denomHistory = state.denomHistory.slice(0, 10);
+      }
+      persistDenomCounts();
+    }
+
+    function renderDenomHistory() {
+      const box = document.getElementById('denomHistoryBox');
+      const listEl = document.getElementById('denomHistoryList');
+      const cntEl = document.getElementById('denomHistoryCount');
+      const list = Array.isArray(state.denomHistory) ? state.denomHistory : [];
+      if (list.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      cntEl.textContent = `${list.length} 条`;
+      listEl.innerHTML = '';
+      list.forEach(item => {
+        const parts = [];
+        DENOMS.forEach(d => {
+          const c = item.counts && item.counts[d] ? item.counts[d] : 0;
+          if (c > 0) parts.push(`${d}×${c}`);
+        });
+        const el = document.createElement('div');
+        el.className = 'denom-hist-item';
+        el.innerHTML = `
+          <div class="denom-hist-left">
+            <span class="denom-hist-top">${escapeHtml(item.time)} · ¥${fmt(item.total)}</span>
+            <span class="denom-hist-detail">${escapeHtml(parts.join(' / '))}</span>
+          </div>
+          <span class="denom-hist-apply">回填</span>
+        `;
+        el.addEventListener('click', () => {
+          DENOMS.forEach(d => { denomCounts[d] = (item.counts && item.counts[d]) ? item.counts[d] : 0; });
+          persistDenomCounts();
+          renderDrawerSheet();
+          showToast(`已回填 ${item.time} 点钞张数`);
+        });
+        listEl.appendChild(el);
+      });
+    }
+
     // Denomination Counter Controls
     document.querySelectorAll('#denomList .denom-row').forEach(row => {
       const denom = Number(row.getAttribute('data-denom'));
@@ -4217,6 +4540,7 @@
           if (act === 'dec') denomCounts[denom] = Math.max(0, cur - 1);
           if (act === 'inc') denomCounts[denom] = cur + 1;
           if (act === 'inc5') denomCounts[denom] = cur + 5;
+          persistDenomCounts();
           renderDrawerSheet();
         });
       });
@@ -4224,11 +4548,13 @@
 
     document.getElementById('denomResetBtn').addEventListener('click', () => {
       DENOMS.forEach(d => { denomCounts[d] = 0; });
+      persistDenomCounts();
       renderDrawerSheet();
     });
 
     document.getElementById('denomConfirmBtn').addEventListener('click', () => {
       const sum = getDenomSum();
+      recordDenomHistory(sum);
       commitDrawerValue(sum, sum === 0);
     });
 
@@ -4418,7 +4744,48 @@
       settleModal.classList.remove('show');
     }
 
+    function makeShiftBackup() {
+      return {
+        data: JSON.parse(JSON.stringify(state.data)),
+        logs: JSON.parse(JSON.stringify(state.logs)),
+        denomCounts: Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, denomCounts),
+        denomHistory: JSON.parse(JSON.stringify(state.denomHistory || []))
+      };
+    }
+
+    function reopenShift(targetPhase) {
+      const backup = targetPhase === 'noon' ? state.noonBackup : state.eveningBackup;
+      state.phase = targetPhase;
+      if (backup && backup.data) {
+        state.data = Object.assign({
+          cashTotal: '',
+          baseFund: '500',
+          morningCash: '',
+          morningRefund: '',
+          morningCard: '',
+          cashIn: '',
+          jianbeiLabel: '建北订饭',
+          jianbei: '',
+          sundayLeftoverLabel: '周日遗留',
+          sundayLeftover: '',
+          refund: ''
+        }, backup.data);
+        state.logs = Object.assign({ cashIn: [], refund: [] }, backup.logs || {});
+        denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, backup.denomCounts || {});
+        state.denomCounts = Object.assign({}, denomCounts);
+        state.denomHistory = Array.isArray(backup.denomHistory) ? backup.denomHistory : [];
+      }
+      saveState();
+      populateFields();
+      showToast(targetPhase === 'noon' ? '已恢复中午账目，修改后重新结账即可' : '已恢复晚上账目，修改后重新结账即可');
+    }
+
     function clearCurrentInputs(nextPhase) {
+      if (state.phase === 'noon') {
+        state.noonBackup = makeShiftBackup();
+      } else if (state.phase === 'evening') {
+        state.eveningBackup = makeShiftBackup();
+      }
       const keepBase = num(state.data.baseFund) < 500 ? '500' : (state.data.baseFund || '500');
       const keepLabel = state.data.jianbeiLabel || '建北订饭';
       const keepSundayLabel = state.data.sundayLeftoverLabel || '周日遗留';
@@ -4441,10 +4808,14 @@
         refund: []
       };
       DENOMS.forEach(d => { denomCounts[d] = 0; });
+      state.denomCounts = Object.assign({}, denomCounts);
+      state.denomHistory = [];
       saveState();
       populateFields();
     }
 
+    document.getElementById('reopenEveningBtn').addEventListener('click', () => reopenShift('evening'));
+    document.getElementById('reopenNoonBtn').addEventListener('click', () => reopenShift('noon'));
     document.getElementById('stageActionBtnDesktop').addEventListener('click', openSettleModal);
     document.getElementById('stageActionBtnMobile').addEventListener('click', openSettleModal);
 
@@ -4539,11 +4910,12 @@
           </div>
         `;
         el.addEventListener('click', () => {
-          if (item.detail) {
-            openArchiveModal(`${item.label} 账单`, item.detail, item.snapshot || null);
-          } else {
-            showToast('早期留存记录未保存明细');
-          }
+          openArchiveModal(
+            `${item.label} 账单`,
+            item.detail || `${item.label}：待交 ${fmt(item.amount)} 元`,
+            item.snapshot || null,
+            { id: item.id, status: '待交', settledAt: '' }
+          );
         });
         el.querySelector('.list-del-btn').addEventListener('click', (e) => {
           e.stopPropagation();
@@ -4571,13 +4943,23 @@
         vaultModal.classList.remove('show');
         return;
       }
+      const paidTime = getFullTimeLabel();
+      vault.forEach(v => {
+        const hIdx = historyList.findIndex(x => x.id === v.id);
+        if (hIdx >= 0) {
+          historyList[hIdx].status = '已交';
+          historyList[hIdx].settledAt = paidTime;
+          historyList[hIdx].updatedAt = Date.now();
+        }
+      });
+      saveHistory();
       vault = [];
       saveVault();
       renderVaultModal();
       renderTopAndQuickStrip();
       if (state.phase === 'done') renderDoneCard();
       vaultModal.classList.remove('show');
-      showToast('待交留存已全部清零');
+      showToast(`已全部交清（${paidTime}）`);
     });
     vaultModal.addEventListener('click', (e) => {
       if (e.target === vaultModal) vaultModal.classList.remove('show');
@@ -4617,6 +4999,10 @@
         refund: []
       };
       DENOMS.forEach(d => { denomCounts[d] = 0; });
+      state.denomCounts = Object.assign({}, denomCounts);
+      state.denomHistory = [];
+      state.noonBackup = null;
+      state.eveningBackup = null;
       saveState();
       clearConfirmModal.classList.remove('show');
       populateFields();
@@ -4643,17 +5029,25 @@
         const el = document.createElement('div');
         el.className = 'list-card';
         const statusCls = item.status === '已交' ? 'done' : 'keep';
+        const timeNote = (item.status === '已交' && item.settledAt)
+          ? `交老板时间：${escapeHtml(item.settledAt)} · 点看详单 ›`
+          : (item.status === '待交' ? '未交老板 · 点开可标记已交 ›' : '点此查看详单 ›');
         el.innerHTML = `
           <div>
             <div class="list-card-title">${escapeHtml(item.label)}<span class="tag-status ${statusCls}">${escapeHtml(item.status || '已结')}</span></div>
-            <div class="list-card-sub">点此查看详单 ›</div>
+            <div class="list-card-sub">${timeNote}</div>
           </div>
           <div class="list-card-right">
             <span class="list-card-amt" style="color:var(--blue);">${fmt(item.amount)} 元</span>
           </div>
         `;
         el.addEventListener('click', () => {
-          openArchiveModal(`${item.label} 账单`, item.text, item.snapshot || null);
+          openArchiveModal(
+            `${item.label} 账单`,
+            item.text,
+            item.snapshot || null,
+            { id: item.id, status: item.status, settledAt: item.settledAt || '' }
+          );
         });
         container.appendChild(el);
       });
@@ -4676,6 +5070,75 @@
     const archiveModal = document.getElementById('archiveModal');
     document.getElementById('closeArchiveBtn').addEventListener('click', () => {
       archiveModal.classList.remove('show');
+    });
+    document.getElementById('archiveMarkPaidBtn').addEventListener('click', () => {
+      if (!activeArchiveMeta || !activeArchiveMeta.id) return;
+      const paidTime = markBillAsPaid(activeArchiveMeta.id);
+      activeArchiveMeta.status = '已交';
+      activeArchiveMeta.settledAt = paidTime;
+      const statusBar = document.getElementById('archiveStatusBar');
+      statusBar.className = 'archive-status-bar done';
+      statusBar.innerHTML = `<span>✓ 状态：已交老板</span><span>交账时间：${escapeHtml(paidTime)}</span>`;
+      document.getElementById('archiveMarkPaidBtn').classList.add('hidden');
+      showToast(`已交老板（${paidTime}）`);
+    });
+
+    // Log Detail Modal (Tap timeline item -> inspect / delete)
+    const logDetailModal = document.getElementById('logDetailModal');
+    function openLogDetailModal(type, idx) {
+      const list = Array.isArray(state.logs[type]) ? state.logs[type] : [];
+      const item = list[idx];
+      if (!item) return;
+      activeLogTarget = { type, idx };
+      const isIn = type === 'cashIn';
+      document.getElementById('logDetailTitle').textContent = isIn ? '打饭收款详情' : '退卡支出详情';
+      const noteDisplay = item.note ? escapeHtml(item.note) : '无备注';
+      const timeDisplay = item.time ? escapeHtml(item.time) : '刚刚';
+      document.getElementById('logDetailBox').innerHTML = `
+        <div class="log-detail-row">
+          <span class="log-detail-label">金额</span>
+          <span class="log-detail-val ${isIn ? 'in' : 'out'}">${isIn ? '+' : '-'}¥${fmt(item.amount)}</span>
+        </div>
+        <div class="log-detail-row">
+          <span class="log-detail-label">类型</span>
+          <span class="log-detail-val">${isIn ? '打饭收款' : '退卡支出'}</span>
+        </div>
+        <div class="log-detail-row">
+          <span class="log-detail-label">记账时间</span>
+          <span class="log-detail-val">${timeDisplay}</span>
+        </div>
+        <div class="log-detail-row">
+          <span class="log-detail-label">备注</span>
+          <span class="log-detail-val">${noteDisplay}</span>
+        </div>
+      `;
+      logDetailModal.classList.add('show');
+    }
+
+    document.getElementById('closeLogDetailBtn').addEventListener('click', () => {
+      logDetailModal.classList.remove('show');
+    });
+    logDetailModal.addEventListener('click', (e) => {
+      if (e.target === logDetailModal) logDetailModal.classList.remove('show');
+    });
+    document.getElementById('deleteLogDetailBtn').addEventListener('click', () => {
+      if (!activeLogTarget) return;
+      const { type, idx } = activeLogTarget;
+      const targetArr = state.logs[type];
+      if (Array.isArray(targetArr) && targetArr[idx]) {
+        targetArr.splice(idx, 1);
+        if (targetArr.length === 0) {
+          state.data[type] = '';
+        } else {
+          state.data[type] = String(round2(targetArr.reduce((acc, i) => acc + num(i.amount), 0)));
+        }
+        saveState();
+        renderTimeline();
+        calculate();
+        showToast('已删除该笔记录');
+      }
+      activeLogTarget = null;
+      logDetailModal.classList.remove('show');
     });
     document.getElementById('copyArchiveBtn').addEventListener('click', () => {
       if (activeArchiveText) {
