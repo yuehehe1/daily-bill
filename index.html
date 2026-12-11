@@ -1691,11 +1691,45 @@
       background: #020617 !important;
     }
 
-    /* Refined Denomination Counter Mode (面额点钞) */
-    .denom-list {
+    /* Equal-height lock for Calc & Denom panels so switching tabs NEVER jumps */
+    .drawer-mode-stage {
+      height: 306px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    body.sheet-short .drawer-mode-stage {
+      height: 236px;
+    }
+
+    #drawerCalcPanel,
+    #drawerDenomPanel {
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Refined Denomination Counter Mode (面额点钞 — scrolls cleanly inside locked height) */
+    .denom-scroll-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      padding-right: 2px;
+    }
+
+    .denom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .denom-row {
@@ -1705,8 +1739,8 @@
       gap: 8px;
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.06);
-      border-radius: 13px;
-      padding: 7px 11px;
+      border-radius: 12px;
+      padding: 5px 10px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
@@ -1807,7 +1841,8 @@
     }
 
     .denom-confirm-bar {
-      margin-top: 8px;
+      margin-top: 0;
+      flex-shrink: 0;
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 8px;
@@ -2347,6 +2382,55 @@
     .log-detail-val.in { color: var(--emerald); font-size: 20px; font-weight: 800; }
     .log-detail-val.out { color: var(--coral); font-size: 20px; font-weight: 800; }
 
+
+    /* v7.0: Reopen Edit Mode Banner (guarantees easy 1-tap exit back to Done) */
+    .edit-mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 7px 11px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .edit-exit-btn {
+      border: 1px solid rgba(146, 64, 14, 0.28);
+      background: #ffffff;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .edit-exit-btn:active { background: #fef3c7; }
+
+    .archive-edit-btn {
+      width: 100%;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 13px;
+      height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--tile);
+      color: var(--ink);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .archive-edit-btn:active { background: #e2e8f0; }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -2386,7 +2470,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v6.9</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.0</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2397,6 +2481,12 @@
 
       <!-- 今日已结账单快捷条 -->
       <div class="quick-strip" id="quickStrip"></div>
+
+      <!-- 修改当日已结账目时的顶部退出条 -->
+      <div class="edit-mode-banner hidden" id="editModeBanner">
+        <span id="editModeText">正在修改今日账目，改完点下方保存</span>
+        <button type="button" class="edit-exit-btn" id="exitEditModeBtn">← 退出修改</button>
+      </div>
 
       <!-- 今日全部结完画面 -->
       <section class="done-card hidden" id="doneCard">
@@ -2618,10 +2708,10 @@
           </div>
         </div>
 
-        <!-- 右/下：模式切换区（计算器模式 / 面额点钞模式） -->
-        <div class="sheet-col">
+        <!-- 右/下：模式切换区（等高锁定，切换不跳动） -->
+        <div class="sheet-col drawer-mode-stage">
           <!-- 模式A：快速面额累加条 + 超大号 4×4 收银键盘 -->
-          <div id="drawerCalcPanel" class="sheet-col">
+          <div id="drawerCalcPanel">
             <div class="bill-quick-strip" id="luxBillChips">
               <button type="button" class="bill-chip b100" data-add="100">+100</button>
               <button type="button" class="bill-chip b50" data-add="50">+50</button>
@@ -2655,8 +2745,9 @@
           </div>
 
           <!-- 模式B：人民币面额点钞台 -->
-          <div id="drawerDenomPanel" class="sheet-col hidden">
-            <div class="denom-list" id="denomList">
+          <div id="drawerDenomPanel" class="hidden">
+            <div class="denom-scroll-wrap">
+              <div class="denom-list" id="denomList">
               <div class="denom-row" data-denom="100">
                 <div class="denom-left">
                   <span class="denom-tag b100">¥100</span>
@@ -2736,17 +2827,18 @@
               </div>
             </div>
 
+              <div class="denom-history-box hidden" id="denomHistoryBox">
+                <div class="denom-history-head">
+                  <span>本班点钞参考记录（点按可回填）</span>
+                  <span id="denomHistoryCount">0 条</span>
+                </div>
+                <div class="denom-history-list" id="denomHistoryList"></div>
+              </div>
+            </div>
+
             <div class="denom-confirm-bar">
               <button type="button" class="denom-confirm-btn reset" id="denomResetBtn">清空张数</button>
               <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">确认盘点入账</button>
-            </div>
-
-            <div class="denom-history-box hidden" id="denomHistoryBox">
-              <div class="denom-history-head">
-                <span>本班点钞参考记录（点按可回填）</span>
-                <span id="denomHistoryCount">0 条</span>
-              </div>
-              <div class="denom-history-list" id="denomHistoryList"></div>
             </div>
           </div>
         </div>
@@ -2907,6 +2999,7 @@
       <div id="archiveRichView" class="bill-sheet hidden"></div>
       <div id="archivePreviewText" class="plain-bill-box hidden">暂无记录</div>
       <button type="button" class="archive-handover-btn hidden" id="archiveMarkPaidBtn">✓ 已交给老板（移出待交）</button>
+      <button type="button" class="archive-edit-btn hidden" id="archiveEditTodayBtn">✎ 修改这笔当日账目</button>
       <div class="btn-grid">
         <button type="button" class="m-btn secondary" id="closeArchiveBtn">关闭</button>
         <button type="button" class="m-btn blue" id="copyArchiveBtn">复制账单</button>
@@ -2963,7 +3056,8 @@
       denomCounts: { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 },
       denomHistory: [],
       noonBackup: null,
-      eveningBackup: null
+      eveningBackup: null,
+      returnPhase: null
     };
 
     let vault = [];
@@ -3348,6 +3442,7 @@
             state.denomHistory = Array.isArray(parsed.denomHistory) ? parsed.denomHistory : [];
             state.noonBackup = parsed.noonBackup || null;
             state.eveningBackup = parsed.eveningBackup || null;
+            state.returnPhase = parsed.returnPhase || null;
           }
         }
       } catch (e) {}
@@ -3676,6 +3771,9 @@
 
       const statusBar = document.getElementById('archiveStatusBar');
       const paidBtn = document.getElementById('archiveMarkPaidBtn');
+      const editTodayBtn = document.getElementById('archiveEditTodayBtn');
+      const todayKey = getTodayKey();
+      const isToday = !!(meta && meta.dateKey === todayKey);
       const inVault = meta && meta.id ? vault.some(v => v.id === meta.id) : false;
       const isPending = (meta && meta.status === '待交') || inVault;
 
@@ -3693,6 +3791,14 @@
       } else {
         statusBar.className = 'archive-status-bar hidden';
         paidBtn.classList.add('hidden');
+      }
+
+      // Strictly ONLY today's bill can be edited; past days NEVER show edit button
+      if (isToday && meta && (meta.phase === 'noon' || meta.phase === 'evening')) {
+        editTodayBtn.textContent = meta.phase === 'noon' ? '✎ 修改今日中午账目' : '✎ 修改今日晚上账目';
+        editTodayBtn.classList.remove('hidden');
+      } else {
+        editTodayBtn.classList.add('hidden');
       }
 
       const richEl = document.getElementById('archiveRichView');
@@ -3729,7 +3835,7 @@
           btn.type = 'button';
           btn.className = 'strip-pill';
           btn.textContent = '📄 查看今日中午账单 ›';
-          btn.addEventListener('click', () => openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot));
+          btn.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_noon'); openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' }); });
           strip.appendChild(btn);
         }
         if (state.eveningArchiveText) {
@@ -3760,7 +3866,7 @@
         b.type = 'button';
         b.className = 'done-bill-btn';
         b.textContent = '📄 查看中午账单';
-        b.addEventListener('click', () => openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot));
+        b.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_noon'); openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' }); });
         billsWrap.appendChild(b);
       }
       if (state.eveningArchiveText) {
@@ -3768,7 +3874,7 @@
         b.type = 'button';
         b.className = 'done-bill-btn';
         b.textContent = '📄 查看晚上账单';
-        b.addEventListener('click', () => openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot));
+        b.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_evening'); openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' }); });
         billsWrap.appendChild(b);
       }
     }
@@ -3782,6 +3888,7 @@
       const phasePill = document.getElementById('phasePill');
 
       if (state.phase === 'done') {
+        document.getElementById('editModeBanner').classList.add('hidden');
         doneCard.classList.remove('hidden');
         workingArea.classList.add('hidden');
         copyBtn.classList.add('hidden');
@@ -3803,21 +3910,36 @@
 
       phasePill.classList.remove('evening');
 
+      const editBanner = document.getElementById('editModeBanner');
+      const editText = document.getElementById('editModeText');
+      const isEditing = !!state.returnPhase;
+
+      if (isEditing) {
+        editBanner.classList.remove('hidden');
+        editText.textContent = state.phase === 'noon'
+          ? '正在修改今日中午账目（改完点下方保存，或点右侧退出）'
+          : '正在修改今日晚上账目（改完点下方保存，或点右侧退出）';
+      } else {
+        editBanner.classList.add('hidden');
+      }
+
       if (state.phase === 'noon') {
-        phasePill.textContent = '中午';
+        phasePill.textContent = isEditing ? '改中午' : '中午';
         openMorningBtn.classList.remove('hidden');
         drawerTitle.textContent = '钱箱盘点';
         drawerHint.textContent = '实时试算应交结余与办卡，支持按面额点钞';
-        btnDesktop.textContent = '中午结完 / 进入晚上 →';
-        btnMobile.textContent = '中午结完 / 进入晚上 →';
+        const noonBtnText = isEditing ? '保存中午修改 / 返回 ✓' : '中午结完 / 进入晚上 →';
+        btnDesktop.textContent = noonBtnText;
+        btnMobile.textContent = noonBtnText;
       } else {
-        phasePill.textContent = '晚上';
+        phasePill.textContent = isEditing ? '改晚上' : '晚上';
         phasePill.classList.add('evening');
         openMorningBtn.classList.add('hidden');
         drawerTitle.textContent = '晚上钱箱盘点';
         drawerHint.textContent = '清点晚上现金（不含中午已结走部分），支持点钞';
-        btnDesktop.textContent = '晚上结完 / 存入待交或交清 ✓';
-        btnMobile.textContent = '晚上结完 / 存入待交或交清 ✓';
+        const eveBtnText = isEditing ? '保存晚上修改 / 返回 ✓' : '晚上结完 / 存入待交或交清 ✓';
+        btnDesktop.textContent = eveBtnText;
+        btnMobile.textContent = eveBtnText;
       }
     }
 
@@ -4754,6 +4876,13 @@
     }
 
     function reopenShift(targetPhase) {
+      const prevPhase = state.phase;
+      if (prevPhase === 'done' || (prevPhase === 'evening' && targetPhase === 'noon')) {
+        if (prevPhase === 'evening') {
+          state.eveningBackup = makeShiftBackup();
+        }
+        state.returnPhase = prevPhase;
+      }
       const backup = targetPhase === 'noon' ? state.noonBackup : state.eveningBackup;
       state.phase = targetPhase;
       if (backup && backup.data) {
@@ -4777,7 +4906,25 @@
       }
       saveState();
       populateFields();
-      showToast(targetPhase === 'noon' ? '已恢复中午账目，修改后重新结账即可' : '已恢复晚上账目，修改后重新结账即可');
+      showToast(targetPhase === 'noon' ? '已进入中午修改，点右上角可随时退出' : '已进入晚上修改，点右上角可随时退出');
+    }
+
+    function exitEditMode() {
+      const targetReturn = state.returnPhase || 'done';
+      state.returnPhase = null;
+      if (targetReturn === 'evening' && state.eveningBackup && state.eveningBackup.data) {
+        state.phase = 'evening';
+        state.data = Object.assign({}, state.eveningBackup.data);
+        state.logs = Object.assign({ cashIn: [], refund: [] }, state.eveningBackup.logs || {});
+        denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, state.eveningBackup.denomCounts || {});
+        state.denomCounts = Object.assign({}, denomCounts);
+        state.denomHistory = Array.isArray(state.eveningBackup.denomHistory) ? state.eveningBackup.denomHistory : [];
+      } else {
+        state.phase = 'done';
+      }
+      saveState();
+      populateFields();
+      showToast('已退出修改');
     }
 
     function clearCurrentInputs(nextPhase) {
@@ -4814,6 +4961,7 @@
       populateFields();
     }
 
+    document.getElementById('exitEditModeBtn').addEventListener('click', exitEditMode);
     document.getElementById('reopenEveningBtn').addEventListener('click', () => reopenShift('evening'));
     document.getElementById('reopenNoonBtn').addEventListener('click', () => reopenShift('noon'));
     document.getElementById('stageActionBtnDesktop').addEventListener('click', openSettleModal);
@@ -4834,8 +4982,7 @@
           upsertVaultItem(`${todayKey}_noon`, `${shortDate} 中午`, r.surplus, copyStr, snap);
         }
         closeSettleModal();
-        clearCurrentInputs('evening');
-        showToast(`中午已存待交，当前累计待交 ${fmt(getVaultTotal())} 元`);
+        if (state.returnPhase) { state.noonBackup = makeShiftBackup(); exitEditMode(); showToast(`中午修改已保存（待交 ${fmt(getVaultTotal())} 元）`); } else { clearCurrentInputs('evening'); showToast(`中午已存待交，当前累计待交 ${fmt(getVaultTotal())} 元`); }
       } else {
         state.eveningArchiveText = copyStr;
         state.eveningArchiveSnapshot = snap;
@@ -4844,6 +4991,7 @@
           upsertVaultItem(`${todayKey}_evening`, `${shortDate} 晚上`, r.surplus, copyStr, snap);
         }
         closeSettleModal();
+        state.returnPhase = null;
         clearCurrentInputs('done');
         showToast(`今日已结完，累计留存 ${fmt(getVaultTotal())} 元`);
       }
@@ -4862,8 +5010,7 @@
         upsertHistoryItem(`${todayKey}_noon`, todayKey, `${shortDate} 中午`, 'noon', '已交', r.surplus, copyStr, snap);
         removeVaultItem(`${todayKey}_noon`);
         closeSettleModal();
-        clearCurrentInputs('evening');
-        showToast('中午已交给老板，已清出晚上页面');
+        if (state.returnPhase) { state.noonBackup = makeShiftBackup(); exitEditMode(); showToast('中午修改已保存并标记已交'); } else { clearCurrentInputs('evening'); showToast('中午已交给老板，已清出晚上页面'); }
       } else {
         if (r.hasTotal || r.cashIn > 0 || r.refund > 0) {
           state.eveningArchiveText = copyStr;
@@ -4872,6 +5019,7 @@
         }
         removeVaultItem(`${todayKey}_evening`);
         closeSettleModal();
+        state.returnPhase = null;
         clearCurrentInputs('done');
         showToast('今日账目已全部结完');
       }
@@ -4914,7 +5062,7 @@
             `${item.label} 账单`,
             item.detail || `${item.label}：待交 ${fmt(item.amount)} 元`,
             item.snapshot || null,
-            { id: item.id, status: '待交', settledAt: '' }
+            { id: item.id, dateKey: (item.id || '').split('_')[0], phase: (item.id || '').split('_')[1] || '', status: '待交', settledAt: '' }
           );
         });
         el.querySelector('.list-del-btn').addEventListener('click', (e) => {
@@ -5003,6 +5151,7 @@
       state.denomHistory = [];
       state.noonBackup = null;
       state.eveningBackup = null;
+      state.returnPhase = null;
       saveState();
       clearConfirmModal.classList.remove('show');
       populateFields();
@@ -5046,7 +5195,7 @@
             `${item.label} 账单`,
             item.text,
             item.snapshot || null,
-            { id: item.id, status: item.status, settledAt: item.settledAt || '' }
+            { id: item.id, dateKey: item.dateKey || '', phase: item.phase || '', status: item.status, settledAt: item.settledAt || '' }
           );
         });
         container.appendChild(el);
@@ -5070,6 +5219,14 @@
     const archiveModal = document.getElementById('archiveModal');
     document.getElementById('closeArchiveBtn').addEventListener('click', () => {
       archiveModal.classList.remove('show');
+    });
+    document.getElementById('archiveEditTodayBtn').addEventListener('click', () => {
+      if (!activeArchiveMeta || activeArchiveMeta.dateKey !== getTodayKey()) return;
+      const targetPhase = activeArchiveMeta.phase;
+      archiveModal.classList.remove('show');
+      historyModal.classList.remove('show');
+      vaultModal.classList.remove('show');
+      if (targetPhase === 'noon' || targetPhase === 'evening') reopenShift(targetPhase);
     });
     document.getElementById('archiveMarkPaidBtn').addEventListener('click', () => {
       if (!activeArchiveMeta || !activeArchiveMeta.id) return;
