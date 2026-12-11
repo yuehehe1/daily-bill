@@ -1691,16 +1691,25 @@
       background: #020617 !important;
     }
 
-    /* Equal-height lock for Calc & Denom panels so switching tabs NEVER jumps */
-    .drawer-mode-stage {
-      height: 306px;
+    /* Strict equal-height lock for BOTH left vault card & right Calc/Denom stage so switching tabs NEVER jumps */
+    .drawer-mode-stage,
+    body.sheet-wide .drawer-body-grid > .drawer-mode-stage,
+    body.sheet-wide .drawer-body-grid > .lux-left-col {
+      height: 308px;
+      min-height: 308px;
+      max-height: 308px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 0;
     }
 
-    body.sheet-short .drawer-mode-stage {
+    body.sheet-short .drawer-mode-stage,
+    body.sheet-short.sheet-wide .drawer-body-grid > .drawer-mode-stage,
+    body.sheet-short.sheet-wide .drawer-body-grid > .lux-left-col {
       height: 236px;
+      min-height: 236px;
+      max-height: 236px;
+      overflow: hidden;
     }
 
     #drawerCalcPanel,
@@ -2470,7 +2479,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.0</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.1</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2676,7 +2685,7 @@
 
       <div class="drawer-body-grid">
         <!-- 左/上：黑金实时核算总览卡 -->
-        <div class="sheet-col">
+        <div class="sheet-col lux-left-col">
           <div class="lux-vault-card">
             <div class="lux-top">
               <span class="lux-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
@@ -3000,9 +3009,8 @@
       <div id="archivePreviewText" class="plain-bill-box hidden">暂无记录</div>
       <button type="button" class="archive-handover-btn hidden" id="archiveMarkPaidBtn">✓ 已交给老板（移出待交）</button>
       <button type="button" class="archive-edit-btn hidden" id="archiveEditTodayBtn">✎ 修改这笔当日账目</button>
-      <div class="btn-grid">
+      <div class="btn-grid single">
         <button type="button" class="m-btn secondary" id="closeArchiveBtn">关闭</button>
-        <button type="button" class="m-btn blue" id="copyArchiveBtn">复制账单</button>
       </div>
     </div>
   </div>
@@ -3843,7 +3851,7 @@
           btn.type = 'button';
           btn.className = 'strip-pill';
           btn.textContent = '📄 查看今日晚上账单 ›';
-          btn.addEventListener('click', () => openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot));
+          btn.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_evening'); openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' }); });
           strip.appendChild(btn);
         }
       }
@@ -5012,11 +5020,9 @@
         closeSettleModal();
         if (state.returnPhase) { state.noonBackup = makeShiftBackup(); exitEditMode(); showToast('中午修改已保存并标记已交'); } else { clearCurrentInputs('evening'); showToast('中午已交给老板，已清出晚上页面'); }
       } else {
-        if (r.hasTotal || r.cashIn > 0 || r.refund > 0) {
-          state.eveningArchiveText = copyStr;
-          state.eveningArchiveSnapshot = snap;
-          upsertHistoryItem(`${todayKey}_evening`, todayKey, `${shortDate} 晚上`, 'evening', '已交', r.surplus, copyStr, snap);
-        }
+        state.eveningArchiveText = copyStr;
+        state.eveningArchiveSnapshot = snap;
+        upsertHistoryItem(`${todayKey}_evening`, todayKey, `${shortDate} 晚上`, 'evening', '已交', r.surplus, copyStr, snap);
         removeVaultItem(`${todayKey}_evening`);
         closeSettleModal();
         state.returnPhase = null;
@@ -5297,12 +5303,7 @@
       activeLogTarget = null;
       logDetailModal.classList.remove('show');
     });
-    document.getElementById('copyArchiveBtn').addEventListener('click', () => {
-      if (activeArchiveText) {
-        copyText(activeArchiveText);
-      }
-      archiveModal.classList.remove('show');
-    });
+
     archiveModal.addEventListener('click', (e) => {
       if (e.target === archiveModal) archiveModal.classList.remove('show');
     });
