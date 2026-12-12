@@ -1,52 +1,61 @@
-const CACHE_NAME = 'daily-cash-v7.2-duo-r1';
+const CACHE_NAME = 'zhigong-dingfanben-v64';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
   );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.includes('/api/')) return;
 
+  let cacheWritePromise = Promise.resolve();
+  const networkPromise = fetch(req).then(res => {
+    if (res && res.status === 200 && res.type === 'basic') {
+      const clone1 = res.clone();
+      const isRootNav = req.mode === 'navigate' && url.pathname.endsWith('/');
+      const clone2 = isRootNav ? res.clone() : null;
+      cacheWritePromise = caches.open(CACHE_NAME).then(cache => {
+        const tasks = [cache.put(req, clone1)];
+        if (clone2) tasks.push(cache.put('./index.html', clone2));
+        return Promise.all(tasks);
+      }).catch(() => {});
+    }
+    return res;
+  });
+
+  // 后台静默拉取最新版本写回缓存
+  event.waitUntil(
+    networkPromise.then(() => cacheWritePromise).catch(() => {})
+  );
+
+  // 本地有缓存立刻秒开；首次无缓存走网络，失败则兜底回退 ./index.html
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const networkUpdate = fetch(req)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return response;
-        })
-        .catch(() => null);
-
-      if (cached) {
-        event.waitUntil(networkUpdate);
-        return cached;
-      }
-
-      return networkUpdate.then((res) => res || caches.match('./index.html'));
+    caches.match(req, { ignoreSearch: true }).then(cached => {
+      if (cached) return cached;
+      return networkPromise.catch(() => caches.match('./index.html', { ignoreSearch: true }));
     })
   );
 });
