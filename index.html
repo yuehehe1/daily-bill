@@ -3624,6 +3624,353 @@
     #app.mode-short-wide .col-right .big-action-btn.refund { height: 36px; }
     #app.mode-short-wide .col-right .settle-btn { height: 38px; font-size: 13px; }
 
+
+    /* ============================================================
+       v9.1: BOTTOM-RIGHT ACTIONS + LEFT SETTLE + WARM PAPER DRAWER + DUO FULL ADAPTATION
+       ============================================================ */
+    .settle-left-slot {
+      display: none;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Wide & Short-Wide: Settle button moves to LEFT bottom, Actions move to BOTTOM-RIGHT */
+    #app.mode-wide .settle-left-slot,
+    #app.mode-short-wide .settle-left-slot {
+      display: block;
+      padding: 10px 20px 14px;
+      border-top: 1px solid #ece6dc;
+      background: #fdfcfa;
+    }
+
+    #app.mode-short-wide .settle-left-slot {
+      padding: 7px 14px 9px;
+    }
+
+    #app.mode-wide .settle-left-slot .settle-btn {
+      height: 46px;
+      border-radius: 13px;
+      background: #262320;
+      border: 1px solid #1c1917;
+      color: #fdfcfa;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 #0c0a09;
+    }
+
+    #app.mode-short-wide .settle-left-slot .settle-btn {
+      height: 38px;
+      border-radius: 11px;
+      background: #262320;
+      color: #fdfcfa;
+      font-size: 13px;
+    }
+
+    #app.mode-wide .col-right > .settle-dock-slot,
+    #app.mode-short-wide .col-right > .settle-dock-slot {
+      display: none;
+    }
+
+    /* Right Console: Top = Header + Drawer Trigger, Bottom-Right = +记打饭 / -记退卡 */
+    #app.mode-wide .col-right,
+    #app.mode-short-wide .col-right {
+      justify-content: flex-start;
+    }
+
+    #app.mode-wide .col-right > .action-row,
+    #app.mode-short-wide .col-right > .action-row {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #dcd5c9;
+      gap: 9px;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.cash-in {
+      height: 56px;
+      font-size: 16px;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.refund {
+      height: 48px;
+    }
+
+    /* ============================================================
+       v9.1: WARM PAPER & STONE REDESIGN FOR CASH DRAWER (钱箱盘点) & KEYPADS
+       ============================================================ */
+    .keypad-sheet {
+      background: #f4f1ec;
+      border-top: 1px solid #dfd8cc;
+    }
+
+    .sheet-display {
+      background: #fdfcfa;
+      border: 1px solid #dfd8cc;
+    }
+
+    .kp-btn {
+      background: #fdfcfa;
+      border: 1px solid #e2dbd0;
+      color: #1c1917;
+      box-shadow: 0 1.5px 0 #dcd5c9;
+    }
+
+    .kp-btn.fn {
+      background: #eae5dd;
+      border-color: #dcd5c9;
+      color: #44403c;
+      box-shadow: none;
+    }
+
+    .kp-btn.op {
+      background: #edf3f8;
+      border-color: #c7d9ea;
+      color: #2f5d8a;
+    }
+
+    .kp-btn.confirm-in {
+      background: #1f6f54;
+      border-color: #165640;
+      color: #ffffff;
+    }
+
+    .kp-btn.confirm-out {
+      background: #b43c44;
+      border-color: #932c33;
+      color: #ffffff;
+    }
+
+    .drawer-sheet {
+      background: #f4f1ec;
+      border-top: 1px solid #dfd8cc;
+      box-shadow: 0 -10px 36px rgba(28, 25, 23, 0.18);
+    }
+
+    .drawer-grabber {
+      background: #d2cac0;
+    }
+
+    .drawer-head-title {
+      color: #1c1917;
+    }
+
+    .drawer-seg {
+      background: #e5dfd5;
+      box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.06);
+    }
+
+    .drawer-seg-btn {
+      color: #78716c;
+    }
+
+    .drawer-seg-btn.active {
+      background: #fdfcfa;
+      color: #1c1917;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.1);
+    }
+
+    .drawer-close-btn {
+      background: #fdfcfa;
+      border: 1px solid #dfd8cc;
+      color: #78716c;
+      box-shadow: none;
+    }
+
+    /* Warm Deep Espresso Vault Display Card */
+    .lux-vault-card {
+      background:
+        radial-gradient(115% 85% at 100% 0%, rgba(229, 200, 150, 0.12) 0%, rgba(229, 200, 150, 0) 58%),
+        linear-gradient(155deg, #292524 0%, #1c1917 100%);
+      border: 1px solid rgba(229, 200, 150, 0.24);
+      box-shadow: 0 10px 26px rgba(28, 25, 23, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .lux-badge {
+      color: #e5c896;
+      background: rgba(229, 200, 150, 0.12);
+      border: 1px solid rgba(229, 200, 150, 0.24);
+    }
+
+    .lux-clear-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6d3d1;
+    }
+
+    .lux-expr {
+      color: #a8a29e;
+    }
+
+    .lux-yen {
+      color: #e5c896;
+    }
+
+    .lux-stat-label {
+      color: #a8a29e;
+    }
+
+    .lux-stat-val.gold {
+      color: #e5c896;
+    }
+
+    .lux-stat-val.emerald {
+      color: #6ee7b7;
+    }
+
+    /* Warm Paper Tactile Banknote Chips & 4x4 Keypad */
+    .bill-chip {
+      background: #fdfcfa;
+      border: 1px solid #dfd8cc;
+      color: #292524;
+      box-shadow: 0 1.5px 0 #d5cdc0;
+    }
+
+    .bill-chip.is-pressed {
+      background: #eae5dd;
+      box-shadow: none;
+    }
+
+    .lux-kp-btn {
+      background: #fdfcfa;
+      border: 1px solid #dfd8cc;
+      color: #1c1917;
+      box-shadow: 0 2px 0 #d5cdc0;
+    }
+
+    .lux-kp-btn.is-pressed {
+      background: #eae5dd !important;
+      box-shadow: none !important;
+    }
+
+    .lux-kp-btn.fn {
+      background: #eae5dd;
+      border-color: #dcd5c9;
+      color: #44403c;
+      box-shadow: 0 1.5px 0 #d5cdc0;
+    }
+
+    .lux-kp-btn.op {
+      background: #edf3f8;
+      border-color: #c7d9ea;
+      color: #2f5d8a;
+      box-shadow: 0 2px 0 #bdd1e3;
+    }
+
+    .lux-kp-btn.confirm-lux {
+      background: #262320;
+      border: 1px solid rgba(229, 200, 150, 0.35);
+      color: #e5c896;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.2);
+    }
+
+    /* Warm Paper Denomination Counter */
+    .denom-row {
+      background: #fdfcfa;
+      border: 1px solid #e2dbd0;
+      box-shadow: none;
+    }
+
+    .denom-tag {
+      background: #f4efe7;
+      border: 1px solid #e2dbd0;
+      color: #1c1917;
+    }
+
+    .denom-btn {
+      background: #f6f3ee;
+      border: 1px solid #dfd8cc;
+      color: #292524;
+    }
+
+    .denom-btn.plus {
+      background: #262320;
+      border-color: #1c1917;
+      color: #fdfcfa;
+    }
+
+    .denom-btn.jump {
+      background: #edf3f8;
+      border-color: #c7d9ea;
+      color: #2f5d8a;
+    }
+
+    .denom-confirm-btn.reset {
+      background: #fdfcfa;
+      border: 1px solid #d5cdc0;
+      color: #57534e;
+    }
+
+    .denom-confirm-btn.ok {
+      background: #262320;
+      border: 1px solid rgba(229, 200, 150, 0.35);
+      color: #e5c896;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.18);
+    }
+
+    .denom-history-box {
+      background: #fdfcfa;
+      border: 1px solid #e2dbd0;
+    }
+
+    .denom-hist-item {
+      background: #f6f3ee;
+      border: 1px solid #e5dfd5;
+    }
+
+    /* ============================================================
+       v9.1: OUTER SCREEN & INNER SPLIT-SCREEN (Single-Column) WARM PAPER FIT
+       ============================================================ */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card {
+      background: #fdfcfa;
+      border: 1px solid #e2dbd0;
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.03);
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      background: #f4efe7;
+      border: 1px solid #e5ddd1;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-yen {
+      color: #8a8178;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .timeline-card {
+      background: #fdfcfa;
+      border: 1px solid #e2dbd0;
+      box-shadow: none;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .drawer-trigger {
+      background: #fdfcfa;
+      border: 1px solid #d9d1c5;
+      box-shadow: 0 1.5px 0 #d5cdc0;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .drawer-badge {
+      background: #f2ede6;
+      color: #78716c;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.cash-in {
+      background: #1f6f54;
+      border: 1px solid #165640;
+      box-shadow: 0 2px 0 #134a37;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.refund {
+      background: #fdfcfa;
+      border: 1px solid #e0bfc2;
+      color: #b43c44;
+      box-shadow: 0 2px 0 #dccbc7;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .settle-btn {
+      background: #262320;
+      border: 1px solid #1c1917;
+      color: #fdfcfa;
+      box-shadow: 0 2px 0 #0c0a09;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -3663,7 +4010,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.0</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.1</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -3763,6 +4110,10 @@
               <div class="timeline-empty" id="timelineEmpty">暂无流水，点右侧「+ 记打饭」或「- 记退卡」开始记账</div>
               <div class="timeline-list scroll-y" id="timelineList"></div>
             </section>
+
+            <div class="settle-left-slot">
+              <button type="button" class="settle-btn" id="stageActionBtnLeft">中午结完 / 进入晚上 →</button>
+            </div>
           </div>
 
           <!-- 右栏（宽屏 32% 深色钛金右手收银台 / 窄屏底部操作区） -->
@@ -3795,17 +4146,6 @@
                 <span class="big-action-text">+ 记打饭</span>
                 <span class="big-action-count" id="cashInBtnCount">0笔</span>
               </button>
-            </div>
-
-            <!-- 宽屏右手一键快记打饭常用金额 -->
-            <div class="dock-quick-box">
-              <div class="dock-quick-label">一键快记打饭</div>
-              <div class="dock-quick-grid" id="dockQuickGrid">
-                <button type="button" class="dock-q-btn" data-qamt="6">+¥6</button>
-                <button type="button" class="dock-q-btn" data-qamt="10">+¥10</button>
-                <button type="button" class="dock-q-btn" data-qamt="12">+¥12</button>
-                <button type="button" class="dock-q-btn" data-qamt="15">+¥15</button>
-              </div>
             </div>
 
             <div class="settle-dock-slot">
@@ -5125,6 +5465,7 @@
       const openMorningBtn = document.getElementById('openMorningBtn');
       const drawerTitle = document.getElementById('drawerTitle');
       const drawerHint = document.getElementById('drawerHint');
+      const btnLeft = document.getElementById('stageActionBtnLeft');
       const btnMobile = document.getElementById('stageActionBtnMobile');
 
       phasePill.classList.remove('evening');
@@ -5153,6 +5494,7 @@
         drawerTitle.textContent = '钱箱盘点';
         drawerHint.textContent = '实时试算应交结余与办卡，支持按面额点钞';
         const noonBtnText = isEditing ? '保存中午修改 / 返回 ✓' : '中午结完 / 进入晚上 →';
+        btnLeft.textContent = noonBtnText;
         btnMobile.textContent = noonBtnText;
       } else {
         phasePill.textContent = isEditing ? '改晚上' : '晚上';
@@ -5161,6 +5503,7 @@
         drawerTitle.textContent = '晚上钱箱盘点';
         drawerHint.textContent = '清点晚上现金（不含中午已结走部分），支持点钞';
         const eveBtnText = isEditing ? '保存晚上修改 / 返回 ✓' : '晚上结完 / 存入待交或交清 ✓';
+        btnLeft.textContent = eveBtnText;
         btnMobile.textContent = eveBtnText;
       }
     }
@@ -5627,16 +5970,6 @@
         const allowMinus = kpMode === 'baseFund';
         kpExprStr = appendCalcKey(kpExprStr, key, allowMinus);
         renderKeypadDisplay();
-      });
-    });
-
-    document.querySelectorAll('#dockQuickGrid .dock-q-btn').forEach(btn => {
-      bindFastTap(btn, () => {
-        const amt = num(btn.getAttribute('data-qamt'));
-        if (amt > 0) {
-          addLogEntry('cashIn', amt, '');
-          showToast(`已快记打饭 +¥${fmt(amt)}`);
-        }
       });
     });
 
@@ -6207,6 +6540,7 @@
     document.getElementById('exitEditModeBtn').addEventListener('click', exitEditMode);
     document.getElementById('reopenEveningBtn').addEventListener('click', () => reopenShift('evening'));
     document.getElementById('reopenNoonBtn').addEventListener('click', () => reopenShift('noon'));
+    document.getElementById('stageActionBtnLeft').addEventListener('click', openSettleModal);
     document.getElementById('stageActionBtnMobile').addEventListener('click', openSettleModal);
 
     settleKeepBtn.addEventListener('click', () => {
