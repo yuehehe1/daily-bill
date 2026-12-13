@@ -2440,6 +2440,250 @@
 
     .archive-edit-btn:active { background: #e2e8f0; }
 
+
+    /* v7.3: Clean Ledger-Style Left Dashboard (Top-to-Bottom Copying Order, Zero Empty Void) */
+    .morning-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .morning-strip:active { background: #eef2f6; }
+
+    .m-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .m-chip strong {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
+    }
+
+    .m-chip strong.in { color: var(--emerald); }
+    .m-chip strong.out { color: var(--coral); }
+
+    .ledger-rows {
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row.clickable {
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.12s ease;
+    }
+
+    .ledger-row.clickable:active {
+      background: #f1f5f9;
+    }
+
+    .ledger-row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ledger-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .ledger-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ledger-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ledger-val.in { color: var(--emerald); }
+    .ledger-val.out { color: var(--coral); }
+
+    /* Bottom Total Bar (Receipt-style) */
+    .board-card .hero-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid rgba(37, 99, 235, 0.14);
+      border-radius: 15px;
+      padding: 13px 16px;
+      margin-top: 10px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .board-card .hero-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .board-card .hero-sub {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .board-card .hero-amount {
+      justify-content: flex-end;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .board-card .hero-yen {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .board-card .hero-num {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -1px;
+    }
+
+    .board-card .topup-pill {
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    /* Inner Full Landscape (mode-wide): balanced vertical rhythm, NO giant white void */
+    #app.mode-wide .board-card {
+      padding: 16px 20px 18px;
+      justify-content: space-between;
+    }
+
+    #app.mode-wide .morning-strip {
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+
+    #app.mode-wide .m-chip strong {
+      font-size: 20px;
+    }
+
+    #app.mode-wide .ledger-rows {
+      flex: 1;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    #app.mode-wide .ledger-row {
+      padding: 16px 8px;
+    }
+
+    #app.mode-wide .ledger-name {
+      font-size: 16px;
+    }
+
+    #app.mode-wide .ledger-val {
+      font-size: 28px;
+    }
+
+    #app.mode-wide .board-card .hero-block {
+      flex: 0 0 auto;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 16px 18px;
+      margin-top: 8px;
+    }
+
+    #app.mode-wide .board-card .hero-num {
+      font-size: 42px;
+    }
+
+    /* Short-Wide Top/Bottom Split */
+    #app.mode-short-wide .morning-strip {
+      padding: 6px 10px;
+      margin-top: 6px;
+    }
+    #app.mode-short-wide .m-chip strong { font-size: 15px; }
+    #app.mode-short-wide .ledger-row { padding: 7px 4px; }
+    #app.mode-short-wide .ledger-name { font-size: 13px; }
+    #app.mode-short-wide .ledger-val { font-size: 20px; }
+    #app.mode-short-wide .board-card .hero-block {
+      flex: 0 0 auto;
+      flex-direction: row;
+      padding: 9px 12px;
+      margin-top: 6px;
+    }
+    #app.mode-short-wide .board-card .hero-num { font-size: 28px; }
+
+    /* Left/Right Split Screen & Outer Screen Compact Vertical Budget (is-mid-h) */
+    #app.is-mid-h .morning-strip {
+      padding: 6px 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      gap: 6px 12px;
+    }
+    #app.is-mid-h .m-chip { font-size: 12px; }
+    #app.is-mid-h .m-chip strong { font-size: 15px; }
+    #app.is-mid-h .ledger-rows { margin-top: 4px; }
+    #app.is-mid-h .ledger-row { padding: 6px 4px; }
+    #app.is-mid-h .ledger-name { font-size: 13px; }
+    #app.is-mid-h .ledger-sub { font-size: 11px; }
+    #app.is-mid-h .ledger-val { font-size: 19px; }
+    #app.is-mid-h .board-card .hero-block {
+      padding: 8px 11px;
+      margin-top: 6px;
+      border-radius: 12px;
+    }
+    #app.is-mid-h .board-card .hero-label { font-size: 12px; }
+    #app.is-mid-h .board-card .hero-sub { font-size: 11px; }
+    #app.is-mid-h .board-card .hero-yen { font-size: 16px; }
+    #app.is-mid-h .board-card .hero-num { font-size: 28px; }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -2479,7 +2723,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.1</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.3</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2523,31 +2767,46 @@
                 </div>
               </div>
 
+              <!-- 1. 早上交接区（仅中午显示，字号放大，照抄第一行） -->
+              <div class="morning-strip clickable" id="morningSummaryRow"></div>
+
+              <!-- 2. 本班三项明细（从上到下照抄：打饭 -> 办卡 -> 退卡） -->
+              <div class="ledger-rows">
+                <div class="ledger-row clickable" id="kpiCashInTile">
+                  <div class="ledger-row-left">
+                    <span class="ledger-name" id="kpiCashInLabel">打饭收入</span>
+                    <span class="ledger-sub" id="kpiCashInSub">0 笔</span>
+                  </div>
+                  <div class="ledger-val in" id="kpiCashInVal">0</div>
+                </div>
+
+                <div class="ledger-row">
+                  <div class="ledger-row-left">
+                    <span class="ledger-name">办卡收入</span>
+                    <span class="ledger-sub" id="kpiCardSub">填盘点算出</span>
+                  </div>
+                  <div class="ledger-val" id="kpiCardVal">0</div>
+                </div>
+
+                <div class="ledger-row clickable" id="kpiRefundTile">
+                  <div class="ledger-row-left">
+                    <span class="ledger-name">退卡支出</span>
+                    <span class="ledger-sub" id="kpiRefundSub">0 笔</span>
+                  </div>
+                  <div class="ledger-val out" id="kpiRefundVal">0</div>
+                </div>
+              </div>
+
+              <!-- 3. 压底总计：最后应交（中午/晚上结余） -->
               <div class="hero-block">
-                <div class="hero-label" id="heroLabel">中午结余（应交）</div>
+                <div class="hero-left">
+                  <div class="hero-label" id="heroLabel">中午结余（应交）</div>
+                  <div class="hero-sub" id="heroSub">点「钱箱盘点」后自动算出</div>
+                  <div class="topup-pill hidden" id="topupPill"></div>
+                </div>
                 <div class="hero-amount">
                   <span class="hero-yen">¥</span>
                   <span class="hero-num" id="heroSurplusVal">0</span>
-                </div>
-                <div class="hero-sub" id="heroSub">点「钱箱盘点」后自动算出</div>
-                <div class="topup-pill hidden" id="topupPill"></div>
-              </div>
-
-              <div class="kpi-grid">
-                <div class="kpi-tile clickable" id="kpiCashInTile">
-                  <div class="kpi-title" id="kpiCashInLabel">中午打饭收入</div>
-                  <div class="kpi-val in" id="kpiCashInVal">0</div>
-                  <div class="kpi-sub" id="kpiCashInSub">0 笔</div>
-                </div>
-                <div class="kpi-tile">
-                  <div class="kpi-title">办卡收入</div>
-                  <div class="kpi-val" id="kpiCardVal">0</div>
-                  <div class="kpi-sub" id="kpiCardSub">填盘点算出</div>
-                </div>
-                <div class="kpi-tile clickable" id="kpiRefundTile">
-                  <div class="kpi-title">退卡支出</div>
-                  <div class="kpi-val out" id="kpiRefundVal">0</div>
-                  <div class="kpi-sub" id="kpiRefundSub">0 笔</div>
                 </div>
               </div>
             </section>
@@ -4059,12 +4318,20 @@
         openMorningBtn.textContent = hasMorningData ? '改早上' : '+ 填早上';
         openMorningBtn.classList.toggle('active', hasMorningData);
 
-        const earlyCardPart = morningCard > 0 ? ` · 早卡 <span class="in">${fmt(morningCard)}</span>` : '';
-        const sundayPart = sundayLeftover > 0 ? ` · ${escapeHtml(sundayLabel)} <span class="in">${fmt(sundayLeftover)}</span>` : '';
-        const otherPart = jianbei > 0 ? ` · ${escapeHtml(otherLabel)} <span class="in">${fmt(jianbei)}</span>` : '';
-        boardMetaLine.innerHTML = `${getShortDate()}${sundayPart} · 早收 <span class="in">${fmt(morningInTotal)}</span> · 退 <span class="out">${fmt(morningRefund)}</span>${earlyCardPart}${otherPart}`;
+        boardMetaLine.innerHTML = `${getShortDate()} · 中午抄账单`;
+        const morningRow = document.getElementById('morningSummaryRow');
+        if (morningRow) {
+          morningRow.classList.remove('hidden');
+          const mChips = [];
+          mChips.push(`<span class="m-chip">早上收 <strong class="in">${fmt(morningInTotal)}</strong></span>`);
+          mChips.push(`<span class="m-chip">早上退 <strong class="out">${fmt(morningRefund)}</strong></span>`);
+          if (morningCard > 0) mChips.push(`<span class="m-chip">早办卡 <strong class="in">${fmt(morningCard)}</strong></span>`);
+          if (jianbei > 0) mChips.push(`<span class="m-chip">${escapeHtml(otherLabel)} <strong class="in">${fmt(jianbei)}</strong></span>`);
+          if (sundayLeftover > 0) mChips.push(`<span class="m-chip">${escapeHtml(sundayLabel)} <strong class="in">${fmt(sundayLeftover)}</strong></span>`);
+          morningRow.innerHTML = mChips.join('');
+        }
 
-        kpiCashInLabel.textContent = '中午打饭收入';
+        kpiCashInLabel.textContent = '打饭收入';
         kpiCardSub.textContent = hasTotal ? '中午经手' : '填盘点算出';
 
         if (needTopUp) {
@@ -4083,7 +4350,9 @@
         }
       } else {
         cardOnly = hasTotal ? round2(shiftSurplus + billRefund - cashIn) : 0;
-        boardMetaLine.innerHTML = `${getShortDate()} · 晚上独立核算（从底金起算）`;
+        boardMetaLine.innerHTML = `${getShortDate()} · 晚上独立核算`;
+        const morningRow = document.getElementById('morningSummaryRow');
+        if (morningRow) morningRow.classList.add('hidden');
 
         kpiCashInLabel.textContent = '晚上打饭收入';
         kpiCardSub.textContent = hasTotal ? '晚上经手' : '填盘点算出';
@@ -4758,6 +5027,7 @@
     }
 
     document.getElementById('openMorningBtn').addEventListener('click', openMorningSheet);
+    document.getElementById('morningSummaryRow').addEventListener('click', openMorningSheet);
     document.getElementById('closeMorningBtn').addEventListener('click', closeMorningSheet);
     morningSheetMask.addEventListener('click', (e) => {
       if (e.target === morningSheetMask) closeMorningSheet();
