@@ -4738,6 +4738,252 @@
       font-size: 15px;
     }
 
+
+    /* ============================================================
+       v9.4: STRICT PRIMARY/SECONDARY HIERARCHY & UNIFIED MONOCHROME PALETTE
+       - Eliminates random mint/blue/pink/bright-green color clash
+       - Makes Left Ledger + "应交结余" the undisputed Hero (ONLY dark hero block)
+       - Steps Right Panel & Timeline back into calm secondary tones
+       ============================================================ */
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --tile: #f8f9fb;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --line-soft: #f0f2f5;
+      --emerald: #0f766e;
+      --emerald-dark: #115e59;
+      --emerald-soft: #f0fdfa;
+      --emerald-bg: #f0fdfa;
+      --coral: #b91c1c;
+      --coral-soft: #fef2f2;
+      --coral-line: #fecaca;
+      --blue: #111827;
+      --blue-soft: #f3f4f6;
+      --blue-line: #d1d5db;
+    }
+
+    html, body, #app {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    /* Calm Unified Topbar (Kill mint green pill!) */
+    .phase-pill,
+    .phase-pill.evening {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .ver-reset-btn,
+    .top-btn {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      color: #4b5563;
+      box-shadow: none;
+    }
+
+    .soft-btn,
+    .soft-btn.active {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+      box-shadow: none;
+    }
+
+    .soft-btn:active {
+      background: #e5e7eb;
+    }
+
+    /* ---- PRIMARY HERO: LEFT LEDGER & "应交结余" (Inner Wide & Short-Wide) ---- */
+    #app.mode-wide .col-left,
+    #app.mode-short-wide .col-left {
+      background: #ffffff;
+      border: 1px solid #e2e5ea;
+      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.05);
+    }
+
+    /* THE ONLY DARK HERO BLOCK ON SCREEN: 应交结余 */
+    #app.mode-wide .board-card .hero-block,
+    #app.mode-short-wide .board-card .hero-block,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      background: #111827;
+      border: 1px solid #111827;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.14);
+    }
+
+    #app.mode-wide .board-card .hero-label,
+    #app.mode-short-wide .board-card .hero-label,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-label {
+      color: #f9fafb;
+      font-weight: 700;
+    }
+
+    #app.mode-wide .board-card .hero-sub,
+    #app.mode-short-wide .board-card .hero-sub,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-sub {
+      color: #9ca3af;
+    }
+
+    #app.mode-wide .board-card .hero-yen,
+    #app.mode-short-wide .board-card .hero-yen,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-yen {
+      color: #9ca3af;
+    }
+
+    #app.mode-wide .board-card .hero-num,
+    #app.mode-short-wide .board-card .hero-num,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-num {
+      color: #ffffff;
+    }
+
+    #app.mode-wide .board-card .hero-num {
+      font-size: 44px;
+      letter-spacing: -1.4px;
+    }
+
+    /* Left Morning Strip & 3 Ledger Rows: High-Contrast Crisp Ink */
+    #app.mode-wide .morning-strip,
+    #app.mode-short-wide .morning-strip,
+    #app:not(.mode-wide):not(.mode-short-wide) .morning-strip {
+      background: #f8f9fb;
+      border: 1px solid #ebeef2;
+    }
+
+    #app.mode-wide .m-chip strong.in,
+    #app.mode-short-wide .m-chip strong.in,
+    #app:not(.mode-wide):not(.mode-short-wide) .m-chip strong.in {
+      color: #111827;
+    }
+
+    #app.mode-wide .m-chip strong.out,
+    #app.mode-short-wide .m-chip strong.out,
+    #app:not(.mode-wide):not(.mode-short-wide) .m-chip strong.out {
+      color: #b91c1c;
+    }
+
+    #app.mode-wide .ledger-val,
+    #app.mode-wide .ledger-val.in,
+    #app.mode-short-wide .ledger-val,
+    #app.mode-short-wide .ledger-val.in,
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val,
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val.in {
+      color: #111827;
+    }
+
+    #app.mode-wide .ledger-val.out,
+    #app.mode-short-wide .ledger-val.out,
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val.out {
+      color: #b91c1c;
+    }
+
+    /* Demote Settle Button to understated clean light-bordered button so it NEVER steals focus from ¥395 */
+    #app.mode-wide .settle-left-slot .settle-btn,
+    #app.mode-short-wide .settle-left-slot .settle-btn,
+    #app:not(.mode-wide):not(.mode-short-wide) .settle-btn {
+      background: #f8f9fb;
+      border: 1px solid #d1d5db;
+      color: #111827;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    #app.mode-wide .settle-left-slot .settle-btn:active,
+    #app.mode-short-wide .settle-left-slot .settle-btn:active,
+    #app:not(.mode-wide):not(.mode-short-wide) .settle-btn:active {
+      background: #e5e7eb;
+    }
+
+    /* ---- SECONDARY PANEL: RIGHT CONSOLE & TIMELINE (Quiet, Recessed, Zero Clutter) ---- */
+    #app.mode-wide .col-right,
+    #app.mode-short-wide .col-right {
+      background: #eaedf2;
+      border: 1px solid #dfe3ea;
+      box-shadow: none;
+    }
+
+    #app.mode-wide .dock-header-title {
+      color: #6b7280;
+    }
+
+    #app.mode-wide .dock-header-dot,
+    #app.mode-wide .dock-header-dot.evening {
+      background: #dfe3ea;
+      border-color: #d4d9e2;
+      color: #4b5563;
+    }
+
+    #app.mode-wide .col-right > .drawer-trigger,
+    #app.mode-short-wide .col-right > .drawer-trigger {
+      background: #f9fafb;
+      border: 1px solid #dfe3ea;
+      box-shadow: none;
+    }
+
+    #app.mode-wide .col-right .drawer-val {
+      color: #1f2937;
+    }
+
+    /* Quiet Recessed Timeline (Secondary Reference Log) */
+    #app.mode-wide .col-right > .timeline-card,
+    #app.mode-short-wide .col-right > .timeline-card,
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card {
+      background: #f8f9fb;
+      border: 1px solid #e2e6ed;
+      box-shadow: none;
+    }
+
+    .tl-tag.in {
+      background: #e5e7eb !important;
+      color: #4b5563 !important;
+    }
+
+    .tl-tag.out {
+      background: #f3e8e8 !important;
+      color: #991b1b !important;
+    }
+
+    .tl-amt.in {
+      color: #374151 !important;
+      font-weight: 700;
+    }
+
+    .tl-amt.out {
+      color: #991b1b !important;
+      font-weight: 700;
+    }
+
+    /* Cohesive Action Buttons (One calm deep-teal primary + One clean white secondary) */
+    .big-action-btn.cash-in,
+    #app.mode-wide .col-right .big-action-btn.cash-in,
+    #app.mode-short-wide .col-right .big-action-btn.cash-in,
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.cash-in {
+      background: #0f766e;
+      border: 1px solid #115e59;
+      color: #ffffff;
+      box-shadow: 0 2px 0 #134e4a;
+    }
+
+    .big-action-btn.refund,
+    #app.mode-wide .col-right .big-action-btn.refund,
+    #app.mode-short-wide .col-right .big-action-btn.refund,
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.refund {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #991b1b;
+      box-shadow: 0 2px 0 #e5e7eb;
+    }
+
+    .big-action-btn.refund .big-action-count,
+    #app.mode-wide .col-right .big-action-btn.refund .big-action-count,
+    #app.mode-short-wide .col-right .big-action-btn.refund .big-action-count {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -4777,7 +5023,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.3</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.4</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
