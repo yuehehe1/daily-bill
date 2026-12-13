@@ -2686,14 +2686,19 @@
 
 
     /* ============================================================
-       v7.4: RIGHT-HANDED PRO CASHIER SPLIT (亮左暗右 · 右手顺手精修版)
+       v8.0: PRO POS MAJOR OVERHAUL (专业收银台大改版 · 彻底修复右侧空洞)
        ============================================================ */
+    .dock-header,
+    .dock-quick-box {
+      display: none;
+    }
+
     .settle-dock-slot {
       width: 100%;
       flex-shrink: 0;
     }
 
-    /* Ensure narrow/outer screen keeps col-left flexible for timeline scrolling */
+    /* Narrow / Outer Screen: col-left scrolls timeline, col-right sits cleanly at bottom */
     #app:not(.mode-wide):not(.mode-short-wide) .col-left {
       flex: 1;
       min-height: 0;
@@ -2706,12 +2711,21 @@
       overflow: visible;
     }
 
-    /* WIDE & SHORT-WIDE: Left 68% Bright Porcelain Ledger + Right 32% Matte Obsidian Action Dock */
+    /* WIDE & SHORT-WIDE: Full Pro Two-Pane Cashier Workstation */
+    #app.mode-wide .app-chrome {
+      padding-top: 14px;
+      padding-bottom: max(10px, min(var(--safe-bottom), 16px));
+    }
+
+    #app.mode-wide .topbar {
+      margin-bottom: 12px;
+    }
+
     #app.mode-wide .workspace,
     #app.mode-short-wide .workspace {
       flex-direction: row;
       align-items: stretch;
-      gap: 14px;
+      gap: 16px;
     }
 
     #app.mode-wide .col-left,
@@ -2722,22 +2736,23 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
+    /* Right Dark Obsidian Console: ZERO empty void, explicit flex order 1->5 */
     #app.mode-wide .col-right,
     #app.mode-short-wide .col-right {
-      flex: 0 0 264px;
-      width: 264px;
+      flex: 0 0 278px;
+      width: 278px;
       height: 100%;
       min-height: 0;
       background:
-        radial-gradient(110% 60% at 85% 0%, rgba(243, 208, 136, 0.09) 0%, rgba(243, 208, 136, 0) 60%),
-        linear-gradient(168deg, #151b26 0%, #0e131b 100%);
+        radial-gradient(120% 55% at 100% 0%, rgba(243, 208, 136, 0.12) 0%, rgba(243, 208, 136, 0) 58%),
+        linear-gradient(168deg, #161d29 0%, #0d121a 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      padding: 15px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -2745,188 +2760,72 @@
     }
 
     #app.mode-short-wide .col-right {
-      flex: 0 0 230px;
-      width: 230px;
+      flex: 0 0 236px;
+      width: 236px;
       padding: 11px;
       gap: 8px;
       border-radius: 18px;
     }
 
-    /* Left Panel: Compact Horizontal Ledger Bar (抄账横条) */
-    #app.mode-wide .board-card,
-    #app.mode-short-wide .board-card {
-      flex: 0 0 auto;
-      padding: 14px 18px 15px;
-      border-radius: 20px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    #app.mode-short-wide .board-card {
-      padding: 10px 13px 11px;
-      border-radius: 16px;
-    }
-
-    #app.mode-wide .ledger-main-grid,
-    #app.mode-short-wide .ledger-main-grid {
+    /* Reset ALL mobile order rules inside wide right console so top-to-bottom order is 100% deterministic */
+    #app.mode-wide .col-right > .dock-header,
+    #app.mode-short-wide .col-right > .dock-header {
       display: flex;
-      align-items: stretch;
-      gap: 0;
-      margin-top: 12px;
-    }
-
-    #app.mode-short-wide .ledger-main-grid {
-      margin-top: 8px;
-    }
-
-    /* Morning column inside horizontal strip */
-    #app.mode-wide .morning-strip,
-    #app.mode-short-wide .morning-strip {
-      margin: 0;
-      padding: 4px 14px 4px 2px;
-      background: transparent;
-      border: none;
-      border-right: 1px solid #e8edf3;
-      border-radius: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 4px;
-      min-width: 108px;
+      align-items: center;
+      justify-content: space-between;
+      order: 1;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
     }
 
-    #app.mode-wide .morning-strip:active,
-    #app.mode-short-wide .morning-strip:active {
-      background: #f8fafc;
-      border-radius: 10px;
+    #app.mode-short-wide .col-right > .dock-header {
+      display: none;
     }
 
-    #app.mode-wide .m-chip,
-    #app.mode-short-wide .m-chip {
-      font-size: 12px;
+    .dock-header-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.3px;
+    }
+
+    .dock-header-dot {
+      display: inline-flex;
+      align-items: center;
       gap: 5px;
-      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
-    #app.mode-wide .m-chip strong { font-size: 16px; }
-    #app.mode-short-wide .m-chip strong { font-size: 14px; }
-
-    /* Middle 3 KPI columns (打饭 | 办卡 | 退卡) */
-    #app.mode-wide .ledger-rows,
-    #app.mode-short-wide .ledger-rows {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin: 0;
-      min-width: 0;
+    .dock-header-dot.evening {
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+      border-color: rgba(196, 181, 253, 0.28);
     }
 
-    #app.mode-wide .ledger-row,
-    #app.mode-short-wide .ledger-row {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 4px 12px;
-      border-bottom: none;
-      border-right: 1px solid #e8edf3;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    #app.mode-wide .ledger-row:last-child,
-    #app.mode-short-wide .ledger-row:last-child {
-      border-right: none;
-    }
-
-    #app.mode-wide .ledger-row-left,
-    #app.mode-short-wide .ledger-row-left {
-      flex-direction: column;
-      gap: 1px;
-      width: 100%;
-    }
-
-    #app.mode-wide .ledger-name { font-size: 12px; color: #64748b; font-weight: 600; }
-    #app.mode-wide .ledger-sub { font-size: 11px; color: #94a3b8; order: 3; }
-    #app.mode-wide .ledger-val { font-size: 24px; color: var(--ink); letter-spacing: -0.6px; }
-    #app.mode-wide .ledger-val.in { color: var(--ink); }
-    #app.mode-wide .ledger-val.out { color: #be123c; }
-
-    #app.mode-short-wide .ledger-name { font-size: 11px; color: #64748b; font-weight: 600; }
-    #app.mode-short-wide .ledger-sub { font-size: 10px; }
-    #app.mode-short-wide .ledger-val { font-size: 19px; color: var(--ink); }
-    #app.mode-short-wide .ledger-val.in { color: var(--ink); }
-    #app.mode-short-wide .ledger-val.out { color: #be123c; }
-
-    /* Rightmost Hero Balance inside Horizontal Strip */
-    #app.mode-wide .board-card .hero-block,
-    #app.mode-short-wide .board-card .hero-block {
-      margin: 0 0 0 6px;
-      padding: 8px 16px;
-      background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: center;
-      text-align: right;
-      min-width: 152px;
-      flex: 0 0 auto;
-      gap: 2px;
-    }
-
-    #app.mode-wide .board-card .hero-left,
-    #app.mode-short-wide .board-card .hero-left {
-      align-items: flex-end;
+    #app.mode-wide .col-right > .drawer-trigger,
+    #app.mode-short-wide .col-right > .drawer-trigger {
       order: 2;
-    }
-
-    #app.mode-wide .board-card .hero-amount,
-    #app.mode-short-wide .board-card .hero-amount {
-      order: 1;
-    }
-
-    #app.mode-wide .board-card .hero-label { font-size: 11px; color: #64748b; font-weight: 700; }
-    #app.mode-wide .board-card .hero-sub { font-size: 11px; color: #94a3b8; }
-    #app.mode-wide .board-card .hero-yen { font-size: 18px; color: var(--ink); opacity: 0.7; }
-    #app.mode-wide .board-card .hero-num { font-size: 32px; color: var(--ink); line-height: 1.05; }
-
-    #app.mode-short-wide .board-card .hero-block { min-width: 126px; padding: 6px 12px; }
-    #app.mode-short-wide .board-card .hero-num { font-size: 24px; }
-
-    /* Left Panel: Spacious White Timeline below Ledger Strip */
-    #app.mode-wide .timeline-card,
-    #app.mode-short-wide .timeline-card {
-      flex: 1;
-      min-height: 0;
-      border-radius: 20px;
-      padding: 15px 18px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035);
-    }
-
-    #app.mode-wide .tl-item.clickable {
-      padding: 10px 6px;
-    }
-
-    /* Right Obsidian Action Dock: Refined Dark-Gold Drawer Card */
-    #app.mode-wide .col-right .drawer-trigger,
-    #app.mode-short-wide .col-right .drawer-trigger {
       flex-direction: column;
       align-items: stretch;
       gap: 10px;
-      background: rgba(243, 208, 136, 0.06);
-      border: 1px solid rgba(243, 208, 136, 0.24);
-      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(243, 208, 136, 0.09) 0%, rgba(243, 208, 136, 0.03) 100%);
+      border: 1px solid rgba(243, 208, 136, 0.28);
+      border-radius: 17px;
       padding: 14px 15px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
     }
 
-    #app.mode-wide .col-right .drawer-trigger:active,
-    #app.mode-short-wide .col-right .drawer-trigger:active {
-      background: rgba(243, 208, 136, 0.12);
+    #app.mode-wide .col-right > .drawer-trigger:active,
+    #app.mode-short-wide .col-right > .drawer-trigger:active {
+      background: rgba(243, 208, 136, 0.15);
     }
 
     #app.mode-wide .col-right .drawer-title,
@@ -2940,7 +2839,7 @@
     #app.mode-short-wide .col-right .drawer-badge {
       background: rgba(243, 208, 136, 0.16);
       color: #f3d088;
-      border: 1px solid rgba(243, 208, 136, 0.25);
+      border: 1px solid rgba(243, 208, 136, 0.28);
     }
 
     #app.mode-wide .col-right .drawer-hint,
@@ -2959,8 +2858,8 @@
     #app.mode-wide .col-right .drawer-val,
     #app.mode-short-wide .col-right .drawer-val {
       color: #f3d088;
-      font-size: 28px;
-      letter-spacing: -0.6px;
+      font-size: 30px;
+      letter-spacing: -0.8px;
     }
 
     #app.mode-wide .col-right .drawer-val.empty,
@@ -2971,25 +2870,26 @@
 
     #app.mode-wide .col-right .drawer-arrow,
     #app.mode-short-wide .col-right .drawer-arrow {
-      color: rgba(243, 208, 136, 0.65);
+      color: rgba(243, 208, 136, 0.7);
     }
 
-    /* Right Obsidian Action Dock: Vertical Stacked Right-Thumb Buttons (+记打饭 on TOP!) */
-    #app.mode-wide .col-right .action-row,
-    #app.mode-short-wide .col-right .action-row {
+    #app.mode-wide .col-right > .action-row,
+    #app.mode-short-wide .col-right > .action-row {
+      order: 3;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     #app.mode-wide .col-right .big-action-btn.cash-in,
     #app.mode-short-wide .col-right .big-action-btn.cash-in {
       order: 1;
-      height: 54px;
-      border-radius: 15px;
-      background: linear-gradient(155deg, #059669 0%, #047857 100%);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #10b981 0%, #059669 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     #app.mode-wide .col-right .big-action-btn.refund,
@@ -2997,8 +2897,8 @@
       order: 2;
       height: 50px;
       border-radius: 15px;
-      background: rgba(225, 29, 72, 0.15);
-      border: 1px solid rgba(251, 113, 133, 0.32);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.3);
       color: #fda4af;
       box-shadow: none;
     }
@@ -3009,38 +2909,248 @@
       color: #fecdd3;
     }
 
-    #app.mode-short-wide .col-right .big-action-btn.cash-in { height: 42px; }
-    #app.mode-short-wide .col-right .big-action-btn.refund { height: 38px; }
-    #app.mode-short-wide .col-right .drawer-trigger { padding: 10px 12px; gap: 6px; }
-    #app.mode-short-wide .col-right .drawer-val { font-size: 22px; }
+    /* Quick 1-Tap Meal Pills inside Right Console */
+    #app.mode-wide .col-right > .dock-quick-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      order: 4;
+      flex-shrink: 0;
+    }
 
-    /* Right Obsidian Action Dock: Bottom Settle Button */
-    #app.mode-wide .col-right .settle-dock-slot,
-    #app.mode-short-wide .col-right .settle-dock-slot {
+    .dock-quick-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      padding-left: 2px;
+    }
+
+    .dock-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .dock-q-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dock-q-btn.is-pressed {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+      transform: scale(0.96);
+    }
+
+    /* Bottom Settle Button pinned cleanly to bottom of Right Console */
+    #app.mode-wide .col-right > .settle-dock-slot,
+    #app.mode-short-wide .col-right > .settle-dock-slot {
+      order: 5;
       margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     #app.mode-wide .col-right .settle-btn,
     #app.mode-short-wide .col-right .settle-btn {
       height: 48px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
+      background: linear-gradient(155deg, #f8fafc 0%, #e2e8f0 100%);
+      border: none;
+      color: #0f172a;
       font-size: 14px;
-      font-weight: 700;
-      box-shadow: none;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     #app.mode-wide .col-right .settle-btn:active,
     #app.mode-short-wide .col-right .settle-btn:active {
-      background: rgba(255, 255, 255, 0.16);
+      opacity: 0.88;
     }
 
-    #app.mode-short-wide .col-right .settle-btn {
-      height: 40px;
-      font-size: 13px;
+    #app.mode-short-wide .col-right .big-action-btn.cash-in { height: 42px; }
+    #app.mode-short-wide .col-right .big-action-btn.refund { height: 38px; }
+    #app.mode-short-wide .col-right .drawer-trigger { padding: 10px 12px; gap: 6px; }
+    #app.mode-short-wide .col-right .drawer-val { font-size: 22px; }
+    #app.mode-short-wide .col-right .settle-btn { height: 40px; font-size: 13px; }
+
+    /* ============================================================
+       LEFT PANEL (WIDE): Executive Ledger Card + Airy Timeline
+       ============================================================ */
+    #app.mode-wide .board-card,
+    #app.mode-short-wide .board-card {
+      flex: 0 0 auto;
+      background: #ffffff;
+      padding: 16px 20px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.045);
     }
+
+    #app.mode-short-wide .board-card {
+      padding: 10px 13px 11px;
+      border-radius: 16px;
+    }
+
+    #app.mode-wide .ledger-main-grid,
+    #app.mode-short-wide .ledger-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(168px, 0.72fr);
+      grid-template-rows: auto auto;
+      gap: 12px 16px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    #app.mode-short-wide .ledger-main-grid {
+      gap: 8px 12px;
+      margin-top: 8px;
+    }
+
+    /* Morning strip spans top-left cleanly above the 3 KPI columns */
+    #app.mode-wide .morning-strip,
+    #app.mode-short-wide .morning-strip {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      margin: 0;
+      padding: 8px 13px;
+      background: #f6f8fb;
+      border: 1px solid #e6ecf2;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #app.mode-wide .m-chip strong { font-size: 17px; }
+    #app.mode-short-wide .m-chip strong { font-size: 14px; }
+
+    /* 3 KPI Columns sit cleanly below morning strip */
+    #app.mode-wide .ledger-rows,
+    #app.mode-short-wide .ledger-rows {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+    }
+
+    #app.mode-wide .ledger-row,
+    #app.mode-short-wide .ledger-row {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 13px;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    #app.mode-wide .ledger-row-left,
+    #app.mode-short-wide .ledger-row-left {
+      flex-direction: column;
+      gap: 1px;
+      width: 100%;
+    }
+
+    #app.mode-wide .ledger-name { font-size: 12px; color: #64748b; font-weight: 700; }
+    #app.mode-wide .ledger-sub { font-size: 11px; color: #94a3b8; }
+    #app.mode-wide .ledger-val { font-size: 26px; color: var(--ink); letter-spacing: -0.6px; }
+    #app.mode-wide .ledger-val.in { color: var(--ink); }
+    #app.mode-wide .ledger-val.out { color: #be123c; }
+
+    #app.mode-short-wide .ledger-row { padding: 6px 9px; border-radius: 10px; }
+    #app.mode-short-wide .ledger-name { font-size: 11px; }
+    #app.mode-short-wide .ledger-sub { font-size: 10px; }
+    #app.mode-short-wide .ledger-val { font-size: 19px; color: var(--ink); }
+    #app.mode-short-wide .ledger-val.in { color: var(--ink); }
+    #app.mode-short-wide .ledger-val.out { color: #be123c; }
+
+    /* Right Hero Balance Card spans both rows cleanly */
+    #app.mode-wide .board-card .hero-block,
+    #app.mode-short-wide .board-card .hero-block {
+      grid-column: 2 / 3;
+      grid-row: 1 / 3;
+      margin: 0;
+      padding: 14px 16px;
+      background: linear-gradient(155deg, #111827 0%, #1e293b 100%);
+      border: 1px solid rgba(243, 208, 136, 0.3);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      text-align: right;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    #app.mode-wide .board-card .hero-left,
+    #app.mode-short-wide .board-card .hero-left {
+      align-items: flex-end;
+      width: 100%;
+    }
+
+    #app.mode-wide .board-card .hero-label,
+    #app.mode-short-wide .board-card .hero-label {
+      font-size: 12px;
+      color: #f3d088;
+      font-weight: 700;
+    }
+
+    #app.mode-wide .board-card .hero-sub,
+    #app.mode-short-wide .board-card .hero-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    #app.mode-wide .board-card .hero-yen,
+    #app.mode-short-wide .board-card .hero-yen {
+      font-size: 20px;
+      color: #f3d088;
+    }
+
+    #app.mode-wide .board-card .hero-num {
+      font-size: 40px;
+      color: #ffffff;
+      line-height: 1.05;
+      letter-spacing: -1.2px;
+    }
+
+    #app.mode-short-wide .board-card .hero-num {
+      font-size: 28px;
+      color: #ffffff;
+    }
+
+    /* Left Panel: Spacious White Timeline below Ledger Card */
+    #app.mode-wide .timeline-card,
+    #app.mode-short-wide .timeline-card {
+      flex: 1;
+      min-height: 0;
+      border-radius: 22px;
+      padding: 16px 20px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035);
+    }
+
+    #app.mode-wide .tl-item.clickable {
+      padding: 10px 6px;
+    }
+
+    /* Calmer timeline colors so left ledger stays the undisputed star */
+    #app.mode-wide .tl-tag.in { background: #eef2f6; color: #475569; }
+    #app.mode-wide .tl-amt.in { color: #334155; }
 
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
@@ -3081,7 +3191,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.4</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v8.0</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -3183,8 +3293,13 @@
             </section>
           </div>
 
-          <!-- 右栏（宽屏 32% 深色钛金右手操作坞 / 窄屏底部操作区） -->
+          <!-- 右栏（宽屏 32% 深色钛金右手收银台 / 窄屏底部操作区） -->
           <div class="col-right">
+            <div class="dock-header">
+              <span class="dock-header-title">收银操作台</span>
+              <span class="dock-header-dot" id="dockShiftText">中午班</span>
+            </div>
+
             <button type="button" class="drawer-trigger" id="openDrawerKpBtn">
               <div class="drawer-left">
                 <div class="drawer-title">
@@ -3208,6 +3323,17 @@
                 <span class="big-action-text">+ 记打饭</span>
                 <span class="big-action-count" id="cashInBtnCount">0笔</span>
               </button>
+            </div>
+
+            <!-- 宽屏右手一键快记打饭常用金额 -->
+            <div class="dock-quick-box">
+              <div class="dock-quick-label">一键快记打饭</div>
+              <div class="dock-quick-grid" id="dockQuickGrid">
+                <button type="button" class="dock-q-btn" data-qamt="6">+¥6</button>
+                <button type="button" class="dock-q-btn" data-qamt="10">+¥10</button>
+                <button type="button" class="dock-q-btn" data-qamt="12">+¥12</button>
+                <button type="button" class="dock-q-btn" data-qamt="15">+¥15</button>
+              </div>
             </div>
 
             <div class="settle-dock-slot">
@@ -4544,6 +4670,11 @@
         editBanner.classList.add('hidden');
       }
 
+      const dockShiftEl = document.getElementById('dockShiftText');
+      if (dockShiftEl) {
+        dockShiftEl.textContent = state.phase === 'noon' ? '中午班' : '晚上班';
+        dockShiftEl.classList.toggle('evening', state.phase !== 'noon');
+      }
       if (state.phase === 'noon') {
         phasePill.textContent = isEditing ? '改中午' : '中午';
         openMorningBtn.classList.remove('hidden');
@@ -5024,6 +5155,16 @@
         const allowMinus = kpMode === 'baseFund';
         kpExprStr = appendCalcKey(kpExprStr, key, allowMinus);
         renderKeypadDisplay();
+      });
+    });
+
+    document.querySelectorAll('#dockQuickGrid .dock-q-btn').forEach(btn => {
+      bindFastTap(btn, () => {
+        const amt = num(btn.getAttribute('data-qamt'));
+        if (amt > 0) {
+          addLogEntry('cashIn', amt, '');
+          showToast(`已快记打饭 +¥${fmt(amt)}`);
+        }
       });
     });
 
