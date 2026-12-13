@@ -4984,6 +4984,298 @@
       color: #6b7280;
     }
 
+
+    /* ============================================================
+       v9.5: LIGHT EDITORIAL HERO + LOW-KEY TOP TIMELINE + BIG LOWER DRAWER + MUL KEYPAD
+       ============================================================ */
+
+    /* 1. Kill the heavy black hero card! Replace with bright, airy, high-contrast summary box */
+    #app.mode-wide .board-card .hero-block,
+    #app.mode-short-wide .board-card .hero-block,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      background: linear-gradient(135deg, #f3f8f7 0%, #eaf3f1 100%);
+      border: 1.5px solid #c6dfda;
+      box-shadow: none;
+    }
+
+    #app.mode-wide .board-card .hero-label,
+    #app.mode-short-wide .board-card .hero-label,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-label {
+      color: #0f766e;
+      font-weight: 800;
+    }
+
+    #app.mode-wide .board-card .hero-sub,
+    #app.mode-short-wide .board-card .hero-sub,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-sub {
+      color: #64748b;
+    }
+
+    #app.mode-wide .board-card .hero-yen,
+    #app.mode-short-wide .board-card .hero-yen,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-yen {
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    #app.mode-wide .board-card .hero-num,
+    #app.mode-short-wide .board-card .hero-num,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-num {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    #app.mode-wide .board-card .hero-num {
+      font-size: 46px;
+      letter-spacing: -1.5px;
+    }
+
+    /* 2. Right Pane (Wide & Short-Wide): Quiet Timeline on TOP -> Enlarged Cash Drawer -> Bottom Actions */
+    #app.mode-wide .col-right > .dock-header,
+    #app.mode-short-wide .col-right > .dock-header {
+      display: none;
+    }
+
+    #app.mode-wide .col-right,
+    #app.mode-short-wide .col-right {
+      background: #ebedf1;
+      border: 1px solid #e0e3e9;
+      padding: 14px;
+      gap: 12px;
+    }
+
+    #app.mode-short-wide .col-right {
+      padding: 9px;
+      gap: 8px;
+    }
+
+    /* Super Low-Key, Borderless Timeline at TOP of Right Panel */
+    #app.mode-wide .col-right > .timeline-card,
+    #app.mode-short-wide .col-right > .timeline-card {
+      order: 1;
+      flex: 1;
+      min-height: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 2px 4px 4px;
+    }
+
+    #app.mode-wide .col-right .timeline-head,
+    #app.mode-short-wide .col-right .timeline-head {
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #dde1e8;
+    }
+
+    #app.mode-wide .col-right .timeline-title,
+    #app.mode-short-wide .col-right .timeline-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #8c95a4;
+    }
+
+    #app.mode-wide .col-right .timeline-count,
+    #app.mode-short-wide .col-right .timeline-count {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    #app.mode-wide .col-right .tl-item.clickable,
+    #app.mode-short-wide .col-right .tl-item.clickable {
+      padding: 6px 4px;
+      border-bottom: 1px dashed #dce0e8;
+    }
+
+    #app.mode-wide .col-right .tl-item.clickable:active,
+    #app.mode-short-wide .col-right .tl-item.clickable:active {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    #app.mode-wide .col-right .tl-tag,
+    #app.mode-short-wide .col-right .tl-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    #app.mode-wide .col-right .tl-tag.in,
+    #app.mode-short-wide .col-right .tl-tag.in {
+      background: #e1e5ec !important;
+      color: #6b7280 !important;
+    }
+
+    #app.mode-wide .col-right .tl-tag.out,
+    #app.mode-short-wide .col-right .tl-tag.out {
+      background: #eee3e4 !important;
+      color: #9f4a4f !important;
+    }
+
+    #app.mode-wide .col-right .tl-note,
+    #app.mode-short-wide .col-right .tl-note {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    #app.mode-wide .col-right .tl-time,
+    #app.mode-short-wide .col-right .tl-time {
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    #app.mode-wide .col-right .tl-amt.in,
+    #app.mode-short-wide .col-right .tl-amt.in {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b !important;
+    }
+
+    #app.mode-wide .col-right .tl-amt.out,
+    #app.mode-short-wide .col-right .tl-amt.out {
+      font-size: 13px;
+      font-weight: 600;
+      color: #a85055 !important;
+    }
+
+    #app.mode-wide .col-right .tl-chevron,
+    #app.mode-short-wide .col-right .tl-chevron {
+      font-size: 13px;
+      color: #c4cad4;
+    }
+
+    /* Enlarged, Prominent Cash Drawer Card right above Action Row (comfortable spacing, zero mis-tap!) */
+    #app.mode-wide .col-right > .drawer-trigger,
+    #app.mode-short-wide .col-right > .drawer-trigger {
+      order: 2;
+      background: #ffffff;
+      border: 1px solid #d5dbe5;
+      border-radius: 17px;
+      padding: 16px 18px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05), 0 2px 0 #d5dbe5;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    #app.mode-wide .col-right .drawer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    #app.mode-wide .col-right .drawer-hint {
+      display: block;
+      font-size: 11px;
+      color: #8c95a4;
+      margin-top: 3px;
+    }
+
+    #app.mode-wide .col-right .drawer-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.6px;
+    }
+
+    #app.mode-short-wide .col-right > .drawer-trigger {
+      padding: 10px 13px;
+      border-radius: 13px;
+    }
+
+    #app.mode-short-wide .col-right .drawer-val {
+      font-size: 21px;
+    }
+
+    #app.mode-wide .col-right > .action-row,
+    #app.mode-short-wide .col-right > .action-row {
+      order: 3;
+      padding-top: 2px;
+      gap: 10px;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.refund,
+    #app.mode-wide .col-right .big-action-btn.cash-in {
+      height: 54px;
+      border-radius: 15px;
+    }
+
+    /* Outer Screen: Also tone down timeline & slightly enlarge cash drawer */
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card {
+      background: #f0f2f5;
+      border: 1px solid #e4e7ec;
+      box-shadow: none;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right .tl-note,
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right .tl-amt.in {
+      color: #64748b !important;
+      font-weight: 600;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .drawer-trigger {
+      padding: 12px 15px;
+      border-color: #d5dbe5;
+      box-shadow: 0 2px 0 #d5dbe5;
+    }
+
+    /* 3. Drawer 4x5 Keypad with × (Multiplication) — Fits 308px / 236px Equal-Height Stage */
+    #drawerCalcPanel {
+      gap: 6px;
+    }
+
+    .bill-quick-strip {
+      gap: 6px;
+    }
+
+    .bill-chip {
+      height: 34px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .lux-kp-grid {
+      gap: 6px;
+    }
+
+    .lux-kp-btn {
+      height: 48px;
+      font-size: 22px;
+      border-radius: 12px;
+    }
+
+    .lux-kp-btn.confirm-lux.span-full {
+      grid-column: 1 / -1;
+      height: 46px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 13px;
+    }
+
+    body.sheet-short .bill-chip {
+      height: 28px;
+      font-size: 11px;
+    }
+
+    body.sheet-short .lux-kp-grid {
+      gap: 5px;
+    }
+
+    body.sheet-short .lux-kp-btn {
+      height: 36px;
+      font-size: 18px;
+      border-radius: 9px;
+    }
+
+    body.sheet-short .lux-kp-btn.confirm-lux.span-full {
+      height: 38px;
+      font-size: 14px;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -5023,7 +5315,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.4</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.5</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -5250,7 +5542,7 @@
             </div>
 
             <div class="lux-amount-wrap">
-              <div class="lux-expr" id="luxExpr">支持下方点面额或按 + / − 连算</div>
+              <div class="lux-expr" id="luxExpr">支持 + / − / × 混合连算（如 50×12+100）</div>
               <div class="lux-total-row">
                 <span class="lux-yen">¥</span>
                 <span class="lux-total-num" id="luxTotalDisplay">0</span>
@@ -5296,7 +5588,7 @@
               <button type="button" class="lux-kp-btn" data-dkey="4">4</button>
               <button type="button" class="lux-kp-btn" data-dkey="5">5</button>
               <button type="button" class="lux-kp-btn" data-dkey="6">6</button>
-              <button type="button" class="lux-kp-btn op" data-dkey="+">+</button>
+              <button type="button" class="lux-kp-btn op" data-dkey="*">×</button>
 
               <button type="button" class="lux-kp-btn" data-dkey="1">1</button>
               <button type="button" class="lux-kp-btn" data-dkey="2">2</button>
@@ -5306,7 +5598,9 @@
               <button type="button" class="lux-kp-btn fn" data-dkey="clear">C</button>
               <button type="button" class="lux-kp-btn" data-dkey="0">0</button>
               <button type="button" class="lux-kp-btn" data-dkey=".">.</button>
-              <button type="button" class="lux-kp-btn confirm-lux" data-dkey="confirm">确认盘点</button>
+              <button type="button" class="lux-kp-btn op" data-dkey="+">+</button>
+
+              <button type="button" class="lux-kp-btn confirm-lux span-full" data-dkey="confirm">确认盘点入账</button>
             </div>
           </div>
 
@@ -5885,27 +6179,41 @@
 
     function evalAddSub(expr) {
       if (!expr) return 0;
-      const cleaned = expr.replace(/\s+/g, '');
-      const tokens = cleaned.match(/[+-]?[^+-]+/g);
-      if (!tokens) return 0;
+      const cleaned = expr.replace(/\s+/g, '').replace(/[+\-*]+$/, '');
+      if (!cleaned) return 0;
+      const terms = cleaned.match(/[+-]?[^+-]+/g);
+      if (!terms) return 0;
       let total = 0;
-      for (let i = 0; i < tokens.length; i++) {
-        const t = tokens[i];
-        if (t === '+' || t === '-') continue;
-        const v = parseFloat(t);
-        if (Number.isFinite(v)) total += v;
+      for (let i = 0; i < terms.length; i++) {
+        const term = terms[i];
+        if (term === '+' || term === '-') continue;
+        const sign = term.startsWith('-') ? -1 : 1;
+        const body = (term.startsWith('+') || term.startsWith('-')) ? term.slice(1) : term;
+        const factors = body.split('*').filter(Boolean);
+        if (factors.length === 0) continue;
+        let prod = 1;
+        let valid = false;
+        for (let j = 0; j < factors.length; j++) {
+          const v = parseFloat(factors[j]);
+          if (Number.isFinite(v)) {
+            prod *= v;
+            valid = true;
+          }
+        }
+        if (valid) total += sign * prod;
       }
       return round2(total);
     }
 
-    function appendCalcKey(expr, key, allowMinus) {
+    function appendCalcKey(expr, key, allowMinus, allowMul = false) {
       if (key === 'clear') return '';
       if (key === 'back') return expr.slice(0, -1);
 
-      if (key === '+' || (allowMinus && key === '-')) {
+      const isOp = key === '+' || (allowMinus && key === '-') || (allowMul && key === '*');
+      if (isOp) {
         if (!expr) return '';
         const lastChar = expr.slice(-1);
-        if (lastChar === '+' || lastChar === '-') {
+        if (lastChar === '+' || lastChar === '-' || lastChar === '*') {
           return expr.slice(0, -1) + key;
         }
         if (lastChar === '.') {
@@ -5914,7 +6222,7 @@
         return expr + key;
       }
 
-      const lastOpIdx = Math.max(expr.lastIndexOf('+'), expr.lastIndexOf('-'));
+      const lastOpIdx = Math.max(expr.lastIndexOf('+'), expr.lastIndexOf('-'), expr.lastIndexOf('*'));
       const seg = lastOpIdx >= 0 ? expr.slice(lastOpIdx + 1) : expr;
 
       if (key === '.') {
@@ -5937,11 +6245,11 @@
     }
 
     function hasOperator(expr) {
-      return expr.includes('+') || expr.includes('-');
+      return expr.includes('+') || expr.includes('-') || expr.includes('*');
     }
 
     function formatExprPretty(expr) {
-      return expr.replace(/\+/g, ' + ').replace(/-/g, ' − ');
+      return expr.replace(/\+/g, ' + ').replace(/-/g, ' − ').replace(/\*/g, ' × ');
     }
 
     function bindFastTap(el, handler) {
@@ -7029,7 +7337,7 @@
           luxExprEl.textContent = formatExprPretty(drawerExprStr);
           luxTotalDisplay.textContent = fmt(currentVal);
         } else {
-          luxExprEl.textContent = hasValue ? '支持点上方 +100/+50 或按 + / − 连算' : '输入手里现金总数，或切到「面额点钞」';
+          luxExprEl.textContent = hasValue ? '支持 + / − / × 混合连算（如 50×12+100）' : '输入手里现金总数，或切到「面额点钞」';
           luxTotalDisplay.textContent = hasValue ? drawerExprStr : '0';
         }
       } else {
@@ -7143,7 +7451,7 @@
           drawerExprStr = addVal;
         } else {
           const lastChar = drawerExprStr.slice(-1);
-          if (lastChar === '+' || lastChar === '-') {
+          if (lastChar === '+' || lastChar === '-' || lastChar === '*') {
             drawerExprStr += addVal;
           } else {
             drawerExprStr += '+' + addVal;
@@ -7166,7 +7474,7 @@
           }
           return;
         }
-        drawerExprStr = appendCalcKey(drawerExprStr, key, true);
+        drawerExprStr = appendCalcKey(drawerExprStr, key, true, true);
         renderDrawerSheet();
       });
     });
