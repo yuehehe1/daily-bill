@@ -2684,6 +2684,364 @@
     #app.is-mid-h .board-card .hero-yen { font-size: 16px; }
     #app.is-mid-h .board-card .hero-num { font-size: 28px; }
 
+
+    /* ============================================================
+       v7.4: RIGHT-HANDED PRO CASHIER SPLIT (亮左暗右 · 右手顺手精修版)
+       ============================================================ */
+    .settle-dock-slot {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Ensure narrow/outer screen keeps col-left flexible for timeline scrolling */
+    #app:not(.mode-wide):not(.mode-short-wide) .col-left {
+      flex: 1;
+      min-height: 0;
+      flex-shrink: 1;
+      overflow: hidden;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right {
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+
+    /* WIDE & SHORT-WIDE: Left 68% Bright Porcelain Ledger + Right 32% Matte Obsidian Action Dock */
+    #app.mode-wide .workspace,
+    #app.mode-short-wide .workspace {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    #app.mode-wide .col-left,
+    #app.mode-short-wide .col-left {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #app.mode-wide .col-right,
+    #app.mode-short-wide .col-right {
+      flex: 0 0 264px;
+      width: 264px;
+      height: 100%;
+      min-height: 0;
+      background:
+        radial-gradient(110% 60% at 85% 0%, rgba(243, 208, 136, 0.09) 0%, rgba(243, 208, 136, 0) 60%),
+        linear-gradient(168deg, #151b26 0%, #0e131b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    #app.mode-short-wide .col-right {
+      flex: 0 0 230px;
+      width: 230px;
+      padding: 11px;
+      gap: 8px;
+      border-radius: 18px;
+    }
+
+    /* Left Panel: Compact Horizontal Ledger Bar (抄账横条) */
+    #app.mode-wide .board-card,
+    #app.mode-short-wide .board-card {
+      flex: 0 0 auto;
+      padding: 14px 18px 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    #app.mode-short-wide .board-card {
+      padding: 10px 13px 11px;
+      border-radius: 16px;
+    }
+
+    #app.mode-wide .ledger-main-grid,
+    #app.mode-short-wide .ledger-main-grid {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin-top: 12px;
+    }
+
+    #app.mode-short-wide .ledger-main-grid {
+      margin-top: 8px;
+    }
+
+    /* Morning column inside horizontal strip */
+    #app.mode-wide .morning-strip,
+    #app.mode-short-wide .morning-strip {
+      margin: 0;
+      padding: 4px 14px 4px 2px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid #e8edf3;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 108px;
+      flex-shrink: 0;
+    }
+
+    #app.mode-wide .morning-strip:active,
+    #app.mode-short-wide .morning-strip:active {
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
+    #app.mode-wide .m-chip,
+    #app.mode-short-wide .m-chip {
+      font-size: 12px;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    #app.mode-wide .m-chip strong { font-size: 16px; }
+    #app.mode-short-wide .m-chip strong { font-size: 14px; }
+
+    /* Middle 3 KPI columns (打饭 | 办卡 | 退卡) */
+    #app.mode-wide .ledger-rows,
+    #app.mode-short-wide .ledger-rows {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      min-width: 0;
+    }
+
+    #app.mode-wide .ledger-row,
+    #app.mode-short-wide .ledger-row {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4px 12px;
+      border-bottom: none;
+      border-right: 1px solid #e8edf3;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    #app.mode-wide .ledger-row:last-child,
+    #app.mode-short-wide .ledger-row:last-child {
+      border-right: none;
+    }
+
+    #app.mode-wide .ledger-row-left,
+    #app.mode-short-wide .ledger-row-left {
+      flex-direction: column;
+      gap: 1px;
+      width: 100%;
+    }
+
+    #app.mode-wide .ledger-name { font-size: 12px; color: #64748b; font-weight: 600; }
+    #app.mode-wide .ledger-sub { font-size: 11px; color: #94a3b8; order: 3; }
+    #app.mode-wide .ledger-val { font-size: 24px; color: var(--ink); letter-spacing: -0.6px; }
+    #app.mode-wide .ledger-val.in { color: var(--ink); }
+    #app.mode-wide .ledger-val.out { color: #be123c; }
+
+    #app.mode-short-wide .ledger-name { font-size: 11px; color: #64748b; font-weight: 600; }
+    #app.mode-short-wide .ledger-sub { font-size: 10px; }
+    #app.mode-short-wide .ledger-val { font-size: 19px; color: var(--ink); }
+    #app.mode-short-wide .ledger-val.in { color: var(--ink); }
+    #app.mode-short-wide .ledger-val.out { color: #be123c; }
+
+    /* Rightmost Hero Balance inside Horizontal Strip */
+    #app.mode-wide .board-card .hero-block,
+    #app.mode-short-wide .board-card .hero-block {
+      margin: 0 0 0 6px;
+      padding: 8px 16px;
+      background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: right;
+      min-width: 152px;
+      flex: 0 0 auto;
+      gap: 2px;
+    }
+
+    #app.mode-wide .board-card .hero-left,
+    #app.mode-short-wide .board-card .hero-left {
+      align-items: flex-end;
+      order: 2;
+    }
+
+    #app.mode-wide .board-card .hero-amount,
+    #app.mode-short-wide .board-card .hero-amount {
+      order: 1;
+    }
+
+    #app.mode-wide .board-card .hero-label { font-size: 11px; color: #64748b; font-weight: 700; }
+    #app.mode-wide .board-card .hero-sub { font-size: 11px; color: #94a3b8; }
+    #app.mode-wide .board-card .hero-yen { font-size: 18px; color: var(--ink); opacity: 0.7; }
+    #app.mode-wide .board-card .hero-num { font-size: 32px; color: var(--ink); line-height: 1.05; }
+
+    #app.mode-short-wide .board-card .hero-block { min-width: 126px; padding: 6px 12px; }
+    #app.mode-short-wide .board-card .hero-num { font-size: 24px; }
+
+    /* Left Panel: Spacious White Timeline below Ledger Strip */
+    #app.mode-wide .timeline-card,
+    #app.mode-short-wide .timeline-card {
+      flex: 1;
+      min-height: 0;
+      border-radius: 20px;
+      padding: 15px 18px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035);
+    }
+
+    #app.mode-wide .tl-item.clickable {
+      padding: 10px 6px;
+    }
+
+    /* Right Obsidian Action Dock: Refined Dark-Gold Drawer Card */
+    #app.mode-wide .col-right .drawer-trigger,
+    #app.mode-short-wide .col-right .drawer-trigger {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      background: rgba(243, 208, 136, 0.06);
+      border: 1px solid rgba(243, 208, 136, 0.24);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    #app.mode-wide .col-right .drawer-trigger:active,
+    #app.mode-short-wide .col-right .drawer-trigger:active {
+      background: rgba(243, 208, 136, 0.12);
+    }
+
+    #app.mode-wide .col-right .drawer-title,
+    #app.mode-short-wide .col-right .drawer-title {
+      color: #f8fafc;
+      font-size: 14px;
+      justify-content: space-between;
+    }
+
+    #app.mode-wide .col-right .drawer-badge,
+    #app.mode-short-wide .col-right .drawer-badge {
+      background: rgba(243, 208, 136, 0.16);
+      color: #f3d088;
+      border: 1px solid rgba(243, 208, 136, 0.25);
+    }
+
+    #app.mode-wide .col-right .drawer-hint,
+    #app.mode-short-wide .col-right .drawer-hint {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    #app.mode-wide .col-right .drawer-right,
+    #app.mode-short-wide .col-right .drawer-right {
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #app.mode-wide .col-right .drawer-val,
+    #app.mode-short-wide .col-right .drawer-val {
+      color: #f3d088;
+      font-size: 28px;
+      letter-spacing: -0.6px;
+    }
+
+    #app.mode-wide .col-right .drawer-val.empty,
+    #app.mode-short-wide .col-right .drawer-val.empty {
+      color: #f3d088;
+      font-size: 16px;
+    }
+
+    #app.mode-wide .col-right .drawer-arrow,
+    #app.mode-short-wide .col-right .drawer-arrow {
+      color: rgba(243, 208, 136, 0.65);
+    }
+
+    /* Right Obsidian Action Dock: Vertical Stacked Right-Thumb Buttons (+记打饭 on TOP!) */
+    #app.mode-wide .col-right .action-row,
+    #app.mode-short-wide .col-right .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.cash-in,
+    #app.mode-short-wide .col-right .big-action-btn.cash-in {
+      order: 1;
+      height: 54px;
+      border-radius: 15px;
+      background: linear-gradient(155deg, #059669 0%, #047857 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    #app.mode-wide .col-right .big-action-btn.refund,
+    #app.mode-short-wide .col-right .big-action-btn.refund {
+      order: 2;
+      height: 50px;
+      border-radius: 15px;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      color: #fda4af;
+      box-shadow: none;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.refund .big-action-count,
+    #app.mode-short-wide .col-right .big-action-btn.refund .big-action-count {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fecdd3;
+    }
+
+    #app.mode-short-wide .col-right .big-action-btn.cash-in { height: 42px; }
+    #app.mode-short-wide .col-right .big-action-btn.refund { height: 38px; }
+    #app.mode-short-wide .col-right .drawer-trigger { padding: 10px 12px; gap: 6px; }
+    #app.mode-short-wide .col-right .drawer-val { font-size: 22px; }
+
+    /* Right Obsidian Action Dock: Bottom Settle Button */
+    #app.mode-wide .col-right .settle-dock-slot,
+    #app.mode-short-wide .col-right .settle-dock-slot {
+      margin-top: auto;
+    }
+
+    #app.mode-wide .col-right .settle-btn,
+    #app.mode-short-wide .col-right .settle-btn {
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    #app.mode-wide .col-right .settle-btn:active,
+    #app.mode-short-wide .col-right .settle-btn:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    #app.mode-short-wide .col-right .settle-btn {
+      height: 40px;
+      font-size: 13px;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -2723,7 +3081,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.3</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v7.4</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2756,7 +3114,7 @@
       <!-- 主收银工作区 -->
       <main id="workingArea">
         <div class="workspace">
-          <!-- 左栏 / 上半区：主账目看板 -->
+          <!-- 左栏（宽屏 68% 亮色主区）：抄账横条 + 本班流水明细 -->
           <div class="col-left">
             <section class="board-card">
               <div class="board-top">
@@ -2767,75 +3125,73 @@
                 </div>
               </div>
 
-              <!-- 1. 早上交接区（仅中午显示，字号放大，照抄第一行） -->
-              <div class="morning-strip clickable" id="morningSummaryRow"></div>
+              <!-- 窄屏/外屏：早上交接独立条；宽屏：并入下方横向抄账条 -->
+              <div class="ledger-main-grid" id="ledgerMainGrid">
+                <div class="morning-strip clickable" id="morningSummaryRow"></div>
 
-              <!-- 2. 本班三项明细（从上到下照抄：打饭 -> 办卡 -> 退卡） -->
-              <div class="ledger-rows">
-                <div class="ledger-row clickable" id="kpiCashInTile">
-                  <div class="ledger-row-left">
-                    <span class="ledger-name" id="kpiCashInLabel">打饭收入</span>
-                    <span class="ledger-sub" id="kpiCashInSub">0 笔</span>
+                <div class="ledger-rows">
+                  <div class="ledger-row clickable" id="kpiCashInTile">
+                    <div class="ledger-row-left">
+                      <span class="ledger-name" id="kpiCashInLabel">打饭收入</span>
+                      <span class="ledger-sub" id="kpiCashInSub">0 笔</span>
+                    </div>
+                    <div class="ledger-val in" id="kpiCashInVal">0</div>
                   </div>
-                  <div class="ledger-val in" id="kpiCashInVal">0</div>
-                </div>
 
-                <div class="ledger-row">
-                  <div class="ledger-row-left">
-                    <span class="ledger-name">办卡收入</span>
-                    <span class="ledger-sub" id="kpiCardSub">填盘点算出</span>
+                  <div class="ledger-row">
+                    <div class="ledger-row-left">
+                      <span class="ledger-name">办卡收入</span>
+                      <span class="ledger-sub" id="kpiCardSub">填盘点算出</span>
+                    </div>
+                    <div class="ledger-val" id="kpiCardVal">0</div>
                   </div>
-                  <div class="ledger-val" id="kpiCardVal">0</div>
-                </div>
 
-                <div class="ledger-row clickable" id="kpiRefundTile">
-                  <div class="ledger-row-left">
-                    <span class="ledger-name">退卡支出</span>
-                    <span class="ledger-sub" id="kpiRefundSub">0 笔</span>
+                  <div class="ledger-row clickable" id="kpiRefundTile">
+                    <div class="ledger-row-left">
+                      <span class="ledger-name">退卡支出</span>
+                      <span class="ledger-sub" id="kpiRefundSub">0 笔</span>
+                    </div>
+                    <div class="ledger-val out" id="kpiRefundVal">0</div>
                   </div>
-                  <div class="ledger-val out" id="kpiRefundVal">0</div>
                 </div>
-              </div>
 
-              <!-- 3. 压底总计：最后应交（中午/晚上结余） -->
-              <div class="hero-block">
-                <div class="hero-left">
-                  <div class="hero-label" id="heroLabel">中午结余（应交）</div>
-                  <div class="hero-sub" id="heroSub">点「钱箱盘点」后自动算出</div>
-                  <div class="topup-pill hidden" id="topupPill"></div>
-                </div>
-                <div class="hero-amount">
-                  <span class="hero-yen">¥</span>
-                  <span class="hero-num" id="heroSurplusVal">0</span>
+                <!-- 压底/右置核心总计：应交结余 -->
+                <div class="hero-block">
+                  <div class="hero-left">
+                    <div class="hero-label" id="heroLabel">中午结余（应交）</div>
+                    <div class="hero-sub" id="heroSub">点「钱箱盘点」后自动算出</div>
+                    <div class="topup-pill hidden" id="topupPill"></div>
+                  </div>
+                  <div class="hero-amount">
+                    <span class="hero-yen">¥</span>
+                    <span class="hero-num" id="heroSurplusVal">0</span>
+                  </div>
                 </div>
               </div>
             </section>
 
             <div class="warn-box" id="warnBox"></div>
 
-            <div class="settle-desktop-slot">
-              <button type="button" class="settle-btn" id="stageActionBtnDesktop">中午结完 / 进入晚上 →</button>
-            </div>
-          </div>
-
-          <!-- 右栏 / 下半区：流水明细（上，内滚） -> 钱箱盘点 -> 左[- 记退卡] / 右[+ 记打饭] -->
-          <div class="col-right">
+            <!-- 本班流水明细：宽屏位于左栏下方，窄屏位于主看板与操作区之间 -->
             <section class="timeline-card" id="timelineCard">
               <div class="timeline-head">
                 <span class="timeline-title" id="timelineTitle">本班流水明细</span>
                 <span class="timeline-count" id="timelineCount">共 0 笔</span>
               </div>
-              <div class="timeline-empty" id="timelineEmpty">暂无流水，点下方「- 记退卡」或「+ 记打饭」开始记账</div>
+              <div class="timeline-empty" id="timelineEmpty">暂无流水，点右侧「+ 记打饭」或「- 记退卡」开始记账</div>
               <div class="timeline-list scroll-y" id="timelineList"></div>
             </section>
+          </div>
 
+          <!-- 右栏（宽屏 32% 深色钛金右手操作坞 / 窄屏底部操作区） -->
+          <div class="col-right">
             <button type="button" class="drawer-trigger" id="openDrawerKpBtn">
               <div class="drawer-left">
                 <div class="drawer-title">
                   <span id="drawerTitle">钱箱盘点</span>
                   <span class="drawer-badge">点钞 / 连加</span>
                 </div>
-                <div class="drawer-hint" id="drawerHint">实时试算应交结余与办卡，支持按面额点钞</div>
+                <div class="drawer-hint" id="drawerHint">实时试算应交结余与办卡</div>
               </div>
               <div class="drawer-right">
                 <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
@@ -2843,7 +3199,6 @@
               </div>
             </button>
 
-            <!-- 已对调位置：左「- 记退卡」，右「+ 记打饭」 -->
             <div class="action-row">
               <button type="button" class="big-action-btn refund" id="openRefundKpBtn">
                 <span class="big-action-text">- 记退卡</span>
@@ -2855,14 +3210,14 @@
               </button>
             </div>
 
-            <div class="settle-mobile-slot">
+            <div class="settle-dock-slot">
               <button type="button" class="settle-btn" id="stageActionBtnMobile">中午结完 / 进入晚上 →</button>
             </div>
           </div>
         </div>
       </main>
 
-      <!-- 底部精简工具栏 -->
+            <!-- 底部精简工具栏 -->
       <footer class="footer-bar">
         <button type="button" class="footer-link" id="copyBtn">复制账本格式</button>
         <button type="button" class="footer-link muted" id="clearBtn">清空今日重填</button>
@@ -4172,7 +4527,6 @@
       const openMorningBtn = document.getElementById('openMorningBtn');
       const drawerTitle = document.getElementById('drawerTitle');
       const drawerHint = document.getElementById('drawerHint');
-      const btnDesktop = document.getElementById('stageActionBtnDesktop');
       const btnMobile = document.getElementById('stageActionBtnMobile');
 
       phasePill.classList.remove('evening');
@@ -4196,7 +4550,6 @@
         drawerTitle.textContent = '钱箱盘点';
         drawerHint.textContent = '实时试算应交结余与办卡，支持按面额点钞';
         const noonBtnText = isEditing ? '保存中午修改 / 返回 ✓' : '中午结完 / 进入晚上 →';
-        btnDesktop.textContent = noonBtnText;
         btnMobile.textContent = noonBtnText;
       } else {
         phasePill.textContent = isEditing ? '改晚上' : '晚上';
@@ -4205,7 +4558,6 @@
         drawerTitle.textContent = '晚上钱箱盘点';
         drawerHint.textContent = '清点晚上现金（不含中午已结走部分），支持点钞';
         const eveBtnText = isEditing ? '保存晚上修改 / 返回 ✓' : '晚上结完 / 存入待交或交清 ✓';
-        btnDesktop.textContent = eveBtnText;
         btnMobile.textContent = eveBtnText;
       }
     }
@@ -5242,7 +5594,6 @@
     document.getElementById('exitEditModeBtn').addEventListener('click', exitEditMode);
     document.getElementById('reopenEveningBtn').addEventListener('click', () => reopenShift('evening'));
     document.getElementById('reopenNoonBtn').addEventListener('click', () => reopenShift('noon'));
-    document.getElementById('stageActionBtnDesktop').addEventListener('click', openSettleModal);
     document.getElementById('stageActionBtnMobile').addEventListener('click', openSettleModal);
 
     settleKeepBtn.addEventListener('click', () => {
