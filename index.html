@@ -4285,6 +4285,459 @@
       border-color: #030712;
     }
 
+
+    /* ============================================================
+       v9.3: BALANCED TWO-PANE INNER SCREEN + CRISP REDESIGNED OUTER SCREEN
+       ============================================================ */
+
+    /* ---- A. WIDE INNER SCREEN (mode-wide) & SHORT-WIDE (mode-short-wide) ---- */
+    #app.mode-wide .workspace,
+    #app.mode-short-wide .workspace {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    /* LEFT (52%): Pure Clean Ledger Card + Bottom Settle Button */
+    #app.mode-wide .col-left,
+    #app.mode-short-wide .col-left {
+      flex: 1.08 1 0%;
+      width: auto;
+      min-width: 0;
+      height: 100%;
+      min-height: 0;
+      background: #ffffff;
+      border: 1px solid #e4e8f0;
+      border-radius: 22px;
+      box-shadow: 0 4px 18px rgba(17, 24, 39, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    #app.mode-wide .col-left > .board-card,
+    #app.mode-short-wide .col-left > .board-card {
+      order: 1;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 18px 22px 16px;
+    }
+
+    #app.mode-short-wide .col-left > .board-card {
+      padding: 10px 14px 10px;
+    }
+
+    /* Left Ledger Vertical Top-to-Bottom Copying Flow: Morning -> 3 Rows -> Bottom Hero Balance */
+    #app.mode-wide .ledger-main-grid,
+    #app.mode-short-wide .ledger-main-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    #app.mode-short-wide .ledger-main-grid {
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    #app.mode-wide .morning-strip,
+    #app.mode-short-wide .morning-strip {
+      order: 1;
+      background: #f5f7fa;
+      border: 1px solid #e6ebf2;
+      border-radius: 13px;
+      padding: 10px 15px;
+      margin: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    #app.mode-short-wide .morning-strip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      gap: 14px;
+    }
+
+    #app.mode-wide .m-chip strong { font-size: 18px; }
+    #app.mode-short-wide .m-chip strong { font-size: 14px; }
+
+    /* 3 Airy Horizontal Ledger Rows (Left label, Right big crisp number) */
+    #app.mode-wide .ledger-rows,
+    #app.mode-short-wide .ledger-rows {
+      order: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top: none;
+      padding-top: 0;
+      margin: 0;
+      gap: 0;
+    }
+
+    #app.mode-wide .ledger-row,
+    #app.mode-short-wide .ledger-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border-right: none;
+      border-bottom: 1px dashed #e6ebf2;
+      padding: 13px 4px;
+      gap: 10px;
+    }
+
+    #app.mode-short-wide .ledger-row {
+      padding: 6px 2px;
+    }
+
+    #app.mode-wide .ledger-row:last-child,
+    #app.mode-short-wide .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    #app.mode-wide .ledger-row-left,
+    #app.mode-short-wide .ledger-row-left {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+      width: auto;
+    }
+
+    #app.mode-wide .ledger-name { font-size: 16px; font-weight: 700; color: #1f2937; }
+    #app.mode-wide .ledger-sub { font-size: 12px; color: #9ca3af; }
+    #app.mode-wide .ledger-val { font-size: 28px; font-weight: 800; color: #111827; letter-spacing: -0.6px; }
+    #app.mode-wide .ledger-val.in { color: #111827; }
+    #app.mode-wide .ledger-val.out { color: #dc2626; }
+
+    #app.mode-short-wide .ledger-name { font-size: 13px; color: #1f2937; }
+    #app.mode-short-wide .ledger-val { font-size: 20px; }
+
+    /* Bottom Hero Total inside Left Ledger */
+    #app.mode-wide .board-card .hero-block,
+    #app.mode-short-wide .board-card .hero-block {
+      order: 3;
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff5ff 100%);
+      border: 1px solid #dbe7fa;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    #app.mode-short-wide .board-card .hero-block {
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    #app.mode-wide .board-card .hero-left,
+    #app.mode-short-wide .board-card .hero-left {
+      order: 1;
+      align-items: flex-start;
+    }
+
+    #app.mode-wide .board-card .hero-amount,
+    #app.mode-short-wide .board-card .hero-amount {
+      order: 2;
+      justify-content: flex-end;
+    }
+
+    #app.mode-wide .board-card .hero-label { font-size: 14px; font-weight: 800; color: #111827; }
+    #app.mode-wide .board-card .hero-sub { font-size: 12px; color: #6b7280; }
+    #app.mode-wide .board-card .hero-yen { font-size: 20px; color: #2563eb; font-weight: 700; }
+    #app.mode-wide .board-card .hero-num { font-size: 40px; color: #111827; font-weight: 800; letter-spacing: -1.2px; }
+
+    #app.mode-short-wide .board-card .hero-num { font-size: 28px; }
+
+    #app.mode-wide .col-left > .warn-box,
+    #app.mode-short-wide .col-left > .warn-box {
+      order: 2;
+      margin: 0 20px 10px;
+      width: auto;
+    }
+
+    #app.mode-wide .col-left > .settle-left-slot,
+    #app.mode-short-wide .col-left > .settle-left-slot {
+      order: 3;
+      display: block;
+      padding: 12px 20px 16px;
+      border-top: 1px solid #eef1f5;
+      background: #ffffff;
+    }
+
+    #app.mode-short-wide .col-left > .settle-left-slot {
+      padding: 8px 14px 10px;
+    }
+
+    /* RIGHT (48%): Header -> Drawer -> Timeline (fills middle!) -> Bottom-Right Action Row */
+    #app.mode-wide .col-right,
+    #app.mode-short-wide .col-right {
+      flex: 0.92 1 0%;
+      width: auto;
+      min-width: 0;
+      height: 100%;
+      min-height: 0;
+      background: #eef2f7;
+      border: 1px solid #e1e6ef;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    #app.mode-short-wide .col-right {
+      padding: 10px;
+      gap: 7px;
+      border-radius: 16px;
+    }
+
+    #app.mode-wide .col-right > .dock-header {
+      order: 1;
+      display: flex;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #dfe5ee;
+      flex-shrink: 0;
+    }
+
+    #app.mode-wide .col-right > .drawer-trigger,
+    #app.mode-short-wide .col-right > .drawer-trigger {
+      order: 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1px solid #dfe5ee;
+      box-shadow: 0 2px 0 #d9e0eb;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    #app.mode-wide .col-right .drawer-right,
+    #app.mode-short-wide .col-right .drawer-right {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    #app.mode-wide .col-right .drawer-val { font-size: 24px; }
+    #app.mode-short-wide .col-right .drawer-val { font-size: 19px; }
+
+    /* Timeline sits cleanly in the middle of Right Console — ZERO EMPTY VOID! */
+    #app.mode-wide .col-right > .timeline-card,
+    #app.mode-short-wide .col-right > .timeline-card {
+      order: 3;
+      flex: 1;
+      min-height: 0;
+      background: #ffffff;
+      border: 1px solid #e2e7f0;
+      border-radius: 16px;
+      padding: 12px 15px;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.025);
+    }
+
+    #app.mode-short-wide .col-right > .timeline-card {
+      padding: 8px 11px;
+      border-radius: 12px;
+    }
+
+    /* Bottom-Right Action Row: Side-by-side [- 记退卡] | [+ 记打饭] (Right thumb lands on +记打饭!) */
+    #app.mode-wide .col-right > .action-row,
+    #app.mode-short-wide .col-right > .action-row {
+      order: 4;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.refund,
+    #app.mode-short-wide .col-right .big-action-btn.refund {
+      order: 1;
+      height: 52px;
+      border-radius: 14px;
+    }
+
+    #app.mode-wide .col-right .big-action-btn.cash-in,
+    #app.mode-short-wide .col-right .big-action-btn.cash-in {
+      order: 2;
+      height: 52px;
+      border-radius: 14px;
+    }
+
+    #app.mode-short-wide .col-right .big-action-btn.refund,
+    #app.mode-short-wide .col-right .big-action-btn.cash-in {
+      height: 42px;
+      border-radius: 11px;
+    }
+
+    /* ---- B. OUTER SCREEN & INNER LEFT/RIGHT SPLIT SCREEN (Redesigned Crisp Single-Column) ---- */
+    #app:not(.mode-wide):not(.mode-short-wide) .workspace {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-left {
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card {
+      background: #ffffff;
+      border: 1px solid #e4e8f0;
+      border-radius: 18px;
+      padding: 11px 13px 11px;
+      box-shadow: 0 3px 12px rgba(17, 24, 39, 0.04);
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-main-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Outer Screen Hero Row sits cleanly at top of board-card */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      order: 1;
+      margin: 0;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff5ff 100%);
+      border: 1px solid #dbe7fa;
+      border-radius: 13px;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-yen { color: #2563eb; }
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-num { font-size: 30px; color: #111827; }
+
+    /* Outer Screen Morning Strip */
+    #app:not(.mode-wide):not(.mode-short-wide) .morning-strip {
+      order: 2;
+      margin: 0;
+      padding: 6px 11px;
+      background: #f5f7fa;
+      border: 1px solid #e6ebf2;
+      border-radius: 10px;
+      gap: 6px 14px;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .m-chip { font-size: 12px; color: #4b5563; }
+    #app:not(.mode-wide):not(.mode-short-wide) .m-chip strong { font-size: 15px; }
+    #app:not(.mode-wide):not(.mode-short-wide) .m-chip strong.in { color: #111827; }
+    #app:not(.mode-wide):not(.mode-short-wide) .m-chip strong.out { color: #dc2626; }
+
+    /* Outer Screen 3-Column Horizontal KPI Strip (Compact & Crisp, leaves room for Timeline!) */
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-rows {
+      order: 3;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      padding-top: 4px;
+      border-top: 1px solid #f1f3f6;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5px 4px 2px;
+      border-bottom: none;
+      border-right: 1px solid #edf0f5;
+      gap: 2px;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row:last-child {
+      border-right: none;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row-left {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-name { font-size: 11px; font-weight: 600; color: #6b7280; }
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-sub { font-size: 10px; color: #9ca3af; }
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val { font-size: 19px; font-weight: 800; color: #111827; }
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val.in { color: #111827; }
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val.out { color: #dc2626; }
+
+    /* Outer Screen Right-Col Ordering: Timeline (1, flex:1) -> Drawer (2) -> Actions (3) -> Settle (4) */
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card {
+      order: 1;
+      flex: 1;
+      min-height: 64px;
+      background: #ffffff;
+      border: 1px solid #e4e8f0;
+      border-radius: 16px;
+      padding: 10px 13px;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .drawer-trigger {
+      order: 2;
+      padding: 10px 14px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1px solid #dfe5ee;
+      box-shadow: 0 1.5px 0 #d9e0eb;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .action-row {
+      order: 3;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .settle-dock-slot {
+      order: 4;
+      display: block;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right .settle-btn {
+      height: 44px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -4324,7 +4777,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.2</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v9.3</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -4357,7 +4810,7 @@
       <!-- 主收银工作区 -->
       <main id="workingArea">
         <div class="workspace">
-          <!-- 左栏（宽屏 68% 亮色主区）：抄账横条 + 本班流水明细 -->
+          <!-- 左栏（宽屏 52% 纯净抄账单 / 外屏顶部紧凑账单） -->
           <div class="col-left">
             <section class="board-card">
               <div class="board-top">
@@ -4368,7 +4821,6 @@
                 </div>
               </div>
 
-              <!-- 窄屏/外屏：早上交接独立条；宽屏：并入下方横向抄账条 -->
               <div class="ledger-main-grid" id="ledgerMainGrid">
                 <div class="morning-strip clickable" id="morningSummaryRow"></div>
 
@@ -4398,7 +4850,7 @@
                   </div>
                 </div>
 
-                <!-- 压底/右置核心总计：应交结余 -->
+                <!-- 应交结余总计 -->
                 <div class="hero-block">
                   <div class="hero-left">
                     <div class="hero-label" id="heroLabel">中午结余（应交）</div>
@@ -4415,22 +4867,12 @@
 
             <div class="warn-box" id="warnBox"></div>
 
-            <!-- 本班流水明细：宽屏位于左栏下方，窄屏位于主看板与操作区之间 -->
-            <section class="timeline-card" id="timelineCard">
-              <div class="timeline-head">
-                <span class="timeline-title" id="timelineTitle">本班流水明细</span>
-                <span class="timeline-count" id="timelineCount">共 0 笔</span>
-              </div>
-              <div class="timeline-empty" id="timelineEmpty">暂无流水，点右侧「+ 记打饭」或「- 记退卡」开始记账</div>
-              <div class="timeline-list scroll-y" id="timelineList"></div>
-            </section>
-
             <div class="settle-left-slot">
               <button type="button" class="settle-btn" id="stageActionBtnLeft">中午结完 / 进入晚上 →</button>
             </div>
           </div>
 
-          <!-- 右栏（宽屏 32% 深色钛金右手收银台 / 窄屏底部操作区） -->
+          <!-- 右栏（宽屏 48% 盘点+流水+右下记账 / 外屏中部流水+底部操作） -->
           <div class="col-right">
             <div class="dock-header">
               <span class="dock-header-title">收银操作台</span>
@@ -4451,6 +4893,15 @@
               </div>
             </button>
 
+            <section class="timeline-card" id="timelineCard">
+              <div class="timeline-head">
+                <span class="timeline-title" id="timelineTitle">本班流水明细</span>
+                <span class="timeline-count" id="timelineCount">共 0 笔</span>
+              </div>
+              <div class="timeline-empty" id="timelineEmpty">暂无流水，点下方「- 记退卡」或「+ 记打饭」开始记账</div>
+              <div class="timeline-list scroll-y" id="timelineList"></div>
+            </section>
+
             <div class="action-row">
               <button type="button" class="big-action-btn refund" id="openRefundKpBtn">
                 <span class="big-action-text">- 记退卡</span>
@@ -4468,8 +4919,6 @@
           </div>
         </div>
       </main>
-
-
     </div>
   </div>
 
