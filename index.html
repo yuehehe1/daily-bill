@@ -6502,6 +6502,97 @@
       z-index: 63;
     }
 
+
+    /* ============================================================
+       v10.5: HANDWRITING-FRIENDLY LEDGER NOTE + UNIFIED ACTUAL PAYOUT + CROSS-DAY BASE CARRY
+       ============================================================ */
+    .hero-topup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(154, 91, 19, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      color: #9a5b13;
+    }
+
+    .ht-left {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ht-right {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: #9a5b13;
+    }
+
+    .ht-right strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1c1917;
+      margin-left: 2px;
+    }
+
+    .settle-actual-preview {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e6e0d6;
+      color: #57534e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .settle-actual-preview.ok {
+      background: #f0f7f4;
+      border-color: #cbe3d8;
+      color: #0f6b53;
+    }
+
+    .settle-actual-preview.warn {
+      background: #fbf4e8;
+      border-color: #ebd5b3;
+      color: #9a5b13;
+    }
+
+    .settle-actual-preview.danger {
+      background: #faf0f0;
+      border-color: #ebd0d0;
+      color: #b83b3b;
+    }
+
+    .bill-handwriting-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px dashed #cbe3d8;
+    }
+
+    .bh-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f6b53;
+      margin-bottom: 3px;
+    }
+
+    .bh-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c1917;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -6541,7 +6632,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.4</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.5</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -6627,6 +6718,7 @@
                       <span class="hero-num" id="heroSurplusVal">0</span>
                     </div>
                   </div>
+                  <div class="hero-topup-bar hidden" id="heroTopupBar"></div>
                   <div class="hero-vault-bar hidden" id="heroVaultBar" role="button" tabindex="0"></div>
                 </div>
               </div>
@@ -7039,20 +7131,15 @@
         <button type="button" class="m-btn secondary" id="settleKeepBtn">没交（存入待交）</button>
         <button type="button" class="m-btn primary" id="settleDoneBtn">已交给老板</button>
       </div>
-      <button type="button" class="settle-partial-toggle hidden" id="settlePartialToggleBtn">✂️ 部分交账 / 留存余款（如员工换现金）</button>
+      <button type="button" class="settle-partial-toggle hidden" id="settlePartialToggleBtn">✂️ 改实交金额（部分交 / 凑整多交）</button>
       <div class="partial-panel hidden" id="settlePartialBox">
-        <div class="partial-row-2">
-          <div class="partial-field">
-            <label for="settlePaidInput">本次已交 / 换出（元）</label>
-            <input type="number" inputmode="decimal" id="settlePaidInput" placeholder="如 900" />
-          </div>
-          <div class="partial-field">
-            <label for="settleKeepInput">留存待交（元）</label>
-            <input type="number" inputmode="decimal" id="settleKeepInput" placeholder="自动算出" />
-          </div>
+        <div class="partial-field">
+          <label for="settlePaidInput" id="settlePaidLabel">本次实际交给老板 / 换出（元）</label>
+          <input type="number" inputmode="decimal" id="settlePaidInput" placeholder="填实际交出的金额，如 900 或 1000" />
         </div>
-        <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金 900）" />
-        <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">确认部分交账</button>
+        <div class="settle-actual-preview" id="settleActualPreview">少交自动存「待交」，多交自动扣下一班底金</div>
+        <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金、凑整多交）" />
+        <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">按此实交金额结账</button>
       </div>
       <button type="button" class="text-cancel-btn" id="settleCancelBtn">取消，先不结账</button>
     </div>
@@ -7157,6 +7244,7 @@
     const STORAGE_KEY = 'daily_reconciliation_v18';
     const VAULT_KEY = 'daily_reconciliation_vault_v1';
     const HISTORY_KEY = 'daily_reconciliation_history_v1';
+    const BASE_CARRY_KEY = 'daily_reconciliation_base_carry_v1';
     const HISTORY_DAYS = 15;
     const MORNING_FIELDS = ['morningCash', 'morningRefund', 'morningCard', 'jianbei', 'sundayLeftover'];
     const DENOMS = [100, 50, 20, 10, 5, 1];
@@ -7194,6 +7282,7 @@
 
     let vault = [];
     let historyList = [];
+    let baseCarry = null;
     let activeArchiveText = '';
     let activeArchiveMeta = null;
     let activeLogTarget = null;
@@ -7607,6 +7696,43 @@
           }
         }
       } catch (e) {}
+
+      try {
+        const bRaw = localStorage.getItem(BASE_CARRY_KEY);
+        if (bRaw) {
+          const bParsed = JSON.parse(bRaw);
+          if (bParsed && num(bParsed.baseFund) >= 0 && num(bParsed.baseFund) < 500) {
+            baseCarry = bParsed;
+          }
+        }
+      } catch (e) {}
+
+      // If this is a fresh new day (no saved state for today) and a previous shift carried over a base-fund deficit, apply it automatically!
+      try {
+        const rawCheck = localStorage.getItem(STORAGE_KEY);
+        const parsedCheck = rawCheck ? JSON.parse(rawCheck) : null;
+        const isFreshDay = !(parsedCheck && parsedCheck.date === getTodayKey() && parsedCheck.data);
+        if (isFreshDay && baseCarry && num(baseCarry.baseFund) < 500) {
+          state.data.baseFund = String(round2(num(baseCarry.baseFund)));
+          saveState();
+        }
+      } catch (e) {}
+    }
+
+    function saveBaseCarry(obj) {
+      baseCarry = obj || null;
+      try {
+        if (baseCarry && num(baseCarry.baseFund) < 500) {
+          localStorage.setItem(BASE_CARRY_KEY, JSON.stringify(baseCarry));
+        } else {
+          baseCarry = null;
+          localStorage.removeItem(BASE_CARRY_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function clearBaseCarry() {
+      saveBaseCarry(null);
     }
 
     function saveState() {
@@ -7811,8 +7937,10 @@
         baseFund: r.baseFund,
         needTopUp: r.needTopUp,
         topUp: r.topUp,
+        topUpFromLabel: (baseCarry && r.needTopUp && baseCarry.fromLabel) ? baseCarry.fromLabel : '',
         shiftSurplus: r.shiftSurplus,
-        surplus: r.surplus
+        surplus: r.surplus,
+        handoverInfo: null
       };
     }
 
@@ -7888,12 +8016,28 @@
         </div>
       `).join('');
 
-      const totalLabel = isNoon
-        ? (snap.needTopUp ? '中午结余（实交）' : '中午结余（应交）')
-        : (snap.needTopUp ? '晚上结余（实交）' : '晚上结余（应交）');
-      const totalSub = snap.needTopUp
-        ? `本班结余 ${fmt(snap.shiftSurplus)} - 补底金 ${fmt(snap.topUp)}（留 500）`
-        : `手里 ${fmt(snap.cashTotal)} - 底金 ${fmt(snap.baseFund)}`;
+      const bookSurplus = (snap.shiftSurplus !== undefined && snap.shiftSurplus !== null) ? snap.shiftSurplus : snap.surplus;
+      const totalLabel = isNoon ? '中午结余（账面）' : '晚上结余（账面）';
+      const totalSub = `手里 ${fmt(snap.cashTotal)} - 底金 ${fmt(snap.baseFund)}`;
+      const ho = snap.handoverInfo || null;
+      let hwHtml = '';
+      if (ho && ho.summaryLine) {
+        const tStr = ho.timeLabel ? ` · ${escapeHtml(ho.timeLabel)}` : '';
+        hwHtml = `
+          <div class="bill-handwriting-box">
+            <div class="bh-title">📝 手抄括号备注${tStr}</div>
+            <div class="bh-text">${escapeHtml(ho.summaryLine)}</div>
+          </div>
+        `;
+      } else if (snap.needTopUp) {
+        const fromStr = snap.topUpFromLabel ? `${snap.topUpFromLabel} ` : '';
+        hwHtml = `
+          <div class="bill-handwriting-box">
+            <div class="bh-title">📝 手抄括号备注</div>
+            <div class="bh-text">实交 ${fmt(snap.surplus)} 元（补 ${escapeHtml(fromStr)}底金 ${fmt(snap.topUp)} 元，底金回 500）</div>
+          </div>
+        `;
+      }
 
       return `
         <div class="bill-sheet-tags">${metaTags.join('')}</div>
@@ -7903,8 +8047,9 @@
             <div class="bill-total-label">${escapeHtml(totalLabel)}</div>
             <div class="bill-total-sub">${escapeHtml(totalSub)}</div>
           </div>
-          <div class="bill-total-val">${fmt(snap.surplus)}<span style="font-size:14px;font-weight:600;margin-left:2px;">元</span></div>
+          <div class="bill-total-val">${fmt(bookSurplus)}<span style="font-size:14px;font-weight:600;margin-left:2px;">元</span></div>
         </div>
+        ${hwHtml}
       `;
     }
 
@@ -8221,20 +8366,11 @@
         kpiCashInLabel.textContent = '打饭收入';
         kpiCardSub.textContent = hasTotal ? '中午经手' : '填盘点算出';
 
-        if (needTopUp) {
-          heroLabel.textContent = '中午结余（实交）';
-          heroSub.textContent = hasTotal
-            ? `本班结余 ${fmt(shiftSurplus)} - 补底金 ${fmt(topUp)}（留 500）`
-            : '点「钱箱盘点」后自动算出';
-          topupPill.textContent = `⚠️ 补足底金 -${fmt(topUp)} 元（原 ${fmt(baseFund)} → 500）`;
-          topupPill.classList.remove('hidden');
-        } else {
-          heroLabel.textContent = '中午结余（应交）';
-          heroSub.textContent = hasTotal
-            ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}`
-            : '点「钱箱盘点」后自动算出';
-          topupPill.classList.add('hidden');
-        }
+        heroLabel.textContent = needTopUp ? '中午结余（账面）' : '中午结余（应交）';
+        heroSub.textContent = hasTotal
+          ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}`
+          : '点「钱箱盘点」后自动算出';
+        topupPill.classList.add('hidden');
       } else {
         cardOnly = hasTotal ? round2(shiftSurplus + billRefund - cashIn) : 0;
         boardMetaLine.innerHTML = `${getShortDate()} · 晚上独立核算`;
@@ -8244,23 +8380,14 @@
         kpiCashInLabel.textContent = '晚上打饭收入';
         kpiCardSub.textContent = hasTotal ? '晚上经手' : '填盘点算出';
 
-        if (needTopUp) {
-          heroLabel.textContent = '晚上结余（实交）';
-          heroSub.textContent = hasTotal
-            ? `本班结余 ${fmt(shiftSurplus)} - 补底金 ${fmt(topUp)}（留 500）`
-            : '点「晚上钱箱盘点」后自动算出';
-          topupPill.textContent = `⚠️ 补足底金 -${fmt(topUp)} 元（原 ${fmt(baseFund)} → 500）`;
-          topupPill.classList.remove('hidden');
-        } else {
-          heroLabel.textContent = '晚上结余（应交）';
-          heroSub.textContent = hasTotal
-            ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}`
-            : '点「晚上钱箱盘点」后自动算出';
-          topupPill.classList.add('hidden');
-        }
+        heroLabel.textContent = needTopUp ? '晚上结余（账面）' : '晚上结余（应交）';
+        heroSub.textContent = hasTotal
+          ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}`
+          : '点「晚上钱箱盘点」后自动算出';
+        topupPill.classList.add('hidden');
       }
 
-      heroSurplusVal.textContent = fmt(surplus);
+      heroSurplusVal.textContent = fmt(shiftSurplus);
       kpiCashInVal.textContent = fmt(cashIn);
       kpiCashInSub.textContent = `${cashInCount} 笔`;
       kpiCardVal.textContent = fmt(cardOnly);
@@ -8283,6 +8410,22 @@
       } else {
         drawerValDisplay.textContent = '去盘点';
         drawerValDisplay.classList.add('empty');
+      }
+
+      const heroTopupBar = document.getElementById('heroTopupBar');
+      if (heroTopupBar) {
+        if (state.phase !== 'done' && needTopUp) {
+          heroTopupBar.classList.remove('hidden');
+          const fromText = (baseCarry && baseCarry.fromLabel && baseCarry.fromLabel !== '手动调整')
+            ? `补 ${baseCarry.fromLabel} 底金 ${fmt(topUp)} 元`
+            : `补足底金 ${fmt(topUp)} 元（留 500）`;
+          const rightHtml = hasTotal
+            ? (surplus >= 0 ? `实交 <strong>¥${fmt(surplus)}</strong>` : `尚差 ¥${fmt(Math.abs(surplus))} 补齐 500`)
+            : '盘点后算实交';
+          heroTopupBar.innerHTML = `<span class="ht-left">⚠️ ${escapeHtml(fromText)}</span><span class="ht-right">${rightHtml}</span>`;
+        } else {
+          heroTopupBar.classList.add('hidden');
+        }
       }
 
       const heroVaultBar = document.getElementById('heroVaultBar');
@@ -8512,6 +8655,7 @@
 
     kpReset500Btn.addEventListener('click', () => {
       state.data.baseFund = '500';
+      clearBaseCarry();
       saveState();
       calculate();
       closeKeypad();
@@ -8544,6 +8688,19 @@
           return;
         }
         state.data.baseFund = String(total);
+        if (total >= 500) {
+          clearBaseCarry();
+        } else if (!baseCarry || round2(num(baseCarry.baseFund)) !== round2(total)) {
+          saveBaseCarry({
+            baseFund: round2(total),
+            diff: round2(500 - total),
+            fromLabel: '手动调整',
+            fromDateKey: getTodayKey(),
+            fromPhase: state.phase,
+            fromTime: getFullTimeLabel(),
+            note: '手动改底金'
+          });
+        }
         saveState();
         calculate();
         closeKeypad();
@@ -9023,88 +9180,142 @@
     const settleKeepBtn = document.getElementById('settleKeepBtn');
     const settleDoneBtn = document.getElementById('settleDoneBtn');
 
+    function getExpectedPayInfo(r) {
+      const existingVault = getVaultTotal();
+      const mergeVault = existingVault > 0 && includeVaultInSettle;
+      const shiftStdPay = r.hasTotal ? round2(r.surplus) : 0; // cashTotal - 500 (after replenishing baseFund)
+      const expectedPay = round2(shiftStdPay + (mergeVault ? existingVault : 0));
+      return { existingVault, mergeVault, shiftStdPay, expectedPay };
+    }
+
     function openSettleModal() {
       if (isSheetGuardActive()) return;
       const r = calculate();
-      const existingVault = getVaultTotal();
-      const mergeVault = existingVault > 0 && includeVaultInSettle;
-      const combinedPay = round2((r.hasTotal ? r.surplus : 0) + existingVault);
+      const { existingVault, mergeVault, shiftStdPay, expectedPay } = getExpectedPayInfo(r);
+      const fromStr = (baseCarry && r.needTopUp && baseCarry.fromLabel && baseCarry.fromLabel !== '手动调整')
+        ? baseCarry.fromLabel + ' '
+        : '';
 
       if (state.phase === 'noon') {
         settleTitle.textContent = '中午这笔钱交账了吗？';
-        if (r.hasTotal && r.surplus > 0) {
+        if (r.hasTotal) {
+          const bookPart = r.needTopUp
+            ? `中午账面结余 <strong>${fmt(r.shiftSurplus)} 元</strong>，补 ${escapeHtml(fromStr)}底金 ${fmt(r.topUp)} 元后本班应交 <strong>${fmt(shiftStdPay)} 元</strong>`
+            : `中午结余 <strong>${fmt(r.shiftSurplus)} 元</strong>`;
           if (mergeVault) {
-            settleDesc.innerHTML = `中午结余 <strong>${fmt(r.surplus)} 元</strong> + 待交留存 <strong>${fmt(existingVault)} 元</strong> = 一共交 <strong>${fmt(combinedPay)} 元</strong>。<br />点「一起交给老板」会自动清零旧待交并进入晚上。`;
+            settleDesc.innerHTML = `${bookPart} + 待交 <strong>${fmt(existingVault)} 元</strong> = 一共应交 <strong>${fmt(expectedPay)} 元</strong>。`;
           } else {
-            settleDesc.innerHTML = `中午结余 <strong>${fmt(r.surplus)} 元</strong>（已从钱箱结出）。<br />点「已交给老板」会清空页面进入晚上，并确保不会误存进待交留存。`;
+            settleDesc.innerHTML = `${bookPart}（钱箱留底金 500 元）。<br />若少交或凑整多交，点下方「改实交金额」即可自动算清。`;
           }
         } else {
-          settleDesc.innerHTML = `进入晚上后页面会清空，晚上从固定底金重新独立算账。`;
+          settleDesc.innerHTML = `进入晚上后页面会清空，晚上从底金重新独立算账。`;
         }
-        settleKeepBtn.textContent = '没交（存入待交）';
-        settleDoneBtn.textContent = (mergeVault && r.hasTotal) ? `一起交 ¥${fmt(combinedPay)}` : '已交给老板';
       } else {
         settleTitle.textContent = '晚上这笔钱交账了吗？';
-        const previewSum = round2(existingVault + (r.surplus > 0 ? r.surplus : 0));
-        if (r.hasTotal && r.surplus > 0) {
+        if (r.hasTotal) {
+          const bookPart = r.needTopUp
+            ? `晚上账面结余 <strong>${fmt(r.shiftSurplus)} 元</strong>，补 ${escapeHtml(fromStr)}底金 ${fmt(r.topUp)} 元后本班应交 <strong>${fmt(shiftStdPay)} 元</strong>`
+            : `晚上结余 <strong>${fmt(r.shiftSurplus)} 元</strong>`;
           if (mergeVault) {
-            settleDesc.innerHTML = `晚上结余 <strong>${fmt(r.surplus)} 元</strong> + 待交留存 <strong>${fmt(existingVault)} 元</strong> = 一共交 <strong>${fmt(combinedPay)} 元</strong>。<br />点「一起交给老板」会自动清零旧待交；若没交则会合并留存。`;
+            settleDesc.innerHTML = `${bookPart} + 待交 <strong>${fmt(existingVault)} 元</strong> = 一共应交 <strong>${fmt(expectedPay)} 元</strong>。`;
           } else {
             const extraLine = existingVault > 0
-              ? `<br />若存入待交，连同之前留存的 ${fmt(existingVault)} 元，一共留存 <strong>${fmt(previewSum)} 元</strong> 等老板来拿。`
-              : `<br />没给老板就先存入「待交留存」，等老板哪天来了再一起给。`;
-            settleDesc.innerHTML = `晚上结余 <strong>${fmt(r.surplus)} 元</strong>。${extraLine}`;
+              ? `<br />若存待交，连同之前留存的 ${fmt(existingVault)} 元，一共留存 <strong>${fmt(round2(existingVault + Math.max(0, shiftStdPay)))} 元</strong>。`
+              : `<br />若少交或凑整多交，点下方「改实交金额」即可自动算清。`;
+            settleDesc.innerHTML = `${bookPart}。${extraLine}`;
           }
         } else {
           settleDesc.innerHTML = `还没填入晚上手里现金总数，填入后再结账更准确。`;
         }
-        settleKeepBtn.textContent = '没交（存入待交）';
-        settleDoneBtn.textContent = (mergeVault && r.hasTotal) ? `一起交 ¥${fmt(combinedPay)}` : '已交给老板';
       }
+
+      settleKeepBtn.textContent = '没交（存入待交）';
+      settleDoneBtn.textContent = (r.hasTotal && expectedPay > 0)
+        ? (mergeVault ? `一起交 ¥${fmt(expectedPay)}` : `已交 ¥${fmt(expectedPay)}`)
+        : '已交给老板';
+
       const partialToggle = document.getElementById('settlePartialToggleBtn');
       const partialBox = document.getElementById('settlePartialBox');
       const paidInp = document.getElementById('settlePaidInput');
-      const keepInp = document.getElementById('settleKeepInput');
       const noteInp = document.getElementById('settlePartialNote');
       partialBox.classList.add('hidden');
       partialToggle.classList.remove('active');
-      paidInp.value = '';
-      keepInp.value = '';
       noteInp.value = '';
-      if (r.hasTotal && r.surplus > 0) {
+      if (r.hasTotal && expectedPay > 0) {
         partialToggle.classList.remove('hidden');
-        document.getElementById('settlePartialConfirmBtn').textContent = '确认部分交账';
+        paidInp.value = String(expectedPay);
+        updateSettleActualPreview();
       } else {
         partialToggle.classList.add('hidden');
+        paidInp.value = '';
       }
       settleModal.classList.add('show');
     }
 
     function closeSettleModal() {
       const paidInp = document.getElementById('settlePaidInput');
-      const keepInp = document.getElementById('settleKeepInput');
       const noteInp = document.getElementById('settlePartialNote');
       if (paidInp) paidInp.blur();
-      if (keepInp) keepInp.blur();
       if (noteInp) noteInp.blur();
       settleModal.classList.remove('show');
     }
 
-    // Partial handover inside settleModal
     const settlePartialToggleBtn = document.getElementById('settlePartialToggleBtn');
     const settlePartialBox = document.getElementById('settlePartialBox');
     const settlePaidInput = document.getElementById('settlePaidInput');
-    const settleKeepInput = document.getElementById('settleKeepInput');
     const settlePartialNote = document.getElementById('settlePartialNote');
     const settlePartialConfirmBtn = document.getElementById('settlePartialConfirmBtn');
+    const settleActualPreview = document.getElementById('settleActualPreview');
 
-    function updateSettlePartialBtnLabel() {
-      const paid = round2(Math.max(0, num(settlePaidInput.value)));
-      const keep = round2(Math.max(0, num(settleKeepInput.value)));
-      if (paid > 0 && keep > 0) {
-        settlePartialConfirmBtn.textContent = `确认：已交 ¥${fmt(paid)} · 存待交 ¥${fmt(keep)}`;
+    function updateSettleActualPreview() {
+      const r = calculate();
+      const { existingVault, mergeVault, expectedPay } = getExpectedPayInfo(r);
+      const raw = settlePaidInput.value.trim();
+      if (raw === '') {
+        settleActualPreview.className = 'settle-actual-preview';
+        settleActualPreview.textContent = '输入实际交出的金额：少交自动存待交，多交自动扣下班底金';
+        settlePartialConfirmBtn.textContent = '按此实交金额结账';
+        return;
+      }
+      const actual = round2(num(raw));
+      if (actual < 0) {
+        settleActualPreview.className = 'settle-actual-preview danger';
+        settleActualPreview.textContent = '实交金额不能为负数';
+        settlePartialConfirmBtn.textContent = '金额有误';
+        return;
+      }
+      if (actual === 0) {
+        settleActualPreview.className = 'settle-actual-preview warn';
+        settleActualPreview.textContent = '实交 0 元，请直接点上方「没交（存入待交）」';
+        settlePartialConfirmBtn.textContent = '确认：全部存入待交';
+        return;
+      }
+      const diff = round2(actual - expectedPay);
+      if (Math.abs(diff) < 0.005) {
+        settleActualPreview.className = 'settle-actual-preview ok';
+        settleActualPreview.textContent = mergeVault
+          ? `刚好交清（含待交 ¥${fmt(existingVault)}），钱箱稳留底金 500 元`
+          : '刚好交清，钱箱稳留底金 500 元';
+        settlePartialConfirmBtn.textContent = `确认交清 ¥${fmt(actual)}`;
+      } else if (diff < 0) {
+        const shortfall = round2(Math.abs(diff));
+        settleActualPreview.className = 'settle-actual-preview warn';
+        settleActualPreview.textContent = mergeVault
+          ? `少交 ¥${fmt(shortfall)} → 旧待交合并销账，剩余 ¥${fmt(shortfall)} 存入待交（钱箱留 500）`
+          : `少交 ¥${fmt(shortfall)} → 自动存入「待交」（钱箱留底金 500 元）`;
+        settlePartialConfirmBtn.textContent = `确认：实交 ¥${fmt(actual)} · 存待交 ¥${fmt(shortfall)}`;
       } else {
-        settlePartialConfirmBtn.textContent = '确认部分交账';
+        const over = diff;
+        const nextBase = round2(500 - over);
+        if (nextBase < 0) {
+          settleActualPreview.className = 'settle-actual-preview danger';
+          settleActualPreview.textContent = `多交 ¥${fmt(over)} 已超过底金 500 元，请核对金额`;
+          settlePartialConfirmBtn.textContent = '金额超出底金';
+        } else {
+          settleActualPreview.className = 'settle-actual-preview warn';
+          settleActualPreview.textContent = `多交 ¥${fmt(over)} → 从底金扣除，下一班底金自动变为 ¥${fmt(nextBase)}（跨天也会记住）`;
+          settlePartialConfirmBtn.textContent = `确认：实交 ¥${fmt(actual)} · 下班底金 ¥${fmt(nextBase)}`;
+        }
       }
     }
 
@@ -9113,98 +9324,230 @@
       settlePartialBox.classList.toggle('hidden', !willShow);
       settlePartialToggleBtn.classList.toggle('active', willShow);
       if (willShow) {
+        updateSettleActualPreview();
         settlePaidInput.focus();
+        settlePaidInput.select();
       }
     });
 
-    settlePaidInput.addEventListener('input', () => {
-      const r = calculate();
-      const total = r.hasTotal ? r.surplus : 0;
-      if (settlePaidInput.value.trim() === '') {
-        settleKeepInput.value = '';
-      } else {
-        const paid = num(settlePaidInput.value);
-        const keep = round2(Math.max(0, total - paid));
-        settleKeepInput.value = String(keep);
-      }
-      updateSettlePartialBtnLabel();
-    });
+    settlePaidInput.addEventListener('input', updateSettleActualPreview);
 
-    settleKeepInput.addEventListener('input', () => {
+    function finalizeSettlement(mode, customActual, customNote) {
+      // mode: 'keep' (unpaid -> vault) | 'done' (full expectedPay) | 'custom' (actual amount entered)
       const r = calculate();
-      const total = r.hasTotal ? r.surplus : 0;
-      if (settleKeepInput.value.trim() === '') {
-        settlePaidInput.value = '';
-      } else {
-        const keep = num(settleKeepInput.value);
-        const paid = round2(Math.max(0, total - keep));
-        settlePaidInput.value = String(paid);
-      }
-      updateSettlePartialBtnLabel();
-    });
-
-    settlePartialConfirmBtn.addEventListener('click', () => {
-      const r = calculate();
-      if (!r.hasTotal || r.surplus <= 0) {
-        showToast('请先完成钱箱盘点');
-        return;
-      }
-      const paidAmt = round2(num(settlePaidInput.value));
-      const keepAmt = round2(num(settleKeepInput.value));
-      if (keepAmt <= 0) {
-        showToast('留存待交为 0，请直接点「已交给老板」');
-        return;
-      }
-      if (paidAmt <= 0) {
-        showToast('已交金额为 0，请直接点「没交（存入待交）」');
-        return;
-      }
-      if (keepAmt >= r.surplus) {
-        showToast('留存金额需小于本班结余');
-        return;
-      }
-      const note = settlePartialNote.value.trim();
       const todayKey = getTodayKey();
       const shortDate = getShortDate();
-      const snap = buildBillSnapshot();
-      const splitLine = `• 交账拆分：已交/换出 ${fmt(paidAmt)} 元，留存待交 ${fmt(keepAmt)} 元${note ? '（' + note + '）' : ''}`;
-      const copyStr = `${buildCopyText()}
-${splitLine}`;
-      const id = state.phase === 'noon' ? `${todayKey}_noon` : `${todayKey}_evening`;
-      const label = state.phase === 'noon' ? `${shortDate} 中午` : `${shortDate} 晚上`;
+      const timeLabel = getFullTimeLabel();
+      const isNoon = state.phase === 'noon';
+      const id = isNoon ? `${todayKey}_noon` : `${todayKey}_evening`;
+      const label = isNoon ? `${shortDate} 中午` : `${shortDate} 晚上`;
+      const { existingVault, mergeVault, shiftStdPay, expectedPay } = getExpectedPayInfo(r);
+      const prevCarryLabel = (baseCarry && r.needTopUp && baseCarry.fromLabel && baseCarry.fromLabel !== '手动调整')
+        ? baseCarry.fromLabel
+        : '';
 
-      if (state.phase === 'noon') {
+      const snap = buildBillSnapshot();
+      const note = String(customNote || '').trim();
+
+      let actualPaid = 0;
+      let shortfall = 0;
+      let overpaid = 0;
+      let nextBaseFund = 500;
+      let histStatus = '已交';
+      let summaryParts = [];
+      let toastMsg = '';
+
+      if (mode === 'keep') {
+        actualPaid = 0;
+        if (r.hasTotal && shiftStdPay > 0) {
+          shortfall = shiftStdPay;
+          nextBaseFund = 500;
+          clearBaseCarry();
+          histStatus = '待交';
+          if (r.needTopUp) {
+            summaryParts.push(`未交老板，补 ${prevCarryLabel ? prevCarryLabel + ' ' : ''}底金 ${fmt(r.topUp)} 元后留存待交 ${fmt(shortfall)} 元（底金回 500）`);
+          } else {
+            summaryParts.push(`未交老板，${fmt(shortfall)} 元存入待交（底金留 500）`);
+          }
+        } else if (r.hasTotal && r.cashTotal < 500) {
+          nextBaseFund = round2(Math.max(0, r.cashTotal));
+          if (nextBaseFund < 500) {
+            saveBaseCarry({
+              baseFund: nextBaseFund,
+              diff: round2(500 - nextBaseFund),
+              fromLabel: prevCarryLabel || label,
+              fromDateKey: todayKey,
+              fromPhase: state.phase,
+              fromTime: timeLabel,
+              note: '钱箱不足 500'
+            });
+          }
+          histStatus = '已交';
+          summaryParts.push(`钱箱仅 ${fmt(r.cashTotal)} 元，留作下班底金`);
+        } else {
+          histStatus = '待交';
+          summaryParts.push('未交老板');
+        }
+      } else {
+        actualPaid = mode === 'custom' ? round2(num(customActual)) : expectedPay;
+        if (mode === 'custom' && actualPaid <= 0) {
+          finalizeSettlement('keep', 0, note);
+          return;
+        }
+        const diff = round2(actualPaid - expectedPay);
+        if (diff > 0 && round2(500 - diff) < 0) {
+          showToast('多交金额超过底金 500 元，请核对');
+          return;
+        }
+
+        // If merging existing vault, settle old vault items now
+        if (mergeVault) {
+          vault.forEach(v => {
+            const hIdx = historyList.findIndex(x => x.id === v.id);
+            if (hIdx >= 0) {
+              historyList[hIdx].status = '已交';
+              historyList[hIdx].settledAt = timeLabel;
+              historyList[hIdx].updatedAt = Date.now();
+            }
+          });
+          saveHistory();
+          vault = [];
+          saveVault();
+        }
+
+        if (r.hasTotal && r.cashTotal < 500 && actualPaid === 0) {
+          nextBaseFund = round2(Math.max(0, r.cashTotal));
+        } else if (diff > 0) {
+          // Overpaid / rounded up -> deduct from next shift base fund & persist cross-day!
+          overpaid = diff;
+          nextBaseFund = round2(500 - overpaid);
+          saveBaseCarry({
+            baseFund: nextBaseFund,
+            diff: overpaid,
+            fromLabel: label,
+            fromDateKey: todayKey,
+            fromPhase: state.phase,
+            fromTime: timeLabel,
+            note: note || `凑整多交 ${fmt(overpaid)} 元`
+          });
+          histStatus = '已交';
+          const parts = [`实交 ${fmt(actualPaid)} 元`];
+          if (mergeVault) parts.push(`含待交 ${fmt(existingVault)} 元`);
+          if (r.needTopUp) parts.push(`已补 ${prevCarryLabel ? prevCarryLabel + ' ' : ''}底金 ${fmt(r.topUp)} 元`);
+          parts.push(`多交 ${fmt(overpaid)} 元扣底金，下班底金剩 ${fmt(nextBaseFund)}`);
+          if (note) parts.push(note);
+          summaryParts.push(parts.join('，'));
+          toastMsg = `实交 ¥${fmt(actualPaid)}，多交 ¥${fmt(overpaid)}，下班底金自动变为 ¥${fmt(nextBaseFund)}`;
+        } else if (diff < 0) {
+          // Underpaid / partial -> store shortfall in vault, drawer stays 500
+          shortfall = round2(Math.abs(diff));
+          nextBaseFund = 500;
+          clearBaseCarry();
+          histStatus = '部分待交';
+          const parts = [`实交 ${fmt(actualPaid)} 元`];
+          if (mergeVault) parts.push(`含合并旧待交 ${fmt(existingVault)} 元`);
+          if (r.needTopUp) parts.push(`已补 ${prevCarryLabel ? prevCarryLabel + ' ' : ''}底金 ${fmt(r.topUp)} 元`);
+          parts.push(`未交 ${fmt(shortfall)} 元存待交`);
+          if (note) parts.push(note);
+          summaryParts.push(parts.join('，'));
+          toastMsg = `实交 ¥${fmt(actualPaid)}，剩余 ¥${fmt(shortfall)} 已存待交`;
+        } else {
+          // Exact payment -> drawer back to 500!
+          nextBaseFund = 500;
+          clearBaseCarry();
+          histStatus = '已交';
+          const parts = [];
+          if (r.hasTotal) {
+            parts.push(`实交 ${fmt(actualPaid)} 元`);
+            if (mergeVault) parts.push(`含待交 ${fmt(existingVault)} 元`);
+            if (r.needTopUp) parts.push(`补 ${prevCarryLabel ? prevCarryLabel + ' ' : ''}底金 ${fmt(r.topUp)} 元，底金回 500`);
+            else parts.push('已交清，底金留 500');
+          } else {
+            parts.push('已结账');
+          }
+          if (note) parts.push(note);
+          summaryParts.push(parts.join('，'));
+          toastMsg = mergeVault
+            ? `已连同待交共交 ¥${fmt(actualPaid)}`
+            : (r.needTopUp ? `已交 ¥${fmt(actualPaid)}，底金已补回 500` : (isNoon ? '中午已交给老板，已清出晚上页面' : '今日账目已全部结完'));
+        }
+      }
+
+      const summaryLine = summaryParts.join('；');
+      snap.handoverInfo = {
+        bookSurplus: r.shiftSurplus,
+        actualPaid,
+        shortfall,
+        overpaid,
+        nextBaseFund,
+        topUpFromLabel: prevCarryLabel,
+        topUpAmount: r.topUp,
+        mergedVaultAmount: mergeVault ? existingVault : 0,
+        note,
+        timeLabel,
+        summaryLine
+      };
+
+      const copyStr = summaryLine ? `${buildCopyText()}
+• 手抄备注：${summaryLine}` : buildCopyText();
+
+      if (isNoon) {
         state.noonArchiveText = copyStr;
         state.noonArchiveSnapshot = snap;
       } else {
         state.eveningArchiveText = copyStr;
         state.eveningArchiveSnapshot = snap;
       }
-      upsertHistoryItem(id, todayKey, label, state.phase, '部分待交', r.surplus, copyStr, snap, '', {
-        pendingAmount: keepAmt,
-        paidAmount: paidAmt,
-        partialNote: note
+
+      upsertHistoryItem(id, todayKey, label, state.phase, histStatus, r.shiftSurplus, copyStr, snap, histStatus === '已交' ? timeLabel : '', {
+        actualPaid,
+        pendingAmount: shortfall,
+        paidAmount: actualPaid,
+        overpaid,
+        nextBaseFund,
+        partialNote: note,
+        summaryLine
       });
-      upsertVaultItem(id, label, keepAmt, copyStr, snap, {
-        origAmount: r.surplus,
-        paidAmount: paidAmt,
-        note
-      });
+
+      if (shortfall > 0) {
+        upsertVaultItem(id, label, shortfall, copyStr, snap, {
+          origAmount: r.shiftSurplus,
+          paidAmount: actualPaid,
+          note: note || (mergeVault ? '含合并旧待交余款' : ''),
+          timeLabel
+        });
+      } else {
+        removeVaultItem(id);
+      }
+
       closeSettleModal();
-      if (state.phase === 'noon') {
+
+      if (isNoon) {
         if (state.returnPhase) {
           state.noonBackup = makeShiftBackup();
+          if (state.eveningBackup && state.eveningBackup.data) {
+            state.eveningBackup.data.baseFund = String(nextBaseFund);
+          }
           exitEditMode();
-          showToast(`已交 ¥${fmt(paidAmt)}，留存待交 ¥${fmt(keepAmt)}`);
+          showToast(toastMsg || `中午修改已保存`);
         } else {
-          clearCurrentInputs('evening');
-          showToast(`中午已交 ¥${fmt(paidAmt)}，存待交 ¥${fmt(keepAmt)}`);
+          clearCurrentInputs('evening', nextBaseFund);
+          showToast(toastMsg || (mode === 'keep' ? `中午已存待交，累计待交 ¥${fmt(getVaultTotal())}` : '中午已结账，进入晚上'));
         }
       } else {
         state.returnPhase = null;
-        clearCurrentInputs('done');
-        showToast(`晚上已交 ¥${fmt(paidAmt)}，存待交 ¥${fmt(keepAmt)}`);
+        clearCurrentInputs('done', nextBaseFund);
+        showToast(toastMsg || (mode === 'keep' ? `今日已结完，累计待交 ¥${fmt(getVaultTotal())}` : '今日账目已全部结完'));
       }
+    }
+
+    settlePartialConfirmBtn.addEventListener('click', () => {
+      const raw = settlePaidInput.value.trim();
+      if (raw === '') {
+        showToast('请先输入本次实交金额');
+        return;
+      }
+      finalizeSettlement('custom', num(raw), settlePartialNote.value.trim());
     });
 
     function makeShiftBackup() {
@@ -9268,13 +9611,15 @@ ${splitLine}`;
       showToast('已退出修改');
     }
 
-    function clearCurrentInputs(nextPhase) {
+    function clearCurrentInputs(nextPhase, explicitNextBase) {
       if (state.phase === 'noon') {
         state.noonBackup = makeShiftBackup();
       } else if (state.phase === 'evening') {
         state.eveningBackup = makeShiftBackup();
       }
-      const keepBase = num(state.data.baseFund) < 500 ? '500' : (state.data.baseFund || '500');
+      const keepBase = (explicitNextBase !== undefined && explicitNextBase !== null)
+        ? String(round2(explicitNextBase))
+        : (baseCarry && num(baseCarry.baseFund) < 500 ? String(round2(num(baseCarry.baseFund))) : '500');
       const keepLabel = state.data.jianbeiLabel || '建北订饭';
       const keepSundayLabel = state.data.sundayLeftoverLabel || '周日遗留';
       state.phase = nextPhase;
@@ -9308,86 +9653,8 @@ ${splitLine}`;
     document.getElementById('stageActionBtnLeft').addEventListener('click', openSettleModal);
     document.getElementById('stageActionBtnMobile').addEventListener('click', openSettleModal);
 
-    settleKeepBtn.addEventListener('click', () => {
-      const r = calculate();
-      const todayKey = getTodayKey();
-      const shortDate = getShortDate();
-      const snap = buildBillSnapshot();
-      const copyStr = buildCopyText();
-
-      if (state.phase === 'noon') {
-        state.noonArchiveText = copyStr;
-        state.noonArchiveSnapshot = snap;
-        upsertHistoryItem(`${todayKey}_noon`, todayKey, `${shortDate} 中午`, 'noon', '待交', r.surplus, copyStr, snap);
-        if (r.hasTotal && r.surplus > 0) {
-          upsertVaultItem(`${todayKey}_noon`, `${shortDate} 中午`, r.surplus, copyStr, snap);
-        }
-        closeSettleModal();
-        if (state.returnPhase) { state.noonBackup = makeShiftBackup(); exitEditMode(); showToast(`中午修改已保存（待交 ${fmt(getVaultTotal())} 元）`); } else { clearCurrentInputs('evening'); showToast(`中午已存待交，当前累计待交 ${fmt(getVaultTotal())} 元`); }
-      } else {
-        state.eveningArchiveText = copyStr;
-        state.eveningArchiveSnapshot = snap;
-        upsertHistoryItem(`${todayKey}_evening`, todayKey, `${shortDate} 晚上`, 'evening', '待交', r.surplus, copyStr, snap);
-        if (r.hasTotal && r.surplus > 0) {
-          upsertVaultItem(`${todayKey}_evening`, `${shortDate} 晚上`, r.surplus, copyStr, snap);
-        }
-        closeSettleModal();
-        state.returnPhase = null;
-        clearCurrentInputs('done');
-        showToast(`今日已结完，累计留存 ${fmt(getVaultTotal())} 元`);
-      }
-    });
-
-    settleDoneBtn.addEventListener('click', () => {
-      const r = calculate();
-      const todayKey = getTodayKey();
-      const shortDate = getShortDate();
-      const snap = buildBillSnapshot();
-      const copyStr = buildCopyText();
-      const existingVault = getVaultTotal();
-      const mergeVault = existingVault > 0 && includeVaultInSettle;
-      const combinedPay = round2((r.hasTotal ? r.surplus : 0) + existingVault);
-
-      if (mergeVault) {
-        const paidTime = getFullTimeLabel();
-        vault.forEach(v => {
-          const hIdx = historyList.findIndex(x => x.id === v.id);
-          if (hIdx >= 0) {
-            historyList[hIdx].status = '已交';
-            historyList[hIdx].settledAt = paidTime;
-            historyList[hIdx].updatedAt = Date.now();
-          }
-        });
-        saveHistory();
-        vault = [];
-        saveVault();
-      }
-
-      if (state.phase === 'noon') {
-        state.noonArchiveText = copyStr;
-        state.noonArchiveSnapshot = snap;
-        upsertHistoryItem(`${todayKey}_noon`, todayKey, `${shortDate} 中午`, 'noon', '已交', r.surplus, copyStr, snap);
-        removeVaultItem(`${todayKey}_noon`);
-        closeSettleModal();
-        if (state.returnPhase) {
-          state.noonBackup = makeShiftBackup();
-          exitEditMode();
-          showToast(mergeVault ? `已连同待交共交 ¥${fmt(combinedPay)}` : '中午修改已保存并标记已交');
-        } else {
-          clearCurrentInputs('evening');
-          showToast(mergeVault ? `已连同待交共交 ¥${fmt(combinedPay)}，已清出晚上` : '中午已交给老板，已清出晚上页面');
-        }
-      } else {
-        state.eveningArchiveText = copyStr;
-        state.eveningArchiveSnapshot = snap;
-        upsertHistoryItem(`${todayKey}_evening`, todayKey, `${shortDate} 晚上`, 'evening', '已交', r.surplus, copyStr, snap);
-        removeVaultItem(`${todayKey}_evening`);
-        closeSettleModal();
-        state.returnPhase = null;
-        clearCurrentInputs('done');
-        showToast(mergeVault ? `今日已结完，连同待交共交 ¥${fmt(combinedPay)}` : '今日账目已全部结完');
-      }
-    });
+    settleKeepBtn.addEventListener('click', () => finalizeSettlement('keep', 0, ''));
+    settleDoneBtn.addEventListener('click', () => finalizeSettlement('done', 0, ''));
 
     document.getElementById('settleCancelBtn').addEventListener('click', closeSettleModal);
     settleModal.addEventListener('click', (e) => {
@@ -9679,7 +9946,9 @@ ${splitLine}`;
         el.className = 'list-card';
         const statusCls = item.status === '已交' ? 'done' : 'keep';
         const timeNote = (item.status === '已交' && item.settledAt)
-          ? `交老板时间：${escapeHtml(item.settledAt)} · 点看详单 ›`
+          ? (num(item.overpaid) > 0
+            ? `${escapeHtml(item.settledAt)} · 实交 ¥${fmt(item.actualPaid)}（多交 ¥${fmt(item.overpaid)} 扣底金）›`
+            : `交老板时间：${escapeHtml(item.settledAt)} · 点看详单 ›`)
           : (item.status === '部分待交'
             ? `剩 ¥${fmt(item.pendingAmount || 0)} 未交（已交 ¥${fmt(item.paidAmount || 0)}${item.partialNote ? ' · ' + escapeHtml(item.partialNote) : ''}）›`
             : (item.status === '待交' ? '未交老板 · 点开可标记已交 ›' : '点此查看详单 ›'));
