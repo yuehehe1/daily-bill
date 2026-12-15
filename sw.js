@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.3-duo-r1';
+const CACHE_NAME = 'daily-cash-v10.4-duo-r1';
 const ASSETS = [
   './',
   './index.html',

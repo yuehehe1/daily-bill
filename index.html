@@ -6366,6 +6366,142 @@
       padding-right: calc(12px + var(--safe-right-dodge));
     }
 
+
+    /* ============================================================
+       v10.4: PARTIAL SETTLE & VAULT PARTIAL-PAY / ADJUSTMENT UI
+       ============================================================ */
+    .settle-partial-toggle {
+      width: 100%;
+      margin-top: 8px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px dashed #c8bfb2;
+      background: #faf8f5;
+      color: #44403c;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .settle-partial-toggle:active {
+      background: #f0ece4;
+    }
+
+    .settle-partial-toggle.active {
+      border-style: solid;
+      border-color: #cbe3d8;
+      background: #f0f7f4;
+      color: #0f6b53;
+    }
+
+    .partial-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #faf8f5;
+      border: 1px solid #e6e0d6;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .partial-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .partial-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .partial-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #78716c;
+    }
+
+    .partial-field input {
+      width: 100%;
+      border: 1px solid #dfd8cc;
+      background: #ffffff;
+      color: #1c1917;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .partial-field input:focus {
+      border-color: #0f6b53;
+    }
+
+    .partial-note-input {
+      width: 100%;
+      border: 1px solid #dfd8cc;
+      background: #ffffff;
+      color: #1c1917;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .partial-note-input:focus {
+      border-color: #0f6b53;
+    }
+
+    .partial-confirm-btn {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #127a5f 0%, #0d614b 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .partial-confirm-btn:active {
+      opacity: 0.88;
+    }
+
+    .vault-edit-btn {
+      border: 1px solid #cbe3d8;
+      background: #f0f7f4;
+      color: #0f6b53;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .vault-edit-btn:active {
+      background: #dcefe6;
+    }
+
+    .list-card-meta-note {
+      font-size: 11px;
+      color: #78716c;
+      margin-top: 2px;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #vaultEditModal {
+      z-index: 63;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -6405,7 +6541,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.3</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.4</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -6903,6 +7039,21 @@
         <button type="button" class="m-btn secondary" id="settleKeepBtn">没交（存入待交）</button>
         <button type="button" class="m-btn primary" id="settleDoneBtn">已交给老板</button>
       </div>
+      <button type="button" class="settle-partial-toggle hidden" id="settlePartialToggleBtn">✂️ 部分交账 / 留存余款（如员工换现金）</button>
+      <div class="partial-panel hidden" id="settlePartialBox">
+        <div class="partial-row-2">
+          <div class="partial-field">
+            <label for="settlePaidInput">本次已交 / 换出（元）</label>
+            <input type="number" inputmode="decimal" id="settlePaidInput" placeholder="如 900" />
+          </div>
+          <div class="partial-field">
+            <label for="settleKeepInput">留存待交（元）</label>
+            <input type="number" inputmode="decimal" id="settleKeepInput" placeholder="自动算出" />
+          </div>
+        </div>
+        <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金 900）" />
+        <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">确认部分交账</button>
+      </div>
       <button type="button" class="text-cancel-btn" id="settleCancelBtn">取消，先不结账</button>
     </div>
   </div>
@@ -6919,6 +7070,31 @@
       <div class="btn-grid">
         <button type="button" class="m-btn secondary" id="closeVaultBtn">关闭</button>
         <button type="button" class="m-btn blue" id="clearVaultBtn">全部交清</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 待交单笔部分交账 / 修改金额弹窗 -->
+  <div class="modal-mask" id="vaultEditModal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="vaultEditTitle">部分交账 / 改金额</h3>
+      <p class="modal-desc" id="vaultEditDesc"></p>
+      <div class="partial-panel" style="margin-top:0;margin-bottom:12px;">
+        <div class="partial-row-2">
+          <div class="partial-field">
+            <label for="vaultDeductInput">本次交走 / 换出（元）</label>
+            <input type="number" inputmode="decimal" id="vaultDeductInput" placeholder="如 900" />
+          </div>
+          <div class="partial-field">
+            <label for="vaultRemainInput">改后剩余待交（元）</label>
+            <input type="number" inputmode="decimal" id="vaultRemainInput" placeholder="如 88" />
+          </div>
+        </div>
+        <input type="text" class="partial-note-input" id="vaultEditNote" placeholder="备注（选填，如：员工换现金 900）" />
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="m-btn secondary" id="cancelVaultEditBtn">取消</button>
+        <button type="button" class="m-btn primary" id="saveVaultEditBtn">确认保存</button>
       </div>
     </div>
   </div>
@@ -7469,8 +7645,8 @@
       } catch (e) {}
     }
 
-    function upsertHistoryItem(id, dateKey, label, phase, status, amount, text, snapshot, settledAt = '') {
-      const entry = {
+    function upsertHistoryItem(id, dateKey, label, phase, status, amount, text, snapshot, settledAt = '', extra = null) {
+      const entry = Object.assign({
         id,
         dateKey,
         label,
@@ -7481,7 +7657,7 @@
         text,
         snapshot,
         updatedAt: Date.now()
-      };
+      }, extra || {});
       const idx = historyList.findIndex(x => x.id === id);
       if (idx >= 0) {
         historyList[idx] = entry;
@@ -7493,7 +7669,7 @@
       saveHistory();
     }
 
-    function upsertVaultItem(id, label, amount, detail = '', snapshot = null) {
+    function upsertVaultItem(id, label, amount, detail = '', snapshot = null, extra = null) {
       const cleanAmt = round2(num(amount));
       if (cleanAmt <= 0) return;
       const idx = vault.findIndex(x => x.id === id);
@@ -7502,8 +7678,9 @@
         vault[idx].label = label;
         if (detail) vault[idx].detail = detail;
         if (snapshot) vault[idx].snapshot = snapshot;
+        if (extra) Object.assign(vault[idx], extra);
       } else {
-        vault.push({ id, label, amount: cleanAmt, detail, snapshot });
+        vault.push(Object.assign({ id, label, amount: cleanAmt, detail, snapshot }, extra || {}));
       }
       saveVault();
     }
@@ -7741,13 +7918,21 @@
       const editTodayBtn = document.getElementById('archiveEditTodayBtn');
       const todayKey = getTodayKey();
       const isToday = !!(meta && meta.dateKey === todayKey);
-      const inVault = meta && meta.id ? vault.some(v => v.id === meta.id) : false;
-      const isPending = (meta && meta.status === '待交') || inVault;
+      const vaultObj = meta && meta.id ? vault.find(v => v.id === meta.id) : null;
+      const inVault = !!vaultObj;
+      const isPending = (meta && (meta.status === '待交' || meta.status === '部分待交')) || inVault;
 
       if (meta && (isPending || meta.status === '已交')) {
         if (isPending) {
           statusBar.className = 'archive-status-bar pending';
-          statusBar.innerHTML = '<span>⏳ 状态：待交留存（未给老板）</span><span>可随时点下方交账</span>';
+          if (vaultObj && num(vaultObj.paidAmount) > 0) {
+            const noteStr = vaultObj.note ? ` · ${escapeHtml(vaultObj.note)}` : '';
+            statusBar.innerHTML = `<span>⏳ 部分待交：剩 ¥${fmt(vaultObj.amount)}</span><span>已交/换出 ¥${fmt(vaultObj.paidAmount)}${noteStr}</span>`;
+            paidBtn.textContent = `✓ 剩余 ¥${fmt(vaultObj.amount)} 已交老板（移出待交）`;
+          } else {
+            statusBar.innerHTML = '<span>⏳ 状态：待交留存（未给老板）</span><span>可随时点下方交账</span>';
+            paidBtn.textContent = '✓ 已交给老板（移出待交）';
+          }
           paidBtn.classList.remove('hidden');
         } else {
           statusBar.className = 'archive-status-bar done';
@@ -8876,12 +9061,151 @@
         settleKeepBtn.textContent = '没交（存入待交）';
         settleDoneBtn.textContent = (mergeVault && r.hasTotal) ? `一起交 ¥${fmt(combinedPay)}` : '已交给老板';
       }
+      const partialToggle = document.getElementById('settlePartialToggleBtn');
+      const partialBox = document.getElementById('settlePartialBox');
+      const paidInp = document.getElementById('settlePaidInput');
+      const keepInp = document.getElementById('settleKeepInput');
+      const noteInp = document.getElementById('settlePartialNote');
+      partialBox.classList.add('hidden');
+      partialToggle.classList.remove('active');
+      paidInp.value = '';
+      keepInp.value = '';
+      noteInp.value = '';
+      if (r.hasTotal && r.surplus > 0) {
+        partialToggle.classList.remove('hidden');
+        document.getElementById('settlePartialConfirmBtn').textContent = '确认部分交账';
+      } else {
+        partialToggle.classList.add('hidden');
+      }
       settleModal.classList.add('show');
     }
 
     function closeSettleModal() {
+      const paidInp = document.getElementById('settlePaidInput');
+      const keepInp = document.getElementById('settleKeepInput');
+      const noteInp = document.getElementById('settlePartialNote');
+      if (paidInp) paidInp.blur();
+      if (keepInp) keepInp.blur();
+      if (noteInp) noteInp.blur();
       settleModal.classList.remove('show');
     }
+
+    // Partial handover inside settleModal
+    const settlePartialToggleBtn = document.getElementById('settlePartialToggleBtn');
+    const settlePartialBox = document.getElementById('settlePartialBox');
+    const settlePaidInput = document.getElementById('settlePaidInput');
+    const settleKeepInput = document.getElementById('settleKeepInput');
+    const settlePartialNote = document.getElementById('settlePartialNote');
+    const settlePartialConfirmBtn = document.getElementById('settlePartialConfirmBtn');
+
+    function updateSettlePartialBtnLabel() {
+      const paid = round2(Math.max(0, num(settlePaidInput.value)));
+      const keep = round2(Math.max(0, num(settleKeepInput.value)));
+      if (paid > 0 && keep > 0) {
+        settlePartialConfirmBtn.textContent = `确认：已交 ¥${fmt(paid)} · 存待交 ¥${fmt(keep)}`;
+      } else {
+        settlePartialConfirmBtn.textContent = '确认部分交账';
+      }
+    }
+
+    settlePartialToggleBtn.addEventListener('click', () => {
+      const willShow = settlePartialBox.classList.contains('hidden');
+      settlePartialBox.classList.toggle('hidden', !willShow);
+      settlePartialToggleBtn.classList.toggle('active', willShow);
+      if (willShow) {
+        settlePaidInput.focus();
+      }
+    });
+
+    settlePaidInput.addEventListener('input', () => {
+      const r = calculate();
+      const total = r.hasTotal ? r.surplus : 0;
+      if (settlePaidInput.value.trim() === '') {
+        settleKeepInput.value = '';
+      } else {
+        const paid = num(settlePaidInput.value);
+        const keep = round2(Math.max(0, total - paid));
+        settleKeepInput.value = String(keep);
+      }
+      updateSettlePartialBtnLabel();
+    });
+
+    settleKeepInput.addEventListener('input', () => {
+      const r = calculate();
+      const total = r.hasTotal ? r.surplus : 0;
+      if (settleKeepInput.value.trim() === '') {
+        settlePaidInput.value = '';
+      } else {
+        const keep = num(settleKeepInput.value);
+        const paid = round2(Math.max(0, total - keep));
+        settlePaidInput.value = String(paid);
+      }
+      updateSettlePartialBtnLabel();
+    });
+
+    settlePartialConfirmBtn.addEventListener('click', () => {
+      const r = calculate();
+      if (!r.hasTotal || r.surplus <= 0) {
+        showToast('请先完成钱箱盘点');
+        return;
+      }
+      const paidAmt = round2(num(settlePaidInput.value));
+      const keepAmt = round2(num(settleKeepInput.value));
+      if (keepAmt <= 0) {
+        showToast('留存待交为 0，请直接点「已交给老板」');
+        return;
+      }
+      if (paidAmt <= 0) {
+        showToast('已交金额为 0，请直接点「没交（存入待交）」');
+        return;
+      }
+      if (keepAmt >= r.surplus) {
+        showToast('留存金额需小于本班结余');
+        return;
+      }
+      const note = settlePartialNote.value.trim();
+      const todayKey = getTodayKey();
+      const shortDate = getShortDate();
+      const snap = buildBillSnapshot();
+      const splitLine = `• 交账拆分：已交/换出 ${fmt(paidAmt)} 元，留存待交 ${fmt(keepAmt)} 元${note ? '（' + note + '）' : ''}`;
+      const copyStr = `${buildCopyText()}
+${splitLine}`;
+      const id = state.phase === 'noon' ? `${todayKey}_noon` : `${todayKey}_evening`;
+      const label = state.phase === 'noon' ? `${shortDate} 中午` : `${shortDate} 晚上`;
+
+      if (state.phase === 'noon') {
+        state.noonArchiveText = copyStr;
+        state.noonArchiveSnapshot = snap;
+      } else {
+        state.eveningArchiveText = copyStr;
+        state.eveningArchiveSnapshot = snap;
+      }
+      upsertHistoryItem(id, todayKey, label, state.phase, '部分待交', r.surplus, copyStr, snap, '', {
+        pendingAmount: keepAmt,
+        paidAmount: paidAmt,
+        partialNote: note
+      });
+      upsertVaultItem(id, label, keepAmt, copyStr, snap, {
+        origAmount: r.surplus,
+        paidAmount: paidAmt,
+        note
+      });
+      closeSettleModal();
+      if (state.phase === 'noon') {
+        if (state.returnPhase) {
+          state.noonBackup = makeShiftBackup();
+          exitEditMode();
+          showToast(`已交 ¥${fmt(paidAmt)}，留存待交 ¥${fmt(keepAmt)}`);
+        } else {
+          clearCurrentInputs('evening');
+          showToast(`中午已交 ¥${fmt(paidAmt)}，存待交 ¥${fmt(keepAmt)}`);
+        }
+      } else {
+        state.returnPhase = null;
+        clearCurrentInputs('done');
+        showToast(`晚上已交 ¥${fmt(paidAmt)}，存待交 ¥${fmt(keepAmt)}`);
+      }
+    });
 
     function makeShiftBackup() {
       return {
@@ -9086,14 +9410,26 @@
       vault.forEach((item, idx) => {
         const el = document.createElement('div');
         el.className = 'list-card';
+        const metaParts = [];
+        if (num(item.paidAmount) > 0 && num(item.origAmount) > 0) {
+          metaParts.push(`原 ¥${fmt(item.origAmount)} · 已交/换出 ¥${fmt(item.paidAmount)}`);
+        } else if (num(item.paidAmount) > 0) {
+          metaParts.push(`已交/换出 ¥${fmt(item.paidAmount)}`);
+        }
+        if (item.note) metaParts.push(item.note);
+        const metaHtml = metaParts.length > 0
+          ? `<div class="list-card-meta-note">${escapeHtml(metaParts.join(' · '))}</div>`
+          : '';
         const subHtml = item.detail ? '<div class="list-card-sub">点此查看详单 ›</div>' : '';
         el.innerHTML = `
-          <div>
+          <div style="min-width:0;flex:1;padding-right:6px;">
             <div class="list-card-title">${escapeHtml(item.label)}</div>
+            ${metaHtml}
             ${subHtml}
           </div>
           <div class="list-card-right">
             <span class="list-card-amt">${fmt(item.amount)} 元</span>
+            <button type="button" class="vault-edit-btn">部分交/改</button>
             <button type="button" class="list-del-btn" aria-label="删除">×</button>
           </div>
         `;
@@ -9102,8 +9438,18 @@
             `${item.label} 账单`,
             item.detail || `${item.label}：待交 ${fmt(item.amount)} 元`,
             item.snapshot || null,
-            { id: item.id, dateKey: (item.id || '').split('_')[0], phase: (item.id || '').split('_')[1] || '', status: '待交', settledAt: '' }
+            {
+              id: item.id,
+              dateKey: (item.id || '').split('_')[0],
+              phase: (item.id || '').split('_')[1] || '',
+              status: num(item.paidAmount) > 0 ? '部分待交' : '待交',
+              settledAt: ''
+            }
           );
+        });
+        el.querySelector('.vault-edit-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openVaultEditModal(idx);
         });
         el.querySelector('.list-del-btn').addEventListener('click', (e) => {
           e.stopPropagation();
@@ -9122,6 +9468,117 @@
       renderVaultModal();
       vaultModal.classList.add('show');
     }
+
+    const vaultEditModal = document.getElementById('vaultEditModal');
+    const vaultDeductInput = document.getElementById('vaultDeductInput');
+    const vaultRemainInput = document.getElementById('vaultRemainInput');
+    const vaultEditNote = document.getElementById('vaultEditNote');
+    let activeVaultEditIdx = -1;
+
+    function openVaultEditModal(idx) {
+      const item = vault[idx];
+      if (!item) return;
+      activeVaultEditIdx = idx;
+      document.getElementById('vaultEditTitle').textContent = `${item.label} · 部分交账`;
+      const origHint = (num(item.origAmount) > 0 && num(item.paidAmount) > 0)
+        ? `（原结余 ¥${fmt(item.origAmount)}，已交 ¥${fmt(item.paidAmount)}）`
+        : '';
+      document.getElementById('vaultEditDesc').innerHTML = `当前待交 <strong>¥${fmt(item.amount)}</strong>${origHint}，可输入本次交走/换出金额，或直接改剩余待交。`;
+      vaultDeductInput.value = '';
+      vaultRemainInput.value = String(round2(num(item.amount)));
+      vaultEditNote.value = item.note || '';
+      vaultEditModal.classList.add('show');
+      setTimeout(() => vaultDeductInput.focus(), 60);
+    }
+
+    function closeVaultEditModal() {
+      vaultDeductInput.blur();
+      vaultRemainInput.blur();
+      vaultEditNote.blur();
+      activeVaultEditIdx = -1;
+      vaultEditModal.classList.remove('show');
+    }
+
+    vaultDeductInput.addEventListener('input', () => {
+      const item = vault[activeVaultEditIdx];
+      if (!item) return;
+      const cur = round2(num(item.amount));
+      if (vaultDeductInput.value.trim() === '') {
+        vaultRemainInput.value = String(cur);
+      } else {
+        const deduct = num(vaultDeductInput.value);
+        vaultRemainInput.value = String(round2(Math.max(0, cur - deduct)));
+      }
+    });
+
+    vaultRemainInput.addEventListener('input', () => {
+      const item = vault[activeVaultEditIdx];
+      if (!item) return;
+      const cur = round2(num(item.amount));
+      if (vaultRemainInput.value.trim() === '') {
+        vaultDeductInput.value = '';
+      } else {
+        const remain = num(vaultRemainInput.value);
+        vaultDeductInput.value = String(round2(Math.max(0, cur - remain)));
+      }
+    });
+
+    document.getElementById('cancelVaultEditBtn').addEventListener('click', closeVaultEditModal);
+    vaultEditModal.addEventListener('click', (e) => {
+      if (e.target === vaultEditModal) closeVaultEditModal();
+    });
+
+    document.getElementById('saveVaultEditBtn').addEventListener('click', () => {
+      const item = vault[activeVaultEditIdx];
+      if (!item) return;
+      const curAmt = round2(num(item.amount));
+      const remain = round2(num(vaultRemainInput.value));
+      if (remain < 0) {
+        showToast('剩余待交不能为负数');
+        return;
+      }
+      if (remain === 0) {
+        const id = item.id;
+        closeVaultEditModal();
+        if (id) {
+          markBillAsPaid(id);
+        } else {
+          vault.splice(activeVaultEditIdx, 1);
+          saveVault();
+          renderVaultModal();
+          renderTopAndQuickStrip();
+          if (state.phase === 'done') renderDoneCard();
+          else calculate();
+        }
+        showToast('该笔待交已全部交清');
+        return;
+      }
+      const note = vaultEditNote.value.trim();
+      const origAmt = num(item.origAmount) > 0 ? round2(num(item.origAmount)) : curAmt;
+      const paidAmt = round2(Math.max(0, origAmt - remain));
+      item.origAmount = origAmt;
+      item.paidAmount = paidAmt;
+      item.amount = remain;
+      item.note = note;
+      saveVault();
+
+      const hIdx = historyList.findIndex(x => x.id === item.id);
+      if (hIdx >= 0) {
+        historyList[hIdx].status = paidAmt > 0 ? '部分待交' : '待交';
+        historyList[hIdx].pendingAmount = remain;
+        historyList[hIdx].paidAmount = paidAmt;
+        historyList[hIdx].partialNote = note;
+        historyList[hIdx].updatedAt = Date.now();
+        saveHistory();
+      }
+
+      closeVaultEditModal();
+      renderVaultModal();
+      renderTopAndQuickStrip();
+      if (state.phase === 'done') renderDoneCard();
+      else calculate();
+      showToast(`已更新：剩余待交 ¥${fmt(remain)}`);
+    });
 
     document.getElementById('openVaultTopBtn').addEventListener('click', openVaultModal);
     document.getElementById('closeVaultBtn').addEventListener('click', () => {
@@ -9223,7 +9680,9 @@
         const statusCls = item.status === '已交' ? 'done' : 'keep';
         const timeNote = (item.status === '已交' && item.settledAt)
           ? `交老板时间：${escapeHtml(item.settledAt)} · 点看详单 ›`
-          : (item.status === '待交' ? '未交老板 · 点开可标记已交 ›' : '点此查看详单 ›');
+          : (item.status === '部分待交'
+            ? `剩 ¥${fmt(item.pendingAmount || 0)} 未交（已交 ¥${fmt(item.paidAmount || 0)}${item.partialNote ? ' · ' + escapeHtml(item.partialNote) : ''}）›`
+            : (item.status === '待交' ? '未交老板 · 点开可标记已交 ›' : '点此查看详单 ›'));
         el.innerHTML = `
           <div>
             <div class="list-card-title">${escapeHtml(item.label)}<span class="tag-status ${statusCls}">${escapeHtml(item.status || '已结')}</span></div>
