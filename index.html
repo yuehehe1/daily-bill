@@ -6593,6 +6593,122 @@
       font-variant-numeric: tabular-nums;
     }
 
+
+    /* ============================================================
+       v10.6: REFINED SETTLE MODAL HIERARCHY (Hero Amount + Full Primary + Clean Secondary)
+       ============================================================ */
+    #settleModal .modal-card {
+      padding: 20px 18px 14px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid #eae4da;
+    }
+
+    #settleModal .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1c1917;
+      margin: 0 0 12px;
+    }
+
+    .settle-hero-box {
+      background: linear-gradient(135deg, #f3f9f6 0%, #eaf4ef 100%);
+      border: 1px solid #d2e6dc;
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .settle-hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f6b53;
+      letter-spacing: 0.3px;
+      margin-bottom: 3px;
+    }
+
+    .settle-hero-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: #1c1917;
+      line-height: 1.1;
+      letter-spacing: -0.8px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 5px;
+    }
+
+    .settle-hero-desc {
+      margin: 0;
+      font-size: 12px;
+      color: #57534e;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .settle-primary-btn {
+      width: 100%;
+      height: 48px;
+      border: 1px solid #0a4d3b;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #127a5f 0%, #0d614b 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 107, 83, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .settle-primary-btn:active {
+      opacity: 0.88;
+    }
+
+    .settle-sec-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .settle-sec-row.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .settle-sec-btn {
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid #e4ddd1;
+      background: #faf8f5;
+      color: #44403c;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .settle-sec-btn:active {
+      background: #f0ece4;
+    }
+
+    .settle-sec-btn.active {
+      border-color: #0f6b53;
+      background: #f0f7f4;
+      color: #0f6b53;
+    }
+
+    #settleModal .partial-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #faf8f5;
+      border: 1px solid #e6e0d6;
+    }
+
+    #settleModal .text-cancel-btn {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #8a8178;
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -6632,7 +6748,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.5</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.6</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -7124,24 +7240,27 @@
   <!-- 结账交接确认弹窗 -->
   <div class="modal-mask" id="settleModal">
     <div class="modal-card">
-      <h3 class="modal-title" id="settleModalTitle">这笔钱交账了吗？</h3>
-      <p class="modal-desc" id="settleModalDesc"></p>
-      <button type="button" class="settle-bill-btn" id="settleViewBillBtn">📋 查看抄账单</button>
-      <div class="btn-grid">
-        <button type="button" class="m-btn secondary" id="settleKeepBtn">没交（存入待交）</button>
-        <button type="button" class="m-btn primary" id="settleDoneBtn">已交给老板</button>
+      <h3 class="modal-title" id="settleModalTitle">确认交账</h3>
+      <div class="settle-hero-box">
+        <div class="settle-hero-label" id="settleHeroLabel">本次应交老板</div>
+        <div class="settle-hero-num" id="settleHeroNum">¥0</div>
+        <p class="settle-hero-desc" id="settleModalDesc"></p>
       </div>
-      <button type="button" class="settle-partial-toggle hidden" id="settlePartialToggleBtn">✂️ 改实交金额（部分交 / 凑整多交）</button>
+      <button type="button" class="settle-primary-btn" id="settleDoneBtn">已交给老板</button>
+      <div class="settle-sec-row" id="settleSecRow">
+        <button type="button" class="settle-sec-btn" id="settleKeepBtn">存入待交</button>
+        <button type="button" class="settle-sec-btn hidden" id="settlePartialToggleBtn">改实交金额</button>
+      </div>
       <div class="partial-panel hidden" id="settlePartialBox">
         <div class="partial-field">
-          <label for="settlePaidInput" id="settlePaidLabel">本次实际交给老板 / 换出（元）</label>
-          <input type="number" inputmode="decimal" id="settlePaidInput" placeholder="填实际交出的金额，如 900 或 1000" />
+          <label for="settlePaidInput" id="settlePaidLabel">本次实交 / 换出金额（元）</label>
+          <input type="number" inputmode="decimal" id="settlePaidInput" placeholder="输入实际交出的金额，如 900 或 1000" />
         </div>
-        <div class="settle-actual-preview" id="settleActualPreview">少交自动存「待交」，多交自动扣下一班底金</div>
+        <div class="settle-actual-preview" id="settleActualPreview">少交自动存待交，多交自动扣下班底金</div>
         <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金、凑整多交）" />
         <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">按此实交金额结账</button>
       </div>
-      <button type="button" class="text-cancel-btn" id="settleCancelBtn">取消，先不结账</button>
+      <button type="button" class="text-cancel-btn" id="settleCancelBtn">先不结账</button>
     </div>
   </div>
 
@@ -9195,44 +9314,33 @@
       const fromStr = (baseCarry && r.needTopUp && baseCarry.fromLabel && baseCarry.fromLabel !== '手动调整')
         ? baseCarry.fromLabel + ' '
         : '';
+      const heroLabelEl = document.getElementById('settleHeroLabel');
+      const heroNumEl = document.getElementById('settleHeroNum');
+      const secRowEl = document.getElementById('settleSecRow');
+      const isNoon = state.phase === 'noon';
+      const shiftName = isNoon ? '中午' : '晚上';
 
-      if (state.phase === 'noon') {
-        settleTitle.textContent = '中午这笔钱交账了吗？';
-        if (r.hasTotal) {
-          const bookPart = r.needTopUp
-            ? `中午账面结余 <strong>${fmt(r.shiftSurplus)} 元</strong>，补 ${escapeHtml(fromStr)}底金 ${fmt(r.topUp)} 元后本班应交 <strong>${fmt(shiftStdPay)} 元</strong>`
-            : `中午结余 <strong>${fmt(r.shiftSurplus)} 元</strong>`;
-          if (mergeVault) {
-            settleDesc.innerHTML = `${bookPart} + 待交 <strong>${fmt(existingVault)} 元</strong> = 一共应交 <strong>${fmt(expectedPay)} 元</strong>。`;
-          } else {
-            settleDesc.innerHTML = `${bookPart}（钱箱留底金 500 元）。<br />若少交或凑整多交，点下方「改实交金额」即可自动算清。`;
-          }
-        } else {
-          settleDesc.innerHTML = `进入晚上后页面会清空，晚上从底金重新独立算账。`;
-        }
+      settleTitle.textContent = `${shiftName}结账确认`;
+
+      if (r.hasTotal) {
+        heroLabelEl.textContent = mergeVault ? '本次一共应交（含待交）' : `${shiftName}应交老板`;
+        heroNumEl.textContent = `¥${fmt(expectedPay)}`;
+        const parts = [];
+        parts.push(`${shiftName}结余 ${fmt(r.shiftSurplus)}`);
+        if (r.needTopUp) parts.push(`补${fromStr}底金 ${fmt(r.topUp)}`);
+        if (mergeVault) parts.push(`待交 ${fmt(existingVault)}`);
+        parts.push('钱箱留 500');
+        settleDesc.textContent = parts.join(' · ');
       } else {
-        settleTitle.textContent = '晚上这笔钱交账了吗？';
-        if (r.hasTotal) {
-          const bookPart = r.needTopUp
-            ? `晚上账面结余 <strong>${fmt(r.shiftSurplus)} 元</strong>，补 ${escapeHtml(fromStr)}底金 ${fmt(r.topUp)} 元后本班应交 <strong>${fmt(shiftStdPay)} 元</strong>`
-            : `晚上结余 <strong>${fmt(r.shiftSurplus)} 元</strong>`;
-          if (mergeVault) {
-            settleDesc.innerHTML = `${bookPart} + 待交 <strong>${fmt(existingVault)} 元</strong> = 一共应交 <strong>${fmt(expectedPay)} 元</strong>。`;
-          } else {
-            const extraLine = existingVault > 0
-              ? `<br />若存待交，连同之前留存的 ${fmt(existingVault)} 元，一共留存 <strong>${fmt(round2(existingVault + Math.max(0, shiftStdPay)))} 元</strong>。`
-              : `<br />若少交或凑整多交，点下方「改实交金额」即可自动算清。`;
-            settleDesc.innerHTML = `${bookPart}。${extraLine}`;
-          }
-        } else {
-          settleDesc.innerHTML = `还没填入晚上手里现金总数，填入后再结账更准确。`;
-        }
+        heroLabelEl.textContent = `${shiftName}尚未盘点`;
+        heroNumEl.textContent = '¥0';
+        settleDesc.textContent = isNoon ? '进入晚上后将清空本班并重新独立算账' : '建议先点「钱箱盘点」填入现金总数再结账';
       }
 
-      settleKeepBtn.textContent = '没交（存入待交）';
+      settleKeepBtn.textContent = '暂存待交';
       settleDoneBtn.textContent = (r.hasTotal && expectedPay > 0)
-        ? (mergeVault ? `一起交 ¥${fmt(expectedPay)}` : `已交 ¥${fmt(expectedPay)}`)
-        : '已交给老板';
+        ? (mergeVault ? `确认一起交 ¥${fmt(expectedPay)}` : `确认已交 ¥${fmt(expectedPay)}`)
+        : '确认已交给老板';
 
       const partialToggle = document.getElementById('settlePartialToggleBtn');
       const partialBox = document.getElementById('settlePartialBox');
@@ -9243,10 +9351,12 @@
       noteInp.value = '';
       if (r.hasTotal && expectedPay > 0) {
         partialToggle.classList.remove('hidden');
+        secRowEl.classList.remove('single-col');
         paidInp.value = String(expectedPay);
         updateSettleActualPreview();
       } else {
         partialToggle.classList.add('hidden');
+        secRowEl.classList.add('single-col');
         paidInp.value = '';
       }
       settleModal.classList.add('show');
@@ -10073,10 +10183,7 @@
       if (e.target === archiveModal) archiveModal.classList.remove('show');
     });
 
-    document.getElementById('settleViewBillBtn').addEventListener('click', () => {
-      const title = state.phase === 'noon' ? '中午抄账单' : '晚上抄账单';
-      openArchiveModal(title, buildCopyText(), buildBillSnapshot());
-    });
+
 
 
 
