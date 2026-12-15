@@ -6354,6 +6354,18 @@
       padding-right: var(--safe-right-dodge);
     }
 
+
+    /* ============================================================
+       v10.3: OUTER SCREEN STATUS-PILL DODGE FOR BOARD-TOP & HERO-BLOCK
+       ============================================================ */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-top {
+      padding-right: var(--safe-right-dodge);
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      padding-right: calc(12px + var(--safe-right-dodge));
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -6393,7 +6405,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.2</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.3</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
