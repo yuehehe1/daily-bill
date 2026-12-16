@@ -6709,6 +6709,61 @@
       color: #8a8178;
     }
 
+
+    /* ============================================================
+       v10.7: FIX OUTER-SCREEN DRAWER STATUS-PILL OVERLAP + BOTTOM BACK BUTTON
+       ============================================================ */
+    body:not(.sheet-wide) .drawer-sheet-head {
+      padding-right: var(--safe-right-dodge);
+    }
+
+    body:not(.sheet-wide) .lux-top {
+      padding-right: var(--safe-right-dodge);
+    }
+
+    .lux-kp-btn.back-lux {
+      grid-column: span 1;
+      height: 46px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1px solid #dfd8cc;
+      color: #44403c;
+      box-shadow: 0 2px 0 #d5cdc0;
+    }
+
+    .lux-kp-btn.confirm-lux.span-3 {
+      grid-column: span 3;
+      height: 46px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 13px;
+    }
+
+    body.sheet-short .lux-kp-btn.back-lux,
+    body.sheet-short .lux-kp-btn.confirm-lux.span-3 {
+      height: 38px;
+      font-size: 13px;
+    }
+
+    .denom-confirm-bar {
+      grid-template-columns: 0.9fr 0.75fr 1.65fr;
+      gap: 6px;
+    }
+
+    .denom-confirm-btn {
+      font-size: 14px;
+      padding: 0 6px;
+    }
+
+
+    .m-chip-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     /* Toast with mandatory var(--safe-top) offset */
     .toast {
       position: fixed;
@@ -6748,7 +6803,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.6</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.8</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -6863,8 +6918,8 @@
                 <span class="drawer-badge">点钞 / 算账</span>
               </div>
               <div class="drawer-bottom-row">
-                <span class="drawer-base-note" id="drawerBaseNote">含底金 500</span>
-                <div class="drawer-right">
+                <span class="drawer-base-note hidden" id="drawerBaseNote"></span>
+                <div class="drawer-right" style="margin-left:auto;">
                   <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
                   <span class="drawer-arrow">›</span>
                 </div>
@@ -7040,7 +7095,8 @@
               <button type="button" class="lux-kp-btn" data-dkey=".">.</button>
               <button type="button" class="lux-kp-btn op" data-dkey="+">+</button>
 
-              <button type="button" class="lux-kp-btn confirm-lux span-full" data-dkey="confirm">确认盘点入账</button>
+              <button type="button" class="lux-kp-btn back-lux" data-dkey="close">← 返回</button>
+              <button type="button" class="lux-kp-btn confirm-lux span-3" data-dkey="confirm">确认盘点入账</button>
             </div>
           </div>
 
@@ -7137,7 +7193,8 @@
             </div>
 
             <div class="denom-confirm-bar">
-              <button type="button" class="denom-confirm-btn reset" id="denomResetBtn">清空张数</button>
+              <button type="button" class="denom-confirm-btn reset" id="denomBackBtn">← 返回</button>
+              <button type="button" class="denom-confirm-btn reset" id="denomResetBtn">清空</button>
               <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">确认盘点入账</button>
             </div>
           </div>
@@ -8075,11 +8132,9 @@
         if (snap.sundayLeftover > 0) {
           metaTags.push(`<span class="meta-tag in">${escapeHtml(snap.sundayLabel)} ${fmt(snap.sundayLeftover)}</span>`);
         }
-        metaTags.push(`<span class="meta-tag in">早上收 ${fmt(snap.morningInTotal)}</span>`);
+        const richCardNote = snap.morningCard > 0 ? `（含办卡 ${fmt(snap.morningCard)}）` : '';
+        metaTags.push(`<span class="meta-tag in">早上收 ${fmt(snap.morningInTotal)}${richCardNote}</span>`);
         metaTags.push(`<span class="meta-tag out">早上退 ${fmt(snap.morningRefund)}</span>`);
-        if (snap.morningCard > 0) {
-          metaTags.push(`<span class="meta-tag in">早办卡 ${fmt(snap.morningCard)}</span>`);
-        }
         if (snap.jianbei > 0) {
           metaTags.push(`<span class="meta-tag in">${escapeHtml(snap.otherLabel)} ${fmt(snap.jianbei)}</span>`);
         }
@@ -8474,9 +8529,9 @@
         if (morningRow) {
           morningRow.classList.remove('hidden');
           const mChips = [];
-          mChips.push(`<span class="m-chip">早上收 <strong class="in">${fmt(morningInTotal)}</strong></span>`);
+          const cardNote = morningCard > 0 ? `<span class="m-chip-sub">（含办卡 ${fmt(morningCard)}）</span>` : '';
+          mChips.push(`<span class="m-chip">早上收 <strong class="in">${fmt(morningInTotal)}</strong>${cardNote}</span>`);
           mChips.push(`<span class="m-chip">早上退 <strong class="out">${fmt(morningRefund)}</strong></span>`);
-          if (morningCard > 0) mChips.push(`<span class="m-chip">早办卡 <strong class="in">${fmt(morningCard)}</strong></span>`);
           if (jianbei > 0) mChips.push(`<span class="m-chip">${escapeHtml(otherLabel)} <strong class="in">${fmt(jianbei)}</strong></span>`);
           if (sundayLeftover > 0) mChips.push(`<span class="m-chip">${escapeHtml(sundayLabel)} <strong class="in">${fmt(sundayLeftover)}</strong></span>`);
           morningRow.innerHTML = mChips.join('');
@@ -8604,11 +8659,11 @@
       const shortDate = getShortDate();
 
       if (state.phase === 'noon') {
-        const earlyCardStr = r.morningCard > 0 ? `  ｜  早办卡：${fmt(r.morningCard)} 元` : '';
+        const earlyCardNote = r.morningCard > 0 ? `（含办卡 ${fmt(r.morningCard)} 元）` : '';
         const sundayStr = r.sundayLeftover > 0 ? `  ｜  ${r.sundayLabel}：${fmt(r.sundayLeftover)} 元` : '';
         const otherStr = r.jianbei > 0 ? `  ｜  ${r.otherLabel}：${fmt(r.jianbei)} 元` : '';
         const lines = [
-          `${shortDate}${sundayStr}  ｜  早上收：${fmt(r.morningInTotal)} 元  ｜  退：${fmt(r.morningRefund)} 元${earlyCardStr}${otherStr}`,
+          `${shortDate}${sundayStr}  ｜  早上收：${fmt(r.morningInTotal)} 元${earlyCardNote}  ｜  退：${fmt(r.morningRefund)} 元${otherStr}`,
           `• 中午打饭收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
           `• 办卡收入（中午经手）：${fmt(r.cardOnly)} 元`,
           `• 退卡支出（中午经手）：${fmt(r.refund)} 元${formatLogDetail('refund')}`
@@ -9042,6 +9097,10 @@
     document.querySelectorAll('#luxKpGrid .lux-kp-btn').forEach(btn => {
       bindFastTap(btn, () => {
         const key = btn.getAttribute('data-dkey');
+        if (key === 'close') {
+          closeDrawerSheet();
+          return;
+        }
         if (key === 'confirm') {
           const cleaned = drawerExprStr.trim();
           if (cleaned === '') {
@@ -9131,6 +9190,7 @@
       });
     });
 
+    document.getElementById('denomBackBtn').addEventListener('click', closeDrawerSheet);
     document.getElementById('denomResetBtn').addEventListener('click', () => {
       DENOMS.forEach(d => { denomCounts[d] = 0; });
       persistDenomCounts();
