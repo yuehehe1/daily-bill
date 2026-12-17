@@ -12584,6 +12584,329 @@
       padding-right: var(--safe-right-dodge) !important;
     }
 
+  
+    /* ============================================================
+       v10.41: PIXEL-PERFECT SOLVES 1:1 DETAIL POLISH
+       - Exact Solves smooth teardrop/pill inline delete icon + alignment
+       - Fixes "= 357" top clipping & 07:48 battery-ring collision on outer/split screen
+       - Moves outer/split accounting strip to ultra-slim single-line top bar (order: -1)
+       - Exact Solves key proportions (tighter 11px gaps, wider keys, lower bottom margin)
+       - Translucent frosted glass rim (removes heavy black border), crisp SF Pro Display 400
+       ============================================================ */
+
+    /* 1. Hide redundant trash button in topbar (history clearing lives inside history page) */
+    #solvesClearTapeBtn {
+      display: none !important;
+    }
+
+    /* 2. Outer / Split Screen: NEVER clip "= 357" & match Solves exact vertical layout */
+    body:not(.sheet-wide) #drawerSheetMask .wide-right-pane,
+    body:not(.sheet-wide) #keypadSheetMask .wide-right-pane,
+    body:not(.sheet-wide) .morning-split-shell {
+      padding-bottom: max(14px, calc(var(--safe-bottom) + 4px)) !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-stack {
+      gap: 8px !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-display {
+      flex: 1 1 0% !important;
+      min-height: 152px !important;
+      overflow: visible !important;
+      justify-content: space-between !important;
+      padding: 0 2px 4px !important;
+    }
+
+    /* Move Bottom Accounting Strip -> Ultra-slim single-line bar right below topbar (dodging 07:48!) */
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-strip {
+      order: -1 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 12px !important;
+      padding: 2px 8px 4px !important;
+      padding-right: var(--safe-right-dodge) !important;
+      margin: 0 !important;
+      border-top: none !important;
+      min-height: 22px !important;
+      flex-shrink: 0 !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-strip .solves-stat {
+      display: inline-flex !important;
+      align-items: baseline !important;
+      gap: 4px !important;
+      padding: 0 !important;
+      text-align: left !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-strip .solves-stat::before {
+      display: none !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-strip .solves-stat-label {
+      font-size: 11px !important;
+      font-weight: 400 !important;
+      color: #6b7196 !important;
+      margin: 0 !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-strip .solves-stat-val {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+    }
+
+    /* Display Area: exact Solves "= 357" typography, divider, expression, caret & delete icon */
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-area {
+      margin-top: auto !important;
+      padding: 4px 10px 4px 6px !important;
+    }
+
+    .solves-preview-row {
+      min-height: 68px !important;
+      gap: 18px !important;
+      padding-bottom: 10px !important;
+      padding-right: 0 !important;
+    }
+
+    .solves-preview-eq {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+      font-size: 46px !important;
+      font-weight: 300 !important;
+      color: #767c9d !important;
+      text-shadow: none !important;
+    }
+
+    .solves-preview-val {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+      font-size: 72px !important;
+      font-weight: 300 !important;
+      letter-spacing: -1.2px !important;
+      line-height: 1.02 !important;
+      color: #ffffff !important;
+      text-shadow: none !important;
+    }
+
+    .solves-live-divider {
+      width: 64% !important;
+      margin: 0 0 12px auto !important;
+      height: 1px !important;
+      background: #2e3048 !important;
+    }
+
+    .solves-expr-row {
+      gap: 14px !important;
+      min-height: 36px !important;
+      padding-right: 0 !important;
+    }
+
+    .solves-expr-line {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+      font-size: 27px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.3px !important;
+      color: #ffffff !important;
+      text-shadow: none !important;
+    }
+
+    .solves-expr-line .s-op {
+      color: #9ee3f7 !important;
+      font-weight: 500 !important;
+      padding: 0 3px !important;
+    }
+
+    .solves-caret {
+      width: 1.6px !important;
+      height: 1.15em !important;
+      background: #9ee3f7 !important;
+      vertical-align: -0.16em !important;
+      margin: 0 0 0 1px !important;
+    }
+
+    /* 1:1 Solves Rounded-Teardrop Inline Delete Button */
+    .solves-inline-del {
+      width: 30px !important;
+      height: 26px !important;
+      color: #9fa4be !important;
+      padding: 0 !important;
+      margin-left: 0 !important;
+      border-radius: 999px !important;
+      transition: transform 0.08s ease, color 0.1s ease !important;
+    }
+
+    .solves-inline-del svg {
+      width: 27px !important;
+      height: 23px !important;
+      display: block;
+    }
+
+    .solves-inline-del.is-pressed,
+    .solves-inline-del:active {
+      color: #ffffff !important;
+      transform: scale(0.9) !important;
+    }
+
+    /* 3. Exact Solves Keypad Height, Side Margins & Tighter 11px Gaps (Outer & Split Screen) */
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad {
+      flex: 0 0 auto !important;
+      height: 56% !important;
+      min-height: 344px !important;
+      max-height: 420px !important;
+    }
+
+    body:not(.sheet-wide) #solvesKpGrid {
+      padding: 0 8px !important;
+      gap: 11px 11px !important;
+    }
+
+    body:not(.sheet-wide) .fs-4x4-kp {
+      padding: 0 8px !important;
+      gap: 12px 11px !important;
+    }
+
+    /* 4. 1:1 Translucent Liquid Glass Key Rim (Removes heavy black border!) & Crisp SF Pro Display 400 */
+    #solvesKpGrid .solves-key,
+    #solvesKpGrid .solves-key.s-fn,
+    #solvesKpGrid .solves-key.s-zero,
+    .solves-unified-kp .kp-btn,
+    .solves-unified-kp .kp-btn.fn,
+    .solves-unified-kp .kp-btn.kp-zero {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+      font-weight: 400 !important;
+      color: #ffffff !important;
+      text-shadow: none !important;
+      background: #25273e !important;
+      border: 1px solid rgba(162, 170, 222, 0.24) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(165, 172, 225, 0.1),
+        0 2px 6px rgba(0, 0, 12, 0.2) !important;
+    }
+
+    #solvesKpGrid .solves-key {
+      font-size: 34px !important;
+    }
+
+    #solvesKpGrid .solves-key.s-fn {
+      font-size: 30px !important;
+      font-weight: 400 !important;
+    }
+
+    #solvesKpGrid .solves-key.s-paren-key {
+      font-size: 33px !important;
+      font-weight: 300 !important;
+      padding-bottom: 3px !important;
+    }
+
+    #solvesKpGrid .solves-key.s-dot-key {
+      font-size: 36px !important;
+      padding-top: 4px !important;
+    }
+
+    #solvesKpGrid .solves-key.s-zero {
+      font-size: 34px !important;
+      padding-left: calc(24.5% - 10px) !important;
+    }
+
+    /* Clean Pastel Cyan & Mint Glass Keys (No muddy black border!) */
+    #solvesKpGrid .solves-key.s-op,
+    .solves-unified-kp .kp-btn.op,
+    .solves-unified-kp .kp-btn.again {
+      background: #9ee3f7 !important;
+      border: 1px solid rgba(215, 248, 255, 0.42) !important;
+      color: #0b1020 !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 1px rgba(105, 190, 220, 0.18),
+        0 2px 6px rgba(0, 0, 12, 0.2) !important;
+    }
+
+    #solvesKpGrid .solves-key.s-eq,
+    .solves-unified-kp .kp-btn.confirm-in,
+    .solves-unified-kp .kp-btn.confirm-blue {
+      background: #a5f6c0 !important;
+      border: 1px solid rgba(226, 255, 236, 0.42) !important;
+      color: #0b1020 !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 1px rgba(95, 200, 130, 0.18),
+        0 2px 6px rgba(0, 0, 12, 0.2) !important;
+    }
+
+    .solves-unified-kp .kp-btn.confirm-out {
+      background: #f5a3ae !important;
+      border: 1px solid rgba(255, 218, 224, 0.42) !important;
+      color: #18080c !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(190, 95, 110, 0.18),
+        0 2px 6px rgba(0, 0, 12, 0.2) !important;
+    }
+
+    /* Crisper, larger operator SVGs matching Solves left side */
+    #solvesKpGrid .s-op-svg {
+      width: 27px !important;
+      height: 27px !important;
+    }
+
+    #solvesKpGrid .s-op-svg line {
+      stroke-width: 2.35 !important;
+    }
+
+    .fs-4x4-kp .s-op-svg {
+      width: 26px !important;
+      height: 26px !important;
+    }
+
+    .fs-4x4-kp .s-op-svg.s-del-svg {
+      width: 27px !important;
+      height: 23px !important;
+    }
+
+    .s-vi-svg {
+      width: 36px !important;
+      height: 36px !important;
+      filter: none !important;
+    }
+
+    .solves-mini-kp .s-vi-svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    /* Keep wide-screen keypad typography & gaps synchronized */
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid {
+      gap: 14px 13px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid .solves-key {
+      font-size: 33px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid .solves-key.s-fn {
+      font-size: 29px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid .solves-key.s-paren-key {
+      font-size: 32px !important;
+    }
+
+    /* Short-wide split screen protection */
+    body.sheet-short #solvesKpGrid .solves-key {
+      font-size: 22px !important;
+    }
+
+    body.sheet-short #solvesKpGrid .solves-key.s-fn,
+    body.sheet-short #solvesKpGrid .solves-key.s-paren-key {
+      font-size: 19px !important;
+    }
+
+    body.sheet-short .s-vi-svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -12605,7 +12928,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.40</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.41</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -12831,7 +13154,7 @@
               <button type="button" class="kp-btn" data-key="7">7</button>
               <button type="button" class="kp-btn" data-key="8">8</button>
               <button type="button" class="kp-btn" data-key="9">9</button>
-              <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 24" fill="none"><path d="M15.6 3.2H16.6C21.46 3.2 25.4 7.14 25.4 12C25.4 16.86 21.46 20.8 16.6 20.8H15.6C12.2 20.8 9.7 19.6 7.4 17.3L3.6 13.6C2.65 12.72 2.65 11.28 3.6 10.4L7.4 6.7C9.7 4.4 12.2 3.2 15.6 3.2Z" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/><path d="M13.2 9.2L18.8 14.8M18.8 9.2L13.2 14.8" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg></button>
 
               <button type="button" class="kp-btn" data-key="4">4</button>
               <button type="button" class="kp-btn" data-key="5">5</button>
@@ -12955,7 +13278,7 @@
               <div class="solves-expr-row">
                 <div class="solves-expr-line is-placeholder" id="solvesExprLine"></div>
                 <button type="button" class="solves-inline-del" id="solvesInlineDelBtn" aria-label="删除">
-                  <svg viewBox="0 0 28 20" fill="none"><path d="M9.6 1.5H22.2C24.6 1.5 26.5 3.4 26.5 5.8V14.2C26.5 16.6 24.6 18.5 22.2 18.5H9.6C8.5 18.5 7.5 18 6.8 17.2L2.1 11.7C1.2 10.7 1.2 9.3 2.1 8.3L6.8 2.8C7.5 2 8.5 1.5 9.6 1.5Z" fill="currentColor"/><path d="M14.3 7L19.7 13M19.7 7L14.3 13" stroke="#131428" stroke-width="2.3" stroke-linecap="round"/></svg>
+                  <svg viewBox="0 0 28 24" fill="none"><path d="M15.8 2.8H16.6C21.68 2.8 25.8 6.92 25.8 12C25.8 17.08 21.68 21.2 16.6 21.2H15.8C12.2 21.2 9.6 19.9 7.2 17.5L3.3 13.7C2.25 12.76 2.25 11.24 3.3 10.3L7.2 6.5C9.6 4.1 12.2 2.8 15.8 2.8Z" fill="currentColor"/><path d="M13.1 9.1L18.9 14.9M18.9 9.1L13.1 14.9" stroke="#141529" stroke-width="2.05" stroke-linecap="round"/></svg>
                 </button>
               </div>
             </div>
@@ -12980,18 +13303,18 @@
           <div class="drawer-mode-stage wide-calc-keypad">
             <div id="drawerCalcPanel">
               <div class="solves-kp-grid" id="solvesKpGrid">
-                <button type="button" class="solves-key s-fn" data-skey="(">(</button>
-                <button type="button" class="solves-key s-fn" data-skey=")">)</button>
+                <button type="button" class="solves-key s-fn s-paren-key" data-skey="(">(</button>
+                <button type="button" class="solves-key s-fn s-paren-key" data-skey=")">)</button>
                 <button type="button" class="solves-key s-fn" data-skey="%">%</button>
                 <button type="button" class="solves-key s-op" data-skey="/" aria-label="除">
-                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg>
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"><line x1="17.8" y1="5.4" x2="6.2" y2="18.6"/></svg>
                 </button>
 
                 <button type="button" class="solves-key" data-skey="7">7</button>
                 <button type="button" class="solves-key" data-skey="8">8</button>
                 <button type="button" class="solves-key" data-skey="9">9</button>
                 <button type="button" class="solves-key s-op" data-skey="*">
-                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg>
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
                 </button>
 
                 <button type="button" class="solves-key" data-skey="4">4</button>
@@ -13000,20 +13323,20 @@
                   <svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg>
                 </button>
                 <button type="button" class="solves-key s-op" data-skey="-">
-                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"><line x1="4.8" y1="12" x2="19.2" y2="12"/></svg>
                 </button>
 
                 <button type="button" class="solves-key" data-skey="1">1</button>
                 <button type="button" class="solves-key" data-skey="2">2</button>
                 <button type="button" class="solves-key" data-skey="3">3</button>
                 <button type="button" class="solves-key s-op" data-skey="+">
-                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"><line x1="12" y1="4.6" x2="12" y2="19.4"/><line x1="4.6" y1="12" x2="19.4" y2="12"/></svg>
                 </button>
 
                 <button type="button" class="solves-key s-zero" data-skey="0">0</button>
-                <button type="button" class="solves-key" data-skey=".">.</button>
+                <button type="button" class="solves-key s-dot-key" data-skey=".">.</button>
                 <button type="button" class="solves-key s-eq" data-skey="=">
-                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="5.5" y1="9" x2="18.5" y2="9"/><line x1="5.5" y1="15" x2="18.5" y2="15"/></svg>
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"><line x1="4.8" y1="8.8" x2="19.2" y2="8.8"/><line x1="4.8" y1="15.2" x2="19.2" y2="15.2"/></svg>
                 </button>
               </div>
             </div>
@@ -13241,7 +13564,7 @@
               <button type="button" class="kp-btn" data-mkey="7">7</button>
               <button type="button" class="kp-btn" data-mkey="8">8</button>
               <button type="button" class="kp-btn" data-mkey="9">9</button>
-              <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 24" fill="none"><path d="M15.6 3.2H16.6C21.46 3.2 25.4 7.14 25.4 12C25.4 16.86 21.46 20.8 16.6 20.8H15.6C12.2 20.8 9.7 19.6 7.4 17.3L3.6 13.6C2.65 12.72 2.65 11.28 3.6 10.4L7.4 6.7C9.7 4.4 12.2 3.2 15.6 3.2Z" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/><path d="M13.2 9.2L18.8 14.8M18.8 9.2L13.2 14.8" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg></button>
 
               <button type="button" class="kp-btn" data-mkey="4">4</button>
               <button type="button" class="kp-btn" data-mkey="5">5</button>
@@ -13297,7 +13620,7 @@
               <button type="button" class="kp-btn" data-nkey="7">7</button>
               <button type="button" class="kp-btn" data-nkey="8">8</button>
               <button type="button" class="kp-btn" data-nkey="9">9</button>
-              <button type="button" class="kp-btn op s-del-key" data-nkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn op s-del-key" data-nkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 24" fill="none"><path d="M15.6 3.2H16.6C21.46 3.2 25.4 7.14 25.4 12C25.4 16.86 21.46 20.8 16.6 20.8H15.6C12.2 20.8 9.7 19.6 7.4 17.3L3.6 13.6C2.65 12.72 2.65 11.28 3.6 10.4L7.4 6.7C9.7 4.4 12.2 3.2 15.6 3.2Z" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/><path d="M13.2 9.2L18.8 14.8M18.8 9.2L13.2 14.8" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg></button>
               <button type="button" class="kp-btn" data-nkey="4">4</button>
               <button type="button" class="kp-btn" data-nkey="5">5</button>
               <button type="button" class="kp-btn s-vi-key" data-nkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
@@ -13376,7 +13699,7 @@
               <button type="button" class="kp-btn" data-vkey="7">7</button>
               <button type="button" class="kp-btn" data-vkey="8">8</button>
               <button type="button" class="kp-btn" data-vkey="9">9</button>
-              <button type="button" class="kp-btn op s-del-key" data-vkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn op s-del-key" data-vkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 24" fill="none"><path d="M15.6 3.2H16.6C21.46 3.2 25.4 7.14 25.4 12C25.4 16.86 21.46 20.8 16.6 20.8H15.6C12.2 20.8 9.7 19.6 7.4 17.3L3.6 13.6C2.65 12.72 2.65 11.28 3.6 10.4L7.4 6.7C9.7 4.4 12.2 3.2 15.6 3.2Z" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/><path d="M13.2 9.2L18.8 14.8M18.8 9.2L13.2 14.8" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg></button>
               <button type="button" class="kp-btn" data-vkey="4">4</button>
               <button type="button" class="kp-btn" data-vkey="5">5</button>
               <button type="button" class="kp-btn s-vi-key" data-vkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
