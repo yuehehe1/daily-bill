@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.37-all-fullscreen-solves';
+const CACHE_NAME = 'daily-cash-v10.38-solves-sleek-dual-screen';
 const ASSETS = [
   './',
   './index.html',
