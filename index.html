@@ -11970,6 +11970,567 @@
       font-size: 18px !important;
     }
 
+  
+    /* ============================================================
+       v10.39: 1:1 SOLVES WIDE DUAL-PANE ARCHITECTURE (MATCHING SOLVES iPAD/DUO INNER)
+       - Exact #141529 canvas + 47.9% Left Pane | 1px #2b2a3e divider | 52.1% Right Solves Pane
+       - Right Pane: 100% pure vertical Solves calculator (toolbar -> huge = 357 -> short divider -> expr -> crisp keypad)
+       - Left Pane: Solves 1:1 right-aligned history / shift logs / morning items + quiet bottom summary
+       - Outer Screen (:not(.sheet-wide)): keeps perfected single-column layout untouched
+       ============================================================ */
+
+    /* Base background color exact match to Solves (#141529) */
+    html, body, #app,
+    .sheet-mask,
+    .modal-mask,
+    .fs-page-mask,
+    .fs-modal-page,
+    .solves-hist-overlay {
+      background-color: #141529 !important;
+    }
+
+    /* Default (Outer Screen / Narrow Split): single-column stack */
+    .solves-split-shell {
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 0 !important;
+    }
+
+    #keypadSheetMask .keypad-sheet,
+    #drawerSheetMask .drawer-sheet,
+    #morningSheetMask .keypad-sheet {
+      padding: 0 !important;
+    }
+
+    .show-only-wide {
+      display: none !important;
+    }
+
+    /* Outer screen: hide left pane for drawer & keypad; keep left pane for morning */
+    body:not(.sheet-wide) #drawerWideLeftPane,
+    body:not(.sheet-wide) #kpWideLeftPane {
+      display: none !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .wide-right-pane,
+    body:not(.sheet-wide) #keypadSheetMask .wide-right-pane {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding-top: calc(var(--safe-top) + 8px) !important;
+      padding-bottom: max(26px, calc(var(--safe-bottom) + 10px)) !important;
+      padding-left: var(--pad-left-eff) !important;
+      padding-right: var(--pad-right-eff) !important;
+    }
+
+    /* Outer screen Morning: left pane on top (5 sleek rows), right pane below (4x4 keypad) */
+    body:not(.sheet-wide) .morning-split-shell {
+      padding-top: calc(var(--safe-top) + 8px) !important;
+      padding-bottom: max(26px, calc(var(--safe-bottom) + 10px)) !important;
+      padding-left: var(--pad-left-eff) !important;
+      padding-right: var(--pad-right-eff) !important;
+    }
+
+    body:not(.sheet-wide) .morning-left-pane {
+      flex: 1 1 0% !important;
+      min-height: 210px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      padding-bottom: 8px !important;
+    }
+
+    body:not(.sheet-wide) #morningSheetMask .wide-right-pane {
+      flex: 0 0 auto !important;
+      height: clamp(276px, 44%, 320px) !important;
+      min-height: 268px !important;
+      max-height: 322px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .wide-calc-stack {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-display {
+      flex: 0.72 1 0% !important;
+      min-height: 162px !important;
+    }
+
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad {
+      flex: 1.28 1 0% !important;
+      min-height: 356px !important;
+      max-height: 442px !important;
+      height: auto !important;
+    }
+
+    body:not(.sheet-wide) #keypadSheetMask .wide-calc-display {
+      flex: 1 1 0% !important;
+      min-height: 150px !important;
+    }
+
+    body:not(.sheet-wide) #keypadSheetMask .wide-calc-keypad {
+      flex: 0 0 auto !important;
+      height: clamp(284px, 46%, 332px) !important;
+      min-height: 274px !important;
+      max-height: 334px !important;
+    }
+
+    body:not(.sheet-wide) #morningSheetMask .wide-calc-keypad {
+      flex: 1 1 0% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    /* ============================================================
+       WIDE INNER SCREEN (body.sheet-wide): 1:1 SOLVES 47.9% / 52.1% SPLIT
+       ============================================================ */
+    body.sheet-wide .hide-on-wide {
+      display: none !important;
+    }
+
+    body.sheet-wide .show-only-wide {
+      display: flex !important;
+    }
+
+    body.sheet-wide .solves-split-shell {
+      display: grid !important;
+      grid-template-columns: 47.9% 52.1% !important;
+      grid-template-rows: 100% !important;
+      align-items: stretch !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+
+    /* Move palm leaf off the left pane so it only shines in top-right of right pane like Solves */
+    body.sheet-wide #drawerSheetMask,
+    body.sheet-wide #keypadSheetMask,
+    body.sheet-wide #morningSheetMask {
+      background-image: none !important;
+    }
+
+    body.sheet-wide .wide-left-pane {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      background: #141529 !important;
+      border-right: 1px solid #2b2a3e !important;
+      padding-top: calc(var(--safe-top) + 10px) !important;
+      padding-bottom: max(18px, calc(var(--safe-bottom) + 8px)) !important;
+      padding-left: max(16px, var(--pad-left-eff)) !important;
+      padding-right: 22px !important;
+      overflow: hidden !important;
+    }
+
+    body.sheet-wide .wide-right-pane {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      background-color: #141529 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 220'%3E%3Cg fill='%23232645' opacity='0.62'%3E%3Cpath d='M260,0 C215,12 175,38 148,78 C168,54 195,38 228,32 C192,48 164,74 142,110 C166,84 198,66 238,58 C200,76 172,102 152,138 C178,112 210,94 252,86 C214,106 188,132 172,166 C198,138 228,120 260,114 Z'/%3E%3Cpath d='M260,0 C230,2 198,10 172,26 C196,18 222,15 250,18 C220,22 192,34 168,54 C194,42 222,36 254,38 Z' opacity='0.75'/%3E%3Cpath d='M260,40 C236,68 218,104 210,148 C222,122 238,98 260,82 Z' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right top !important;
+      background-size: 230px auto !important;
+      padding-top: calc(var(--safe-top) + 10px) !important;
+      padding-bottom: max(22px, calc(var(--safe-bottom) + 10px)) !important;
+      padding-left: clamp(18px, 4.6%, 28px) !important;
+      padding-right: clamp(18px, 5.2%, 30px) !important;
+      overflow: hidden !important;
+    }
+
+    body.sheet-wide .wide-left-topbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      min-height: 36px !important;
+      margin-bottom: 8px !important;
+      padding-right: 0 !important;
+      flex-shrink: 0 !important;
+    }
+
+    body.sheet-wide .wide-right-pane > .fs-topbar,
+    body.sheet-wide .wide-right-pane > .drawer-sheet-head {
+      padding-right: var(--safe-right-dodge) !important;
+      margin-bottom: 4px !important;
+    }
+
+    /* Left Pane Scrollable Solves 1:1 History / Shift Log */
+    .wide-pane-scroll {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 0 10px;
+    }
+
+    .wide-empty-hint {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4f5578;
+      font-size: 14px;
+    }
+
+    .wide-date-sep {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      margin: 4px 0 8px;
+      flex-shrink: 0;
+    }
+
+    .wide-date-line {
+      width: 100%;
+      height: 1px;
+      background: #2c2b3d;
+    }
+
+    .wide-date-sep span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7296;
+    }
+
+    .wide-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", sans-serif;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .wide-hist-item:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .wide-hist-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .wide-hist-note {
+      font-size: 13px;
+      color: #7d85ab;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+    }
+
+    .wide-hist-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      margin-left: auto;
+      min-width: 0;
+    }
+
+    .wide-hist-expr {
+      font-size: 16px;
+      font-weight: 400;
+      color: #cfd5ee;
+      line-height: 1.35;
+      word-break: break-all;
+    }
+
+    .wide-hist-expr .s-op {
+      color: #88cbe3;
+      padding: 0 2px;
+    }
+
+    .wide-hist-res {
+      font-size: 17px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .wide-hist-res.is-out,
+    .wide-pane-footer .is-out {
+      color: #f5a3ae !important;
+    }
+
+    .wide-base-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 12px 6px;
+    }
+
+    .wide-base-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #8f97bd;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .wide-base-row strong {
+      font-size: 18px;
+      font-weight: 500;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiet Pinned Bottom Bar in Left Pane */
+    .wide-pane-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 4px 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: #7d85ab;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .wide-pane-footer strong {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-left: 4px;
+    }
+
+    .wide-drawer-stats {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      padding: 10px 0 2px !important;
+    }
+
+    /* Right Pane Vertical Solves Stack (Matches Solves Image 1 1:1!) */
+    body.sheet-wide .wide-calc-stack {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      gap: 14px !important;
+    }
+
+    body.sheet-wide .wide-calc-display {
+      flex: 1 1 0% !important;
+      min-height: 120px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      padding: 0 2px 4px !important;
+    }
+
+    body.sheet-wide .wide-calc-display .solves-live-area {
+      padding: 0 2px 2px !important;
+      padding-right: 2px !important;
+    }
+
+    body.sheet-wide .wide-calc-display .solves-preview-row {
+      min-height: 76px !important;
+      padding-bottom: 10px !important;
+    }
+
+    body.sheet-wide .wide-calc-display .solves-preview-eq {
+      font-size: 46px !important;
+    }
+
+    body.sheet-wide .wide-calc-display .solves-preview-val {
+      font-size: 72px !important;
+      font-weight: 300 !important;
+    }
+
+    body.sheet-wide .wide-calc-display .solves-live-divider {
+      width: 58% !important;
+      margin: 0 0 12px auto !important;
+    }
+
+    body.sheet-wide .wide-calc-display .solves-expr-line {
+      font-size: 27px !important;
+    }
+
+    /* Right Pane Keypads: Exact Solves Image 1 Proportions (53% height, 17px V-gap, 14px H-gap!) */
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .wide-calc-keypad {
+      flex: 0 0 auto !important;
+      height: 55% !important;
+      min-height: 332px !important;
+      max-height: 392px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid {
+      flex: 1 1 0% !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+      gap: 17px 14px !important;
+      align-content: stretch !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid .solves-key {
+      height: 100% !important;
+      font-size: 31px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #solvesKpGrid .solves-key.s-fn {
+      font-size: 28px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask #drawerDenomPanel {
+      height: 100% !important;
+      max-height: none !important;
+    }
+
+    /* 4x4 Keypads (打饭 / 退卡 / 改底金 / 填早上) in Right Pane */
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .wide-calc-keypad,
+    body.sheet-wide:not(.sheet-short) #morningSheetMask .wide-calc-keypad {
+      flex: 0 0 auto !important;
+      height: 47% !important;
+      min-height: 278px !important;
+      max-height: 336px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) .fs-4x4-kp {
+      flex: 1 1 0% !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+      gap: 17px 14px !important;
+      align-content: stretch !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) .fs-4x4-kp .kp-btn {
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      font-size: 31px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) .fs-4x4-kp .kp-btn.fn {
+      font-size: 28px !important;
+    }
+
+    /* Morning Left Pane in Wide Mode */
+    body.sheet-wide .morning-left-pane .morning-solves-list {
+      flex: 1 1 0% !important;
+      justify-content: center !important;
+      padding: 0 !important;
+      max-width: none !important;
+    }
+
+    body.sheet-wide #morningGrid .m-row {
+      padding: 13px 10px !important;
+    }
+
+    body.sheet-wide #morningWideDisplay.out,
+    body.sheet-wide #morningWideSign.out {
+      color: #f8b4be !important;
+    }
+
+    /* Short-Wide Split Screen (Inner Top/Bottom Split, h < 520px) */
+    body.sheet-wide.sheet-short .wide-left-pane,
+    body.sheet-wide.sheet-short .wide-right-pane {
+      padding-top: calc(var(--safe-top) + 6px) !important;
+      padding-bottom: max(10px, calc(var(--safe-bottom) + 6px)) !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-stack {
+      gap: 6px !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-display {
+      min-height: 76px !important;
+      padding: 0 2px !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-display .solves-preview-row {
+      min-height: 40px !important;
+      padding-bottom: 4px !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-display .solves-preview-eq {
+      font-size: 28px !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-display .solves-preview-val {
+      font-size: 42px !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-display .solves-live-divider {
+      margin: 0 0 6px auto !important;
+    }
+
+    body.sheet-wide.sheet-short .wide-calc-display .solves-expr-line {
+      font-size: 18px !important;
+    }
+
+    body.sheet-wide.sheet-short #drawerSheetMask .wide-calc-keypad {
+      flex: 0 0 auto !important;
+      height: 58% !important;
+      min-height: 196px !important;
+      max-height: 244px !important;
+    }
+
+    body.sheet-wide.sheet-short #drawerSheetMask #solvesKpGrid {
+      padding: 0 !important;
+      gap: 8px 10px !important;
+      grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+    }
+
+    body.sheet-wide.sheet-short #drawerSheetMask #solvesKpGrid .solves-key {
+      height: 100% !important;
+      font-size: 20px !important;
+    }
+
+    body.sheet-wide.sheet-short #keypadSheetMask .wide-calc-keypad,
+    body.sheet-wide.sheet-short #morningSheetMask .wide-calc-keypad {
+      flex: 0 0 auto !important;
+      height: 54% !important;
+      min-height: 172px !important;
+      max-height: 212px !important;
+    }
+
+    body.sheet-wide.sheet-short .fs-4x4-kp {
+      padding: 0 !important;
+      gap: 8px 10px !important;
+      grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    body.sheet-wide.sheet-short .fs-4x4-kp .kp-btn {
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      font-size: 20px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -11991,7 +12552,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.38</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.39</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -12148,35 +12709,53 @@
     </div>
   </div>
 
-  <!-- 1. 全屏 Solves 极简记账页（打饭 / 退卡 / 改底金，已删除快捷录入行） -->
+  <!-- 1. 全屏 Solves 极简记账页（打饭 / 退卡 / 改底金 · 外屏单栏 / 内屏 1:1 Solves 双栏） -->
   <div class="sheet-mask fs-page-mask" id="keypadSheetMask">
-    <div class="keypad-sheet fs-solves-sheet">
-      <div class="fs-topbar solves-icon-bar">
-        <div class="solves-icon-group">
-          <button type="button" class="solves-icon-btn solves-top-back" id="kpCloseBtn" aria-label="返回">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <span class="fs-mode-chip" id="kpModeChip">
-            <span class="fs-mode-icon" id="kpModeIcon" aria-hidden="true"></span>
-            <span id="kpTitle">打饭</span>
-          </span>
-          <button type="button" class="solves-icon-btn hidden" id="kpReset500Btn" aria-label="恢复底金500" title="恢复 500">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-          </button>
-          <button type="button" class="solves-icon-btn" id="kpNoteToggle" aria-label="加备注" title="备注">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
-            <span class="solves-note-dot hidden" id="kpNoteDot"></span>
+    <div class="keypad-sheet fs-solves-sheet solves-split-shell">
+      <!-- 内屏左栏：本班打饭/退卡流水（外屏自动隐藏） -->
+      <aside class="wide-left-pane" id="kpWideLeftPane">
+        <div class="wide-left-topbar">
+          <div class="solves-icon-group">
+            <button type="button" class="solves-icon-btn solves-top-back" id="kpWideBackBtn" aria-label="返回">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="fs-mode-chip">
+              <span class="fs-mode-icon" id="kpWideModeIcon" aria-hidden="true"></span>
+              <span id="kpWideTitle">打饭</span>
+            </span>
+          </div>
+        </div>
+        <div class="wide-pane-scroll scroll-y" id="kpWideLogList"></div>
+        <div class="wide-pane-footer" id="kpWideSummary"></div>
+      </aside>
+
+      <!-- 右栏（外屏为全屏主栏）：1:1 Solves 垂直计算器 -->
+      <div class="wide-right-pane">
+        <div class="fs-topbar solves-icon-bar">
+          <div class="solves-icon-group">
+            <button type="button" class="solves-icon-btn solves-top-back hide-on-wide" id="kpCloseBtn" aria-label="返回">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="fs-mode-chip hide-on-wide" id="kpModeChip">
+              <span class="fs-mode-icon" id="kpModeIcon" aria-hidden="true"></span>
+              <span id="kpTitle">打饭</span>
+            </span>
+            <button type="button" class="solves-icon-btn hidden" id="kpReset500Btn" aria-label="恢复底金500" title="恢复 500">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+            </button>
+            <button type="button" class="solves-icon-btn" id="kpNoteToggle" aria-label="加备注" title="备注">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
+              <span class="solves-note-dot hidden" id="kpNoteDot"></span>
+            </button>
+          </div>
+
+          <button type="button" class="solves-icon-btn solves-top-confirm" id="kpTopConfirmBtn" aria-label="确认记上">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
         </div>
 
-        <button type="button" class="solves-icon-btn solves-top-confirm" id="kpTopConfirmBtn" aria-label="确认记上">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </button>
-      </div>
-
-      <div class="drawer-body-grid fs-solves-grid">
-        <div class="sheet-col lux-left-col fs-display-col">
-          <div class="solves-display-card">
+        <div class="wide-calc-stack">
+          <div class="solves-display-card wide-calc-display">
             <div class="solves-note-bar hidden" id="kpNoteBar">
               <input type="text" id="kpNoteInput" placeholder="备注（选填）" />
               <button type="button" id="kpNoteDoneBtn" aria-label="完成">✓</button>
@@ -12193,99 +12772,127 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="sheet-col drawer-mode-stage fs-kp-stage">
-          <div class="kp-grid solves-unified-kp fs-4x4-kp" id="mainKpGrid">
-            <button type="button" class="kp-btn" data-key="7">7</button>
-            <button type="button" class="kp-btn" data-key="8">8</button>
-            <button type="button" class="kp-btn" data-key="9">9</button>
-            <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+          <div class="drawer-mode-stage fs-kp-stage wide-calc-keypad">
+            <div class="kp-grid solves-unified-kp fs-4x4-kp" id="mainKpGrid">
+              <button type="button" class="kp-btn" data-key="7">7</button>
+              <button type="button" class="kp-btn" data-key="8">8</button>
+              <button type="button" class="kp-btn" data-key="9">9</button>
+              <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
 
-            <button type="button" class="kp-btn" data-key="4">4</button>
-            <button type="button" class="kp-btn" data-key="5">5</button>
-            <button type="button" class="kp-btn s-vi-key" data-key="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
-            <button type="button" class="kp-btn op" data-key="+" aria-label="加"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg></button>
+              <button type="button" class="kp-btn" data-key="4">4</button>
+              <button type="button" class="kp-btn" data-key="5">5</button>
+              <button type="button" class="kp-btn s-vi-key" data-key="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
+              <button type="button" class="kp-btn op" data-key="+" aria-label="加"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg></button>
 
-            <button type="button" class="kp-btn" data-key="1">1</button>
-            <button type="button" class="kp-btn" data-key="2">2</button>
-            <button type="button" class="kp-btn" data-key="3">3</button>
-            <button type="button" class="kp-btn again" id="kpRow3RightBtn" data-key="again" aria-label="记上并再记"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2.5"/><path d="M15 9h2.5A2.5 2.5 0 0 1 20 11.5v6a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 9 17.5V15"/><line x1="9.5" y1="7.2" x2="9.5" y2="11.8"/><line x1="7.2" y1="9.5" x2="11.8" y2="9.5"/></svg></button>
+              <button type="button" class="kp-btn" data-key="1">1</button>
+              <button type="button" class="kp-btn" data-key="2">2</button>
+              <button type="button" class="kp-btn" data-key="3">3</button>
+              <button type="button" class="kp-btn again" id="kpRow3RightBtn" data-key="again" aria-label="记上并再记"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2.5"/><path d="M15 9h2.5A2.5 2.5 0 0 1 20 11.5v6a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 9 17.5V15"/><line x1="9.5" y1="7.2" x2="9.5" y2="11.8"/><line x1="7.2" y1="9.5" x2="11.8" y2="9.5"/></svg></button>
 
-            <button type="button" class="kp-btn fn" data-key="clear">C</button>
-            <button type="button" class="kp-btn kp-zero" data-key="0">0</button>
-            <button type="button" class="kp-btn" data-key=".">.</button>
-            <button type="button" class="kp-btn confirm-in" id="kpConfirmBtn" data-key="confirm" aria-label="确认"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19.5 7.5"/></svg></button>
+              <button type="button" class="kp-btn fn" data-key="clear">C</button>
+              <button type="button" class="kp-btn kp-zero" data-key="0">0</button>
+              <button type="button" class="kp-btn" data-key=".">.</button>
+              <button type="button" class="kp-btn confirm-in" id="kpConfirmBtn" data-key="confirm" aria-label="确认"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19.5 7.5"/></svg></button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. 钱箱盘点 · Solves 极简图标版 + 实时试算 + 面额点钞 -->
-  <div class="sheet-mask" id="drawerSheetMask">
-    <div class="keypad-sheet drawer-sheet">
+  <!-- 2. 钱箱盘点 · 1:1 Solves 双栏（内屏左历史+试算 / 右完整 Solves 计算器） -->
+  <div class="sheet-mask fs-page-mask" id="drawerSheetMask">
+    <div class="keypad-sheet drawer-sheet solves-split-shell">
       <div class="drawer-grabber"></div>
 
-      <!-- 单行极简 Solves 图标工具栏：左返回 + 中间图标 + 右上角紧凑入账，彻底解放底部键盘 -->
-      <div class="drawer-sheet-head solves-icon-bar">
-        <div class="solves-icon-group">
-          <button type="button" class="solves-icon-btn solves-top-back" id="solvesBackBtn" aria-label="返回">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-
-          <div class="drawer-seg solves-mode-seg" role="tablist" aria-label="盘点模式">
-            <button type="button" class="drawer-seg-btn solves-icon-seg active" id="tabDrawerCalc" aria-label="计算器">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="8.5" cy="12" r="0.85" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="0.85" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.85" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="0.85" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="0.85" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="0.85" fill="currentColor" stroke="none"/></svg>
+      <!-- 内屏左栏：1:1 Solves 历史纸带 + 底部实时试算条（外屏隐藏） -->
+      <aside class="wide-left-pane" id="drawerWideLeftPane">
+        <div class="wide-left-topbar">
+          <div class="solves-icon-group">
+            <button type="button" class="solves-icon-btn solves-top-back" id="drawerWideBackBtn" aria-label="返回">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button type="button" class="drawer-seg-btn solves-icon-seg" id="tabDrawerDenom" aria-label="面额点钞">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><line x1="6" y1="9.5" x2="6" y2="14.5"/><line x1="18" y1="9.5" x2="18" y2="14.5"/></svg>
+            <button type="button" class="solves-hist-more-btn" id="drawerWideClearHistBtn" aria-label="清空全部记录" title="清空全部记录">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="wide-pane-scroll scroll-y" id="drawerWideHistoryList"></div>
+
+        <div class="wide-pane-footer wide-drawer-stats" id="drawerWideStats">
+          <div class="solves-stat">
+            <div class="solves-stat-label">底金</div>
+            <div class="solves-stat-val" id="wideLiveBase">¥500</div>
+          </div>
+          <div class="solves-stat">
+            <div class="solves-stat-label" id="wideLiveSurplusLabel">应交</div>
+            <div class="solves-stat-val gold" id="wideLiveSurplus">—</div>
+          </div>
+          <div class="solves-stat">
+            <div class="solves-stat-label">办卡</div>
+            <div class="solves-stat-val emerald" id="wideLiveCard">—</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右栏（外屏为全屏主栏）：1:1 Solves 垂直计算器 / 面额点钞 -->
+      <div class="wide-right-pane">
+        <div class="drawer-sheet-head solves-icon-bar">
+          <div class="solves-icon-group">
+            <button type="button" class="solves-icon-btn solves-top-back hide-on-wide" id="solvesBackBtn" aria-label="返回">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="drawer-seg solves-mode-seg" role="tablist" aria-label="盘点模式">
+              <button type="button" class="drawer-seg-btn solves-icon-seg active" id="tabDrawerCalc" aria-label="计算器">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="8.5" cy="12" r="0.85" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="0.85" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.85" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="0.85" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="0.85" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="0.85" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button type="button" class="drawer-seg-btn solves-icon-seg" id="tabDrawerDenom" aria-label="面额点钞">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><line x1="6" y1="9.5" x2="6" y2="14.5"/><line x1="18" y1="9.5" x2="18" y2="14.5"/></svg>
+              </button>
+            </div>
+
+            <button type="button" class="solves-icon-btn hide-on-wide" id="solvesHistoryToggleBtn" aria-label="计算记录">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              <span class="solves-hist-dot hidden" id="solvesHistDot"></span>
+            </button>
+
+            <button type="button" class="solves-icon-btn" id="solvesNoteToggleBtn" aria-label="加备注">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
+              <span class="solves-note-dot hidden" id="solvesNoteDot"></span>
+            </button>
+
+            <button type="button" class="solves-icon-btn" id="solvesSoundToggleBtn" aria-label="按键音效">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+
+            <button type="button" class="solves-icon-btn hidden" id="solvesClearTapeBtn" aria-label="清空历史">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+
+            <button type="button" class="solves-icon-btn" id="luxQuickClearBtn" aria-label="归零">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
             </button>
           </div>
 
-          <button type="button" class="solves-icon-btn" id="solvesHistoryToggleBtn" aria-label="计算记录">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><polyline points="12 7 12 12 15.5 14"/></svg>
-            <span class="solves-hist-dot hidden" id="solvesHistDot"></span>
-          </button>
-
-          <button type="button" class="solves-icon-btn" id="solvesNoteToggleBtn" aria-label="加备注">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
-            <span class="solves-note-dot hidden" id="solvesNoteDot"></span>
-          </button>
-
-          <button type="button" class="solves-icon-btn" id="solvesSoundToggleBtn" aria-label="按键音效">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          </button>
-
-          <button type="button" class="solves-icon-btn hidden" id="solvesClearTapeBtn" aria-label="清空历史">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-          </button>
-
-          <button type="button" class="solves-icon-btn" id="luxQuickClearBtn" aria-label="归零">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          <button type="button" class="solves-icon-btn solves-top-confirm" id="solvesConfirmBtn" aria-label="确认入账">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
         </div>
 
-        <button type="button" class="solves-icon-btn solves-top-confirm" id="solvesConfirmBtn" aria-label="确认入账">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </button>
-      </div>
-
-      <div class="drawer-body-grid">
-        <!-- 左/上：无边框 Solves 纸带历史 + 实时表达式屏 + 精简试算条 -->
-        <div class="sheet-col lux-left-col">
-          <div class="solves-display-card">
+        <div class="wide-calc-stack">
+          <div class="solves-display-card wide-calc-display">
             <div class="solves-note-bar hidden" id="solvesNoteBar">
               <input type="text" id="solvesNoteInput" placeholder="输入备注（如：大钞、零钱袋）" />
               <button type="button" id="solvesNoteDoneBtn" aria-label="完成">✓</button>
             </div>
 
-            <!-- Solves 可滚动算式历史纸带 -->
             <div class="solves-tape" id="solvesTape">
               <div class="solves-tape-empty"></div>
             </div>
 
-            <!-- Solves 原版布局：上方大号 = 结果 + 细分割线 + 下方算式与同行退格 -->
             <div class="solves-live-area">
               <div class="solves-preview-row" id="solvesPreviewRow">
                 <span class="solves-preview-eq" id="solvesPreviewEq"></span>
@@ -12300,8 +12907,8 @@
               </div>
             </div>
 
-            <!-- 精简实时核算试算条 -->
-            <div class="solves-live-strip">
+            <!-- 外屏底部试算条（内屏移至左栏底部，保持右栏 100% 纯净 Solves） -->
+            <div class="solves-live-strip hide-on-wide">
               <div class="solves-stat">
                 <div class="solves-stat-label">底金</div>
                 <div class="solves-stat-val" id="luxLiveBase">¥500</div>
@@ -12316,274 +12923,288 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 右/下：模式切换区 -->
-        <div class="sheet-col drawer-mode-stage">
-          <!-- 模式A：Solves 经典 4×5 胶囊键盘 + 极简底部确认条 -->
-          <div id="drawerCalcPanel">
-            <div class="solves-kp-grid" id="solvesKpGrid">
-              <button type="button" class="solves-key s-fn" data-skey="(">(</button>
-              <button type="button" class="solves-key s-fn" data-skey=")">)</button>
-              <button type="button" class="solves-key s-fn" data-skey="%">%</button>
-              <button type="button" class="solves-key s-op" data-skey="/" aria-label="除">
-                <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg>
-              </button>
+          <div class="drawer-mode-stage wide-calc-keypad">
+            <div id="drawerCalcPanel">
+              <div class="solves-kp-grid" id="solvesKpGrid">
+                <button type="button" class="solves-key s-fn" data-skey="(">(</button>
+                <button type="button" class="solves-key s-fn" data-skey=")">)</button>
+                <button type="button" class="solves-key s-fn" data-skey="%">%</button>
+                <button type="button" class="solves-key s-op" data-skey="/" aria-label="除">
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg>
+                </button>
 
-              <button type="button" class="solves-key" data-skey="7">7</button>
-              <button type="button" class="solves-key" data-skey="8">8</button>
-              <button type="button" class="solves-key" data-skey="9">9</button>
-              <button type="button" class="solves-key s-op" data-skey="*">
-                <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg>
-              </button>
+                <button type="button" class="solves-key" data-skey="7">7</button>
+                <button type="button" class="solves-key" data-skey="8">8</button>
+                <button type="button" class="solves-key" data-skey="9">9</button>
+                <button type="button" class="solves-key s-op" data-skey="*">
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg>
+                </button>
 
-              <button type="button" class="solves-key" data-skey="4">4</button>
-              <button type="button" class="solves-key" data-skey="5">5</button>
-              <button type="button" class="solves-key s-vi-key" data-skey="6" aria-label="6">
-                <svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg>
-              </button>
-              <button type="button" class="solves-key s-op" data-skey="-">
-                <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
-              </button>
+                <button type="button" class="solves-key" data-skey="4">4</button>
+                <button type="button" class="solves-key" data-skey="5">5</button>
+                <button type="button" class="solves-key s-vi-key" data-skey="6" aria-label="6">
+                  <svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg>
+                </button>
+                <button type="button" class="solves-key s-op" data-skey="-">
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
+                </button>
 
-              <button type="button" class="solves-key" data-skey="1">1</button>
-              <button type="button" class="solves-key" data-skey="2">2</button>
-              <button type="button" class="solves-key" data-skey="3">3</button>
-              <button type="button" class="solves-key s-op" data-skey="+">
-                <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
-              </button>
+                <button type="button" class="solves-key" data-skey="1">1</button>
+                <button type="button" class="solves-key" data-skey="2">2</button>
+                <button type="button" class="solves-key" data-skey="3">3</button>
+                <button type="button" class="solves-key s-op" data-skey="+">
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
+                </button>
 
-              <button type="button" class="solves-key s-zero" data-skey="0">0</button>
-              <button type="button" class="solves-key" data-skey=".">.</button>
-              <button type="button" class="solves-key s-eq" data-skey="=">
-                <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="5.5" y1="9" x2="18.5" y2="9"/><line x1="5.5" y1="15" x2="18.5" y2="15"/></svg>
-              </button>
-            </div>
-
-
-          </div>
-
-          <!-- 模式B：人民币面额点钞台 -->
-          <div id="drawerDenomPanel" class="hidden">
-            <div class="denom-scroll-wrap">
-              <div class="denom-list" id="denomList">
-              <div class="denom-row" data-denom="100">
-                <div class="denom-left">
-                  <span class="denom-tag b100">¥100</span>
-                  <span class="denom-sub zero" id="dSub_100">0 元</span>
-                </div>
-                <div class="denom-ctrl">
-                  <button type="button" class="denom-btn" data-act="dec">−</button>
-                  <span class="denom-cnt" id="dCnt_100">0</span>
-                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
-                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
-                </div>
-              </div>
-
-              <div class="denom-row" data-denom="50">
-                <div class="denom-left">
-                  <span class="denom-tag b50">¥50</span>
-                  <span class="denom-sub zero" id="dSub_50">0 元</span>
-                </div>
-                <div class="denom-ctrl">
-                  <button type="button" class="denom-btn" data-act="dec">−</button>
-                  <span class="denom-cnt" id="dCnt_50">0</span>
-                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
-                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
-                </div>
-              </div>
-
-              <div class="denom-row" data-denom="20">
-                <div class="denom-left">
-                  <span class="denom-tag b20">¥20</span>
-                  <span class="denom-sub zero" id="dSub_20">0 元</span>
-                </div>
-                <div class="denom-ctrl">
-                  <button type="button" class="denom-btn" data-act="dec">−</button>
-                  <span class="denom-cnt" id="dCnt_20">0</span>
-                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
-                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
-                </div>
-              </div>
-
-              <div class="denom-row" data-denom="10">
-                <div class="denom-left">
-                  <span class="denom-tag b10">¥10</span>
-                  <span class="denom-sub zero" id="dSub_10">0 元</span>
-                </div>
-                <div class="denom-ctrl">
-                  <button type="button" class="denom-btn" data-act="dec">−</button>
-                  <span class="denom-cnt" id="dCnt_10">0</span>
-                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
-                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
-                </div>
-              </div>
-
-              <div class="denom-row" data-denom="5">
-                <div class="denom-left">
-                  <span class="denom-tag b5">¥5</span>
-                  <span class="denom-sub zero" id="dSub_5">0 元</span>
-                </div>
-                <div class="denom-ctrl">
-                  <button type="button" class="denom-btn" data-act="dec">−</button>
-                  <span class="denom-cnt" id="dCnt_5">0</span>
-                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
-                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
-                </div>
-              </div>
-
-              <div class="denom-row" data-denom="1">
-                <div class="denom-left">
-                  <span class="denom-tag b1">¥1</span>
-                  <span class="denom-sub zero" id="dSub_1">0 元</span>
-                </div>
-                <div class="denom-ctrl">
-                  <button type="button" class="denom-btn" data-act="dec">−</button>
-                  <span class="denom-cnt" id="dCnt_1">0</span>
-                  <button type="button" class="denom-btn plus" data-act="inc">+</button>
-                  <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
-                </div>
+                <button type="button" class="solves-key s-zero" data-skey="0">0</button>
+                <button type="button" class="solves-key" data-skey=".">.</button>
+                <button type="button" class="solves-key s-eq" data-skey="=">
+                  <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="5.5" y1="9" x2="18.5" y2="9"/><line x1="5.5" y1="15" x2="18.5" y2="15"/></svg>
+                </button>
               </div>
             </div>
 
-              <div class="denom-history-box hidden" id="denomHistoryBox">
-                <div class="denom-history-head">
-                  <span>点钞记录</span>
-                  <span id="denomHistoryCount">0</span>
+            <div id="drawerDenomPanel" class="hidden">
+              <div class="denom-scroll-wrap">
+                <div class="denom-list" id="denomList">
+                  <div class="denom-row" data-denom="100">
+                    <div class="denom-left">
+                      <span class="denom-tag b100">¥100</span>
+                      <span class="denom-sub zero" id="dSub_100">0 元</span>
+                    </div>
+                    <div class="denom-ctrl">
+                      <button type="button" class="denom-btn" data-act="dec">−</button>
+                      <span class="denom-cnt" id="dCnt_100">0</span>
+                      <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                      <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                    </div>
+                  </div>
+                  <div class="denom-row" data-denom="50">
+                    <div class="denom-left">
+                      <span class="denom-tag b50">¥50</span>
+                      <span class="denom-sub zero" id="dSub_50">0 元</span>
+                    </div>
+                    <div class="denom-ctrl">
+                      <button type="button" class="denom-btn" data-act="dec">−</button>
+                      <span class="denom-cnt" id="dCnt_50">0</span>
+                      <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                      <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                    </div>
+                  </div>
+                  <div class="denom-row" data-denom="20">
+                    <div class="denom-left">
+                      <span class="denom-tag b20">¥20</span>
+                      <span class="denom-sub zero" id="dSub_20">0 元</span>
+                    </div>
+                    <div class="denom-ctrl">
+                      <button type="button" class="denom-btn" data-act="dec">−</button>
+                      <span class="denom-cnt" id="dCnt_20">0</span>
+                      <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                      <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                    </div>
+                  </div>
+                  <div class="denom-row" data-denom="10">
+                    <div class="denom-left">
+                      <span class="denom-tag b10">¥10</span>
+                      <span class="denom-sub zero" id="dSub_10">0 元</span>
+                    </div>
+                    <div class="denom-ctrl">
+                      <button type="button" class="denom-btn" data-act="dec">−</button>
+                      <span class="denom-cnt" id="dCnt_10">0</span>
+                      <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                      <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                    </div>
+                  </div>
+                  <div class="denom-row" data-denom="5">
+                    <div class="denom-left">
+                      <span class="denom-tag b5">¥5</span>
+                      <span class="denom-sub zero" id="dSub_5">0 元</span>
+                    </div>
+                    <div class="denom-ctrl">
+                      <button type="button" class="denom-btn" data-act="dec">−</button>
+                      <span class="denom-cnt" id="dCnt_5">0</span>
+                      <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                      <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                    </div>
+                  </div>
+                  <div class="denom-row" data-denom="1">
+                    <div class="denom-left">
+                      <span class="denom-tag b1">¥1</span>
+                      <span class="denom-sub zero" id="dSub_1">0 元</span>
+                    </div>
+                    <div class="denom-ctrl">
+                      <button type="button" class="denom-btn" data-act="dec">−</button>
+                      <span class="denom-cnt" id="dCnt_1">0</span>
+                      <button type="button" class="denom-btn plus" data-act="inc">+</button>
+                      <button type="button" class="denom-btn jump" data-act="inc5">+5</button>
+                    </div>
+                  </div>
                 </div>
-                <div class="denom-history-list" id="denomHistoryList"></div>
+
+                <div class="denom-history-box hidden" id="denomHistoryBox">
+                  <div class="denom-history-head">
+                    <span>点钞记录</span>
+                    <span id="denomHistoryCount">0</span>
+                  </div>
+                  <div class="denom-history-list" id="denomHistoryList"></div>
+                </div>
               </div>
             </div>
-
-
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. 全屏 Solves 极简早上交接页 -->
+  <!-- 3. 全屏 Solves 极简早上交接页（外屏单栏 / 内屏左5项+右1:1 Solves显示与键盘） -->
   <div class="sheet-mask fs-page-mask" id="morningSheetMask">
-    <div class="keypad-sheet fs-solves-sheet">
-      <div class="fs-topbar solves-icon-bar">
-        <div class="solves-icon-group">
-          <button type="button" class="solves-icon-btn solves-top-back" id="morningBackBtn" aria-label="返回">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <span class="fs-mode-chip">
-            <span class="fs-mode-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    <div class="keypad-sheet fs-solves-sheet solves-split-shell morning-split-shell">
+      <!-- 左栏（外屏为上半区）：顶部栏 + 5项极简细线列表 + 内屏底部汇总 -->
+      <aside class="wide-left-pane morning-left-pane">
+        <div class="fs-topbar solves-icon-bar wide-left-topbar">
+          <div class="solves-icon-group">
+            <button type="button" class="solves-icon-btn solves-top-back" id="morningBackBtn" aria-label="返回">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="fs-mode-chip">
+              <span class="fs-mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </span>
+              <span>早上</span>
             </span>
-            <span>早上</span>
-          </span>
+          </div>
+
+          <button type="button" class="solves-icon-btn solves-top-confirm hide-on-wide" id="closeMorningBtn" aria-label="完成">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
         </div>
 
-        <button type="button" class="solves-icon-btn solves-top-confirm" id="closeMorningBtn" aria-label="完成">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </button>
-      </div>
+        <div class="solves-note-bar hidden" id="morningRenameBar">
+          <input type="text" id="morningRenameInput" placeholder="输入项目名称" />
+          <button type="button" id="morningRenameSaveBtn" aria-label="确认改名">✓</button>
+        </div>
 
-      <div class="solves-note-bar hidden" id="morningRenameBar">
-        <input type="text" id="morningRenameInput" placeholder="输入项目名称" />
-        <button type="button" id="morningRenameSaveBtn" aria-label="确认改名">✓</button>
-      </div>
-
-      <div class="drawer-body-grid fs-solves-grid fs-morning-grid">
-        <div class="sheet-col lux-left-col fs-morning-list-col">
-          <div class="morning-solves-list" id="morningGrid">
-            <div class="m-row active" data-field="morningCash">
-              <div class="m-row-left">
-                <span class="m-icon in" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>
-                </span>
-                <span class="m-row-name">零钱</span>
-              </div>
-              <div class="m-row-right">
-                <span class="m-row-expr" id="mExpr_morningCash"></span>
-                <span class="m-row-val zero" id="mVal_morningCash">0</span>
-              </div>
+        <div class="morning-solves-list" id="morningGrid">
+          <div class="m-row active" data-field="morningCash">
+            <div class="m-row-left">
+              <span class="m-icon in" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>
+              </span>
+              <span class="m-row-name">零钱</span>
             </div>
-
-            <div class="m-row is-out" data-field="morningRefund">
-              <div class="m-row-left">
-                <span class="m-icon out" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                </span>
-                <span class="m-row-name">退钱</span>
-              </div>
-              <div class="m-row-right">
-                <span class="m-row-expr" id="mExpr_morningRefund"></span>
-                <span class="m-row-val out zero" id="mVal_morningRefund">0</span>
-              </div>
+            <div class="m-row-right">
+              <span class="m-row-expr" id="mExpr_morningCash"></span>
+              <span class="m-row-val zero" id="mVal_morningCash">0</span>
             </div>
+          </div>
 
-            <div class="m-row" data-field="morningCard">
-              <div class="m-row-left">
-                <span class="m-icon card" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><line x1="2.5" y1="10" x2="21.5" y2="10"/></svg>
-                </span>
-                <span class="m-row-name">办卡</span>
-              </div>
-              <div class="m-row-right">
-                <span class="m-row-expr" id="mExpr_morningCard"></span>
-                <span class="m-row-val zero" id="mVal_morningCard">0</span>
-              </div>
+          <div class="m-row is-out" data-field="morningRefund">
+            <div class="m-row-left">
+              <span class="m-icon out" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+              </span>
+              <span class="m-row-name">退钱</span>
             </div>
-
-            <div class="m-row" data-field="jianbei">
-              <div class="m-row-left">
-                <span class="m-icon meal" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M4 12a8 8 0 0 0 16 0"/><path d="M7 19h10"/></svg>
-                </span>
-                <span class="m-row-name" id="mLabel_jianbei">建北订饭</span>
-                <button type="button" class="rename-chip m-edit-icon" data-rename="jianbei" aria-label="改名"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-              </div>
-              <div class="m-row-right">
-                <span class="m-row-expr" id="mExpr_jianbei"></span>
-                <span class="m-row-val zero" id="mVal_jianbei">0</span>
-              </div>
+            <div class="m-row-right">
+              <span class="m-row-expr" id="mExpr_morningRefund"></span>
+              <span class="m-row-val out zero" id="mVal_morningRefund">0</span>
             </div>
+          </div>
 
-            <div class="m-row" data-field="sundayLeftover">
-              <div class="m-row-left">
-                <span class="m-icon carry" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-                </span>
-                <span class="m-row-name" id="mLabel_sundayLeftover">周日遗留</span>
-                <button type="button" class="rename-chip m-edit-icon" data-rename="sundayLeftover" aria-label="改名"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+          <div class="m-row" data-field="morningCard">
+            <div class="m-row-left">
+              <span class="m-icon card" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><line x1="2.5" y1="10" x2="21.5" y2="10"/></svg>
+              </span>
+              <span class="m-row-name">办卡</span>
+            </div>
+            <div class="m-row-right">
+              <span class="m-row-expr" id="mExpr_morningCard"></span>
+              <span class="m-row-val zero" id="mVal_morningCard">0</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-field="jianbei">
+            <div class="m-row-left">
+              <span class="m-icon meal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M4 12a8 8 0 0 0 16 0"/><path d="M7 19h10"/></svg>
+              </span>
+              <span class="m-row-name" id="mLabel_jianbei">建北订饭</span>
+              <button type="button" class="rename-chip m-edit-icon" data-rename="jianbei" aria-label="改名"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+            </div>
+            <div class="m-row-right">
+              <span class="m-row-expr" id="mExpr_jianbei"></span>
+              <span class="m-row-val zero" id="mVal_jianbei">0</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-field="sundayLeftover">
+            <div class="m-row-left">
+              <span class="m-icon carry" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              </span>
+              <span class="m-row-name" id="mLabel_sundayLeftover">周日遗留</span>
+              <button type="button" class="rename-chip m-edit-icon" data-rename="sundayLeftover" aria-label="改名"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+            </div>
+            <div class="m-row-right">
+              <span class="m-row-expr" id="mExpr_sundayLeftover"></span>
+              <span class="m-row-val zero" id="mVal_sundayLeftover">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wide-pane-footer show-only-wide" id="morningWideSummary"></div>
+
+        <span class="hidden" id="mCalcActiveName"></span>
+        <span class="hidden" id="mCalcExpr"></span>
+      </aside>
+
+      <!-- 右栏（外屏为下半键盘区）：内屏显示完整 Solves 大数字 + 4×4 键盘 -->
+      <div class="wide-right-pane">
+        <div class="fs-topbar solves-icon-bar show-only-wide">
+          <span class="fs-mode-chip" id="morningWideActiveTag">零钱</span>
+          <button type="button" class="solves-icon-btn solves-top-confirm" id="morningWideDoneBtn" aria-label="完成">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+
+        <div class="wide-calc-stack">
+          <div class="solves-display-card wide-calc-display show-only-wide">
+            <div class="solves-live-area fs-kp-live-area">
+              <div class="solves-preview-row">
+                <span class="solves-preview-eq" id="morningWideSign">¥</span>
+                <span class="solves-preview-val" id="morningWideDisplay">0</span>
               </div>
-              <div class="m-row-right">
-                <span class="m-row-expr" id="mExpr_sundayLeftover"></span>
-                <span class="m-row-val zero" id="mVal_sundayLeftover">0</span>
+              <div class="solves-live-divider"></div>
+              <div class="solves-expr-row">
+                <div class="solves-expr-line is-placeholder" id="morningWideExpr"></div>
               </div>
             </div>
           </div>
 
-          <span class="hidden" id="mCalcActiveName"></span>
-          <span class="hidden" id="mCalcExpr"></span>
-        </div>
+          <div class="drawer-mode-stage fs-kp-stage wide-calc-keypad">
+            <div class="kp-grid m-kp-grid solves-unified-kp fs-4x4-kp" id="morningKpGrid">
+              <button type="button" class="kp-btn" data-mkey="7">7</button>
+              <button type="button" class="kp-btn" data-mkey="8">8</button>
+              <button type="button" class="kp-btn" data-mkey="9">9</button>
+              <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
 
-        <div class="sheet-col drawer-mode-stage fs-kp-stage">
-          <div class="kp-grid m-kp-grid solves-unified-kp fs-4x4-kp" id="morningKpGrid">
-            <button type="button" class="kp-btn" data-mkey="7">7</button>
-            <button type="button" class="kp-btn" data-mkey="8">8</button>
-            <button type="button" class="kp-btn" data-mkey="9">9</button>
-            <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn" data-mkey="4">4</button>
+              <button type="button" class="kp-btn" data-mkey="5">5</button>
+              <button type="button" class="kp-btn s-vi-key" data-mkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
+              <button type="button" class="kp-btn op" data-mkey="+" aria-label="加"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg></button>
 
-            <button type="button" class="kp-btn" data-mkey="4">4</button>
-            <button type="button" class="kp-btn" data-mkey="5">5</button>
-            <button type="button" class="kp-btn s-vi-key" data-mkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
-            <button type="button" class="kp-btn op" data-mkey="+" aria-label="加"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg></button>
+              <button type="button" class="kp-btn" data-mkey="1">1</button>
+              <button type="button" class="kp-btn" data-mkey="2">2</button>
+              <button type="button" class="kp-btn" data-mkey="3">3</button>
+              <button type="button" class="kp-btn op" data-mkey="-" aria-label="减"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg></button>
 
-            <button type="button" class="kp-btn" data-mkey="1">1</button>
-            <button type="button" class="kp-btn" data-mkey="2">2</button>
-            <button type="button" class="kp-btn" data-mkey="3">3</button>
-            <button type="button" class="kp-btn op" data-mkey="-" aria-label="减"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg></button>
-
-            <button type="button" class="kp-btn fn" data-mkey="clear">C</button>
-            <button type="button" class="kp-btn kp-zero" data-mkey="0">0</button>
-            <button type="button" class="kp-btn" data-mkey=".">.</button>
-            <button type="button" class="kp-btn confirm-in" data-mkey="next" aria-label="下一项"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="18"/><polyline points="6.5 13 12 18.5 17.5 13"/></svg></button>
+              <button type="button" class="kp-btn fn" data-mkey="clear">C</button>
+              <button type="button" class="kp-btn kp-zero" data-mkey="0">0</button>
+              <button type="button" class="kp-btn" data-mkey=".">.</button>
+              <button type="button" class="kp-btn confirm-in" data-mkey="next" aria-label="下一项"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="18"/><polyline points="6.5 13 12 18.5 17.5 13"/></svg></button>
+            </div>
           </div>
         </div>
       </div>
@@ -17047,6 +17668,255 @@
       updateSolvesHistDot();
     };
     updateSolvesHistDot();
+
+  
+    // ============================================================
+    // v10.39: 1:1 SOLVES WIDE DUAL-PANE LIVE SYNC (内屏左栏实时历史/流水/汇总)
+    // ============================================================
+    const drawerWideHistoryList = document.getElementById('drawerWideHistoryList');
+    const wideLiveBase = document.getElementById('wideLiveBase');
+    const wideLiveSurplusLabel = document.getElementById('wideLiveSurplusLabel');
+    const wideLiveSurplus = document.getElementById('wideLiveSurplus');
+    const wideLiveCard = document.getElementById('wideLiveCard');
+
+    const kpWideTitle = document.getElementById('kpWideTitle');
+    const kpWideModeIcon = document.getElementById('kpWideModeIcon');
+    const kpWideLogList = document.getElementById('kpWideLogList');
+    const kpWideSummary = document.getElementById('kpWideSummary');
+
+    const morningWideActiveTag = document.getElementById('morningWideActiveTag');
+    const morningWideSign = document.getElementById('morningWideSign');
+    const morningWideDisplay = document.getElementById('morningWideDisplay');
+    const morningWideExpr = document.getElementById('morningWideExpr');
+    const morningWideSummary = document.getElementById('morningWideSummary');
+
+    // Bind wide-only topbar buttons
+    const drawerWideBackBtn = document.getElementById('drawerWideBackBtn');
+    if (drawerWideBackBtn) drawerWideBackBtn.addEventListener('click', closeDrawerSheet);
+
+    const drawerWideClearHistBtn = document.getElementById('drawerWideClearHistBtn');
+    if (drawerWideClearHistBtn) {
+      drawerWideClearHistBtn.addEventListener('click', () => {
+        const tape = getCalcTape();
+        if (tape.length === 0) {
+          showToast('暂无计算记录');
+          return;
+        }
+        state.calcHistory = [];
+        saveState();
+        markSolvesTapeDirty();
+        renderDrawerSheet();
+        renderDrawerWideHistory();
+        showToast('已清空全部计算记录');
+      });
+    }
+
+    const kpWideBackBtn = document.getElementById('kpWideBackBtn');
+    if (kpWideBackBtn) kpWideBackBtn.addEventListener('click', closeKeypad);
+
+    const morningWideDoneBtn = document.getElementById('morningWideDoneBtn');
+    if (morningWideDoneBtn) morningWideDoneBtn.addEventListener('click', closeMorningSheet);
+
+    function renderDrawerWideHistory() {
+      if (!drawerWideHistoryList) return;
+      const tape = getCalcTape();
+      drawerWideHistoryList.innerHTML = '';
+      if (tape.length === 0) {
+        drawerWideHistoryList.innerHTML = '<div class="wide-empty-hint">暂无计算记录</div>';
+        return;
+      }
+
+      const dayHead = document.createElement('div');
+      dayHead.className = 'wide-date-sep';
+      dayHead.innerHTML = '<div class="wide-date-line"></div><span>今天</span>';
+      drawerWideHistoryList.appendChild(dayHead);
+
+      tape.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'wide-hist-item';
+
+        const left = document.createElement('div');
+        left.className = 'wide-hist-left';
+        if (item.color) {
+          const dot = document.createElement('span');
+          dot.className = 'solves-hist-row-dot';
+          dot.style.background = item.color;
+          left.appendChild(dot);
+        }
+        const noteStr = String(item.note || '').trim();
+        if (noteStr) {
+          const nTxt = document.createElement('span');
+          nTxt.className = 'wide-hist-note';
+          nTxt.textContent = noteStr;
+          left.appendChild(nTxt);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'wide-hist-right';
+        const exprEl = document.createElement('div');
+        exprEl.className = 'wide-hist-expr';
+        exprEl.innerHTML = escapeHtml(item.expr).replace(/([+−×÷])/g, '<span class="s-op">$1</span>');
+        const resEl = document.createElement('div');
+        resEl.className = 'wide-hist-res';
+        resEl.textContent = `= ${fmt(item.result)}`;
+        if (item.color) resEl.style.color = item.color;
+
+        right.appendChild(exprEl);
+        right.appendChild(resEl);
+        row.appendChild(left);
+        row.appendChild(right);
+
+        row.addEventListener('click', () => {
+          openSolvesRecordMenu(idx);
+        });
+        drawerWideHistoryList.appendChild(row);
+      });
+
+      requestAnimationFrame(() => {
+        drawerWideHistoryList.scrollTop = drawerWideHistoryList.scrollHeight;
+      });
+    }
+
+    function syncDrawerWideStats() {
+      if (wideLiveBase && luxLiveBase) wideLiveBase.textContent = luxLiveBase.textContent;
+      if (wideLiveSurplusLabel && luxLiveSurplusLabel) wideLiveSurplusLabel.textContent = luxLiveSurplusLabel.textContent;
+      if (wideLiveSurplus && luxLiveSurplus) {
+        wideLiveSurplus.textContent = luxLiveSurplus.textContent;
+        wideLiveSurplus.className = luxLiveSurplus.className;
+      }
+      if (wideLiveCard && luxLiveCard) {
+        wideLiveCard.textContent = luxLiveCard.textContent;
+        wideLiveCard.className = luxLiveCard.className;
+      }
+    }
+
+    function renderKpWideLogs() {
+      if (!kpWideLogList || !kpWideSummary) return;
+      if (kpWideTitle && kpTitle) kpWideTitle.textContent = kpTitle.textContent;
+      if (kpWideModeIcon && kpModeIcon) kpWideModeIcon.innerHTML = kpModeIcon.innerHTML;
+
+      kpWideLogList.innerHTML = '';
+
+      if (kpMode === 'baseFund') {
+        const curBase = num(state.data.baseFund !== '' ? state.data.baseFund : 500);
+        const diff = round2(500 - curBase);
+        kpWideLogList.innerHTML = `
+          <div class="wide-date-sep"><div class="wide-date-line"></div><span>底金说明</span></div>
+          <div class="wide-base-info">
+            <div class="wide-base-row"><span>标准固定底金</span><strong>¥ 500</strong></div>
+            <div class="wide-base-row"><span>当前钱箱底金</span><strong>¥ ${fmt(curBase)}</strong></div>
+            <div class="wide-base-row"><span>差额状态</span><strong style="color:${diff > 0 ? '#f5c66c' : '#a6f7c1'}">${diff > 0 ? '差 ¥' + fmt(diff) + ' 待补齐' : '已齐平'}</strong></div>
+          </div>
+        `;
+        kpWideSummary.innerHTML = '<span>默认 500 元</span><strong>结账自动提醒补齐</strong>';
+        return;
+      }
+
+      const list = Array.isArray(state.logs[kpMode]) ? state.logs[kpMode] : [];
+      const isIn = kpMode === 'cashIn';
+      const shiftTxt = state.phase === 'noon' ? '中午' : '晚上';
+      const total = getFieldTotal(kpMode);
+
+      if (list.length === 0) {
+        kpWideLogList.innerHTML = `<div class="wide-empty-hint">暂无${isIn ? '打饭' : '退卡'}记录</div>`;
+      } else {
+        const sep = document.createElement('div');
+        sep.className = 'wide-date-sep';
+        sep.innerHTML = `<div class="wide-date-line"></div><span>今天 · ${shiftTxt}</span>`;
+        kpWideLogList.appendChild(sep);
+
+        list.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'wide-hist-item';
+          const leftText = [item.time || '刚刚', item.note || ''].filter(Boolean).join(' · ');
+          row.innerHTML = `
+            <div class="wide-hist-left"><span class="wide-hist-note">${escapeHtml(leftText)}</span></div>
+            <div class="wide-hist-right">
+              <div class="wide-hist-res ${isIn ? '' : 'is-out'}">${isIn ? '+' : '−'} ¥${fmt(item.amount)}</div>
+            </div>
+          `;
+          row.addEventListener('click', () => {
+            openLogDetailModal(kpMode, idx);
+          });
+          kpWideLogList.appendChild(row);
+        });
+        requestAnimationFrame(() => {
+          kpWideLogList.scrollTop = kpWideLogList.scrollHeight;
+        });
+      }
+
+      kpWideSummary.innerHTML = `<span>共 ${list.length} 笔</span><strong class="${isIn ? '' : 'is-out'}">${isIn ? '合计' : '退卡'} ¥${fmt(total)}</strong>`;
+    }
+
+    function syncMorningWideDisplay() {
+      if (!morningWideDisplay || !morningWideExpr) return;
+      const fieldName = getMorningFieldDisplayName(morningActiveField).replace(/（.*?）/g, '');
+      if (morningWideActiveTag) morningWideActiveTag.textContent = fieldName;
+
+      const isOut = morningActiveField === 'morningRefund';
+      const rawVal = state.data[morningActiveField];
+      const nVal = num(rawVal);
+
+      if (morningWideSign) {
+        morningWideSign.textContent = isOut ? '−' : (hasOperator(morningExprStr) ? '=' : '¥');
+        morningWideSign.classList.toggle('out', isOut);
+      }
+      morningWideDisplay.classList.toggle('out', isOut);
+
+      if (morningExprStr && hasOperator(morningExprStr)) {
+        morningWideDisplay.textContent = fmt(Math.max(0, evalAddSub(morningExprStr)));
+        morningWideExpr.innerHTML = formatKpExprHtml(morningExprStr);
+        morningWideExpr.classList.remove('is-placeholder');
+      } else {
+        morningWideDisplay.textContent = morningExprStr ? morningExprStr : fmt(nVal);
+        morningWideExpr.innerHTML = '';
+        morningWideExpr.classList.add('is-placeholder');
+      }
+
+      if (morningWideSummary) {
+        const mIn = round2(num(state.data.morningCash) + num(state.data.morningCard));
+        const mRef = round2(num(state.data.morningRefund));
+        morningWideSummary.innerHTML = `<span>早上收 <strong>¥${fmt(mIn)}</strong></span><span>早上退 <strong class="is-out">¥${fmt(mRef)}</strong></span>`;
+      }
+    }
+
+    // Hook into existing render functions cleanly without breaking anything
+    const _v39_renderDrawerSheet = renderDrawerSheet;
+    renderDrawerSheet = function() {
+      _v39_renderDrawerSheet();
+      syncDrawerWideStats();
+      renderDrawerWideHistory();
+    };
+
+    const _v39_renderKeypadDisplay = renderKeypadDisplay;
+    renderKeypadDisplay = function() {
+      _v39_renderKeypadDisplay();
+      renderKpWideLogs();
+    };
+
+    const _v39_renderMorningSheet = renderMorningSheet;
+    renderMorningSheet = function() {
+      _v39_renderMorningSheet();
+      syncMorningWideDisplay();
+    };
+
+    const _v39_renderTimeline = renderTimeline;
+    renderTimeline = function() {
+      _v39_renderTimeline();
+      if (keypadSheetMask && keypadSheetMask.classList.contains('show')) {
+        renderKpWideLogs();
+      }
+    };
+
+    const _v39_closeSolvesRecordMenu = closeSolvesRecordMenu;
+    closeSolvesRecordMenu = function() {
+      _v39_closeSolvesRecordMenu();
+      renderDrawerWideHistory();
+    };
+
+    // Initial sync
+    syncDrawerWideStats();
+    renderDrawerWideHistory();
 
   </script>
 </body>
