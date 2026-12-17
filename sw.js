@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.18-solves-icons';
+const CACHE_NAME = 'daily-cash-v10.19-airy-main';
 const ASSETS = [
   './',
   './index.html',

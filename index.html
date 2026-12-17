@@ -8544,6 +8544,211 @@
       visibility: hidden;
     }
 
+  
+    /* ============================================================
+       v10.19: AIRY SOLVES-STYLE MAIN SCREEN & PROPORTION REBALANCE
+       ============================================================ */
+    .topbar {
+      margin-bottom: 10px !important;
+    }
+
+    .brand-title {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+    }
+
+    .ver-reset-btn {
+      background: transparent !important;
+      border-color: rgba(152, 229, 255, 0.16) !important;
+      color: #676d96 !important;
+      font-size: 10px !important;
+      padding: 2px 6px !important;
+      border-radius: 999px !important;
+    }
+
+    .top-icon-btn {
+      border: none;
+      background: rgba(34, 36, 66, 0.65);
+      border: 1px solid rgba(152, 229, 255, 0.14);
+      color: #98e5ff;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .top-icon-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .top-icon-btn:active {
+      background: rgba(152, 229, 255, 0.18);
+      transform: scale(0.94);
+    }
+
+    .top-icon-btn.has-vault {
+      background: rgba(245, 198, 108, 0.14);
+      border-color: rgba(245, 198, 108, 0.36);
+      color: #f5c66c;
+      padding: 0 10px;
+    }
+
+    .top-icon-val {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .quick-strip {
+      margin-bottom: 8px !important;
+    }
+
+    .strip-pill {
+      font-size: 11px !important;
+      padding: 3px 10px !important;
+      border-radius: 999px !important;
+    }
+
+    /* Cleaner Main Board Card (Less nested boxes, more breathing room) */
+    #app:not(.mode-wide):not(.mode-short-wide) .workspace {
+      gap: 10px !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right {
+      gap: 10px !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card {
+      background: rgba(24, 25, 48, 0.78) !important;
+      border: 1px solid rgba(152, 229, 255, 0.12) !important;
+      border-radius: 22px !important;
+      padding: 13px 16px 14px !important;
+      box-shadow: none !important;
+    }
+
+    /* Borderless Hero Block: lets the big ¥ balance shine without heavy card-in-card */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 10px 2px 12px !important;
+      margin: 0 !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-num {
+      font-size: 38px !important;
+      letter-spacing: -1px !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-label {
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #98e5ff !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-rows {
+      padding-top: 10px !important;
+      border-top: 1px solid rgba(152, 229, 255, 0.1) !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row {
+      padding: 4px 4px 2px !important;
+      border-right-color: rgba(152, 229, 255, 0.1) !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val {
+      font-size: 21px !important;
+    }
+
+    /* Quiet, airy Timeline */
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card {
+      background: rgba(20, 21, 40, 0.52) !important;
+      border: 1px solid rgba(152, 229, 255, 0.08) !important;
+      border-radius: 18px !important;
+      padding: 10px 14px !important;
+    }
+
+    /* Sleek Single-Row Cash Drawer Trigger Card */
+    .drawer-trigger {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      min-height: 54px !important;
+      padding: 12px 16px !important;
+      border-radius: 18px !important;
+      gap: 10px !important;
+    }
+
+    .drawer-compact-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .drawer-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(152, 229, 255, 0.12);
+      border: 1px solid rgba(152, 229, 255, 0.22);
+      color: #98e5ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drawer-icon-badge svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .drawer-title-text {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .drawer-val {
+      font-size: 22px !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .drawer-val.empty {
+      font-size: 15px !important;
+    }
+
+    /* Full-Pill Solves Capsule Action Row & Settle Button */
+    .big-action-btn,
+    #app.mode-wide .col-right .big-action-btn.refund,
+    #app.mode-wide .col-right .big-action-btn.cash-in,
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn {
+      border-radius: 999px !important;
+      height: 48px !important;
+      padding: 0 18px !important;
+    }
+
+    .settle-btn,
+    #app.mode-wide .settle-left-slot .settle-btn,
+    #app:not(.mode-wide):not(.mode-short-wide) .settle-btn {
+      border-radius: 999px !important;
+      height: 46px !important;
+      font-size: 15px !important;
+    }
+
+    .soft-btn {
+      border-radius: 999px !important;
+      padding: 4px 11px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -8556,12 +8761,17 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.18</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.19</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
-          <button type="button" class="top-btn" id="openVaultTopBtn">待交</button>
-          <button type="button" class="top-btn" id="openHistoryTopBtn">历史</button>
+          <button type="button" class="top-icon-btn" id="openVaultTopBtn" title="待交留存" aria-label="待交">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 13.5h2"/><path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+            <span class="top-icon-val hidden" id="vaultTopVal"></span>
+          </button>
+          <button type="button" class="top-icon-btn" id="openHistoryTopBtn" title="近15天历史" aria-label="历史">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </button>
         </div>
       </header>
 
@@ -8614,7 +8824,7 @@
 
                   <div class="ledger-row">
                     <div class="ledger-row-left">
-                      <span class="ledger-name">办卡收入</span>
+                      <span class="ledger-name">办卡</span>
                       <span class="ledger-sub" id="kpiCardSub">填盘点算出</span>
                     </div>
                     <div class="ledger-val" id="kpiCardVal">0</div>
@@ -8622,7 +8832,7 @@
 
                   <div class="ledger-row clickable" id="kpiRefundTile">
                     <div class="ledger-row-left">
-                      <span class="ledger-name">退卡支出</span>
+                      <span class="ledger-name">退卡</span>
                       <span class="ledger-sub" id="kpiRefundSub">0 笔</span>
                     </div>
                     <div class="ledger-val out" id="kpiRefundVal">0</div>
@@ -8663,38 +8873,38 @@
             </div>
 
             <button type="button" class="drawer-trigger" id="openDrawerKpBtn">
-              <div class="drawer-top-row">
+              <div class="drawer-compact-left">
+                <span class="drawer-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="8.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+                </span>
                 <div class="drawer-title-group">
                   <span class="drawer-title-text" id="drawerTitle">钱箱盘点</span>
-                  <span class="drawer-hint" id="drawerHint">点钞连加 · 支持加减乘算账</span>
+                  <span class="drawer-hint hidden" id="drawerHint"></span>
+                  <span class="drawer-base-note hidden" id="drawerBaseNote"></span>
                 </div>
-                <span class="drawer-badge">点钞 / 算账</span>
               </div>
-              <div class="drawer-bottom-row">
-                <span class="drawer-base-note hidden" id="drawerBaseNote"></span>
-                <div class="drawer-right" style="margin-left:auto;">
-                  <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
-                  <span class="drawer-arrow">›</span>
-                </div>
+              <div class="drawer-right">
+                <span class="drawer-val empty" id="drawerValDisplay">去盘点</span>
+                <span class="drawer-arrow">›</span>
               </div>
             </button>
 
             <section class="timeline-card" id="timelineCard">
               <div class="timeline-head">
-                <span class="timeline-title" id="timelineTitle">本班流水明细</span>
+                <span class="timeline-title" id="timelineTitle">流水</span>
                 <span class="timeline-count" id="timelineCount">共 0 笔</span>
               </div>
-              <div class="timeline-empty" id="timelineEmpty">暂无流水，点下方「- 记退卡」或「+ 记打饭」开始记账</div>
+              <div class="timeline-empty" id="timelineEmpty">暂无流水</div>
               <div class="timeline-list scroll-y" id="timelineList"></div>
             </section>
 
             <div class="action-row">
               <button type="button" class="big-action-btn refund" id="openRefundKpBtn">
-                <span class="big-action-text">- 记退卡</span>
+                <span class="big-action-text">− 退卡</span>
                 <span class="big-action-count" id="refundBtnCount">0笔</span>
               </button>
               <button type="button" class="big-action-btn cash-in" id="openCashInKpBtn">
-                <span class="big-action-text">+ 记打饭</span>
+                <span class="big-action-text">+ 打饭</span>
                 <span class="big-action-count" id="cashInBtnCount">0笔</span>
               </button>
             </div>
@@ -10082,12 +10292,19 @@
 
     function renderTopAndQuickStrip() {
       const vaultBtn = document.getElementById('openVaultTopBtn');
+      const vaultValEl = document.getElementById('vaultTopVal');
       const vTotal = getVaultTotal();
       if (vault.length > 0 && vTotal > 0) {
-        vaultBtn.textContent = `待交 ¥${fmt(vTotal)}`;
+        if (vaultValEl) {
+          vaultValEl.textContent = `¥${fmt(vTotal)}`;
+          vaultValEl.classList.remove('hidden');
+        }
         vaultBtn.classList.add('has-vault');
       } else {
-        vaultBtn.textContent = '待交';
+        if (vaultValEl) {
+          vaultValEl.textContent = '';
+          vaultValEl.classList.add('hidden');
+        }
         vaultBtn.classList.remove('has-vault');
       }
 
@@ -10099,7 +10316,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'strip-pill';
-          btn.textContent = '📄 查看今日中午账单 ›';
+          btn.textContent = '中午账单 ›';
           btn.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_noon'); openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' }); });
           strip.appendChild(btn);
         }
@@ -10107,7 +10324,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'strip-pill';
-          btn.textContent = '📄 查看今日晚上账单 ›';
+          btn.textContent = '晚上账单 ›';
           btn.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_evening'); openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' }); });
           strip.appendChild(btn);
         }
@@ -10195,16 +10412,16 @@
         openMorningBtn.classList.remove('hidden');
         drawerTitle.textContent = '钱箱盘点';
         drawerHint.textContent = '点钞连加 · 支持加减乘算账';
-        const noonBtnText = isEditing ? '保存中午修改 / 返回 ✓' : '中午结完 / 进入晚上 →';
+        const noonBtnText = isEditing ? '保存修改 ✓' : '中午结账 →';
         btnLeft.textContent = noonBtnText;
         btnMobile.textContent = noonBtnText;
       } else {
         phasePill.textContent = isEditing ? '改晚上' : '晚上';
         phasePill.classList.add('evening');
         openMorningBtn.classList.add('hidden');
-        drawerTitle.textContent = '晚上钱箱盘点';
+        drawerTitle.textContent = '钱箱盘点';
         drawerHint.textContent = '清点晚上现金 · 支持加减乘算账';
-        const eveBtnText = isEditing ? '保存晚上修改 / 返回 ✓' : '晚上结完 / 存入待交或交清 ✓';
+        const eveBtnText = isEditing ? '保存修改 ✓' : '晚上结账 ✓';
         btnLeft.textContent = eveBtnText;
         btnMobile.textContent = eveBtnText;
       }
@@ -10315,10 +10532,10 @@
           : 0;
 
         const hasMorningData = morningInTotal > 0 || morningRefund > 0 || morningCard > 0 || jianbei > 0 || sundayLeftover > 0;
-        openMorningBtn.textContent = hasMorningData ? '改早上' : '+ 填早上';
+        openMorningBtn.textContent = hasMorningData ? '早上' : '+ 早上';
         openMorningBtn.classList.toggle('active', hasMorningData);
 
-        boardMetaLine.innerHTML = `${getShortDate()} · 中午抄账单`;
+        boardMetaLine.innerHTML = `${getShortDate()} · 中午`;
         const morningRow = document.getElementById('morningSummaryRow');
         if (morningRow) {
           morningRow.classList.remove('hidden');
@@ -10331,27 +10548,27 @@
           morningRow.innerHTML = mChips.join('');
         }
 
-        kpiCashInLabel.textContent = '打饭收入';
-        kpiCardSub.textContent = hasTotal ? '中午经手' : '填盘点算出';
+        kpiCashInLabel.textContent = '打饭';
+        kpiCardSub.textContent = hasTotal ? '经手' : '待盘点';
 
-        heroLabel.textContent = needTopUp ? '中午结余（账面）' : '中午结余（应交）';
+        heroLabel.textContent = needTopUp ? '账面结余' : '应交结余';
         heroSub.textContent = hasTotal
-          ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}`
-          : '点「钱箱盘点」后自动算出';
+          ? `手里 ${fmt(cashTotal)} − 底金 ${fmt(baseFund)}`
+          : '';
         topupPill.classList.add('hidden');
       } else {
         cardOnly = hasTotal ? round2(shiftSurplus + billRefund - cashIn) : 0;
-        boardMetaLine.innerHTML = `${getShortDate()} · 晚上独立核算`;
+        boardMetaLine.innerHTML = `${getShortDate()} · 晚上`;
         const morningRow = document.getElementById('morningSummaryRow');
         if (morningRow) morningRow.classList.add('hidden');
 
-        kpiCashInLabel.textContent = '晚上打饭收入';
-        kpiCardSub.textContent = hasTotal ? '晚上经手' : '填盘点算出';
+        kpiCashInLabel.textContent = '打饭';
+        kpiCardSub.textContent = hasTotal ? '经手' : '待盘点';
 
-        heroLabel.textContent = needTopUp ? '晚上结余（账面）' : '晚上结余（应交）';
+        heroLabel.textContent = needTopUp ? '账面结余' : '应交结余';
         heroSub.textContent = hasTotal
-          ? `手里 ${fmt(cashTotal)} - 底金 ${fmt(baseFund)}`
-          : '点「晚上钱箱盘点」后自动算出';
+          ? `手里 ${fmt(cashTotal)} − 底金 ${fmt(baseFund)}`
+          : '';
         topupPill.classList.add('hidden');
       }
 
