@@ -9543,6 +9543,211 @@
       height: 17px;
     }
 
+  
+    /* ============================================================
+       v10.25: DODGE STATUS PILL ON HERO + COHESIVE TAPE NOTE + 3D TACTILE SOLVES KEYS
+       ============================================================ */
+
+    /* 1. Fix Image 1: Hero balance dodges iPhone Duo floating top-right status pill */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      padding-right: calc(8px + var(--safe-right-dodge)) !important;
+    }
+
+    /* 2. Fix Image 2: Cohesive, understated tape note label (replaces jarring yellow pill) */
+    .solves-tape-note-btn.has-note {
+      background: rgba(152, 229, 255, 0.09) !important;
+      border: none !important;
+      color: #98e5ff !important;
+      border-radius: 6px !important;
+      padding: 2px 8px !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.2px;
+    }
+
+    /* 3. Tactile 3D Solves Satin-Glass Capsule Keyboard */
+    .solves-key {
+      background: linear-gradient(180deg, #2b2e4d 0%, #21233d 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.11) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.13),
+        inset 0 -1.5px 0 rgba(0, 0, 0, 0.32),
+        0 4px 10px rgba(0, 0, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    .solves-key.s-fn {
+      background: linear-gradient(180deg, #252845 0%, #1c1e36 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1.5px 0 rgba(0, 0, 0, 0.32),
+        0 4px 10px rgba(0, 0, 0, 0.26) !important;
+    }
+
+    .solves-key.s-op,
+    .solves-key.s-op.s-del-key {
+      background: linear-gradient(180deg, #abecff 0%, #83dfff 100%) !important;
+      border: none !important;
+      color: #0c1224 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1.5px 0 rgba(10, 45, 70, 0.16),
+        0 4px 12px rgba(152, 229, 255, 0.22),
+        0 2px 4px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    .solves-key.s-eq {
+      background: linear-gradient(180deg, #a8f9c2 0%, #7deea2 100%) !important;
+      border: none !important;
+      color: #0c1620 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1.5px 0 rgba(10, 60, 35, 0.16),
+        0 4px 12px rgba(149, 245, 179, 0.24),
+        0 2px 4px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    .solves-key.is-pressed,
+    .solves-key.is-flash {
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.26),
+        0 1px 3px rgba(0, 0, 0, 0.2) !important;
+    }
+
+  
+    /* ============================================================
+       v10.26: METICULOUS SOLVES POLISH
+       - Guaranteed status-pill dodge on Hero Balance & Board Top
+       - Borderless, clean Solves History Tape (note + expr + result)
+       - Refined 3D satin-pebble depth on ALL keypads (Solves + Meal/Refund/Morning)
+       ============================================================ */
+
+    /* 1. Status-pill dodge on Outer/Split Screen */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-top {
+      padding-right: var(--safe-right-dodge) !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-block {
+      padding-right: calc(10px + var(--safe-right-dodge)) !important;
+    }
+
+    /* 2. Ultra-clean Solves History Tape (No clunky bordered boxes) */
+    .solves-tape-item {
+      gap: 4px !important;
+      padding: 3px 0 !important;
+    }
+
+    .solves-tape-note-btn.has-note {
+      background: rgba(152, 229, 255, 0.08) !important;
+      border: none !important;
+      color: #8ccae0 !important;
+      border-radius: 5px !important;
+      padding: 2px 7px !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+    }
+
+    .solves-tape-expr-btn {
+      color: #8d94b8 !important;
+      font-size: 13px !important;
+      font-weight: 400 !important;
+      padding: 2px 4px !important;
+    }
+
+    .solves-tape-res-btn {
+      background: transparent !important;
+      border: none !important;
+      color: #eef2ff !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      padding: 2px 4px !important;
+      border-radius: 6px !important;
+    }
+
+    .solves-tape-res-btn:active {
+      background: rgba(152, 229, 255, 0.14) !important;
+      color: #98e5ff !important;
+    }
+
+    .solves-tape-del-btn {
+      color: #5a6085 !important;
+      width: 20px !important;
+      height: 20px !important;
+      line-height: 20px !important;
+    }
+
+    /* 3. Refined Physical Pebble Depth for Solves Keypad (matching real Solves screenshot) */
+    .solves-kp-grid {
+      gap: 10px !important;
+    }
+
+    .solves-key {
+      background: linear-gradient(180deg, #272a47 0%, #1e2038 100%) !important;
+      border: 1px solid rgba(6, 7, 16, 0.55) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.34) !important;
+    }
+
+    .solves-key.s-fn {
+      background: linear-gradient(180deg, #232642 0%, #1a1c33 100%) !important;
+      border: 1px solid rgba(6, 7, 16, 0.52) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+        0 4px 10px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .solves-key.s-op,
+    .solves-key.s-op.s-del-key {
+      background: linear-gradient(180deg, #a6ebff 0%, #86e0ff 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      color: #0d1326 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    .solves-key.s-eq {
+      background: linear-gradient(180deg, #a4f8c0 0%, #82f0a6 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      color: #0c1721 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    /* 4. Apply matching tactile satin-pebble depth to Meal/Refund/Morning keypads (.kp-btn) */
+    .kp-btn {
+      background: linear-gradient(180deg, #272a47 0%, #1e2038 100%) !important;
+      border: 1px solid rgba(6, 7, 16, 0.5) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 3px 8px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    .kp-btn.fn {
+      background: linear-gradient(180deg, #22243f 0%, #191b30 100%) !important;
+    }
+
+    .kp-btn.op,
+    .kp-btn.again {
+      background: linear-gradient(180deg, rgba(152, 229, 255, 0.2) 0%, rgba(152, 229, 255, 0.12) 100%) !important;
+      border: 1px solid rgba(152, 229, 255, 0.16) !important;
+    }
+
+    .kp-btn.confirm-in {
+      background: linear-gradient(180deg, #285d50 0%, #1f4a3f 100%) !important;
+      border: 1px solid rgba(149, 245, 179, 0.22) !important;
+    }
+
+    .kp-btn.confirm-out {
+      background: linear-gradient(180deg, #522b3b 0%, #40202d 100%) !important;
+      border: 1px solid rgba(232, 135, 149, 0.24) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -9555,7 +9760,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.24</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.26</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -12127,6 +12332,24 @@
     }
 
     function renderSolvesTape() {
+      const rawTape = getCalcTape();
+      if (rawTape.length > 1) {
+        let changed = false;
+        const deduped = [rawTape[0]];
+        for (let i = 1; i < rawTape.length; i++) {
+          const prev = deduped[deduped.length - 1];
+          const cur = rawTape[i];
+          if (prev.expr === cur.expr && prev.result === cur.result && (prev.note || '') === (cur.note || '')) {
+            changed = true;
+          } else {
+            deduped.push(cur);
+          }
+        }
+        if (changed) {
+          state.calcHistory = deduped;
+          saveState();
+        }
+      }
       const tape = getCalcTape();
       solvesClearTapeBtn.classList.toggle('hidden', tape.length === 0 || drawerTab !== 'calc');
       solvesTapeEl.innerHTML = '';
@@ -12268,11 +12491,18 @@
           solvesPreviewVal.className = 'solves-preview-val is-err';
           hasValue = false;
         } else {
-          if (previewRowEl) previewRowEl.classList.remove('is-empty');
           currentVal = evalRes.value;
-          solvesPreviewEq.textContent = '=';
-          solvesPreviewVal.textContent = `¥${fmt(currentVal)}`;
-          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
+          const showLivePreview = hasSolvesOp(drawerExprStr);
+          if (previewRowEl) previewRowEl.classList.toggle('is-empty', !showLivePreview);
+          if (showLivePreview) {
+            solvesPreviewEq.textContent = '=';
+            solvesPreviewVal.textContent = `¥${fmt(currentVal)}`;
+            solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
+          } else {
+            solvesPreviewEq.textContent = '';
+            solvesPreviewVal.textContent = '';
+            solvesPreviewVal.className = 'solves-preview-val';
+          }
         }
       } else {
         currentVal = getDenomSum();
@@ -12416,12 +12646,16 @@
         const curNote = solvesNoteText.trim();
         if (hasSolvesOp(drawerExprStr) || curNote) {
           const tape = getCalcTape();
-          tape.push({
+          const newEntry = {
             rawExpr: drawerExprStr,
             expr: formatSolvesExprPlain(drawerExprStr),
             result: res.value,
             note: curNote
-          });
+          };
+          const lastEntry = tape[tape.length - 1];
+          if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
+            tape.push(newEntry);
+          }
           if (tape.length > 25) state.calcHistory = tape.slice(-25);
           saveState();
           markSolvesTapeDirty();
@@ -12765,12 +12999,16 @@
       const curNote = solvesNoteText.trim();
       if (hasSolvesOp(cleaned) || curNote) {
         const tape = getCalcTape();
-        tape.push({
+        const newEntry = {
           rawExpr: cleaned,
           expr: formatSolvesExprPlain(cleaned),
           result: res.value,
           note: curNote
-        });
+        };
+        const lastEntry = tape[tape.length - 1];
+        if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
+          tape.push(newEntry);
+        }
         if (tape.length > 25) state.calcHistory = tape.slice(-25);
         saveState();
         markSolvesTapeDirty();
