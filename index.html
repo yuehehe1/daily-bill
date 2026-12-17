@@ -11124,6 +11124,531 @@
       height: 24px !important;
     }
 
+  
+    /* ============================================================
+       v10.37: ALL-FULLSCREEN ZERO-POPUP ARCHITECTURE + SOLVES MORNING & MEAL/REFUND PAGES
+       - Every single sheet & modal is 100% fullscreen (#131428 + palm silhouette)
+       - Strict iPhone Duo top-right status-pill dodge on every page topbar
+       - Icon-first Solves Meal/Refund/BaseFund (no quick-pills row, no verbose text)
+       - Redesigned Solves Morning page (clean 5-row icon list + inline active calc + 4x4 glass keypad)
+       ============================================================ */
+
+    /* 1. ALL SHEETS & MODALS ARE TRUE FULLSCREEN PAGES (Outer, Split, AND Inner Wide!) */
+    .sheet-mask,
+    .modal-mask,
+    .fs-page-mask,
+    .fs-modal-page {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      align-items: stretch !important;
+      justify-content: stretch !important;
+      background-color: #131428 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 220'%3E%3Cg fill='%23232645' opacity='0.62'%3E%3Cpath d='M260,0 C215,12 175,38 148,78 C168,54 195,38 228,32 C192,48 164,74 142,110 C166,84 198,66 238,58 C200,76 172,102 152,138 C178,112 210,94 252,86 C214,106 188,132 172,166 C198,138 228,120 260,114 Z'/%3E%3Cpath d='M260,0 C230,2 198,10 172,26 C196,18 222,15 250,18 C220,22 192,34 168,54 C194,42 222,36 254,38 Z' opacity='0.75'/%3E%3Cpath d='M260,40 C236,68 218,104 210,148 C222,122 238,98 260,82 Z' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right top !important;
+      background-size: 240px auto !important;
+      overflow: hidden !important;
+    }
+
+    .sheet-mask > .keypad-sheet,
+    .modal-mask > .modal-card,
+    .fs-solves-sheet,
+    .fs-modal-shell {
+      width: 100% !important;
+      max-width: none !important;
+      height: 100% !important;
+      max-height: 100% !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      padding-top: calc(var(--safe-top) + 8px) !important;
+      padding-bottom: max(28px, calc(var(--safe-bottom) + 10px)) !important;
+      padding-left: var(--pad-left-eff) !important;
+      padding-right: var(--pad-right-eff) !important;
+    }
+
+    /* Hide drawer grabber everywhere since there are no bottom sheets anymore */
+    .drawer-grabber {
+      display: none !important;
+    }
+
+    /* Unified Fullscreen Top Navigation Bar (Strict iPhone Duo Status-Pill Dodge!) */
+    .fs-topbar,
+    .drawer-sheet-head,
+    .solves-hist-topbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      min-height: 38px !important;
+      margin-bottom: 8px !important;
+      padding-right: var(--safe-right-dodge) !important;
+      flex-shrink: 0 !important;
+    }
+
+    .fs-page-title {
+      margin: 0 !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      color: #f4f6ff !important;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .fs-mode-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #dce2f7;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fs-mode-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ee3f7;
+    }
+
+    .fs-mode-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .solves-top-confirm.is-out {
+      color: #f5a3ae !important;
+    }
+
+    .fs-danger-icon-btn {
+      color: #f5a3ae !important;
+    }
+
+    /* 2. FULLSCREEN SOLVES KEYPAD PAGES (#keypadSheetMask, #morningSheetMask, #drawerSheetMask) */
+    .fs-solves-grid {
+      flex: 1 !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+
+    body.sheet-wide .fs-solves-grid,
+    body.sheet-wide #drawerSheetMask .drawer-body-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+      align-items: stretch !important;
+      gap: 18px !important;
+    }
+
+    body.sheet-wide .fs-solves-grid > .lux-left-col,
+    body.sheet-wide .fs-solves-grid > .drawer-mode-stage,
+    body.sheet-wide #drawerSheetMask .lux-left-col,
+    body.sheet-wide #drawerSheetMask .drawer-mode-stage {
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      flex: none !important;
+    }
+
+    /* Vertical Outer/Split Proportions for Meal/Refund/BaseFund (#keypadSheetMask) */
+    body:not(.sheet-wide) #keypadSheetMask .fs-display-col {
+      flex: 0.78 1 0% !important;
+      min-height: 156px !important;
+    }
+
+    body:not(.sheet-wide) #keypadSheetMask .fs-kp-stage {
+      flex: 1.22 1 0% !important;
+      min-height: 296px !important;
+      max-height: 380px !important;
+    }
+
+    .fs-kp-live-area {
+      padding: 0 8px 6px !important;
+      padding-right: calc(8px + var(--safe-right-dodge)) !important;
+    }
+
+    #kpDisplay.out,
+    #kpSign.out {
+      color: #f8b4be !important;
+    }
+
+    #kpSign {
+      font-size: 42px !important;
+      font-weight: 300 !important;
+      color: #6f7596 !important;
+    }
+
+    /* 4x4 Fullscreen Solves Liquid Glass Keypad (identical feel & gaps to 5-row Solves!) */
+    .fs-4x4-kp {
+      flex: 1 !important;
+      min-height: 0 !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+      padding: 0 clamp(18px, 6.2%, 25px) !important;
+      gap: 17px 19px !important;
+      align-content: stretch !important;
+      align-items: stretch !important;
+    }
+
+    .fs-4x4-kp .kp-btn {
+      height: 100% !important;
+      min-height: 52px !important;
+      max-height: 78px !important;
+      align-self: stretch !important;
+      font-size: 33px !important;
+      font-weight: 500 !important;
+    }
+
+    .fs-4x4-kp .kp-btn.fn {
+      font-size: 28px !important;
+      font-weight: 400 !important;
+    }
+
+    .fs-4x4-kp .s-op-svg {
+      width: 25px !important;
+      height: 25px !important;
+    }
+
+    .fs-4x4-kp .s-op-svg.s-del-svg {
+      width: 26px !important;
+      height: 19px !important;
+    }
+
+    .fs-4x4-kp .s-vi-svg {
+      width: 34px !important;
+      height: 34px !important;
+    }
+
+    /* 3. REDESIGNED SOLVES MORNING PAGE (#morningSheetMask) */
+    body:not(.sheet-wide) #morningSheetMask .fs-morning-list-col {
+      flex: 0.94 1 0% !important;
+      min-height: 210px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    body:not(.sheet-wide) #morningSheetMask .fs-kp-stage {
+      flex: 1.06 1 0% !important;
+      min-height: 276px !important;
+      max-height: 356px !important;
+    }
+
+    .morning-solves-list {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding: 2px 4px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #morningGrid .m-row {
+      position: relative;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 11px 14px !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid transparent !important;
+      box-shadow: none !important;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    #morningGrid .m-row.active {
+      background: rgba(158, 227, 247, 0.1) !important;
+      border-color: rgba(158, 227, 247, 0.28) !important;
+      box-shadow: inset 3px 0 0 #9ee3f7 !important;
+    }
+
+    #morningGrid .m-row.active.is-out {
+      background: rgba(245, 163, 174, 0.11) !important;
+      border-color: rgba(245, 163, 174, 0.3) !important;
+      box-shadow: inset 3px 0 0 #f5a3ae !important;
+    }
+
+    #morningGrid .m-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .m-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: #9ee3f7;
+      flex-shrink: 0;
+    }
+
+    .m-icon.in { color: #a6f7c1; background: rgba(166, 247, 193, 0.1); }
+    .m-icon.out { color: #f5a3ae; background: rgba(245, 163, 174, 0.11); }
+    .m-icon.card { color: #9ee3f7; background: rgba(158, 227, 247, 0.1); }
+    .m-icon.meal { color: #f5c66c; background: rgba(245, 198, 108, 0.1); }
+    .m-icon.carry { color: #cbb8ff; background: rgba(203, 184, 255, 0.1); }
+
+    .m-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    #morningGrid .m-row-name {
+      font-size: 16px !important;
+      font-weight: 500 !important;
+      color: #dce1f7 !important;
+    }
+
+    #morningGrid .m-row.active .m-row-name {
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+
+    .m-edit-icon {
+      width: 26px !important;
+      height: 26px !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #8f97bd !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .m-edit-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .m-edit-icon:active {
+      background: rgba(158, 227, 247, 0.18) !important;
+      color: #9ee3f7 !important;
+    }
+
+    .m-row-right {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+      flex-shrink: 0;
+      padding-right: var(--safe-right-dodge);
+    }
+
+    body.sheet-wide .m-row-right {
+      padding-right: 0;
+    }
+
+    .m-row-expr {
+      font-size: 14px;
+      font-weight: 400;
+      color: #8f97bd;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .m-row-expr .s-op {
+      color: #9ee3f7;
+      padding: 0 2px;
+    }
+
+    #morningGrid .m-row-val {
+      font-family: "SF Pro Rounded", "SF Pro Display", -apple-system, sans-serif !important;
+      font-size: 23px !important;
+      font-weight: 500 !important;
+      color: #ffffff !important;
+      letter-spacing: -0.3px;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.12);
+    }
+
+    #morningGrid .m-row-val.zero {
+      color: #53597d !important;
+      font-weight: 400 !important;
+      text-shadow: none;
+    }
+
+    #morningGrid .m-row-val.out:not(.zero) {
+      color: #f5a3ae !important;
+      text-shadow: none;
+    }
+
+    #morningRenameBar {
+      margin-bottom: 8px;
+      padding-right: var(--safe-right-dodge);
+    }
+
+    /* 4. FULLSCREEN CONTENT PAGES (Settle, Vault, VaultEdit, Clear, History, Archive, LogDetail) */
+    .fs-modal-body {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 6px 2px 14px;
+    }
+
+    .fs-modal-inner {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .fs-modal-footer {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding-top: 10px;
+      flex-shrink: 0;
+    }
+
+    .fs-full-btn {
+      width: 100% !important;
+      height: 48px !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+    }
+
+    .fs-center-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fs-confirm-center {
+      text-align: center;
+      padding: 16px 8px 40px;
+    }
+
+    .fs-warn-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 999px;
+      background: rgba(245, 163, 174, 0.13);
+      color: #f5a3ae;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fs-warn-badge svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .fs-confirm-actions {
+      margin-top: 22px;
+    }
+
+    /* Fullscreen Solves History & Record Action Page (Zero Popup!) */
+    .solves-hist-overlay {
+      background-color: #131428 !important;
+    }
+
+    .fs-record-action-page {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 95 !important;
+      background: #131428 !important;
+      padding-top: calc(var(--safe-top) + 8px) !important;
+      padding-bottom: max(28px, calc(var(--safe-bottom) + 10px)) !important;
+      padding-left: var(--pad-left-eff) !important;
+      padding-right: var(--pad-right-eff) !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+    }
+
+    .fs-record-preview {
+      width: 100%;
+      max-width: 540px;
+      margin: 6px auto 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .fs-rec-note {
+      font-size: 12px;
+      color: #9ee3f7;
+      margin-bottom: 6px;
+    }
+
+    .fs-rec-expr {
+      font-size: 18px;
+      color: #9ba3c7;
+      word-break: break-all;
+    }
+
+    .fs-rec-res {
+      font-size: 32px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .fs-record-menu-list {
+      width: 100% !important;
+      max-width: 540px !important;
+      margin: 0 auto !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      overflow-y: auto;
+    }
+
+    /* Compact Split-Screen (Short-Wide) Tuning */
+    body.sheet-short .fs-4x4-kp {
+      padding: 0 12px !important;
+      gap: 9px 11px !important;
+    }
+
+    body.sheet-short .fs-4x4-kp .kp-btn {
+      min-height: 38px !important;
+      font-size: 21px !important;
+    }
+
+    body.sheet-short #morningGrid .m-row {
+      padding: 6px 10px !important;
+      border-radius: 12px !important;
+    }
+
+    body.sheet-short #morningGrid .m-row-val {
+      font-size: 18px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -11145,7 +11670,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.36</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.37</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -11302,61 +11827,74 @@
     </div>
   </div>
 
-  <!-- 1. 通用高速收银计算器抽屉（记打饭 / 记退卡 / 改底金） -->
-  <div class="sheet-mask" id="keypadSheetMask">
-    <div class="keypad-sheet">
-      <div class="sheet-head">
-        <span class="sheet-title" id="kpTitle">记打饭 · 中午收入</span>
-        <div class="sheet-head-right">
-          <button type="button" class="sheet-pill-btn hidden" id="kpReset500Btn">恢复 500</button>
-          <button type="button" class="sheet-pill-btn" id="kpNoteToggle">+ 备注</button>
-          <button type="button" class="sheet-close-btn" id="kpCloseBtn" aria-label="关闭">×</button>
+  <!-- 1. 全屏 Solves 极简记账页（打饭 / 退卡 / 改底金，已删除快捷录入行） -->
+  <div class="sheet-mask fs-page-mask" id="keypadSheetMask">
+    <div class="keypad-sheet fs-solves-sheet">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="kpCloseBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="fs-mode-chip" id="kpModeChip">
+            <span class="fs-mode-icon" id="kpModeIcon" aria-hidden="true"></span>
+            <span id="kpTitle">打饭</span>
+          </span>
+          <button type="button" class="solves-icon-btn hidden" id="kpReset500Btn" aria-label="恢复底金500" title="恢复 500">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          </button>
+          <button type="button" class="solves-icon-btn" id="kpNoteToggle" aria-label="加备注" title="备注">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
+            <span class="solves-note-dot hidden" id="kpNoteDot"></span>
+          </button>
         </div>
+
+        <button type="button" class="solves-icon-btn solves-top-confirm" id="kpTopConfirmBtn" aria-label="确认记上">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
       </div>
 
-      <div class="sheet-body-grid">
-        <div class="sheet-col">
-          <div class="sheet-display">
-            <div class="sheet-expr" id="kpExpr"></div>
-            <div class="sheet-val in" id="kpDisplay">¥ 0</div>
-          </div>
+      <div class="drawer-body-grid fs-solves-grid">
+        <div class="sheet-col lux-left-col fs-display-col">
+          <div class="solves-display-card">
+            <div class="solves-note-bar hidden" id="kpNoteBar">
+              <input type="text" id="kpNoteInput" placeholder="备注（选填）" />
+              <button type="button" id="kpNoteDoneBtn" aria-label="完成">✓</button>
+            </div>
 
-          <input type="text" class="sheet-note-input hidden" id="kpNoteInput" placeholder="输入备注（如：退卡人名），点记上一起保存" />
-
-          <div class="quick-pills" id="kpQuickPills">
-            <button type="button" class="quick-pill" data-amt="6">¥6</button>
-            <button type="button" class="quick-pill" data-amt="10">¥10</button>
-            <button type="button" class="quick-pill" data-amt="12">¥12</button>
-            <button type="button" class="quick-pill" data-amt="15">¥15</button>
-            <button type="button" class="quick-pill" data-amt="20">¥20</button>
+            <div class="solves-live-area fs-kp-live-area">
+              <div class="solves-preview-row">
+                <span class="solves-preview-eq" id="kpSign">¥</span>
+                <span class="solves-preview-val" id="kpDisplay">0</span>
+              </div>
+              <div class="solves-live-divider"></div>
+              <div class="solves-expr-row">
+                <div class="solves-expr-line is-placeholder" id="kpExpr"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="sheet-col">
-          <div class="kp-grid solves-unified-kp" id="mainKpGrid">
+        <div class="sheet-col drawer-mode-stage fs-kp-stage">
+          <div class="kp-grid solves-unified-kp fs-4x4-kp" id="mainKpGrid">
             <button type="button" class="kp-btn" data-key="7">7</button>
             <button type="button" class="kp-btn" data-key="8">8</button>
             <button type="button" class="kp-btn" data-key="9">9</button>
-            <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除">
-              <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
-            </button>
+            <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
 
             <button type="button" class="kp-btn" data-key="4">4</button>
             <button type="button" class="kp-btn" data-key="5">5</button>
             <button type="button" class="kp-btn s-vi-key" data-key="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
-            <button type="button" class="kp-btn op" data-key="+" aria-label="加">
-              <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
-            </button>
+            <button type="button" class="kp-btn op" data-key="+" aria-label="加"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg></button>
 
             <button type="button" class="kp-btn" data-key="1">1</button>
             <button type="button" class="kp-btn" data-key="2">2</button>
             <button type="button" class="kp-btn" data-key="3">3</button>
-            <button type="button" class="kp-btn again" id="kpRow3RightBtn" data-key="again">再记</button>
+            <button type="button" class="kp-btn again" id="kpRow3RightBtn" data-key="again" aria-label="记上并再记"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2.5"/><path d="M15 9h2.5A2.5 2.5 0 0 1 20 11.5v6a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 9 17.5V15"/><line x1="9.5" y1="7.2" x2="9.5" y2="11.8"/><line x1="7.2" y1="9.5" x2="11.8" y2="9.5"/></svg></button>
 
             <button type="button" class="kp-btn fn" data-key="clear">C</button>
             <button type="button" class="kp-btn kp-zero" data-key="0">0</button>
             <button type="button" class="kp-btn" data-key=".">.</button>
-            <button type="button" class="kp-btn confirm-in" id="kpConfirmBtn" data-key="confirm">记上</button>
+            <button type="button" class="kp-btn confirm-in" id="kpConfirmBtn" data-key="confirm" aria-label="确认"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19.5 7.5"/></svg></button>
           </div>
         </div>
       </div>
@@ -11603,268 +12141,369 @@
     </div>
   </div>
 
-  <!-- 3. 早上交接专属计算器抽屉 -->
-  <div class="sheet-mask" id="morningSheetMask">
-    <div class="keypad-sheet">
-      <div class="sheet-head">
-        <span class="sheet-title">早上交接与订饭（选填）</span>
-        <div class="sheet-head-right">
-          <button type="button" class="sheet-pill-btn done" id="closeMorningBtn">完成</button>
+  <!-- 3. 全屏 Solves 极简早上交接页 -->
+  <div class="sheet-mask fs-page-mask" id="morningSheetMask">
+    <div class="keypad-sheet fs-solves-sheet">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="morningBackBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="fs-mode-chip">
+            <span class="fs-mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+            <span>早上</span>
+          </span>
         </div>
+
+        <button type="button" class="solves-icon-btn solves-top-confirm" id="closeMorningBtn" aria-label="完成">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
       </div>
 
-      <div class="rename-bar hidden" id="morningRenameBar">
-        <input type="text" id="morningRenameInput" placeholder="输入自定义项目名称" />
-        <button type="button" id="morningRenameSaveBtn">改好</button>
+      <div class="solves-note-bar hidden" id="morningRenameBar">
+        <input type="text" id="morningRenameInput" placeholder="输入项目名称" />
+        <button type="button" id="morningRenameSaveBtn" aria-label="确认改名">✓</button>
       </div>
 
-      <div class="sheet-body-grid">
-        <div class="sheet-col">
-          <div class="morning-grid" id="morningGrid">
+      <div class="drawer-body-grid fs-solves-grid fs-morning-grid">
+        <div class="sheet-col lux-left-col fs-morning-list-col">
+          <div class="morning-solves-list" id="morningGrid">
             <div class="m-row active" data-field="morningCash">
               <div class="m-row-left">
-                <span class="m-row-name">早上零钱（收）</span>
+                <span class="m-icon in" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>
+                </span>
+                <span class="m-row-name">零钱</span>
               </div>
-              <span class="m-row-val zero" id="mVal_morningCash">0 元</span>
+              <div class="m-row-right">
+                <span class="m-row-expr" id="mExpr_morningCash"></span>
+                <span class="m-row-val zero" id="mVal_morningCash">0</span>
+              </div>
             </div>
 
             <div class="m-row is-out" data-field="morningRefund">
               <div class="m-row-left">
-                <span class="m-row-name">早上退钱（退）</span>
-                <span class="m-row-hint">小数不计入算账</span>
+                <span class="m-icon out" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                </span>
+                <span class="m-row-name">退钱</span>
               </div>
-              <span class="m-row-val out zero" id="mVal_morningRefund">0 元</span>
+              <div class="m-row-right">
+                <span class="m-row-expr" id="mExpr_morningRefund"></span>
+                <span class="m-row-val out zero" id="mVal_morningRefund">0</span>
+              </div>
             </div>
 
             <div class="m-row" data-field="morningCard">
               <div class="m-row-left">
-                <span class="m-row-name">早上办卡</span>
-                <span class="m-row-hint">计入早上收</span>
+                <span class="m-icon card" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><line x1="2.5" y1="10" x2="21.5" y2="10"/></svg>
+                </span>
+                <span class="m-row-name">办卡</span>
               </div>
-              <span class="m-row-val zero" id="mVal_morningCard">0 元</span>
+              <div class="m-row-right">
+                <span class="m-row-expr" id="mExpr_morningCard"></span>
+                <span class="m-row-val zero" id="mVal_morningCard">0</span>
+              </div>
             </div>
 
             <div class="m-row" data-field="jianbei">
               <div class="m-row-left">
+                <span class="m-icon meal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M4 12a8 8 0 0 0 16 0"/><path d="M7 19h10"/></svg>
+                </span>
                 <span class="m-row-name" id="mLabel_jianbei">建北订饭</span>
-                <button type="button" class="rename-chip" data-rename="jianbei">改名</button>
+                <button type="button" class="rename-chip m-edit-icon" data-rename="jianbei" aria-label="改名"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
               </div>
-              <span class="m-row-val zero" id="mVal_jianbei">0 元</span>
+              <div class="m-row-right">
+                <span class="m-row-expr" id="mExpr_jianbei"></span>
+                <span class="m-row-val zero" id="mVal_jianbei">0</span>
+              </div>
             </div>
 
             <div class="m-row" data-field="sundayLeftover">
               <div class="m-row-left">
+                <span class="m-icon carry" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                </span>
                 <span class="m-row-name" id="mLabel_sundayLeftover">周日遗留</span>
-                <button type="button" class="rename-chip" data-rename="sundayLeftover">改名</button>
+                <button type="button" class="rename-chip m-edit-icon" data-rename="sundayLeftover" aria-label="改名"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
               </div>
-              <span class="m-row-val zero" id="mVal_sundayLeftover">0 元</span>
+              <div class="m-row-right">
+                <span class="m-row-expr" id="mExpr_sundayLeftover"></span>
+                <span class="m-row-val zero" id="mVal_sundayLeftover">0</span>
+              </div>
             </div>
           </div>
+
+          <span class="hidden" id="mCalcActiveName"></span>
+          <span class="hidden" id="mCalcExpr"></span>
         </div>
 
-        <div class="sheet-col">
-          <div class="m-calc-bar">
-            <span class="m-calc-active-name" id="mCalcActiveName">输入：早上零钱（收）</span>
-            <span class="m-calc-expr" id="mCalcExpr">0</span>
-          </div>
-
-          <div class="kp-grid m-kp-grid solves-unified-kp" id="morningKpGrid">
+        <div class="sheet-col drawer-mode-stage fs-kp-stage">
+          <div class="kp-grid m-kp-grid solves-unified-kp fs-4x4-kp" id="morningKpGrid">
             <button type="button" class="kp-btn" data-mkey="7">7</button>
             <button type="button" class="kp-btn" data-mkey="8">8</button>
             <button type="button" class="kp-btn" data-mkey="9">9</button>
-            <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除">
-              <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
-            </button>
+            <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
 
             <button type="button" class="kp-btn" data-mkey="4">4</button>
             <button type="button" class="kp-btn" data-mkey="5">5</button>
             <button type="button" class="kp-btn s-vi-key" data-mkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
-            <button type="button" class="kp-btn op" data-mkey="+" aria-label="加">
-              <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
-            </button>
+            <button type="button" class="kp-btn op" data-mkey="+" aria-label="加"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg></button>
 
             <button type="button" class="kp-btn" data-mkey="1">1</button>
             <button type="button" class="kp-btn" data-mkey="2">2</button>
             <button type="button" class="kp-btn" data-mkey="3">3</button>
-            <button type="button" class="kp-btn op" data-mkey="-" aria-label="减">
-              <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
-            </button>
+            <button type="button" class="kp-btn op" data-mkey="-" aria-label="减"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg></button>
 
             <button type="button" class="kp-btn fn" data-mkey="clear">C</button>
             <button type="button" class="kp-btn kp-zero" data-mkey="0">0</button>
             <button type="button" class="kp-btn" data-mkey=".">.</button>
-            <button type="button" class="kp-btn confirm-in" data-mkey="next">下一项</button>
+            <button type="button" class="kp-btn confirm-in" data-mkey="next" aria-label="下一项"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="18"/><polyline points="6.5 13 12 18.5 17.5 13"/></svg></button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 结账交接确认弹窗 -->
-  <div class="modal-mask" id="settleModal">
-    <div class="modal-card">
-      <h3 class="modal-title" id="settleModalTitle">确认交账</h3>
-      <div class="settle-hero-box">
-        <div class="settle-hero-label" id="settleHeroLabel">本次应交老板</div>
-        <div class="settle-hero-num" id="settleHeroNum">¥0</div>
-        <p class="settle-hero-desc" id="settleModalDesc"></p>
-      </div>
-      <button type="button" class="settle-primary-btn" id="settleDoneBtn">已交给老板</button>
-      <div class="settle-sec-row" id="settleSecRow">
-        <button type="button" class="settle-sec-btn" id="settleKeepBtn">存入待交</button>
-        <button type="button" class="settle-sec-btn hidden" id="settlePartialToggleBtn">改实交金额</button>
-      </div>
-      <div class="partial-panel hidden" id="settlePartialBox">
-        <div class="partial-field">
-          <label for="settlePaidInput" id="settlePaidLabel">本次实交 / 换出金额（元）</label>
-          <input type="text" readonly inputmode="none" id="settlePaidInput" class="solves-num-target is-active-num" placeholder="点下方键盘输入金额" />
-        </div>
-        <div class="settle-actual-preview" id="settleActualPreview">少交自动存待交，多交自动扣下班底金</div>
-        <div class="kp-grid solves-unified-kp solves-mini-kp" id="settleModalKp">
-          <button type="button" class="kp-btn" data-nkey="7">7</button>
-          <button type="button" class="kp-btn" data-nkey="8">8</button>
-          <button type="button" class="kp-btn" data-nkey="9">9</button>
-          <button type="button" class="kp-btn op s-del-key" data-nkey="back" aria-label="删除">
-            <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+  <!-- 全屏页：结账交接确认 -->
+  <div class="modal-mask fs-modal-page" id="settleModal">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="settleCancelBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <button type="button" class="kp-btn" data-nkey="4">4</button>
-          <button type="button" class="kp-btn" data-nkey="5">5</button>
-          <button type="button" class="kp-btn s-vi-key" data-nkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
-          <button type="button" class="kp-btn fn" data-nkey="clear">C</button>
-          <button type="button" class="kp-btn" data-nkey="1">1</button>
-          <button type="button" class="kp-btn" data-nkey="2">2</button>
-          <button type="button" class="kp-btn" data-nkey="3">3</button>
-          <button type="button" class="kp-btn" data-nkey=".">.</button>
-          <button type="button" class="kp-btn kp-zero span-2" data-nkey="0">0</button>
-          <button type="button" class="kp-btn" data-nkey="00">00</button>
-          <button type="button" class="kp-btn confirm-in" data-nkey="ok">确定</button>
+          <h3 class="fs-page-title" id="settleModalTitle">确认交账</h3>
         </div>
-        <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金、凑整多交）" />
-        <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">按此实交金额结账</button>
       </div>
-      <button type="button" class="text-cancel-btn" id="settleCancelBtn">先不结账</button>
+      <div class="fs-modal-body scroll-y">
+        <div class="fs-modal-inner">
+          <div class="settle-hero-box">
+            <div class="settle-hero-label" id="settleHeroLabel">本次应交老板</div>
+            <div class="settle-hero-num" id="settleHeroNum">¥0</div>
+            <p class="settle-hero-desc" id="settleModalDesc"></p>
+          </div>
+          <button type="button" class="settle-primary-btn" id="settleDoneBtn">已交给老板</button>
+          <div class="settle-sec-row" id="settleSecRow">
+            <button type="button" class="settle-sec-btn" id="settleKeepBtn">存入待交</button>
+            <button type="button" class="settle-sec-btn hidden" id="settlePartialToggleBtn">改实交金额</button>
+          </div>
+          <div class="partial-panel hidden" id="settlePartialBox">
+            <div class="partial-field">
+              <label for="settlePaidInput" id="settlePaidLabel">本次实交 / 换出金额（元）</label>
+              <input type="text" readonly inputmode="none" id="settlePaidInput" class="solves-num-target is-active-num" placeholder="点下方键盘输入金额" />
+            </div>
+            <div class="settle-actual-preview" id="settleActualPreview">少交自动存待交，多交自动扣下班底金</div>
+            <div class="kp-grid solves-unified-kp solves-mini-kp" id="settleModalKp">
+              <button type="button" class="kp-btn" data-nkey="7">7</button>
+              <button type="button" class="kp-btn" data-nkey="8">8</button>
+              <button type="button" class="kp-btn" data-nkey="9">9</button>
+              <button type="button" class="kp-btn op s-del-key" data-nkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn" data-nkey="4">4</button>
+              <button type="button" class="kp-btn" data-nkey="5">5</button>
+              <button type="button" class="kp-btn s-vi-key" data-nkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
+              <button type="button" class="kp-btn fn" data-nkey="clear">C</button>
+              <button type="button" class="kp-btn" data-nkey="1">1</button>
+              <button type="button" class="kp-btn" data-nkey="2">2</button>
+              <button type="button" class="kp-btn" data-nkey="3">3</button>
+              <button type="button" class="kp-btn" data-nkey=".">.</button>
+              <button type="button" class="kp-btn kp-zero span-2" data-nkey="0">0</button>
+              <button type="button" class="kp-btn" data-nkey="00">00</button>
+              <button type="button" class="kp-btn confirm-in" data-nkey="ok" aria-label="确定"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19.5 7.5"/></svg></button>
+            </div>
+            <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金、凑整多交）" />
+            <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">按此实交金额结账</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 待交留存总账弹窗 -->
-  <div class="modal-mask" id="vaultModal">
-    <div class="modal-card">
-      <h3 class="modal-title">待交留存（未给老板的钱）</h3>
-      <div class="vault-banner">
-        <span class="vault-banner-label">累计待交合计</span>
-        <span class="vault-banner-val"><span id="vaultTotalVal">0</span><span style="font-size:13px;margin-left:2px;">元</span></span>
-      </div>
-      <div class="list-stack" id="vaultListContainer"></div>
-      <div class="btn-grid">
-        <button type="button" class="m-btn secondary" id="closeVaultBtn">关闭</button>
-        <button type="button" class="m-btn blue" id="clearVaultBtn">全部交清</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 待交单笔部分交账 / 修改金额弹窗 -->
-  <div class="modal-mask" id="vaultEditModal">
-    <div class="modal-card">
-      <h3 class="modal-title" id="vaultEditTitle">部分交账 / 改金额</h3>
-      <p class="modal-desc" id="vaultEditDesc"></p>
-      <div class="partial-panel" style="margin-top:0;margin-bottom:12px;">
-        <div class="partial-row-2">
-          <div class="partial-field">
-            <label for="vaultDeductInput">本次交走 / 换出（元）</label>
-            <input type="text" readonly inputmode="none" id="vaultDeductInput" class="solves-num-target is-active-num" placeholder="点下方键盘" />
-          </div>
-          <div class="partial-field">
-            <label for="vaultRemainInput">改后剩余待交（元）</label>
-            <input type="text" readonly inputmode="none" id="vaultRemainInput" class="solves-num-target" placeholder="自动算出" />
-          </div>
-        </div>
-        <div class="kp-grid solves-unified-kp solves-mini-kp" id="vaultModalKp">
-          <button type="button" class="kp-btn" data-vkey="7">7</button>
-          <button type="button" class="kp-btn" data-vkey="8">8</button>
-          <button type="button" class="kp-btn" data-vkey="9">9</button>
-          <button type="button" class="kp-btn op s-del-key" data-vkey="back" aria-label="删除">
-            <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+  <!-- 全屏页：待交留存总账 -->
+  <div class="modal-mask fs-modal-page" id="vaultModal">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="closeVaultBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <button type="button" class="kp-btn" data-vkey="4">4</button>
-          <button type="button" class="kp-btn" data-vkey="5">5</button>
-          <button type="button" class="kp-btn s-vi-key" data-vkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
-          <button type="button" class="kp-btn fn" data-vkey="clear">C</button>
-          <button type="button" class="kp-btn" data-vkey="1">1</button>
-          <button type="button" class="kp-btn" data-vkey="2">2</button>
-          <button type="button" class="kp-btn" data-vkey="3">3</button>
-          <button type="button" class="kp-btn" data-vkey=".">.</button>
-          <button type="button" class="kp-btn kp-zero span-2" data-vkey="0">0</button>
-          <button type="button" class="kp-btn" data-vkey="00">00</button>
-          <button type="button" class="kp-btn confirm-in" data-vkey="ok">保存</button>
+          <h3 class="fs-page-title">待交留存</h3>
         </div>
-        <input type="text" class="partial-note-input" id="vaultEditNote" placeholder="备注（选填，如：员工换现金 900）" />
       </div>
-      <div class="btn-grid">
-        <button type="button" class="m-btn secondary" id="cancelVaultEditBtn">取消</button>
-        <button type="button" class="m-btn primary" id="saveVaultEditBtn">确认保存</button>
+      <div class="fs-modal-body scroll-y">
+        <div class="fs-modal-inner">
+          <div class="vault-banner">
+            <span class="vault-banner-label">累计待交合计</span>
+            <span class="vault-banner-val"><span id="vaultTotalVal">0</span><span style="font-size:13px;margin-left:2px;">元</span></span>
+          </div>
+          <div class="list-stack" id="vaultListContainer"></div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- 清空确认弹窗 -->
-  <div class="modal-mask" id="clearConfirmModal">
-    <div class="modal-card">
-      <h3 class="modal-title">确定清空今天记账页面吗？</h3>
-      <p class="modal-desc">会重置回到中午时段并清空今天填的数字（已存入「待交留存」的跨天账款不会被误删）。</p>
-      <div class="btn-grid">
-        <button type="button" class="m-btn secondary" id="cancelClearBtn">取消</button>
-        <button type="button" class="m-btn danger" id="confirmClearBtn">确认清空</button>
+      <div class="fs-modal-footer">
+        <button type="button" class="m-btn blue fs-full-btn" id="clearVaultBtn">全部交清</button>
       </div>
     </div>
   </div>
 
-  <!-- 近15天历史账单弹窗 -->
-  <div class="modal-mask" id="historyModal">
-    <div class="modal-card">
-      <h3 class="modal-title">近 15 天历史账单</h3>
-      <p class="modal-desc" style="margin-bottom:12px;">自动保存最近 15 天已结账单，点任意一条查看详单</p>
-      <div class="list-stack" id="historyListContainer"></div>
-      <div class="btn-grid single">
-        <button type="button" class="m-btn secondary" id="closeHistoryBtn">关闭</button>
+  <!-- 全屏页：待交单笔部分交账 / 修改金额 -->
+  <div class="modal-mask fs-modal-page" id="vaultEditModal">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="cancelVaultEditBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h3 class="fs-page-title" id="vaultEditTitle">改金额</h3>
+        </div>
+        <button type="button" class="solves-icon-btn solves-top-confirm" id="saveVaultEditBtn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
       </div>
-      <button type="button" class="text-cancel-btn" id="clearBtn" style="margin-top:8px;color:#b43c44;font-size:13px;">清空今日重填</button>
+      <div class="fs-modal-body scroll-y">
+        <div class="fs-modal-inner">
+          <p class="modal-desc" id="vaultEditDesc"></p>
+          <div class="partial-panel" style="margin-top:0;">
+            <div class="partial-row-2">
+              <div class="partial-field">
+                <label for="vaultDeductInput">本次交走 / 换出（元）</label>
+                <input type="text" readonly inputmode="none" id="vaultDeductInput" class="solves-num-target is-active-num" placeholder="点下方键盘" />
+              </div>
+              <div class="partial-field">
+                <label for="vaultRemainInput">改后剩余待交（元）</label>
+                <input type="text" readonly inputmode="none" id="vaultRemainInput" class="solves-num-target" placeholder="自动算出" />
+              </div>
+            </div>
+            <div class="kp-grid solves-unified-kp solves-mini-kp" id="vaultModalKp">
+              <button type="button" class="kp-btn" data-vkey="7">7</button>
+              <button type="button" class="kp-btn" data-vkey="8">8</button>
+              <button type="button" class="kp-btn" data-vkey="9">9</button>
+              <button type="button" class="kp-btn op s-del-key" data-vkey="back" aria-label="删除"><svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <button type="button" class="kp-btn" data-vkey="4">4</button>
+              <button type="button" class="kp-btn" data-vkey="5">5</button>
+              <button type="button" class="kp-btn s-vi-key" data-vkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
+              <button type="button" class="kp-btn fn" data-vkey="clear">C</button>
+              <button type="button" class="kp-btn" data-vkey="1">1</button>
+              <button type="button" class="kp-btn" data-vkey="2">2</button>
+              <button type="button" class="kp-btn" data-vkey="3">3</button>
+              <button type="button" class="kp-btn" data-vkey=".">.</button>
+              <button type="button" class="kp-btn kp-zero span-2" data-vkey="0">0</button>
+              <button type="button" class="kp-btn" data-vkey="00">00</button>
+              <button type="button" class="kp-btn confirm-in" data-vkey="ok" aria-label="保存"><svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19.5 7.5"/></svg></button>
+            </div>
+            <input type="text" class="partial-note-input" id="vaultEditNote" placeholder="备注（选填，如：员工换现金 900）" />
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 抄账单 / 归档详单查看弹窗 -->
-  <div class="modal-mask" id="archiveModal">
-    <div class="modal-card">
-      <h3 class="modal-title" id="archiveModalTitle">抄账单</h3>
-      <div id="archiveStatusBar" class="archive-status-bar hidden"></div>
-      <div id="archiveRichView" class="bill-sheet hidden"></div>
-      <div id="archivePreviewText" class="plain-bill-box hidden">暂无记录</div>
-      <button type="button" class="archive-handover-btn hidden" id="archiveMarkPaidBtn">✓ 已交给老板（移出待交）</button>
-      <button type="button" class="archive-edit-btn hidden" id="archiveEditTodayBtn">✎ 修改这笔当日账目</button>
-      <div class="btn-grid single">
-        <button type="button" class="m-btn secondary" id="closeArchiveBtn">关闭</button>
+  <!-- 全屏页：清空今日确认 -->
+  <div class="modal-mask fs-modal-page" id="clearConfirmModal">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="cancelClearBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h3 class="fs-page-title">清空今日</h3>
+        </div>
+      </div>
+      <div class="fs-modal-body fs-center-body">
+        <div class="fs-modal-inner fs-confirm-center">
+          <div class="fs-warn-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+          <h3 class="modal-title">确定清空今天记账页面吗？</h3>
+          <p class="modal-desc">会重置回到中午时段并清空今天填的数字（已存入「待交留存」的跨天账款不会被误删）。</p>
+          <div class="fs-confirm-actions">
+            <button type="button" class="m-btn danger fs-full-btn" id="confirmClearBtn">确认清空</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 流水单笔详情与删除弹窗（防止误触删除） -->
-  <div class="modal-mask" id="logDetailModal" style="z-index: 62;">
-    <div class="modal-card">
-      <h3 class="modal-title" id="logDetailTitle">流水明细</h3>
-      <div class="log-detail-box" id="logDetailBox"></div>
-      <div class="btn-grid">
-        <button type="button" class="m-btn secondary" id="closeLogDetailBtn">关闭</button>
-        <button type="button" class="m-btn danger" id="deleteLogDetailBtn">删除这笔记录</button>
+  <!-- 全屏页：近15天历史账单 -->
+  <div class="modal-mask fs-modal-page" id="historyModal">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="closeHistoryBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h3 class="fs-page-title">历史账单</h3>
+        </div>
+        <button type="button" class="solves-icon-btn fs-danger-icon-btn" id="clearBtn" aria-label="清空今日重填" title="清空今日重填">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </div>
+      <div class="fs-modal-body scroll-y">
+        <div class="fs-modal-inner">
+          <div class="list-stack" id="historyListContainer"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Solves 全屏计算记录折叠层 + 点击弹出菜单（1:1 复刻图2） -->
+  <!-- 全屏页：抄账单 / 归档详单 -->
+  <div class="modal-mask fs-modal-page" id="archiveModal">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="closeArchiveBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h3 class="fs-page-title" id="archiveModalTitle">抄账单</h3>
+        </div>
+      </div>
+      <div class="fs-modal-body scroll-y">
+        <div class="fs-modal-inner">
+          <div id="archiveStatusBar" class="archive-status-bar hidden"></div>
+          <div id="archiveRichView" class="bill-sheet hidden"></div>
+          <div id="archivePreviewText" class="plain-bill-box hidden">暂无记录</div>
+          <button type="button" class="archive-handover-btn hidden" id="archiveMarkPaidBtn">✓ 已交给老板（移出待交）</button>
+          <button type="button" class="archive-edit-btn hidden" id="archiveEditTodayBtn">✎ 修改这笔当日账目</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏页：流水单笔详情 -->
+  <div class="modal-mask fs-modal-page" id="logDetailModal" style="z-index: 62;">
+    <div class="modal-card fs-modal-shell">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="closeLogDetailBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h3 class="fs-page-title" id="logDetailTitle">流水明细</h3>
+        </div>
+      </div>
+      <div class="fs-modal-body scroll-y">
+        <div class="fs-modal-inner">
+          <div class="log-detail-box" id="logDetailBox"></div>
+        </div>
+      </div>
+      <div class="fs-modal-footer">
+        <button type="button" class="m-btn danger fs-full-btn" id="deleteLogDetailBtn">删除这笔记录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏页：Solves 计算记录 -->
   <div class="solves-hist-overlay" id="solvesHistoryOverlay" aria-hidden="true">
     <div class="solves-hist-topbar">
-      <button type="button" class="solves-hist-more-btn" id="solvesHistMoreBtn" aria-label="清空全部记录" title="清空全部记录">
-        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      <button type="button" class="solves-icon-btn solves-top-back" id="solvesHistoryCloseBtn" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <span class="solves-hist-title" id="solvesHistTitle">计算记录</span>
+      <button type="button" class="solves-hist-more-btn" id="solvesHistMoreBtn" aria-label="清空全部记录" title="清空全部记录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </button>
     </div>
 
     <div class="solves-hist-note-bar hidden" id="solvesHistNoteBar">
@@ -11874,15 +12513,18 @@
 
     <div class="solves-hist-scroll" id="solvesHistoryList"></div>
 
-    <div class="solves-hist-bottombar">
-      <button type="button" class="solves-hist-collapse-btn" id="solvesHistoryCloseBtn" aria-label="收起记录">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-      </button>
-    </div>
-
-    <!-- 点击记录弹出的毛玻璃操作菜单（完全对齐图2） -->
-    <div class="solves-menu-mask" id="solvesRecordMenuMask">
-      <div class="solves-popover-menu" id="solvesRecordMenu">
+    <!-- 全屏操作页：点击某条计算记录后的操作视图（无弹窗） -->
+    <div class="solves-menu-mask fs-record-action-page" id="solvesRecordMenuMask">
+      <div class="fs-topbar solves-icon-bar">
+        <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="solvesRecordMenuCloseBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="fs-page-title">记录操作</span>
+        </div>
+      </div>
+      <div class="fs-record-preview" id="solvesRecordPreview"></div>
+      <div class="solves-popover-menu fs-record-menu-list" id="solvesRecordMenu">
         <button type="button" class="solves-menu-item" data-hact="paste-res">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
           <span>粘贴结果</span>
@@ -12062,7 +12704,7 @@
 
       document.body.classList.toggle('sheet-wide', isWide || isShortWide || (cw >= 580 && h < 700));
       document.body.classList.toggle('sheet-short', h < 520);
-      document.body.classList.toggle('drawer-fullscreen', !isWide);
+      document.body.classList.add('drawer-fullscreen');
 
       if (isWide) return '内屏双栏';
       if (isShortWide) return '上下分屏';
@@ -13243,81 +13885,115 @@
     }
 
     // ============================================================
-    // 1. ULTRA-FAST MAIN CALCULATOR SHEET (打饭 / 退卡 / 底金)
+    // 1. FULLSCREEN SOLVES CALCULATOR SHEET (打饭 / 退卡 / 底金)
     // ============================================================
     const keypadSheetMask = document.getElementById('keypadSheetMask');
     const kpTitle = document.getElementById('kpTitle');
+    const kpModeIcon = document.getElementById('kpModeIcon');
+    const kpSign = document.getElementById('kpSign');
     const kpReset500Btn = document.getElementById('kpReset500Btn');
     const kpNoteToggle = document.getElementById('kpNoteToggle');
+    const kpNoteDot = document.getElementById('kpNoteDot');
+    const kpNoteBar = document.getElementById('kpNoteBar');
     const kpNoteInput = document.getElementById('kpNoteInput');
+    const kpNoteDoneBtn = document.getElementById('kpNoteDoneBtn');
+    const kpTopConfirmBtn = document.getElementById('kpTopConfirmBtn');
     const kpExpr = document.getElementById('kpExpr');
     const kpDisplay = document.getElementById('kpDisplay');
-    const kpQuickPills = document.getElementById('kpQuickPills');
     const kpRow3RightBtn = document.getElementById('kpRow3RightBtn');
     const kpConfirmBtn = document.getElementById('kpConfirmBtn');
+
+    const KP_ICON_MEAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M4 12a8 8 0 0 0 16 0"/><path d="M7 19h10"/></svg>';
+    const KP_ICON_REFUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>';
+    const KP_ICON_BASE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>';
+    const KP_SVG_AGAIN = `<svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2.5"/><path d="M15 9h2.5A2.5 2.5 0 0 1 20 11.5v6a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 9 17.5V15"/><line x1="9.5" y1="7.2" x2="9.5" y2="11.8"/><line x1="7.2" y1="9.5" x2="11.8" y2="9.5"/></svg>`;
+    const KP_SVG_MINUS = `<svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>`;
+    const KP_SVG_CHECK = `<svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19.5 7.5"/></svg>`;
+
+    function formatKpExprHtml(expr) {
+      if (!expr) return '';
+      return escapeHtml(expr)
+        .replace(/\+/g, '<span class="s-op">+</span>')
+        .replace(/-/g, '<span class="s-op">−</span>');
+    }
+
+    function syncKpNoteIndicator() {
+      const hasNote = !!kpNoteInput.value.trim();
+      kpNoteDot.classList.toggle('hidden', !hasNote);
+      kpNoteToggle.classList.toggle('active', hasNote || !kpNoteBar.classList.contains('hidden'));
+    }
 
     function renderKeypadDisplay() {
       const val = evalAddSub(kpExprStr);
       if (hasOperator(kpExprStr)) {
-        kpExpr.textContent = formatExprPretty(kpExprStr);
-        kpDisplay.textContent = `= ¥ ${fmt(val)}`;
+        kpSign.textContent = kpMode === 'refund' ? '−' : '=';
+        kpDisplay.textContent = fmt(val);
+        kpExpr.innerHTML = formatKpExprHtml(kpExprStr);
+        kpExpr.classList.remove('is-placeholder');
       } else {
-        if (kpMode === 'baseFund') {
-          kpExpr.textContent = '默认 500 元；小于 500 结账时自动提醒补齐';
-        } else if (kpMode === 'refund') {
-          kpExpr.textContent = '小数硬币仅记录，不计入纸币算账';
-        } else {
-          kpExpr.textContent = '支持按 + 连算多份（如 12 + 6）';
-        }
-        kpDisplay.textContent = kpExprStr ? `¥ ${kpExprStr}` : '¥ 0';
+        kpSign.textContent = kpMode === 'refund' ? '−' : '¥';
+        kpDisplay.textContent = kpExprStr ? kpExprStr : '0';
+        kpExpr.innerHTML = '';
+        kpExpr.classList.add('is-placeholder');
       }
+      syncKpNoteIndicator();
     }
 
     function openKeypad(mode) {
       if (isSheetGuardActive()) return;
       kpMode = mode;
       kpNoteInput.value = '';
-      kpNoteInput.classList.add('hidden');
+      kpNoteBar.classList.add('hidden');
       kpNoteToggle.classList.remove('active');
+      kpNoteDot.classList.add('hidden');
       kpReset500Btn.classList.add('hidden');
 
       kpDisplay.classList.remove('in', 'out', 'blue');
+      kpSign.classList.remove('in', 'out', 'blue');
       kpConfirmBtn.classList.remove('confirm-in', 'confirm-out', 'confirm-blue');
       kpRow3RightBtn.classList.remove('again', 'op');
+      kpTopConfirmBtn.classList.remove('is-out');
 
       if (mode === 'cashIn') {
         kpExprStr = '';
-        kpTitle.textContent = state.phase === 'noon' ? '记打饭 · 中午收入' : '记打饭 · 晚上收入';
+        kpTitle.textContent = '打饭';
+        kpModeIcon.innerHTML = KP_ICON_MEAL;
         kpDisplay.classList.add('in');
+        kpSign.classList.add('in');
         kpNoteToggle.classList.remove('hidden');
-        kpQuickPills.classList.remove('hidden');
-        kpRow3RightBtn.textContent = '再记';
+        kpRow3RightBtn.innerHTML = KP_SVG_AGAIN;
         kpRow3RightBtn.setAttribute('data-key', 'again');
+        kpRow3RightBtn.setAttribute('aria-label', '记上并再记');
         kpRow3RightBtn.classList.add('again');
-        kpConfirmBtn.textContent = '记上';
+        kpConfirmBtn.innerHTML = KP_SVG_CHECK;
         kpConfirmBtn.classList.add('confirm-in');
       } else if (mode === 'refund') {
         kpExprStr = '';
-        kpTitle.textContent = state.phase === 'noon' ? '记退卡 · 中午支出' : '记退卡 · 晚上支出';
+        kpTitle.textContent = '退卡';
+        kpModeIcon.innerHTML = KP_ICON_REFUND;
         kpDisplay.classList.add('out');
+        kpSign.classList.add('out');
+        kpTopConfirmBtn.classList.add('is-out');
         kpNoteToggle.classList.remove('hidden');
-        kpQuickPills.classList.add('hidden');
-        kpRow3RightBtn.textContent = '再记';
+        kpRow3RightBtn.innerHTML = KP_SVG_AGAIN;
         kpRow3RightBtn.setAttribute('data-key', 'again');
+        kpRow3RightBtn.setAttribute('aria-label', '记上并再记');
         kpRow3RightBtn.classList.add('again');
-        kpConfirmBtn.textContent = '记上';
+        kpConfirmBtn.innerHTML = KP_SVG_CHECK;
         kpConfirmBtn.classList.add('confirm-out');
       } else if (mode === 'baseFund') {
         kpExprStr = state.data.baseFund !== undefined && state.data.baseFund !== '' ? String(state.data.baseFund) : '500';
-        kpTitle.textContent = '设置当前钱箱底金';
+        kpTitle.textContent = '底金';
+        kpModeIcon.innerHTML = KP_ICON_BASE;
         kpDisplay.classList.add('blue');
+        kpSign.classList.add('blue');
         kpNoteToggle.classList.add('hidden');
-        kpQuickPills.classList.add('hidden');
         kpReset500Btn.classList.remove('hidden');
-        kpRow3RightBtn.textContent = '−';
+        kpRow3RightBtn.innerHTML = KP_SVG_MINUS;
         kpRow3RightBtn.setAttribute('data-key', '-');
+        kpRow3RightBtn.setAttribute('aria-label', '减');
         kpRow3RightBtn.classList.add('op');
-        kpConfirmBtn.textContent = '确定';
+        kpConfirmBtn.innerHTML = KP_SVG_CHECK;
         kpConfirmBtn.classList.add('confirm-blue');
       }
 
@@ -13328,20 +14004,37 @@
     function closeKeypad() {
       armSheetCloseGuard();
       kpNoteInput.blur();
+      kpNoteBar.classList.add('hidden');
       keypadSheetMask.classList.remove('show');
       setTimeout(() => checkAndHealViewport(true), 80);
     }
 
     kpNoteToggle.addEventListener('click', () => {
-      const isHidden = kpNoteInput.classList.contains('hidden');
+      const isHidden = kpNoteBar.classList.contains('hidden');
       if (isHidden) {
-        kpNoteInput.classList.remove('hidden');
+        kpNoteBar.classList.remove('hidden');
         kpNoteToggle.classList.add('active');
-        kpNoteInput.focus();
+        setTimeout(() => kpNoteInput.focus(), 40);
       } else {
         kpNoteInput.blur();
-        kpNoteInput.classList.add('hidden');
-        kpNoteToggle.classList.remove('active');
+        kpNoteBar.classList.add('hidden');
+        syncKpNoteIndicator();
+      }
+    });
+
+    kpNoteDoneBtn.addEventListener('click', () => {
+      kpNoteInput.blur();
+      kpNoteBar.classList.add('hidden');
+      syncKpNoteIndicator();
+    });
+
+    kpNoteInput.addEventListener('input', syncKpNoteIndicator);
+    kpNoteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        kpNoteInput.blur();
+        kpNoteBar.classList.add('hidden');
+        syncKpNoteIndicator();
       }
     });
 
@@ -13354,23 +14047,12 @@
       showToast('已恢复默认底金 500 元');
     });
 
-    document.getElementById('kpCloseBtn').addEventListener('click', closeKeypad);
-    keypadSheetMask.addEventListener('click', (e) => {
-      if (e.target === keypadSheetMask) closeKeypad();
+    kpTopConfirmBtn.addEventListener('click', () => {
+      playSolvesClick('eq');
+      handleKpCommit(false);
     });
 
-    document.querySelectorAll('#kpQuickPills .quick-pill').forEach(btn => {
-      bindFastTap(btn, () => {
-        const amt = num(btn.getAttribute('data-amt'));
-        if (amt > 0) {
-          addLogEntry('cashIn', amt, kpNoteInput.value.trim());
-          kpNoteInput.value = '';
-          kpExprStr = '';
-          renderKeypadDisplay();
-          showToast(`+¥${fmt(amt)}`);
-        }
-      });
-    });
+    document.getElementById('kpCloseBtn').addEventListener('click', closeKeypad);
 
     function handleKpCommit(keepOpen) {
       if (kpMode === 'baseFund') {
@@ -13410,8 +14092,7 @@
       const label = kpMode === 'cashIn' ? '打饭' : '退卡';
       kpExprStr = '';
       kpNoteInput.value = '';
-      kpNoteInput.classList.add('hidden');
-      kpNoteToggle.classList.remove('active');
+      kpNoteBar.classList.add('hidden');
       renderKeypadDisplay();
       showToast(`已记${label} ¥${fmt(val)}`);
       if (!keepOpen) closeKeypad();
@@ -14658,25 +15339,29 @@
       MORNING_FIELDS.forEach(field => {
         const row = document.querySelector(`#morningGrid .m-row[data-field="${field}"]`);
         const valEl = document.getElementById('mVal_' + field);
+        const exprEl = document.getElementById('mExpr_' + field);
         if (!row || !valEl) return;
 
-        row.classList.toggle('active', field === morningActiveField);
+        const isActive = field === morningActiveField;
+        row.classList.toggle('active', isActive);
 
         const rawVal = state.data[field];
         const nVal = num(rawVal);
-        valEl.textContent = `${fmt(nVal)} 元`;
-        valEl.classList.toggle('zero', nVal === 0 && !rawVal);
+        if (isActive && morningExprStr) {
+          if (hasOperator(morningExprStr)) {
+            if (exprEl) exprEl.innerHTML = formatKpExprHtml(morningExprStr) + '<span class="s-op">=</span>';
+            valEl.textContent = fmt(Math.max(0, evalAddSub(morningExprStr)));
+          } else {
+            if (exprEl) exprEl.innerHTML = '';
+            valEl.textContent = morningExprStr;
+          }
+          valEl.classList.remove('zero');
+        } else {
+          if (exprEl) exprEl.innerHTML = '';
+          valEl.textContent = fmt(nVal);
+          valEl.classList.toggle('zero', nVal === 0 && !rawVal);
+        }
       });
-
-      mCalcActiveName.textContent = `输入：${getMorningFieldDisplayName(morningActiveField)}`;
-      if (!morningExprStr) {
-        mCalcExpr.textContent = '0';
-      } else if (hasOperator(morningExprStr)) {
-        const res = evalAddSub(morningExprStr);
-        mCalcExpr.textContent = `${formatExprPretty(morningExprStr)} = ${fmt(res)}`;
-      } else {
-        mCalcExpr.textContent = morningExprStr;
-      }
     }
 
     function selectMorningField(field) {
@@ -14709,6 +15394,7 @@
     });
     document.getElementById('morningSummaryRow').addEventListener('click', openMorningSheet);
     document.getElementById('closeMorningBtn').addEventListener('click', closeMorningSheet);
+    document.getElementById('morningBackBtn').addEventListener('click', closeMorningSheet);
     morningSheetMask.addEventListener('click', (e) => {
       if (e.target === morningSheetMask) closeMorningSheet();
     });
@@ -15887,6 +16573,15 @@
       solvesMenuColors.querySelectorAll('.solves-color-dot').forEach(dot => {
         dot.classList.toggle('is-active', dot.getAttribute('data-color') === curColor);
       });
+      const previewEl = document.getElementById('solvesRecordPreview');
+      if (previewEl) {
+        const noteHtml = tape[idx].note ? `<div class="fs-rec-note">${escapeHtml(tape[idx].note)}</div>` : '';
+        previewEl.innerHTML = `
+          ${noteHtml}
+          <div class="fs-rec-expr">${formatSolvesExpr(tape[idx].expr || '')}</div>
+          <div class="fs-rec-res">= ${fmt(tape[idx].result)}</div>
+        `;
+      }
       renderSolvesHistoryOverlay();
       solvesRecordMenuMask.classList.add('show');
     }
@@ -15927,9 +16622,11 @@
       });
     }
 
-    if (solvesRecordMenuMask) {
-      solvesRecordMenuMask.addEventListener('click', (e) => {
-        if (e.target === solvesRecordMenuMask) closeSolvesRecordMenu();
+    const solvesRecordMenuCloseBtn = document.getElementById('solvesRecordMenuCloseBtn');
+    if (solvesRecordMenuCloseBtn) {
+      solvesRecordMenuCloseBtn.addEventListener('click', () => {
+        playSolvesClick('op');
+        closeSolvesRecordMenu();
       });
     }
 

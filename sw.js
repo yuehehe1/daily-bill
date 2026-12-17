@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.36-solves-luminous-vi';
+const CACHE_NAME = 'daily-cash-v10.37-all-fullscreen-solves';
 const ASSETS = [
   './',
   './index.html',
