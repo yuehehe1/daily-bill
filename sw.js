@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.39-solves-wide-split-1to1';
+const CACHE_NAME = 'daily-cash-v10.40-solves-bugfix-clean';
 const ASSETS = [
   './',
   './index.html',

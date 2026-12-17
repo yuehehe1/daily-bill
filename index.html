@@ -12531,6 +12531,59 @@
       font-size: 20px !important;
     }
 
+  
+    /* ============================================================
+       v10.40: CRITICAL FIXES FOR INNER WIDE KEYPAD STRETCH, STATUS-PILL DODGE & RECORD ACTION
+       ============================================================ */
+
+    /* 1. Fix Cash Drawer Wide 5x4 Keypad Horizontal Shrink (overrides v10.38 align-self: center!) */
+    body.sheet-wide #drawerSheetMask .drawer-mode-stage,
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .drawer-mode-stage,
+    body.sheet-wide #keypadSheetMask .drawer-mode-stage,
+    body.sheet-wide #morningSheetMask .drawer-mode-stage,
+    body.sheet-wide .wide-calc-keypad,
+    body.sheet-wide .wide-calc-display {
+      width: 100% !important;
+      align-self: stretch !important;
+    }
+
+    body.sheet-wide #drawerCalcPanel,
+    body.sheet-wide #drawerDenomPanel {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    /* Match Solves exact 53% keypad height & keep big "= 1,522" cleanly below iPhone Duo battery ring */
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .wide-right-pane {
+      padding-bottom: max(18px, calc(var(--safe-bottom) + 8px)) !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .wide-calc-keypad {
+      height: 53% !important;
+      min-height: 316px !important;
+      max-height: 374px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) .wide-calc-display {
+      padding-top: 26px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-val {
+      font-size: 68px !important;
+    }
+
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-row {
+      min-height: 70px !important;
+      padding-bottom: 8px !important;
+    }
+
+    /* 2. Fix Main Screen Inner Wide Timeline: dodge iPhone Duo top-right battery/signal pill & align under "共 X 笔" */
+    #app.mode-wide .col-right .timeline-list,
+    #app.mode-short-wide .col-right .timeline-list {
+      padding-right: var(--safe-right-dodge) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -12552,7 +12605,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.39</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.40</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -13455,6 +13508,8 @@
 
     <div class="solves-hist-scroll" id="solvesHistoryList"></div>
 
+  </div>
+
     <!-- 全屏操作页：点击某条计算记录后的操作视图（无弹窗） -->
     <div class="solves-menu-mask fs-record-action-page" id="solvesRecordMenuMask">
       <div class="fs-topbar solves-icon-bar">
@@ -13506,7 +13561,6 @@
         </button>
       </div>
     </div>
-  </div>
 
   <div class="toast" id="toast">已复制到剪贴板</div>
 
@@ -14854,9 +14908,7 @@
 
     function formatKpExprHtml(expr) {
       if (!expr) return '';
-      return escapeHtml(expr)
-        .replace(/\+/g, '<span class="s-op">+</span>')
-        .replace(/-/g, '<span class="s-op">−</span>');
+      return escapeHtml(expr).replace(/[+\-]/g, ch => `<span class="s-op">${ch === '+' ? '+' : '−'}</span>`);
     }
 
     function syncKpNoteIndicator() {
@@ -17524,7 +17576,7 @@
         const noteHtml = tape[idx].note ? `<div class="fs-rec-note">${escapeHtml(tape[idx].note)}</div>` : '';
         previewEl.innerHTML = `
           ${noteHtml}
-          <div class="fs-rec-expr">${formatSolvesExpr(tape[idx].expr || '')}</div>
+          <div class="fs-rec-expr">${escapeHtml(tape[idx].expr || '').replace(/([+−×÷])/g, '<span class="s-op">$1</span>')}</div>
           <div class="fs-rec-res">= ${fmt(tape[idx].result)}</div>
         `;
       }
@@ -17586,12 +17638,18 @@
 
         if (act === 'paste-res') {
           const valStr = String(round2(num(item.result)));
-          if (solvesJustEvaluated) {
+          if (!drawerExprStr || solvesJustEvaluated) {
             drawerExprStr = valStr;
             solvesCursor = drawerExprStr.length;
             solvesJustEvaluated = false;
           } else {
-            insertAtSolvesCursor(valStr);
+            clampSolvesCursor();
+            const before = drawerExprStr.slice(0, solvesCursor);
+            const after = drawerExprStr.slice(solvesCursor);
+            const last = before.slice(-1);
+            const prefix = (before && !'+-*/('.includes(last)) ? '+' : '';
+            drawerExprStr = before + prefix + valStr + after;
+            solvesCursor = before.length + prefix.length + valStr.length;
           }
           renderDrawerSheet();
           closeSolvesHistoryOverlay();
@@ -17615,6 +17673,11 @@
         } else if (act === 'note') {
           activeHistNoteIdx = activeHistMenuIdx;
           solvesRecordMenuMask.classList.remove('show');
+          if (!solvesHistoryOverlay.classList.contains('show')) {
+            renderSolvesHistoryOverlay();
+            solvesHistoryOverlay.classList.add('show');
+            solvesHistoryOverlay.setAttribute('aria-hidden', 'false');
+          }
           solvesHistNoteInput.value = item.note || '';
           solvesHistNoteBar.classList.remove('hidden');
           setTimeout(() => solvesHistNoteInput.focus(), 40);
@@ -17657,6 +17720,7 @@
         solvesHistNoteBar.classList.add('hidden');
         activeHistNoteIdx = -1;
         renderSolvesHistoryOverlay();
+        if (typeof renderDrawerWideHistory === 'function') renderDrawerWideHistory();
         showToast('备注已保存');
       });
     }
