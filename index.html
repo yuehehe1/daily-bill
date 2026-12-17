@@ -10186,6 +10186,352 @@
       font-size: 20px !important;
     }
 
+  
+    /* ============================================================
+       v10.32: COLLAPSED SOLVES HISTORY + IMAGE-2 FULLSCREEN HISTORY & POPOVER MENU
+       ============================================================ */
+    /* Collapse inline history tape on the main calculator screen */
+    #solvesTape {
+      display: none !important;
+    }
+
+    .solves-hist-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #98e5ff;
+    }
+
+    /* Fullscreen History Overlay (matches Image 2 dark midnight look) */
+    .solves-hist-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      background: #0d0e1c;
+      display: none;
+      flex-direction: column;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: max(18px, calc(var(--safe-bottom) + 10px));
+      padding-left: var(--pad-left-eff);
+      padding-right: var(--pad-right-eff);
+      color: #f4f6ff;
+    }
+
+    .solves-hist-overlay.show {
+      display: flex;
+    }
+
+    .solves-hist-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      margin-bottom: 8px;
+      padding-right: var(--safe-right-dodge);
+      flex-shrink: 0;
+    }
+
+    .solves-hist-more-btn {
+      border: none;
+      background: transparent;
+      color: #7c85ab;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .solves-hist-more-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .solves-hist-more-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .solves-hist-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b7299;
+      margin-right: auto;
+      margin-left: 6px;
+    }
+
+    .solves-hist-note-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: var(--safe-right-dodge);
+      flex-shrink: 0;
+    }
+
+    .solves-hist-note-bar input {
+      flex: 1;
+      min-width: 0;
+      background: #17192e;
+      border: 1px solid rgba(152, 229, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .solves-hist-note-bar button {
+      border: none;
+      background: #9af6b7;
+      color: #111426;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .solves-hist-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 4px 12px;
+    }
+
+    .solves-hist-empty {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b618a;
+      font-size: 14px;
+    }
+
+    .solves-hist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", sans-serif;
+    }
+
+    .solves-hist-row:active,
+    .solves-hist-row.is-selected {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .solves-hist-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .solves-hist-row-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .solves-hist-row-note-icon {
+      color: #6f779e;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .solves-hist-row-note-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .solves-hist-row-note-text {
+      font-size: 13px;
+      color: #9ba3c7;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 120px;
+    }
+
+    .solves-hist-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      min-width: 0;
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .solves-hist-row-expr {
+      font-size: 17px;
+      font-weight: 400;
+      color: #9ba3c7;
+      line-height: 1.3;
+      word-break: break-all;
+    }
+
+    .solves-hist-row-expr .s-op {
+      color: #79b8d1;
+      padding: 0 2px;
+    }
+
+    .solves-hist-row-res {
+      font-size: 20px;
+      font-weight: 500;
+      color: #eef1ff;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .solves-hist-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .solves-hist-collapse-btn {
+      border: none;
+      background: transparent;
+      color: #828cb5;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .solves-hist-collapse-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .solves-hist-collapse-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    /* Popover Context Menu (exact Image 2 frosted dark card) */
+    .solves-menu-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(6, 7, 16, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 18px;
+    }
+
+    .solves-menu-mask.show {
+      display: flex;
+    }
+
+    .solves-popover-menu {
+      width: 236px;
+      background: rgba(34, 36, 56, 0.94);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      padding: 10px 8px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .solves-menu-item {
+      border: none;
+      background: transparent;
+      color: #eef1ff;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 11px 14px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .solves-menu-item svg {
+      width: 19px;
+      height: 19px;
+      color: #c5cbe6;
+      flex-shrink: 0;
+    }
+
+    .solves-menu-item:active {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .solves-menu-item.is-danger {
+      color: #ff8a93;
+    }
+
+    .solves-menu-item.is-danger svg {
+      color: #ff8a93;
+    }
+
+    .solves-menu-colors {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 12px;
+    }
+
+    .solves-color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .solves-color-dot:active {
+      transform: scale(0.88);
+    }
+
+    .solves-color-dot.is-active {
+      border-color: #ffffff;
+      transform: scale(1.18);
+    }
+
+    .solves-menu-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 2px 10px 4px;
+    }
+
   </style>
 </head>
 <body>
@@ -10198,7 +10544,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.31</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.32</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -10436,6 +10782,11 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><line x1="6" y1="9.5" x2="6" y2="14.5"/><line x1="18" y1="9.5" x2="18" y2="14.5"/></svg>
             </button>
           </div>
+
+          <button type="button" class="solves-icon-btn" id="solvesHistoryToggleBtn" aria-label="计算记录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span class="solves-hist-dot hidden" id="solvesHistDot"></span>
+          </button>
 
           <button type="button" class="solves-icon-btn" id="solvesNoteToggleBtn" aria-label="加备注">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
@@ -10897,6 +11248,72 @@
       <div class="btn-grid">
         <button type="button" class="m-btn secondary" id="closeLogDetailBtn">关闭</button>
         <button type="button" class="m-btn danger" id="deleteLogDetailBtn">删除这笔记录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solves 全屏计算记录折叠层 + 点击弹出菜单（1:1 复刻图2） -->
+  <div class="solves-hist-overlay" id="solvesHistoryOverlay" aria-hidden="true">
+    <div class="solves-hist-topbar">
+      <button type="button" class="solves-hist-more-btn" id="solvesHistMoreBtn" aria-label="清空全部记录" title="清空全部记录">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+      <span class="solves-hist-title" id="solvesHistTitle">计算记录</span>
+    </div>
+
+    <div class="solves-hist-note-bar hidden" id="solvesHistNoteBar">
+      <input type="text" id="solvesHistNoteInput" placeholder="给这条记录写备注（如：大钞、零钱袋）" />
+      <button type="button" id="solvesHistNoteSaveBtn">保存</button>
+    </div>
+
+    <div class="solves-hist-scroll" id="solvesHistoryList"></div>
+
+    <div class="solves-hist-bottombar">
+      <button type="button" class="solves-hist-collapse-btn" id="solvesHistoryCloseBtn" aria-label="收起记录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+    </div>
+
+    <!-- 点击记录弹出的毛玻璃操作菜单（完全对齐图2） -->
+    <div class="solves-menu-mask" id="solvesRecordMenuMask">
+      <div class="solves-popover-menu" id="solvesRecordMenu">
+        <button type="button" class="solves-menu-item" data-hact="paste-res">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+          <span>粘贴结果</span>
+        </button>
+        <button type="button" class="solves-menu-item" data-hact="paste-expr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+          <span>粘贴表达式</span>
+        </button>
+        <button type="button" class="solves-menu-item" data-hact="copy-res">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>复制结果</span>
+        </button>
+        <button type="button" class="solves-menu-item" data-hact="copy-eq">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>复制方程</span>
+        </button>
+        <button type="button" class="solves-menu-item" data-hact="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
+          <span>备注</span>
+        </button>
+
+        <div class="solves-menu-colors" id="solvesMenuColors">
+          <button type="button" class="solves-color-dot" data-color="#ff8a93" style="background:#ff8a93" aria-label="红色"></button>
+          <button type="button" class="solves-color-dot" data-color="#ffbe98" style="background:#ffbe98" aria-label="橙色"></button>
+          <button type="button" class="solves-color-dot" data-color="#ffe26a" style="background:#ffe26a" aria-label="黄色"></button>
+          <button type="button" class="solves-color-dot" data-color="#95f5b3" style="background:#95f5b3" aria-label="绿色"></button>
+          <button type="button" class="solves-color-dot" data-color="#98e5ff" style="background:#98e5ff" aria-label="蓝色"></button>
+          <button type="button" class="solves-color-dot" data-color="#d3b4ff" style="background:#d3b4ff" aria-label="紫色"></button>
+          <button type="button" class="solves-color-dot" data-color="#cfd4e6" style="background:#cfd4e6" aria-label="灰色"></button>
+        </div>
+
+        <div class="solves-menu-divider"></div>
+
+        <button type="button" class="solves-menu-item is-danger" data-hact="delete">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <span>删除</span>
+        </button>
       </div>
     </div>
   </div>
@@ -14749,6 +15166,259 @@
         activeVaultNumInput.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });
+
+  
+    // ============================================================
+    // v10.32: COLLAPSIBLE SOLVES HISTORY OVERLAY + POPOVER MENU (IMAGE 2)
+    // ============================================================
+    const solvesHistoryOverlay = document.getElementById('solvesHistoryOverlay');
+    const solvesHistoryList = document.getElementById('solvesHistoryList');
+    const solvesHistoryToggleBtn = document.getElementById('solvesHistoryToggleBtn');
+    const solvesHistoryCloseBtn = document.getElementById('solvesHistoryCloseBtn');
+    const solvesHistMoreBtn = document.getElementById('solvesHistMoreBtn');
+    const solvesHistDot = document.getElementById('solvesHistDot');
+    const solvesHistNoteBar = document.getElementById('solvesHistNoteBar');
+    const solvesHistNoteInput = document.getElementById('solvesHistNoteInput');
+    const solvesHistNoteSaveBtn = document.getElementById('solvesHistNoteSaveBtn');
+    const solvesRecordMenuMask = document.getElementById('solvesRecordMenuMask');
+    const solvesMenuColors = document.getElementById('solvesMenuColors');
+
+    let activeHistMenuIdx = -1;
+    let activeHistNoteIdx = -1;
+
+    function updateSolvesHistDot() {
+      const tape = getCalcTape();
+      if (solvesHistDot) solvesHistDot.classList.toggle('hidden', tape.length === 0);
+    }
+
+    function renderSolvesHistoryOverlay() {
+      const tape = getCalcTape();
+      updateSolvesHistDot();
+      solvesHistoryList.innerHTML = '';
+      if (tape.length === 0) {
+        solvesHistoryList.innerHTML = '<div class="solves-hist-empty">暂无计算记录</div>';
+        return;
+      }
+      tape.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'solves-hist-row' + (idx === activeHistMenuIdx ? ' is-selected' : '');
+
+        const left = document.createElement('div');
+        left.className = 'solves-hist-row-left';
+
+        if (item.color) {
+          const dot = document.createElement('span');
+          dot.className = 'solves-hist-row-dot';
+          dot.style.background = item.color;
+          left.appendChild(dot);
+        }
+
+        const noteStr = String(item.note || '').trim();
+        if (noteStr) {
+          const nIcon = document.createElement('span');
+          nIcon.className = 'solves-hist-row-note-icon';
+          nIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>';
+          left.appendChild(nIcon);
+          const nTxt = document.createElement('span');
+          nTxt.className = 'solves-hist-row-note-text';
+          nTxt.textContent = noteStr;
+          left.appendChild(nTxt);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'solves-hist-row-right';
+
+        const exprEl = document.createElement('div');
+        exprEl.className = 'solves-hist-row-expr';
+        exprEl.innerHTML = escapeHtml(item.expr).replace(/([+−×÷])/g, '<span class="s-op">$1</span>');
+
+        const resEl = document.createElement('div');
+        resEl.className = 'solves-hist-row-res';
+        resEl.textContent = `= ${fmt(item.result)}`;
+        if (item.color) resEl.style.color = item.color;
+
+        right.appendChild(exprEl);
+        right.appendChild(resEl);
+        row.appendChild(left);
+        row.appendChild(right);
+
+        row.addEventListener('click', () => {
+          openSolvesRecordMenu(idx);
+        });
+
+        solvesHistoryList.appendChild(row);
+      });
+    }
+
+    function openSolvesHistoryOverlay() {
+      activeHistMenuIdx = -1;
+      activeHistNoteIdx = -1;
+      solvesHistNoteBar.classList.add('hidden');
+      solvesRecordMenuMask.classList.remove('show');
+      renderSolvesHistoryOverlay();
+      solvesHistoryOverlay.classList.add('show');
+      solvesHistoryOverlay.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        solvesHistoryList.scrollTop = solvesHistoryList.scrollHeight;
+      });
+    }
+
+    function closeSolvesHistoryOverlay() {
+      solvesHistNoteInput.blur();
+      solvesHistNoteBar.classList.add('hidden');
+      solvesRecordMenuMask.classList.remove('show');
+      solvesHistoryOverlay.classList.remove('show');
+      solvesHistoryOverlay.setAttribute('aria-hidden', 'true');
+      activeHistMenuIdx = -1;
+      activeHistNoteIdx = -1;
+    }
+
+    function openSolvesRecordMenu(idx) {
+      const tape = getCalcTape();
+      if (!tape[idx]) return;
+      activeHistMenuIdx = idx;
+      const curColor = tape[idx].color || '';
+      solvesMenuColors.querySelectorAll('.solves-color-dot').forEach(dot => {
+        dot.classList.toggle('is-active', dot.getAttribute('data-color') === curColor);
+      });
+      renderSolvesHistoryOverlay();
+      solvesRecordMenuMask.classList.add('show');
+    }
+
+    function closeSolvesRecordMenu() {
+      solvesRecordMenuMask.classList.remove('show');
+      activeHistMenuIdx = -1;
+      renderSolvesHistoryOverlay();
+    }
+
+    if (solvesHistoryToggleBtn) {
+      solvesHistoryToggleBtn.addEventListener('click', () => {
+        playSolvesClick('op');
+        openSolvesHistoryOverlay();
+      });
+    }
+
+    if (solvesHistoryCloseBtn) {
+      solvesHistoryCloseBtn.addEventListener('click', () => {
+        playSolvesClick('op');
+        closeSolvesHistoryOverlay();
+      });
+    }
+
+    if (solvesHistMoreBtn) {
+      solvesHistMoreBtn.addEventListener('click', () => {
+        const tape = getCalcTape();
+        if (tape.length === 0) {
+          showToast('暂无计算记录');
+          return;
+        }
+        state.calcHistory = [];
+        saveState();
+        solvesTapeDirty = true;
+        renderSolvesHistoryOverlay();
+        renderDrawerSheet();
+        showToast('已清空全部计算记录');
+      });
+    }
+
+    if (solvesRecordMenuMask) {
+      solvesRecordMenuMask.addEventListener('click', (e) => {
+        if (e.target === solvesRecordMenuMask) closeSolvesRecordMenu();
+      });
+    }
+
+    // Popover menu actions
+    document.querySelectorAll('#solvesRecordMenu .solves-menu-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-hact');
+        const tape = getCalcTape();
+        const item = tape[activeHistMenuIdx];
+        if (!item) return;
+
+        if (act === 'paste-res') {
+          const valStr = String(round2(num(item.result)));
+          if (solvesJustEvaluated) {
+            drawerExprStr = valStr;
+            solvesCursor = drawerExprStr.length;
+            solvesJustEvaluated = false;
+          } else {
+            insertAtSolvesCursor(valStr);
+          }
+          renderDrawerSheet();
+          closeSolvesHistoryOverlay();
+          showToast(`已粘贴结果 ${fmt(item.result)}`);
+        } else if (act === 'paste-expr') {
+          const raw = item.rawExpr ? String(item.rawExpr) : plainToRawExpr(item.expr);
+          drawerExprStr = raw;
+          solvesCursor = drawerExprStr.length;
+          solvesJustEvaluated = false;
+          renderDrawerSheet();
+          closeSolvesHistoryOverlay();
+          showToast('已粘贴表达式');
+        } else if (act === 'copy-res') {
+          copyText(String(round2(num(item.result))));
+          closeSolvesRecordMenu();
+          showToast(`已复制结果 ${fmt(item.result)}`);
+        } else if (act === 'copy-eq') {
+          copyText(`${item.expr} = ${fmt(item.result)}`);
+          closeSolvesRecordMenu();
+          showToast('已复制方程');
+        } else if (act === 'note') {
+          activeHistNoteIdx = activeHistMenuIdx;
+          solvesRecordMenuMask.classList.remove('show');
+          solvesHistNoteInput.value = item.note || '';
+          solvesHistNoteBar.classList.remove('hidden');
+          setTimeout(() => solvesHistNoteInput.focus(), 40);
+        } else if (act === 'delete') {
+          tape.splice(activeHistMenuIdx, 1);
+          state.calcHistory = tape;
+          saveState();
+          solvesTapeDirty = true;
+          closeSolvesRecordMenu();
+          renderDrawerSheet();
+          showToast('已删除该条记录');
+        }
+      });
+    });
+
+    // Popover 7 color dots
+    if (solvesMenuColors) {
+      solvesMenuColors.querySelectorAll('.solves-color-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const tape = getCalcTape();
+          const item = tape[activeHistMenuIdx];
+          if (!item) return;
+          const col = dot.getAttribute('data-color');
+          item.color = (item.color === col) ? '' : col;
+          saveState();
+          closeSolvesRecordMenu();
+        });
+      });
+    }
+
+    // Save note inside history overlay
+    if (solvesHistNoteSaveBtn) {
+      solvesHistNoteSaveBtn.addEventListener('click', () => {
+        const tape = getCalcTape();
+        if (activeHistNoteIdx >= 0 && tape[activeHistNoteIdx]) {
+          tape[activeHistNoteIdx].note = solvesHistNoteInput.value.trim();
+          saveState();
+        }
+        solvesHistNoteInput.blur();
+        solvesHistNoteBar.classList.add('hidden');
+        activeHistNoteIdx = -1;
+        renderSolvesHistoryOverlay();
+        showToast('备注已保存');
+      });
+    }
+
+    // Hook into renderSolvesTape so the history dot always stays in sync
+    const _origRenderSolvesTape = renderSolvesTape;
+    renderSolvesTape = function() {
+      _origRenderSolvesTape();
+      updateSolvesHistDot();
+    };
+    updateSolvesHistDot();
 
   </script>
 </body>
