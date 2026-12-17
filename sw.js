@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.28-dodge-live-area';
+const CACHE_NAME = 'daily-cash-v10.29-solves-exact';
 const ASSETS = [
   './',
   './index.html',
