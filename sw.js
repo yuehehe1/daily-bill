@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.32-solves-history-menu';
+const CACHE_NAME = 'daily-cash-v10.33-airy-solves-keypad';
 const ASSETS = [
   './',
   './index.html',

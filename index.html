@@ -10532,6 +10532,102 @@
       margin: 2px 10px 4px;
     }
 
+  
+    /* ============================================================
+       v10.33: AIRY SOLVES KEYBOARD PROPORTIONS
+       - Wider left/right side margins (18px) so keys aren't stretched edge-to-edge
+       - Generous 14px x 13px gaps for breathable dark negative space
+       - Compact, refined oval key proportions & deeper midnight backdrop
+       ============================================================ */
+
+    /* Deeper midnight backdrop for higher visual cleanliness */
+    #drawerSheetMask .drawer-sheet,
+    body.drawer-fullscreen #drawerSheetMask,
+    body.drawer-fullscreen #drawerSheetMask .drawer-sheet {
+      background-color: #101122 !important;
+    }
+
+    /* 1. Cash Drawer Solves Keypad: wider side margins + larger gaps + compact oval pills */
+    #solvesKpGrid {
+      padding: 0 18px !important;
+      gap: 14px 13px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .lux-left-col {
+      flex: 0.96 1 0% !important;
+      min-height: 170px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage {
+      flex: 1.04 1 0% !important;
+      min-height: 292px !important;
+      max-height: 356px !important;
+    }
+
+    #solvesKpGrid .solves-key {
+      font-size: 26px !important;
+      font-weight: 400 !important;
+      background: #21233d !important;
+      border: 1px solid rgba(138, 146, 198, 0.25) !important;
+    }
+
+    #solvesKpGrid .solves-key.s-fn {
+      font-size: 23px !important;
+      background: #21233d !important;
+      border: 1px solid rgba(138, 146, 198, 0.25) !important;
+    }
+
+    #solvesKpGrid .solves-key.s-zero {
+      background: #17182e !important;
+      border: 1px solid rgba(138, 146, 198, 0.24) !important;
+      padding-left: calc(25% - 11px) !important;
+    }
+
+    #solvesKpGrid .s-op-svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    #solvesKpGrid .s-op-svg.s-del-svg {
+      width: 23px !important;
+      height: 17px !important;
+    }
+
+    /* 2. Apply matching airy margins & gaps to Meal/Refund/BaseFund/Morning keypads */
+    .solves-unified-kp:not(.solves-mini-kp) {
+      padding: 2px 14px !important;
+      gap: 13px 12px !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn {
+      height: 50px !important;
+      font-size: 25px !important;
+      background: #21233d !important;
+      border: 1px solid rgba(138, 146, 198, 0.25) !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.kp-zero {
+      background: #17182e !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.fn {
+      font-size: 20px !important;
+    }
+
+    /* Keep short-wide split screen compact */
+    body.sheet-short #solvesKpGrid {
+      padding: 0 10px !important;
+      gap: 9px 10px !important;
+    }
+
+    body.sheet-short #solvesKpGrid .solves-key {
+      font-size: 20px !important;
+    }
+
+    body.sheet-short #solvesKpGrid .solves-key.s-fn {
+      font-size: 17px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -10544,7 +10640,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.32</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.33</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
