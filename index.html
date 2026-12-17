@@ -8372,6 +8372,178 @@
       opacity: 0.55;
     }
 
+  
+    /* ============================================================
+       v10.18: SOLVES ULTRA-CLEAN ICON BAR & BORDERLESS CANVAS
+       ============================================================ */
+    .solves-icon-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px !important;
+      min-height: 36px;
+    }
+
+    .solves-icon-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .solves-mode-seg {
+      background: rgba(34, 36, 66, 0.72) !important;
+      border: 1px solid rgba(152, 229, 255, 0.16) !important;
+      border-radius: 999px !important;
+      padding: 3px !important;
+      gap: 2px !important;
+    }
+
+    .solves-icon-seg {
+      width: 36px;
+      height: 28px;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b729b !important;
+    }
+
+    .solves-icon-seg svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .solves-icon-seg.active {
+      background: rgba(152, 229, 255, 0.18) !important;
+      color: #98e5ff !important;
+    }
+
+    .solves-icon-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: #98e5ff;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease, opacity 0.12s ease;
+    }
+
+    .solves-icon-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .solves-icon-btn:active {
+      background: rgba(152, 229, 255, 0.14);
+      transform: scale(0.92);
+    }
+
+    .solves-icon-btn.active {
+      color: #95f5b3;
+    }
+
+    .solves-icon-btn.is-muted {
+      color: #636991;
+      opacity: 0.75;
+    }
+
+    .solves-note-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #95f5b3;
+    }
+
+    /* Hide redundant top-right close icon on fullscreen (bottom-left ← already closes cleanly) */
+    body.drawer-fullscreen .solves-wide-close {
+      display: none !important;
+    }
+
+    /* Seamless borderless Solves canvas (palm leaf silhouette shines right through!) */
+    .solves-display-card {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 2px 4px 4px !important;
+      box-shadow: none !important;
+    }
+
+    .solves-tape {
+      border-bottom: 1px solid rgba(152, 229, 255, 0.1) !important;
+    }
+
+    .solves-live-strip {
+      border-top: 1px solid rgba(152, 229, 255, 0.1) !important;
+      padding-top: 6px !important;
+    }
+
+    .solves-inline-del {
+      background: transparent !important;
+      color: #9ca3c2 !important;
+      width: 36px;
+      height: 28px;
+      padding: 0;
+    }
+
+    .solves-inline-del svg {
+      width: 28px;
+      height: 20px;
+    }
+
+    .solves-inline-del.is-pressed,
+    .solves-inline-del:active {
+      background: transparent !important;
+      color: #ffffff !important;
+      transform: scale(0.92);
+    }
+
+    .solves-action-btn.back,
+    .denom-confirm-btn.reset {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .solves-action-btn.back svg,
+    .denom-confirm-btn.reset svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .solves-confirm-bar {
+      grid-template-columns: 0.72fr 2.28fr !important;
+    }
+
+    .denom-confirm-bar {
+      grid-template-columns: 0.72fr 0.72fr 1.86fr !important;
+    }
+
+    .solves-tape-note-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .solves-tape-note-btn svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.7;
+    }
+
+    .solves-preview-row.is-empty {
+      visibility: hidden;
+    }
+
   </style>
 </head>
 <body>
@@ -8384,7 +8556,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.17</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.18</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -8593,78 +8765,95 @@
     </div>
   </div>
 
-  <!-- 2. 钱箱盘点 · Solves 风格计算器 + 实时试算 + 面额点钞 -->
+  <!-- 2. 钱箱盘点 · Solves 极简图标版 + 实时试算 + 面额点钞 -->
   <div class="sheet-mask" id="drawerSheetMask">
     <div class="keypad-sheet drawer-sheet">
       <div class="drawer-grabber"></div>
-      <div class="drawer-sheet-head">
-        <div class="drawer-head-left">
-          <span class="drawer-head-title" id="luxDrawerTitle">钱箱盘点</span>
-          <div class="drawer-seg">
-            <button type="button" class="drawer-seg-btn active" id="tabDrawerCalc">Solves 计算器</button>
-            <button type="button" class="drawer-seg-btn" id="tabDrawerDenom">面额点钞</button>
+
+      <!-- 单行极简 Solves 图标工具栏（去重：删掉重复标题、重复标签、重复右上角关闭） -->
+      <div class="drawer-sheet-head solves-icon-bar">
+        <div class="solves-icon-group">
+          <div class="drawer-seg solves-mode-seg" role="tablist" aria-label="盘点模式">
+            <button type="button" class="drawer-seg-btn solves-icon-seg active" id="tabDrawerCalc" title="计算器" aria-label="计算器">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="8.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button type="button" class="drawer-seg-btn solves-icon-seg" id="tabDrawerDenom" title="面额点钞" aria-label="面额点钞">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><line x1="6" y1="9.5" x2="6" y2="14.5"/><line x1="18" y1="9.5" x2="18" y2="14.5"/></svg>
+            </button>
           </div>
+
+          <button type="button" class="solves-icon-btn" id="solvesNoteToggleBtn" title="加备注" aria-label="加备注">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg>
+            <span class="solves-note-dot hidden" id="solvesNoteDot"></span>
+          </button>
+
+          <button type="button" class="solves-icon-btn" id="solvesSoundToggleBtn" title="开关轻按键音效" aria-label="按键音效">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+
+          <button type="button" class="solves-icon-btn hidden" id="solvesClearTapeBtn" title="清空历史纸带" aria-label="清空历史">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+
+          <button type="button" class="solves-icon-btn" id="luxQuickClearBtn" title="归零" aria-label="归零">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          </button>
         </div>
-        <button type="button" class="drawer-close-btn" id="closeDrawerSheetBtn" aria-label="关闭">×</button>
+
+        <button type="button" class="solves-icon-btn solves-wide-close" id="closeDrawerSheetBtn" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <div class="drawer-body-grid">
-        <!-- 左/上：Solves 纸带历史 + 实时表达式屏 + 核算试算条 -->
+        <!-- 左/上：无边框 Solves 纸带历史 + 实时表达式屏 + 精简试算条 -->
         <div class="sheet-col lux-left-col">
           <div class="solves-display-card">
-            <div class="solves-top">
-              <span class="solves-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
-              <div class="solves-top-actions">
-                <button type="button" class="solves-mini-btn" id="solvesSoundToggleBtn" title="开关轻按键音效">🔊</button>
-                <button type="button" class="solves-mini-btn" id="solvesNoteToggleBtn">+ 备注</button>
-                <button type="button" class="solves-mini-btn hidden" id="solvesClearTapeBtn">清历史</button>
-                <button type="button" class="solves-mini-btn" id="luxQuickClearBtn">归零</button>
-              </div>
-            </div>
-
             <div class="solves-note-bar hidden" id="solvesNoteBar">
-              <input type="text" id="solvesNoteInput" placeholder="给当前算式加备注（如：大钞、零钱袋）" />
-              <button type="button" id="solvesNoteDoneBtn">完成</button>
+              <input type="text" id="solvesNoteInput" placeholder="输入备注（如：大钞、零钱袋）" />
+              <button type="button" id="solvesNoteDoneBtn" aria-label="完成">✓</button>
             </div>
 
-            <!-- Solves 可滚动算式历史纸带（点击历史结果可直接带入继续算） -->
+            <!-- Solves 可滚动算式历史纸带 -->
             <div class="solves-tape" id="solvesTape">
-              <div class="solves-tape-empty">按 = 保存算式到历史纸带，点结果可复用</div>
+              <div class="solves-tape-empty"></div>
             </div>
 
-            <!-- Solves 实时算式 & 同行删除键 & 实时结果预览 -->
+            <!-- Solves 实时算式 & 同行删除图标 & 实时结果预览 -->
             <div class="solves-live-area">
               <div class="solves-expr-row">
-                <div class="solves-expr-line is-placeholder" id="solvesExprLine">0</div>
-                <button type="button" class="solves-inline-del" id="solvesInlineDelBtn" aria-label="删除">⌫</button>
+                <div class="solves-expr-line is-placeholder" id="solvesExprLine"></div>
+                <button type="button" class="solves-inline-del" id="solvesInlineDelBtn" aria-label="删除">
+                  <svg viewBox="0 0 28 20" fill="none"><path d="M9.2 1.5H23C24.933 1.5 26.5 3.067 26.5 5V15C26.5 16.933 24.933 18.5 23 18.5H9.2C8.32 18.5 7.48 18.13 6.89 17.48L1.9 11.98C0.88 10.86 0.88 9.14 1.9 8.02L6.89 2.52C7.48 1.87 8.32 1.5 9.2 1.5Z" fill="currentColor" fill-opacity="0.88"/><path d="M13.5 6.8L19.5 13.2M19.5 6.8L13.5 13.2" stroke="#131426" stroke-width="2.1" stroke-linecap="round"/></svg>
+                </button>
               </div>
-              <div class="solves-preview-row">
-                <span class="solves-preview-eq" id="solvesPreviewEq">=</span>
-                <span class="solves-preview-val" id="solvesPreviewVal">¥0</span>
+              <div class="solves-preview-row" id="solvesPreviewRow">
+                <span class="solves-preview-eq" id="solvesPreviewEq"></span>
+                <span class="solves-preview-val" id="solvesPreviewVal"></span>
               </div>
             </div>
 
-            <!-- 实时核算试算条（保留底金 / 应交 / 办卡联动） -->
+            <!-- 精简实时核算试算条 -->
             <div class="solves-live-strip">
               <div class="solves-stat">
-                <div class="solves-stat-label">当前底金</div>
+                <div class="solves-stat-label">底金</div>
                 <div class="solves-stat-val" id="luxLiveBase">¥500</div>
               </div>
               <div class="solves-stat">
-                <div class="solves-stat-label" id="luxLiveSurplusLabel">预计应交</div>
+                <div class="solves-stat-label" id="luxLiveSurplusLabel">应交</div>
                 <div class="solves-stat-val gold" id="luxLiveSurplus">—</div>
               </div>
               <div class="solves-stat">
-                <div class="solves-stat-label">倒推办卡</div>
+                <div class="solves-stat-label">办卡</div>
                 <div class="solves-stat-val emerald" id="luxLiveCard">—</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 右/下：模式切换区（等高锁定，切换不跳动） -->
+        <!-- 右/下：模式切换区 -->
         <div class="sheet-col drawer-mode-stage">
-          <!-- 模式A：快速面额条 + Solves 经典 4×5 键盘 + 底部确认条 -->
+          <!-- 模式A：Solves 经典 4×5 胶囊键盘 + 极简底部确认条 -->
           <div id="drawerCalcPanel">
             <div class="solves-kp-grid" id="solvesKpGrid">
               <button type="button" class="solves-key s-fn" data-skey="(">(</button>
@@ -8693,8 +8882,10 @@
             </div>
 
             <div class="solves-confirm-bar">
-              <button type="button" class="solves-action-btn back" id="solvesBackBtn">← 返回</button>
-              <button type="button" class="solves-action-btn confirm" id="solvesConfirmBtn">确认盘点入账</button>
+              <button type="button" class="solves-action-btn back" id="solvesBackBtn" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="solves-action-btn confirm" id="solvesConfirmBtn">✓ 确认入账</button>
             </div>
           </div>
 
@@ -8783,17 +8974,21 @@
 
               <div class="denom-history-box hidden" id="denomHistoryBox">
                 <div class="denom-history-head">
-                  <span>本班点钞参考记录（点按可回填）</span>
-                  <span id="denomHistoryCount">0 条</span>
+                  <span>点钞记录</span>
+                  <span id="denomHistoryCount">0</span>
                 </div>
                 <div class="denom-history-list" id="denomHistoryList"></div>
               </div>
             </div>
 
             <div class="denom-confirm-bar">
-              <button type="button" class="denom-confirm-btn reset" id="denomBackBtn">← 返回</button>
-              <button type="button" class="denom-confirm-btn reset" id="denomResetBtn">清空</button>
-              <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">确认盘点入账</button>
+              <button type="button" class="denom-confirm-btn reset" id="denomBackBtn" aria-label="返回">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="denom-confirm-btn reset" id="denomResetBtn" aria-label="清空">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </button>
+              <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">✓ 确认入账</button>
             </div>
           </div>
         </div>
@@ -10525,8 +10720,6 @@
     // 2. SOLVES-STYLE CASH DRAWER CALCULATOR (钱箱盘点 · Solves 完整交互版)
     // ============================================================
     const drawerSheetMask = document.getElementById('drawerSheetMask');
-    const luxDrawerTitle = document.getElementById('luxDrawerTitle');
-    const luxShiftBadge = document.getElementById('luxShiftBadge');
     const solvesTapeEl = document.getElementById('solvesTape');
     const solvesClearTapeBtn = document.getElementById('solvesClearTapeBtn');
     const solvesSoundToggleBtn = document.getElementById('solvesSoundToggleBtn');
@@ -10568,9 +10761,13 @@
       } catch (e) {}
     }
 
+    const SVG_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const SVG_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    const SVG_NOTE_MINI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
     function syncSolvesSoundUI() {
       if (!solvesSoundToggleBtn) return;
-      solvesSoundToggleBtn.textContent = solvesSoundOn ? '🔊' : '🔇';
+      solvesSoundToggleBtn.innerHTML = solvesSoundOn ? SVG_SOUND_ON : SVG_SOUND_OFF;
       solvesSoundToggleBtn.classList.toggle('is-muted', !solvesSoundOn);
     }
     syncSolvesSoundUI();
@@ -10612,22 +10809,17 @@
 
     function syncSolvesNoteUI() {
       const isCalc = drawerTab === 'calc';
+      const noteDot = document.getElementById('solvesNoteDot');
       solvesNoteToggleBtn.classList.toggle('hidden', !isCalc);
       if (!isCalc) {
         solvesNoteBar.classList.add('hidden');
         solvesEditingTapeIdx = -1;
+        if (noteDot) noteDot.classList.add('hidden');
         return;
       }
-      if (solvesEditingTapeIdx >= 0) {
-        solvesNoteToggleBtn.textContent = '改历史备注';
-        solvesNoteToggleBtn.classList.add('active');
-      } else if (solvesNoteText.trim()) {
-        solvesNoteToggleBtn.textContent = `备注: ${solvesNoteText.trim().slice(0, 6)}`;
-        solvesNoteToggleBtn.classList.add('active');
-      } else {
-        solvesNoteToggleBtn.textContent = '+ 备注';
-        solvesNoteToggleBtn.classList.toggle('active', !solvesNoteBar.classList.contains('hidden'));
-      }
+      const hasNote = solvesEditingTapeIdx >= 0 || !!solvesNoteText.trim();
+      solvesNoteToggleBtn.classList.toggle('active', hasNote || !solvesNoteBar.classList.contains('hidden'));
+      if (noteDot) noteDot.classList.toggle('hidden', !hasNote);
     }
 
     function openSolvesNoteForCurrent() {
@@ -10930,7 +11122,7 @@
       solvesClearTapeBtn.classList.toggle('hidden', tape.length === 0 || drawerTab !== 'calc');
       solvesTapeEl.innerHTML = '';
       if (tape.length === 0) {
-        solvesTapeEl.innerHTML = '<div class="solves-tape-empty">上滑算式区或长按 ⌫ 清空 · 点历史可编辑或复用</div>';
+        solvesTapeEl.innerHTML = '<div class="solves-tape-empty"></div>';
         return;
       }
       tape.forEach((item, idx) => {
@@ -10941,7 +11133,7 @@
         noteBtn.type = 'button';
         const noteStr = String(item.note || '').trim();
         noteBtn.className = `solves-tape-note-btn ${noteStr ? 'has-note' : ''}`;
-        noteBtn.textContent = noteStr ? noteStr : '✎ 备注';
+        if (noteStr) noteBtn.textContent = noteStr; else noteBtn.innerHTML = SVG_NOTE_MINI;
         noteBtn.title = noteStr ? '点此修改备注' : '给这条记录加备注';
         noteBtn.addEventListener('click', () => {
           if (drawerTab !== 'calc') return;
@@ -11046,24 +11238,28 @@
         solvesExprLine.classList.toggle('is-placeholder', !hasValue);
         solvesExprLine.innerHTML = hasValue
           ? formatSolvesExprInteractive(drawerExprStr, solvesCursor)
-          : '<span class="solves-caret"></span>0';
+          : '<span class="solves-caret"></span>';
 
         // Dynamic font sizing like Solves for long expressions
         const exprLen = drawerExprStr.length;
         solvesExprLine.classList.toggle('is-medium', exprLen > 12 && exprLen <= 20);
         solvesExprLine.classList.toggle('is-small', exprLen > 20);
 
+        const previewRowEl = document.getElementById('solvesPreviewRow');
         if (!hasValue) {
-          solvesPreviewEq.textContent = '=';
-          solvesPreviewVal.textContent = '¥0';
+          if (previewRowEl) previewRowEl.classList.add('is-empty');
+          solvesPreviewEq.textContent = '';
+          solvesPreviewVal.textContent = '';
           solvesPreviewVal.className = 'solves-preview-val';
           currentVal = 0;
         } else if (!evalRes.ok) {
+          if (previewRowEl) previewRowEl.classList.remove('is-empty');
           solvesPreviewEq.textContent = '';
           solvesPreviewVal.textContent = evalRes.error;
           solvesPreviewVal.className = 'solves-preview-val is-err';
           hasValue = false;
         } else {
+          if (previewRowEl) previewRowEl.classList.remove('is-empty');
           currentVal = evalRes.value;
           solvesPreviewEq.textContent = '=';
           solvesPreviewVal.textContent = `¥${fmt(currentVal)}`;
@@ -11076,10 +11272,12 @@
         solvesExprLine.classList.toggle('is-placeholder', !hasValue);
         solvesExprLine.classList.toggle('is-medium', dExpr.length > 14 && dExpr.length <= 24);
         solvesExprLine.classList.toggle('is-small', dExpr.length > 24);
-        solvesExprLine.textContent = hasValue ? dExpr : '点下方各面额 + / +5 累加';
+        const previewRowEl = document.getElementById('solvesPreviewRow');
+        if (previewRowEl) previewRowEl.classList.toggle('is-empty', !hasValue);
+        solvesExprLine.textContent = hasValue ? dExpr : '';
 
-        solvesPreviewEq.textContent = '=';
-        solvesPreviewVal.textContent = `¥${fmt(currentVal)}`;
+        solvesPreviewEq.textContent = hasValue ? '=' : '';
+        solvesPreviewVal.textContent = hasValue ? `¥${fmt(currentVal)}` : '';
         solvesPreviewVal.className = `solves-preview-val ${hasValue ? 'is-final' : ''}`;
 
         DENOMS.forEach(d => {
@@ -11098,7 +11296,7 @@
       // Live real-time accounting preview inside display card
       const preview = computeShiftNumbers(hasValue ? currentVal : 0);
       luxLiveBase.textContent = `¥${fmt(preview.baseFund)}`;
-      luxLiveSurplusLabel.textContent = preview.needTopUp ? '预计实交' : '预计应交';
+      luxLiveSurplusLabel.textContent = preview.needTopUp ? '实交' : '应交';
 
       if (!hasValue) {
         luxLiveSurplus.textContent = '—';
@@ -11136,8 +11334,6 @@
 
     function openDrawerSheet() {
       if (isSheetGuardActive()) return;
-      luxDrawerTitle.textContent = state.phase === 'noon' ? '钱箱盘点' : '晚上钱箱盘点';
-      luxShiftBadge.textContent = state.phase === 'noon' ? '✦ 中午钱箱现金' : '✦ 晚上钱箱现金';
       drawerExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
       solvesCursor = drawerExprStr.length;
       solvesJustEvaluated = !!drawerExprStr;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.17-tactile-pro';
+const CACHE_NAME = 'daily-cash-v10.18-solves-icons';
 const ASSETS = [
   './',
   './index.html',
