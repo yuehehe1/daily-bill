@@ -7531,6 +7531,82 @@
       padding-bottom: max(6px, min(var(--safe-bottom), 10px));
     }
 
+  
+    /* ============================================================
+       v10.13: DENOMINATION COUNTER FULLSCREEN FILL (外屏/分屏面额点钞消除底部空隙)
+       ============================================================ */
+    body.drawer-fullscreen #drawerDenomPanel .denom-scroll-wrap {
+      padding-right: 0;
+    }
+
+    body.drawer-fullscreen #drawerDenomPanel .denom-list {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    body.drawer-fullscreen #drawerDenomPanel .denom-row {
+      flex: 1 0 auto;
+      min-height: 46px;
+      padding: 6px 12px;
+      border-radius: 14px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-tag {
+      height: 34px;
+      width: 60px;
+      font-size: 14px;
+      border-radius: 9px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-sub {
+      font-size: 15px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-btn {
+      height: 38px;
+      min-width: 38px;
+      border-radius: 10px;
+      font-size: 17px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-btn.jump {
+      font-size: 13px;
+      padding: 0 9px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-cnt {
+      min-width: 30px;
+      font-size: 17px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-confirm-bar {
+      margin-top: 2px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerDenomPanel .denom-confirm-btn {
+      height: 46px;
+      border-radius: 13px;
+    }
+
+    /* Short-wide (Inner Top/Bottom Split Screen) */
+    body.drawer-fullscreen.sheet-wide #drawerDenomPanel .denom-list {
+      gap: 5px;
+    }
+
+    body.drawer-fullscreen.sheet-wide #drawerDenomPanel .denom-row {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 11px;
+    }
+
+    body.drawer-fullscreen.sheet-wide #drawerDenomPanel .denom-confirm-btn {
+      height: 36px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
   </style>
 </head>
 <body>
@@ -7543,7 +7619,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.12</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.13</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
