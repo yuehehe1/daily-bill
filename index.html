@@ -7607,6 +7607,91 @@
       font-size: 13px;
     }
 
+  
+    /* ============================================================
+       v10.14: SOLVES CALCULATOR NOTE / REMARK FEATURE (算式加备注)
+       ============================================================ */
+    .solves-mini-btn.active {
+      background: #f0f7f4;
+      border-color: #cbe3d8;
+      color: #0f6b53;
+    }
+
+    .solves-note-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 2px 0;
+    }
+
+    .solves-note-bar input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid #dfd8cc;
+      background: #faf8f5;
+      color: #1c1917;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 16px;
+      line-height: 1.25;
+      outline: none;
+    }
+
+    .solves-note-bar input:focus {
+      border-color: #0f6b53;
+      background: #ffffff;
+    }
+
+    .solves-note-bar button {
+      border: none;
+      background: #0f6b53;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .solves-note-bar button:active {
+      opacity: 0.85;
+    }
+
+    .solves-tape-note-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #c4bdb4;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: auto;
+      max-width: 38%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 1;
+    }
+
+    .solves-tape-note-btn.has-note {
+      background: #fbf4e8;
+      border-color: #ebd5b3;
+      color: #9a5b13;
+    }
+
+    .solves-tape-note-btn:active {
+      background: #f2ede5;
+      color: #44403c;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-note-bar {
+      padding-right: var(--safe-right-dodge);
+    }
+
   </style>
 </head>
 <body>
@@ -7619,7 +7704,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.13</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.14</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -7850,9 +7935,15 @@
             <div class="solves-top">
               <span class="solves-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
               <div class="solves-top-actions">
+                <button type="button" class="solves-mini-btn" id="solvesNoteToggleBtn">+ 备注</button>
                 <button type="button" class="solves-mini-btn hidden" id="solvesClearTapeBtn">清历史</button>
                 <button type="button" class="solves-mini-btn" id="luxQuickClearBtn">归零</button>
               </div>
+            </div>
+
+            <div class="solves-note-bar hidden" id="solvesNoteBar">
+              <input type="text" id="solvesNoteInput" placeholder="给当前算式加备注（如：大钞、零钱袋）" />
+              <button type="button" id="solvesNoteDoneBtn">完成</button>
             </div>
 
             <!-- Solves 可滚动算式历史纸带（点击历史结果可直接带入继续算） -->
@@ -9755,6 +9846,10 @@
     const luxShiftBadge = document.getElementById('luxShiftBadge');
     const solvesTapeEl = document.getElementById('solvesTape');
     const solvesClearTapeBtn = document.getElementById('solvesClearTapeBtn');
+    const solvesNoteToggleBtn = document.getElementById('solvesNoteToggleBtn');
+    const solvesNoteBar = document.getElementById('solvesNoteBar');
+    const solvesNoteInput = document.getElementById('solvesNoteInput');
+    const solvesNoteDoneBtn = document.getElementById('solvesNoteDoneBtn');
     const solvesExprLine = document.getElementById('solvesExprLine');
     const solvesPreviewEq = document.getElementById('solvesPreviewEq');
     const solvesPreviewVal = document.getElementById('solvesPreviewVal');
@@ -9769,6 +9864,89 @@
 
     let solvesJustEvaluated = false;
     let solvesCursor = 0; // Caret position inside drawerExprStr (0..drawerExprStr.length)
+    let solvesNoteText = '';
+    let solvesEditingTapeIdx = -1;
+
+    function syncSolvesNoteUI() {
+      const isCalc = drawerTab === 'calc';
+      solvesNoteToggleBtn.classList.toggle('hidden', !isCalc);
+      if (!isCalc) {
+        solvesNoteBar.classList.add('hidden');
+        solvesEditingTapeIdx = -1;
+        return;
+      }
+      if (solvesEditingTapeIdx >= 0) {
+        solvesNoteToggleBtn.textContent = '改历史备注';
+        solvesNoteToggleBtn.classList.add('active');
+      } else if (solvesNoteText.trim()) {
+        solvesNoteToggleBtn.textContent = `备注: ${solvesNoteText.trim().slice(0, 6)}`;
+        solvesNoteToggleBtn.classList.add('active');
+      } else {
+        solvesNoteToggleBtn.textContent = '+ 备注';
+        solvesNoteToggleBtn.classList.toggle('active', !solvesNoteBar.classList.contains('hidden'));
+      }
+    }
+
+    function openSolvesNoteForCurrent() {
+      solvesEditingTapeIdx = -1;
+      solvesNoteInput.placeholder = '给当前算式加备注（如：大钞、零钱袋）';
+      solvesNoteInput.value = solvesNoteText;
+      solvesNoteBar.classList.remove('hidden');
+      syncSolvesNoteUI();
+      setTimeout(() => solvesNoteInput.focus(), 30);
+    }
+
+    function openSolvesNoteForTape(idx) {
+      const tape = getCalcTape();
+      if (!tape[idx]) return;
+      solvesEditingTapeIdx = idx;
+      solvesNoteInput.placeholder = '修改这条历史的备注（清空可删除）';
+      solvesNoteInput.value = tape[idx].note || '';
+      solvesNoteBar.classList.remove('hidden');
+      syncSolvesNoteUI();
+      setTimeout(() => solvesNoteInput.focus(), 30);
+    }
+
+    function closeSolvesNoteBar() {
+      solvesNoteInput.blur();
+      solvesNoteBar.classList.add('hidden');
+      solvesEditingTapeIdx = -1;
+      syncSolvesNoteUI();
+      setTimeout(() => checkAndHealViewport(true), 80);
+    }
+
+    solvesNoteToggleBtn.addEventListener('click', () => {
+      if (!solvesNoteBar.classList.contains('hidden') && solvesEditingTapeIdx === -1) {
+        closeSolvesNoteBar();
+      } else {
+        openSolvesNoteForCurrent();
+      }
+    });
+
+    solvesNoteInput.addEventListener('input', () => {
+      const val = solvesNoteInput.value;
+      if (solvesEditingTapeIdx >= 0) {
+        const tape = getCalcTape();
+        if (tape[solvesEditingTapeIdx]) {
+          tape[solvesEditingTapeIdx].note = val.trim();
+          saveState();
+          syncSolvesNoteUI();
+      renderSolvesTape();
+        }
+      } else {
+        solvesNoteText = val;
+        syncSolvesNoteUI();
+      }
+    });
+
+    solvesNoteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        closeSolvesNoteBar();
+      }
+    });
+
+    solvesNoteDoneBtn.addEventListener('click', closeSolvesNoteBar);
 
     function clampSolvesCursor() {
       if (solvesCursor < 0) solvesCursor = 0;
@@ -10012,9 +10190,20 @@
         solvesTapeEl.innerHTML = '<div class="solves-tape-empty">按 = 存入纸带 · 点算式可编辑 · 点结果可复用</div>';
         return;
       }
-      tape.forEach(item => {
+      tape.forEach((item, idx) => {
         const row = document.createElement('div');
         row.className = 'solves-tape-item';
+
+        const noteBtn = document.createElement('button');
+        noteBtn.type = 'button';
+        const noteStr = String(item.note || '').trim();
+        noteBtn.className = `solves-tape-note-btn ${noteStr ? 'has-note' : ''}`;
+        noteBtn.textContent = noteStr ? noteStr : '✎ 备注';
+        noteBtn.title = noteStr ? '点此修改备注' : '给这条记录加备注';
+        noteBtn.addEventListener('click', () => {
+          if (drawerTab !== 'calc') return;
+          openSolvesNoteForTape(idx);
+        });
 
         const exprBtn = document.createElement('button');
         exprBtn.type = 'button';
@@ -10027,6 +10216,10 @@
           drawerExprStr = raw;
           solvesCursor = drawerExprStr.length;
           solvesJustEvaluated = false;
+          if (noteStr) {
+            solvesNoteText = noteStr;
+            solvesEditingTapeIdx = -1;
+          }
           renderDrawerSheet();
           showToast('已粘贴算式，可点中间修改');
         });
@@ -10056,6 +10249,7 @@
           showToast(`已带入 ¥${fmt(item.result)}`);
         });
 
+        row.appendChild(noteBtn);
         row.appendChild(exprBtn);
         row.appendChild(resBtn);
         solvesTapeEl.appendChild(row);
@@ -10178,6 +10372,10 @@
       drawerExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
       solvesCursor = drawerExprStr.length;
       solvesJustEvaluated = !!drawerExprStr;
+      solvesNoteText = '';
+      solvesEditingTapeIdx = -1;
+      solvesNoteInput.value = '';
+      solvesNoteBar.classList.add('hidden');
       drawerTab = 'calc';
       renderDrawerSheet();
       drawerSheetMask.classList.add('show');
@@ -10185,6 +10383,9 @@
 
     function closeDrawerSheet() {
       armSheetCloseGuard();
+      solvesNoteInput.blur();
+      solvesNoteBar.classList.add('hidden');
+      solvesEditingTapeIdx = -1;
       drawerSheetMask.classList.remove('show');
       setTimeout(() => checkAndHealViewport(true), 80);
     }
@@ -10237,16 +10438,22 @@
           showToast(res.error);
           return;
         }
-        if (hasSolvesOp(drawerExprStr)) {
+        const curNote = solvesNoteText.trim();
+        if (hasSolvesOp(drawerExprStr) || curNote) {
           const tape = getCalcTape();
           tape.push({
             rawExpr: drawerExprStr,
             expr: formatSolvesExprPlain(drawerExprStr),
-            result: res.value
+            result: res.value,
+            note: curNote
           });
           if (tape.length > 25) state.calcHistory = tape.slice(-25);
           saveState();
         }
+        solvesNoteText = '';
+        solvesEditingTapeIdx = -1;
+        solvesNoteInput.value = '';
+        solvesNoteBar.classList.add('hidden');
         drawerExprStr = String(res.value);
         solvesCursor = drawerExprStr.length;
         solvesJustEvaluated = true;
@@ -10433,16 +10640,22 @@
         showToast(res.error);
         return;
       }
-      if (hasSolvesOp(cleaned)) {
+      const curNote = solvesNoteText.trim();
+      if (hasSolvesOp(cleaned) || curNote) {
         const tape = getCalcTape();
         tape.push({
           rawExpr: cleaned,
           expr: formatSolvesExprPlain(cleaned),
-          result: res.value
+          result: res.value,
+          note: curNote
         });
         if (tape.length > 25) state.calcHistory = tape.slice(-25);
         saveState();
       }
+      solvesNoteText = '';
+      solvesEditingTapeIdx = -1;
+      solvesNoteInput.value = '';
+      solvesNoteBar.classList.add('hidden');
       commitDrawerValue(res.value, false);
     });
 

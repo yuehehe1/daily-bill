@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.13-solves-denom';
+const CACHE_NAME = 'daily-cash-v10.14-solves-note';
 const ASSETS = [
   './',
   './index.html',
