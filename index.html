@@ -10053,6 +10053,139 @@
       font-size: 18px !important;
     }
 
+  
+    /* v10.30: Restore keypad top-right backspace key in flat Solves v10.29 style */
+    .solves-key.s-op.s-del-key {
+      background: #9ce7ff !important;
+      border: none !important;
+      color: #111426 !important;
+      box-shadow: none !important;
+    }
+
+  
+    /* ============================================================
+       v10.31: UNIFIED SOLVES v10.30 KEYBOARD ACROSS EVERY SINGLE PAGE
+       ============================================================ */
+    .solves-unified-kp {
+      gap: 11px !important;
+      padding: 2px 4px !important;
+    }
+
+    .solves-unified-kp .kp-btn {
+      position: relative;
+      border-radius: 999px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", sans-serif !important;
+      font-weight: 400 !important;
+      font-size: 27px !important;
+      color: #f7f9ff !important;
+      background: #232540 !important;
+      border: 1px solid rgba(138, 146, 198, 0.28) !important;
+      box-shadow: none !important;
+      height: 54px !important;
+      transition: transform 0.12s cubic-bezier(0.2, 0.85, 0.25, 1), filter 0.14s ease !important;
+    }
+
+    .solves-unified-kp .kp-btn::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+    }
+
+    .solves-unified-kp .kp-btn.is-pressed {
+      transform: scale(0.935) !important;
+      filter: brightness(1.28) !important;
+    }
+
+    .solves-unified-kp .kp-btn.fn {
+      font-size: 22px !important;
+      background: #232540 !important;
+      border: 1px solid rgba(138, 146, 198, 0.28) !important;
+      color: #f2f5ff !important;
+    }
+
+    .solves-unified-kp .kp-btn.kp-zero {
+      background: #191b32 !important;
+      border: 1px solid rgba(138, 146, 198, 0.26) !important;
+    }
+
+    .solves-unified-kp .kp-btn.span-2 {
+      grid-column: span 2;
+      justify-content: flex-start !important;
+      padding-left: calc(25% - 8px) !important;
+    }
+
+    .solves-unified-kp .kp-btn.op,
+    .solves-unified-kp .kp-btn.again {
+      background: #9ce7ff !important;
+      border: none !important;
+      color: #111426 !important;
+      font-weight: 600 !important;
+      box-shadow: none !important;
+    }
+
+    .solves-unified-kp .kp-btn.again {
+      font-size: 16px !important;
+    }
+
+    .solves-unified-kp .kp-btn.confirm-in,
+    .solves-unified-kp .kp-btn.confirm-blue {
+      background: #9af6b7 !important;
+      border: none !important;
+      color: #111426 !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      box-shadow: none !important;
+    }
+
+    .solves-unified-kp .kp-btn.confirm-out {
+      background: #ff9aa6 !important;
+      border: none !important;
+      color: #1a0c10 !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      box-shadow: none !important;
+    }
+
+    /* Compact Solves keypad inside modals (settle partial / vault edit) */
+    .solves-mini-kp {
+      gap: 8px !important;
+      padding: 4px 0 2px !important;
+    }
+
+    .solves-mini-kp .kp-btn {
+      height: 44px !important;
+      font-size: 22px !important;
+    }
+
+    .solves-mini-kp .kp-btn.fn {
+      font-size: 18px !important;
+    }
+
+    .solves-mini-kp .kp-btn.confirm-in {
+      font-size: 15px !important;
+    }
+
+    .solves-num-target {
+      cursor: pointer !important;
+      caret-color: transparent !important;
+    }
+
+    .solves-num-target.is-active-num {
+      border-color: #9ce7ff !important;
+      box-shadow: 0 0 0 1px rgba(156, 231, 255, 0.35) !important;
+    }
+
+    /* Lift bottom sheet keypads above iOS Home Bar to prevent mis-touches */
+    .keypad-sheet {
+      padding-bottom: max(26px, calc(var(--safe-bottom) + 10px)) !important;
+    }
+
+    body.sheet-short .solves-unified-kp .kp-btn {
+      height: 40px !important;
+      font-size: 20px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -10065,7 +10198,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.29</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.31</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -10253,16 +10386,20 @@
         </div>
 
         <div class="sheet-col">
-          <div class="kp-grid" id="mainKpGrid">
+          <div class="kp-grid solves-unified-kp" id="mainKpGrid">
             <button type="button" class="kp-btn" data-key="7">7</button>
             <button type="button" class="kp-btn" data-key="8">8</button>
             <button type="button" class="kp-btn" data-key="9">9</button>
-            <button type="button" class="kp-btn fn" data-key="back">⌫</button>
+            <button type="button" class="kp-btn op s-del-key" data-key="back" aria-label="删除">
+              <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+            </button>
 
             <button type="button" class="kp-btn" data-key="4">4</button>
             <button type="button" class="kp-btn" data-key="5">5</button>
             <button type="button" class="kp-btn" data-key="6">6</button>
-            <button type="button" class="kp-btn op" data-key="+">+</button>
+            <button type="button" class="kp-btn op" data-key="+" aria-label="加">
+              <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
+            </button>
 
             <button type="button" class="kp-btn" data-key="1">1</button>
             <button type="button" class="kp-btn" data-key="2">2</button>
@@ -10270,7 +10407,7 @@
             <button type="button" class="kp-btn again" id="kpRow3RightBtn" data-key="again">再记</button>
 
             <button type="button" class="kp-btn fn" data-key="clear">C</button>
-            <button type="button" class="kp-btn" data-key="0">0</button>
+            <button type="button" class="kp-btn kp-zero" data-key="0">0</button>
             <button type="button" class="kp-btn" data-key=".">.</button>
             <button type="button" class="kp-btn confirm-in" id="kpConfirmBtn" data-key="confirm">记上</button>
           </div>
@@ -10346,9 +10483,6 @@
               <div class="solves-live-divider"></div>
               <div class="solves-expr-row">
                 <div class="solves-expr-line is-placeholder" id="solvesExprLine"></div>
-                <button type="button" class="solves-inline-del" id="solvesInlineDelBtn" aria-label="删除">
-                  <svg viewBox="0 0 28 20" fill="none"><path d="M9.8 2.2H22.2C24.2 2.2 25.8 3.8 25.8 5.8V14.2C25.8 16.2 24.2 17.8 22.2 17.8H9.8C8.8 17.8 7.9 17.4 7.2 16.7L2.6 11.8C1.7 10.8 1.7 9.2 2.6 8.2L7.2 3.3C7.9 2.6 8.8 2.2 9.8 2.2Z" fill="currentColor"/><path d="M13.8 7.2L19.2 12.8M19.2 7.2L13.8 12.8" stroke="#131426" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </button>
               </div>
             </div>
 
@@ -10378,8 +10512,8 @@
               <button type="button" class="solves-key s-fn" data-skey="(">(</button>
               <button type="button" class="solves-key s-fn" data-skey=")">)</button>
               <button type="button" class="solves-key s-fn" data-skey="%">%</button>
-              <button type="button" class="solves-key s-op" data-skey="/" aria-label="除">
-                <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="7.5" y1="16.5" x2="16.5" y2="7.5"/></svg>
+              <button type="button" class="solves-key s-op s-del-key" id="solvesInlineDelBtn" aria-label="删除">
+                <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
               </button>
 
               <button type="button" class="solves-key" data-skey="7">7</button>
@@ -10577,24 +10711,30 @@
             <span class="m-calc-expr" id="mCalcExpr">0</span>
           </div>
 
-          <div class="kp-grid m-kp-grid" id="morningKpGrid">
+          <div class="kp-grid m-kp-grid solves-unified-kp" id="morningKpGrid">
             <button type="button" class="kp-btn" data-mkey="7">7</button>
             <button type="button" class="kp-btn" data-mkey="8">8</button>
             <button type="button" class="kp-btn" data-mkey="9">9</button>
-            <button type="button" class="kp-btn fn" data-mkey="back">⌫</button>
+            <button type="button" class="kp-btn op s-del-key" data-mkey="back" aria-label="删除">
+              <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+            </button>
 
             <button type="button" class="kp-btn" data-mkey="4">4</button>
             <button type="button" class="kp-btn" data-mkey="5">5</button>
             <button type="button" class="kp-btn" data-mkey="6">6</button>
-            <button type="button" class="kp-btn op" data-mkey="+">+</button>
+            <button type="button" class="kp-btn op" data-mkey="+" aria-label="加">
+              <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
+            </button>
 
             <button type="button" class="kp-btn" data-mkey="1">1</button>
             <button type="button" class="kp-btn" data-mkey="2">2</button>
             <button type="button" class="kp-btn" data-mkey="3">3</button>
-            <button type="button" class="kp-btn op" data-mkey="-">−</button>
+            <button type="button" class="kp-btn op" data-mkey="-" aria-label="减">
+              <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
+            </button>
 
             <button type="button" class="kp-btn fn" data-mkey="clear">C</button>
-            <button type="button" class="kp-btn" data-mkey="0">0</button>
+            <button type="button" class="kp-btn kp-zero" data-mkey="0">0</button>
             <button type="button" class="kp-btn" data-mkey=".">.</button>
             <button type="button" class="kp-btn confirm-in" data-mkey="next">下一项</button>
           </div>
@@ -10620,9 +10760,28 @@
       <div class="partial-panel hidden" id="settlePartialBox">
         <div class="partial-field">
           <label for="settlePaidInput" id="settlePaidLabel">本次实交 / 换出金额（元）</label>
-          <input type="number" inputmode="decimal" id="settlePaidInput" placeholder="输入实际交出的金额，如 900 或 1000" />
+          <input type="text" readonly inputmode="none" id="settlePaidInput" class="solves-num-target is-active-num" placeholder="点下方键盘输入金额" />
         </div>
         <div class="settle-actual-preview" id="settleActualPreview">少交自动存待交，多交自动扣下班底金</div>
+        <div class="kp-grid solves-unified-kp solves-mini-kp" id="settleModalKp">
+          <button type="button" class="kp-btn" data-nkey="7">7</button>
+          <button type="button" class="kp-btn" data-nkey="8">8</button>
+          <button type="button" class="kp-btn" data-nkey="9">9</button>
+          <button type="button" class="kp-btn op s-del-key" data-nkey="back" aria-label="删除">
+            <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="kp-btn" data-nkey="4">4</button>
+          <button type="button" class="kp-btn" data-nkey="5">5</button>
+          <button type="button" class="kp-btn" data-nkey="6">6</button>
+          <button type="button" class="kp-btn fn" data-nkey="clear">C</button>
+          <button type="button" class="kp-btn" data-nkey="1">1</button>
+          <button type="button" class="kp-btn" data-nkey="2">2</button>
+          <button type="button" class="kp-btn" data-nkey="3">3</button>
+          <button type="button" class="kp-btn" data-nkey=".">.</button>
+          <button type="button" class="kp-btn kp-zero span-2" data-nkey="0">0</button>
+          <button type="button" class="kp-btn" data-nkey="00">00</button>
+          <button type="button" class="kp-btn confirm-in" data-nkey="ok">确定</button>
+        </div>
         <input type="text" class="partial-note-input" id="settlePartialNote" placeholder="备注（选填，如：员工换现金、凑整多交）" />
         <button type="button" class="partial-confirm-btn" id="settlePartialConfirmBtn">按此实交金额结账</button>
       </div>
@@ -10655,12 +10814,31 @@
         <div class="partial-row-2">
           <div class="partial-field">
             <label for="vaultDeductInput">本次交走 / 换出（元）</label>
-            <input type="number" inputmode="decimal" id="vaultDeductInput" placeholder="如 900" />
+            <input type="text" readonly inputmode="none" id="vaultDeductInput" class="solves-num-target is-active-num" placeholder="点下方键盘" />
           </div>
           <div class="partial-field">
             <label for="vaultRemainInput">改后剩余待交（元）</label>
-            <input type="number" inputmode="decimal" id="vaultRemainInput" placeholder="如 88" />
+            <input type="text" readonly inputmode="none" id="vaultRemainInput" class="solves-num-target" placeholder="自动算出" />
           </div>
+        </div>
+        <div class="kp-grid solves-unified-kp solves-mini-kp" id="vaultModalKp">
+          <button type="button" class="kp-btn" data-vkey="7">7</button>
+          <button type="button" class="kp-btn" data-vkey="8">8</button>
+          <button type="button" class="kp-btn" data-vkey="9">9</button>
+          <button type="button" class="kp-btn op s-del-key" data-vkey="back" aria-label="删除">
+            <svg class="s-op-svg s-del-svg" viewBox="0 0 28 20" fill="none"><path d="M9.6 2H22.6C24.5 2 26 3.5 26 5.4V14.6C26 16.5 24.5 18 22.6 18H9.6C8.7 18 7.8 17.6 7.2 17L2.4 11.7C1.5 10.7 1.5 9.3 2.4 8.3L7.2 3C7.8 2.4 8.7 2 9.6 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.2 7.2L19.4 12.8M19.4 7.2L14.2 12.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="kp-btn" data-vkey="4">4</button>
+          <button type="button" class="kp-btn" data-vkey="5">5</button>
+          <button type="button" class="kp-btn" data-vkey="6">6</button>
+          <button type="button" class="kp-btn fn" data-vkey="clear">C</button>
+          <button type="button" class="kp-btn" data-vkey="1">1</button>
+          <button type="button" class="kp-btn" data-vkey="2">2</button>
+          <button type="button" class="kp-btn" data-vkey="3">3</button>
+          <button type="button" class="kp-btn" data-vkey=".">.</button>
+          <button type="button" class="kp-btn kp-zero span-2" data-vkey="0">0</button>
+          <button type="button" class="kp-btn" data-vkey="00">00</button>
+          <button type="button" class="kp-btn confirm-in" data-vkey="ok">保存</button>
         </div>
         <input type="text" class="partial-note-input" id="vaultEditNote" placeholder="备注（选填，如：员工换现金 900）" />
       </div>
@@ -14487,6 +14665,91 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+  
+    // ============================================================
+    // v10.31: UNIFIED SOLVES KEYPAD FOR SETTLE & VAULT MODALS + SOUND FEEDBACK
+    // ============================================================
+    function applySimpleNumKey(cur, key) {
+      let s = String(cur || '');
+      if (key === 'clear') return '';
+      if (key === 'back') return s.slice(0, -1);
+      if (key === '.') {
+        if (s.includes('.')) return s;
+        return s === '' ? '0.' : s + '.';
+      }
+      if (key === '00') {
+        if (s === '' || s === '0') return '0';
+        if (s.includes('.')) return s;
+        return s.length <= 5 ? s + '00' : s;
+      }
+      if (s.includes('.')) {
+        const dec = s.split('.')[1] || '';
+        if (dec.length >= 2) return s;
+      } else if (s.length >= 7) {
+        return s;
+      }
+      if (s === '0') return key;
+      return s + key;
+    }
+
+    // Bind Solves sound to mainKpGrid and morningKpGrid
+    document.querySelectorAll('#mainKpGrid .kp-btn, #morningKpGrid .kp-btn').forEach(btn => {
+      btn.addEventListener('pointerdown', () => {
+        const k = btn.getAttribute('data-key') || btn.getAttribute('data-mkey') || '';
+        if (k === 'confirm' || k === 'next') playSolvesClick('eq');
+        else if (k === 'back' || k === 'clear') playSolvesClick('del');
+        else if (k === '+' || k === '-' || k === 'again') playSolvesClick('op');
+        else playSolvesClick('num');
+      });
+    });
+
+    // Bind #settleModalKp -> #settlePaidInput
+    document.querySelectorAll('#settleModalKp .kp-btn').forEach(btn => {
+      bindFastTap(btn, () => {
+        const key = btn.getAttribute('data-nkey');
+        const inp = document.getElementById('settlePaidInput');
+        if (!inp) return;
+        if (key === 'ok') {
+          playSolvesClick('eq');
+          const confirmBtn = document.getElementById('settlePartialConfirmBtn');
+          if (confirmBtn) confirmBtn.click();
+          return;
+        }
+        playSolvesClick(key === 'back' || key === 'clear' ? 'del' : 'num');
+        inp.value = applySimpleNumKey(inp.value, key);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
+    // Bind #vaultModalKp -> active input (#vaultDeductInput or #vaultRemainInput)
+    let activeVaultNumInput = document.getElementById('vaultDeductInput');
+    const vDeductEl = document.getElementById('vaultDeductInput');
+    const vRemainEl = document.getElementById('vaultRemainInput');
+    function setActiveVaultNumInput(el) {
+      activeVaultNumInput = el;
+      if (vDeductEl) vDeductEl.classList.toggle('is-active-num', el === vDeductEl);
+      if (vRemainEl) vRemainEl.classList.toggle('is-active-num', el === vRemainEl);
+    }
+    if (vDeductEl) vDeductEl.addEventListener('pointerdown', (e) => { e.preventDefault(); setActiveVaultNumInput(vDeductEl); });
+    if (vRemainEl) vRemainEl.addEventListener('pointerdown', (e) => { e.preventDefault(); setActiveVaultNumInput(vRemainEl); });
+
+    document.querySelectorAll('#vaultModalKp .kp-btn').forEach(btn => {
+      bindFastTap(btn, () => {
+        const key = btn.getAttribute('data-vkey');
+        if (key === 'ok') {
+          playSolvesClick('eq');
+          const saveBtn = document.getElementById('saveVaultEditBtn');
+          if (saveBtn) saveBtn.click();
+          return;
+        }
+        if (!activeVaultNumInput) activeVaultNumInput = vDeductEl;
+        if (!activeVaultNumInput) return;
+        playSolvesClick(key === 'back' || key === 'clear' ? 'del' : 'num');
+        activeVaultNumInput.value = applySimpleNumKey(activeVaultNumInput.value, key);
+        activeVaultNumInput.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
   </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.29-solves-exact';
+const CACHE_NAME = 'daily-cash-v10.31-all-solves-keypads';
 const ASSETS = [
   './',
   './index.html',
