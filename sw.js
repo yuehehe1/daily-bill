@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.22-full-eye-comfort';
+const CACHE_NAME = 'daily-cash-v10.23-icon-confirm-del';
 const ASSETS = [
   './',
   './index.html',
