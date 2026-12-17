@@ -9851,6 +9851,14 @@
       font-size: 18px !important;
     }
 
+  
+    /* ============================================================
+       v10.28: DODGE EXPANDED STATUS PILL ON SOLVES LIVE INPUT AREA
+       ============================================================ */
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-live-area {
+      padding-right: calc(4px + var(--safe-right-dodge)) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -9863,7 +9871,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.27</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.28</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
