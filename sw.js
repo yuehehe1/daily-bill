@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.15-midnight-palm';
+const CACHE_NAME = 'daily-cash-v10.17-tactile-pro';
 const ASSETS = [
   './',
   './index.html',

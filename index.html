@@ -8281,6 +8281,97 @@
     .denom-hist-top { color: #f1f5ff !important; }
     .denom-hist-apply { color: #98e5ff !important; }
 
+  
+    /* ============================================================
+       v10.16: SOLVES SWIPE-UP CLEAR GESTURE + LONG-PRESS DEL + TAPE SINGLE DELETE
+       ============================================================ */
+    .solves-live-area {
+      touch-action: none;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .solves-live-area.is-swiping-up {
+      transform: translateY(-14px);
+      opacity: 0.35;
+    }
+
+    .solves-top {
+      flex-wrap: wrap;
+      row-gap: 5px;
+    }
+
+    .solves-tape-del-btn {
+      border: none;
+      background: transparent;
+      color: #676d96;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 22px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .solves-tape-del-btn:active {
+      background: rgba(255, 123, 138, 0.18);
+      color: #ff7b8a;
+    }
+
+  
+    /* ============================================================
+       v10.17: ZERO DEAD-ZONE HIT AREA + SPRING HIGHLIGHT FLASH + SOUND TOGGLE
+       ============================================================ */
+    #solvesKpGrid {
+      touch-action: manipulation;
+    }
+
+    .solves-key {
+      position: relative;
+      transition: transform 0.14s cubic-bezier(0.2, 0.85, 0.25, 1), background-color 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease !important;
+      will-change: transform, filter;
+    }
+
+    /* Expand touch hit-area by 4.5px in all directions to eliminate 8px gap dead-zone */
+    .solves-key::before {
+      content: "";
+      position: absolute;
+      inset: -4.5px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .solves-key.is-pressed,
+    .solves-key.is-flash {
+      transform: scale(0.935) !important;
+      filter: brightness(1.32) !important;
+      transition: transform 0.04s ease-out, filter 0.04s ease-out !important;
+    }
+
+    .solves-key.s-op.is-pressed,
+    .solves-key.s-op.is-flash {
+      filter: brightness(1.16) !important;
+      box-shadow: 0 0 14px rgba(152, 229, 255, 0.45) !important;
+    }
+
+    .solves-key.s-eq.is-pressed,
+    .solves-key.s-eq.is-flash {
+      filter: brightness(1.14) !important;
+      box-shadow: 0 0 16px rgba(149, 245, 179, 0.5) !important;
+    }
+
+    #solvesSoundToggleBtn {
+      padding: 3px 8px;
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    #solvesSoundToggleBtn.is-muted {
+      opacity: 0.55;
+    }
+
   </style>
 </head>
 <body>
@@ -8293,7 +8384,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.15</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.17</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -8524,6 +8615,7 @@
             <div class="solves-top">
               <span class="solves-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
               <div class="solves-top-actions">
+                <button type="button" class="solves-mini-btn" id="solvesSoundToggleBtn" title="开关轻按键音效">🔊</button>
                 <button type="button" class="solves-mini-btn" id="solvesNoteToggleBtn">+ 备注</button>
                 <button type="button" class="solves-mini-btn hidden" id="solvesClearTapeBtn">清历史</button>
                 <button type="button" class="solves-mini-btn" id="luxQuickClearBtn">归零</button>
@@ -10437,6 +10529,66 @@
     const luxShiftBadge = document.getElementById('luxShiftBadge');
     const solvesTapeEl = document.getElementById('solvesTape');
     const solvesClearTapeBtn = document.getElementById('solvesClearTapeBtn');
+    const solvesSoundToggleBtn = document.getElementById('solvesSoundToggleBtn');
+    const SOLVES_SOUND_KEY = 'daily_reconciliation_solves_sound_v1';
+    let solvesSoundOn = true;
+    try {
+      const savedSound = localStorage.getItem(SOLVES_SOUND_KEY);
+      if (savedSound === '0') solvesSoundOn = false;
+    } catch (e) {}
+
+    let solvesAudioCtx = null;
+    function playSolvesClick(type) {
+      if (!solvesSoundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!solvesAudioCtx) solvesAudioCtx = new AudioCtx();
+        if (solvesAudioCtx.state === 'suspended') solvesAudioCtx.resume();
+
+        const now = solvesAudioCtx.currentTime;
+        const osc = solvesAudioCtx.createOscillator();
+        const gain = solvesAudioCtx.createGain();
+        osc.type = 'sine';
+
+        // Crisp subtle iOS-like tactile tick: slightly different pitch for ops/eq/del
+        const startFreq = type === 'eq' ? 1150 : (type === 'op' ? 980 : (type === 'del' ? 680 : 860));
+        const endFreq = type === 'eq' ? 420 : (type === 'del' ? 240 : 320);
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.016);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(type === 'eq' ? 0.095 : 0.075, now + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.019);
+
+        osc.connect(gain);
+        gain.connect(solvesAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.022);
+      } catch (e) {}
+    }
+
+    function syncSolvesSoundUI() {
+      if (!solvesSoundToggleBtn) return;
+      solvesSoundToggleBtn.textContent = solvesSoundOn ? '🔊' : '🔇';
+      solvesSoundToggleBtn.classList.toggle('is-muted', !solvesSoundOn);
+    }
+    syncSolvesSoundUI();
+
+    if (solvesSoundToggleBtn) {
+      solvesSoundToggleBtn.addEventListener('click', () => {
+        solvesSoundOn = !solvesSoundOn;
+        try { localStorage.setItem(SOLVES_SOUND_KEY, solvesSoundOn ? '1' : '0'); } catch (e) {}
+        syncSolvesSoundUI();
+        if (solvesSoundOn) playSolvesClick('op');
+        showToast(solvesSoundOn ? '已开启轻按键音效' : '已静音按键音效');
+      });
+    }
+
+    let solvesTapeDirty = true;
+    function markSolvesTapeDirty() {
+      solvesTapeDirty = true;
+    }
     const solvesNoteToggleBtn = document.getElementById('solvesNoteToggleBtn');
     const solvesNoteBar = document.getElementById('solvesNoteBar');
     const solvesNoteInput = document.getElementById('solvesNoteInput');
@@ -10778,7 +10930,7 @@
       solvesClearTapeBtn.classList.toggle('hidden', tape.length === 0 || drawerTab !== 'calc');
       solvesTapeEl.innerHTML = '';
       if (tape.length === 0) {
-        solvesTapeEl.innerHTML = '<div class="solves-tape-empty">按 = 存入纸带 · 点算式可编辑 · 点结果可复用</div>';
+        solvesTapeEl.innerHTML = '<div class="solves-tape-empty">上滑算式区或长按 ⌫ 清空 · 点历史可编辑或复用</div>';
         return;
       }
       tape.forEach((item, idx) => {
@@ -10840,9 +10992,31 @@
           showToast(`已带入 ¥${fmt(item.result)}`);
         });
 
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'solves-tape-del-btn';
+        delBtn.textContent = '×';
+        delBtn.title = '删除这条历史记录';
+        delBtn.setAttribute('aria-label', '删除');
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const curTape = getCalcTape();
+          curTape.splice(idx, 1);
+          if (solvesEditingTapeIdx === idx) {
+            closeSolvesNoteBar();
+          } else if (solvesEditingTapeIdx > idx) {
+            solvesEditingTapeIdx--;
+          }
+          saveState();
+          markSolvesTapeDirty();
+          renderDrawerSheet();
+          showToast('已删除该条历史');
+        });
+
         row.appendChild(noteBtn);
         row.appendChild(exprBtn);
         row.appendChild(resBtn);
+        row.appendChild(delBtn);
         solvesTapeEl.appendChild(row);
       });
       solvesTapeEl.scrollTop = solvesTapeEl.scrollHeight;
@@ -10855,7 +11029,11 @@
       drawerCalcPanel.classList.toggle('hidden', !isCalc);
       drawerDenomPanel.classList.toggle('hidden', isCalc);
 
-      renderSolvesTape();
+      syncSolvesNoteUI();
+      if (solvesTapeDirty) {
+        renderSolvesTape();
+        solvesTapeDirty = false;
+      }
 
       let currentVal = 0;
       let hasValue = false;
@@ -10968,6 +11146,7 @@
       solvesNoteInput.value = '';
       solvesNoteBar.classList.add('hidden');
       drawerTab = 'calc';
+      markSolvesTapeDirty();
       renderDrawerSheet();
       drawerSheetMask.classList.add('show');
     }
@@ -11040,6 +11219,7 @@
           });
           if (tape.length > 25) state.calcHistory = tape.slice(-25);
           saveState();
+          markSolvesTapeDirty();
         }
         solvesNoteText = '';
         solvesEditingTapeIdx = -1;
@@ -11201,17 +11381,20 @@
         }
       }
       drawerTab = 'calc';
+      markSolvesTapeDirty();
       renderDrawerSheet();
     });
 
     tabDrawerDenom.addEventListener('click', () => {
       drawerTab = 'denom';
+      markSolvesTapeDirty();
       renderDrawerSheet();
     });
 
     solvesClearTapeBtn.addEventListener('click', () => {
       state.calcHistory = [];
       saveState();
+      markSolvesTapeDirty();
       renderDrawerSheet();
       showToast('已清空算式历史');
     });
@@ -11228,21 +11411,134 @@
       renderDrawerSheet();
     });
 
-    // Solves inline backspace button next to expression line
+    // Solves inline backspace: tap = delete 1 char, long-press (420ms) = clear entire expression
     const solvesInlineDelBtn = document.getElementById('solvesInlineDelBtn');
     if (solvesInlineDelBtn) {
-      bindFastTap(solvesInlineDelBtn, () => {
-        if (drawerTab === 'calc') handleSolvesKey('back');
+      let delHoldTimer = null;
+      let delDidClear = false;
+      solvesInlineDelBtn.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        solvesInlineDelBtn.classList.add('is-pressed');
+        delDidClear = false;
+        clearTimeout(delHoldTimer);
+        delHoldTimer = setTimeout(() => {
+          if (drawerTab === 'calc' && drawerExprStr) {
+            delDidClear = true;
+            playSolvesClick('del');
+            handleSolvesKey('ac');
+            showToast('已清空当前录入');
+          }
+        }, 420);
       });
+      const finishDel = () => {
+        clearTimeout(delHoldTimer);
+        if (solvesInlineDelBtn.classList.contains('is-pressed')) {
+          solvesInlineDelBtn.classList.remove('is-pressed');
+          if (!delDidClear && drawerTab === 'calc') {
+            playSolvesClick('del');
+            handleSolvesKey('back');
+          }
+        }
+      };
+      const cancelDel = () => {
+        clearTimeout(delHoldTimer);
+        solvesInlineDelBtn.classList.remove('is-pressed');
+      };
+      solvesInlineDelBtn.addEventListener('pointerup', finishDel);
+      solvesInlineDelBtn.addEventListener('pointercancel', cancelDel);
+      solvesInlineDelBtn.addEventListener('pointerleave', cancelDel);
     }
 
-    // Solves 4x5 Keypad
-    document.querySelectorAll('#solvesKpGrid .solves-key').forEach(btn => {
-      bindFastTap(btn, () => {
-        const key = btn.getAttribute('data-skey');
-        handleSolvesKey(key);
+    // Solves signature swipe-up gesture on the live expression area to clear current input
+    const solvesLiveArea = document.querySelector('.solves-live-area');
+    if (solvesLiveArea) {
+      let swipeStartY = null;
+      let swipeStartX = null;
+      let swipeTriggered = false;
+
+      solvesLiveArea.addEventListener('pointerdown', (e) => {
+        if (drawerTab !== 'calc') return;
+        if (e.target.closest('.solves-inline-del')) return;
+        swipeStartY = e.clientY;
+        swipeStartX = e.clientX;
+        swipeTriggered = false;
       });
+
+      solvesLiveArea.addEventListener('pointermove', (e) => {
+        if (swipeStartY === null || swipeTriggered || drawerTab !== 'calc') return;
+        const dy = swipeStartY - e.clientY; // positive = swiping up
+        const dx = Math.abs(e.clientX - swipeStartX);
+        if (dy > 34 && dy > dx * 1.2) {
+          swipeTriggered = true;
+          if (drawerExprStr) {
+            solvesLiveArea.classList.add('is-swiping-up');
+            setTimeout(() => {
+              handleSolvesKey('ac');
+              solvesLiveArea.classList.remove('is-swiping-up');
+              showToast('已上滑清空当前录入');
+            }, 130);
+          }
+        }
+      });
+
+      const resetSwipe = () => {
+        swipeStartY = null;
+        swipeStartX = null;
+        swipeTriggered = false;
+      };
+      solvesLiveArea.addEventListener('pointerup', resetSwipe);
+      solvesLiveArea.addEventListener('pointercancel', resetSwipe);
+    }
+
+    function triggerSolvesBtn(btn) {
+      const key = btn.getAttribute('data-skey');
+      const soundType = key === '=' ? 'eq' : ('+-*/'.includes(key) ? 'op' : 'num');
+      playSolvesClick(soundType);
+
+      // Guaranteed visible highlight flash even on ultra-fast 20ms taps
+      btn.classList.remove('is-flash');
+      void btn.offsetWidth;
+      btn.classList.add('is-flash');
+      clearTimeout(btn._flashTimer);
+      btn._flashTimer = setTimeout(() => {
+        btn.classList.remove('is-flash');
+      }, 120);
+
+      handleSolvesKey(key);
+    }
+
+    // Solves 4x5 Keypad with guaranteed flash + sound
+    document.querySelectorAll('#solvesKpGrid .solves-key').forEach(btn => {
+      bindFastTap(btn, () => triggerSolvesBtn(btn));
     });
+
+    // Zero dead-zone fallback: if a rapid tap lands in the gap between buttons, snap to nearest key!
+    const solvesKpGridEl = document.getElementById('solvesKpGrid');
+    if (solvesKpGridEl) {
+      solvesKpGridEl.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        if (e.target.closest('.solves-key')) return;
+        e.preventDefault();
+        const keys = solvesKpGridEl.querySelectorAll('.solves-key');
+        let bestBtn = null;
+        let bestDist = Infinity;
+        keys.forEach(k => {
+          const r = k.getBoundingClientRect();
+          const cx = Math.max(r.left, Math.min(e.clientX, r.right));
+          const cy = Math.max(r.top, Math.min(e.clientY, r.bottom));
+          const d = Math.hypot(e.clientX - cx, e.clientY - cy);
+          if (d < bestDist) {
+            bestDist = d;
+            bestBtn = k;
+          }
+        });
+        if (bestBtn && bestDist <= 18) {
+          triggerSolvesBtn(bestBtn);
+        }
+      });
+    }
 
     document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
     document.getElementById('solvesConfirmBtn').addEventListener('click', () => {
@@ -11267,6 +11563,7 @@
         });
         if (tape.length > 25) state.calcHistory = tape.slice(-25);
         saveState();
+        markSolvesTapeDirty();
       }
       solvesNoteText = '';
       solvesEditingTapeIdx = -1;
