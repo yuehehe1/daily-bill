@@ -7260,6 +7260,138 @@
       padding-right: var(--safe-right-dodge);
     }
 
+  
+    /* ============================================================
+       v10.10: FULLSCREEN CASH DRAWER FOR OUTER SCREEN & INNER SPLIT SCREENS
+       ============================================================ */
+    body.drawer-fullscreen #drawerSheetMask {
+      background: #f5f3ef;
+      align-items: stretch;
+      padding: 0;
+    }
+
+    body.drawer-fullscreen #drawerSheetMask .drawer-sheet {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      border-radius: 0;
+      border-top: none;
+      box-shadow: none;
+      background: #f5f3ef;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: max(14px, calc(var(--safe-bottom) + 10px));
+      padding-left: var(--pad-left-eff);
+      padding-right: var(--pad-right-eff);
+    }
+
+    body.drawer-fullscreen #drawerSheetMask .drawer-grabber {
+      display: none;
+    }
+
+    body.drawer-fullscreen #drawerSheetMask .drawer-sheet-head {
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      padding-right: var(--safe-right-dodge);
+    }
+
+    /* Dodge iPhone Duo floating top-right status pill (clock + battery + signal) */
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-top,
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-tape {
+      padding-right: var(--safe-right-dodge);
+    }
+
+    /* Single-Column Fullscreen (Outer Screen & Inner Left/Right Split Screen) */
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-body-grid {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .lux-left-col {
+      flex: 1 1 0%;
+      min-height: 168px;
+      height: auto;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-display-card {
+      flex: 1;
+      height: 100%;
+      min-height: 0;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-tape {
+      flex: 1;
+      min-height: 32px;
+      max-height: none;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage {
+      flex: 0 0 auto;
+      height: clamp(316px, 54%, 416px);
+      min-height: 296px;
+      max-height: 416px;
+    }
+
+    /* Short-Wide Fullscreen (Inner Top/Bottom Split Screen) */
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .drawer-sheet {
+      padding-top: calc(var(--safe-top) + 8px);
+      padding-bottom: max(10px, calc(var(--safe-bottom) + 6px));
+    }
+
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .drawer-sheet-head {
+      margin-bottom: 8px;
+    }
+
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .drawer-body-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .lux-left-col,
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .drawer-mode-stage {
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+    }
+
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .solves-tape {
+      flex: 1;
+      min-height: 22px;
+      max-height: none;
+    }
+
+    /* Narrow / 1/3 Split Screen header compactness */
+    @media (max-width: 390px) {
+      body.drawer-fullscreen #drawerSheetMask .drawer-head-title {
+        font-size: 15px;
+      }
+      body.drawer-fullscreen #drawerSheetMask .drawer-head-left {
+        gap: 6px;
+      }
+      body.drawer-fullscreen #drawerSheetMask .drawer-seg-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      body.drawer-fullscreen #drawerSheetMask .drawer-close-btn {
+        width: 28px;
+        height: 28px;
+        line-height: 26px;
+        font-size: 17px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -7272,7 +7404,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.9</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.10</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -8038,6 +8170,7 @@
 
       document.body.classList.toggle('sheet-wide', isWide || isShortWide || (cw >= 580 && h < 700));
       document.body.classList.toggle('sheet-short', h < 520);
+      document.body.classList.toggle('drawer-fullscreen', !isWide);
 
       if (isWide) return '内屏双栏';
       if (isShortWide) return '上下分屏';
