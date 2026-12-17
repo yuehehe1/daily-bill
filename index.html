@@ -10628,6 +10628,188 @@
       font-size: 17px !important;
     }
 
+  
+    /* ============================================================
+       v10.34: 1:1 SOLVES iOS 26/27 LIQUID GLASS & EXACT PROPORTION SPEC
+       - Canvas: #131428 | Divider: #2c2b3d | Palm: #252436
+       - Dark Glass Keys (incl. 0): #292a3e + 1px #04040e outer groove + inner top/bottom glass rim
+       - Pastel Cyan Glass Ops: #9ed8f0 + 1px #04060d groove + #d5f7ff / #d5faff specular rim
+       - Pastel Mint Glass Eq:  #aaf7c3 + 1px #04060d groove + #e3feef / #e6fef1 specular rim
+       - Geometry: 6.4% side margins (~26px), 13px equal H/V gaps, 1.39:1 plump capsule ratio
+       ============================================================ */
+
+    html, body, #app,
+    #drawerSheetMask .drawer-sheet,
+    body.drawer-fullscreen #drawerSheetMask,
+    body.drawer-fullscreen #drawerSheetMask .drawer-sheet {
+      background-color: #131428 !important;
+    }
+
+    .solves-live-divider {
+      background: #2c2b3d !important;
+    }
+
+    /* 1. Cash Drawer Solves Keypad — Exact 1:1 Geometry & iOS 26 Liquid Glass Material */
+    #solvesKpGrid {
+      padding: 0 clamp(20px, 6.4%, 28px) !important;
+      gap: 13px 13px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-sheet {
+      padding-bottom: max(28px, calc(var(--safe-bottom) + 10px)) !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .lux-left-col {
+      flex: 0.9 1 0% !important;
+      min-height: 164px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage {
+      flex: 1.1 1 0% !important;
+      min-height: 316px !important;
+      max-height: 368px !important;
+    }
+
+    /* Dark Glass Capsule Key (including 0 and top-row functions) */
+    #solvesKpGrid .solves-key,
+    #solvesKpGrid .solves-key.s-fn,
+    #solvesKpGrid .solves-key.s-zero {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", sans-serif !important;
+      font-weight: 400 !important;
+      font-size: 27px !important;
+      color: #ffffff !important;
+      background: #292a3e !important;
+      border: 1px solid #04040e !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(145, 148, 195, 0.34),
+        inset 0 -1px 1px rgba(105, 108, 155, 0.16),
+        0 2px 6px rgba(0, 0, 8, 0.34) !important;
+    }
+
+    #solvesKpGrid .solves-key.s-fn {
+      font-size: 24px !important;
+    }
+
+    #solvesKpGrid .solves-key.s-zero {
+      padding-left: calc(25% - 10px) !important;
+    }
+
+    /* Pastel Cyan Liquid Glass Operator Key (⌫, ×, −, +) */
+    #solvesKpGrid .solves-key.s-op,
+    #solvesKpGrid .solves-key.s-op.s-del-key {
+      background: #9ed8f0 !important;
+      border: 1px solid #04060d !important;
+      color: #05060c !important;
+      box-shadow:
+        inset 0 1.6px 1.2px #d5f7ff,
+        inset 0 -1.6px 1.2px #d5faff,
+        0 2px 7px rgba(0, 0, 10, 0.32) !important;
+    }
+
+    /* Pastel Mint Liquid Glass Equals Key (=) */
+    #solvesKpGrid .solves-key.s-eq {
+      background: #aaf7c3 !important;
+      border: 1px solid #04060d !important;
+      color: #05060c !important;
+      box-shadow:
+        inset 0 1.6px 1.2px #e3feef,
+        inset 0 -1.6px 1.2px #e6fef1,
+        0 2px 7px rgba(0, 0, 10, 0.32) !important;
+    }
+
+    #solvesKpGrid .solves-key.is-pressed,
+    #solvesKpGrid .solves-key.is-flash {
+      transform: scale(0.94) !important;
+      filter: brightness(1.22) !important;
+    }
+
+    #solvesKpGrid .s-op-svg {
+      width: 21px !important;
+      height: 21px !important;
+    }
+
+    #solvesKpGrid .s-op-svg.s-del-svg {
+      width: 24px !important;
+      height: 18px !important;
+    }
+
+    /* 2. Apply Exact Same Liquid Glass Material & Proportions to ALL Other Keypads */
+    .keypad-sheet {
+      background: #131428 !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) {
+      padding: 2px clamp(16px, 5.8%, 24px) !important;
+      gap: 13px 13px !important;
+    }
+
+    .solves-unified-kp .kp-btn,
+    .solves-unified-kp .kp-btn.fn,
+    .solves-unified-kp .kp-btn.kp-zero {
+      background: #292a3e !important;
+      border: 1px solid #04040e !important;
+      color: #ffffff !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(145, 148, 195, 0.34),
+        inset 0 -1px 1px rgba(105, 108, 155, 0.16),
+        0 2px 6px rgba(0, 0, 8, 0.32) !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn {
+      height: 56px !important;
+      font-size: 26px !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.fn {
+      font-size: 21px !important;
+    }
+
+    .solves-unified-kp .kp-btn.op,
+    .solves-unified-kp .kp-btn.again {
+      background: #9ed8f0 !important;
+      border: 1px solid #04060d !important;
+      color: #05060c !important;
+      box-shadow:
+        inset 0 1.5px 1.2px #d5f7ff,
+        inset 0 -1.5px 1.2px #d5faff,
+        0 2px 6px rgba(0, 0, 10, 0.3) !important;
+    }
+
+    .solves-unified-kp .kp-btn.confirm-in,
+    .solves-unified-kp .kp-btn.confirm-blue {
+      background: #aaf7c3 !important;
+      border: 1px solid #04060d !important;
+      color: #05060c !important;
+      box-shadow:
+        inset 0 1.5px 1.2px #e3feef,
+        inset 0 -1.5px 1.2px #e6fef1,
+        0 2px 6px rgba(0, 0, 10, 0.3) !important;
+    }
+
+    .solves-unified-kp .kp-btn.confirm-out {
+      background: #f5a3ae !important;
+      border: 1px solid #04060d !important;
+      color: #18080c !important;
+      box-shadow:
+        inset 0 1.5px 1.2px #ffd8de,
+        inset 0 -1.5px 1.2px #ffdbe0,
+        0 2px 6px rgba(0, 0, 10, 0.3) !important;
+    }
+
+    /* Compact split-screen override */
+    body.sheet-short #solvesKpGrid {
+      padding: 0 12px !important;
+      gap: 9px 10px !important;
+    }
+
+    body.sheet-short #solvesKpGrid .solves-key {
+      font-size: 20px !important;
+    }
+
+    body.sheet-short #solvesKpGrid .solves-key.s-fn {
+      font-size: 17px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -10640,7 +10822,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.33</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.34</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
