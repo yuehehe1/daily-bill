@@ -8816,6 +8816,596 @@
       gap: 9px !important;
     }
 
+  
+    /* ============================================================
+       v10.21: SOLVES EYE-COMFORT MAIN SCREEN
+       - Zero bright wireframe borders (flat midnight surfaces + subtle hairlines)
+       - Tamed glare on large +打饭 button (calm frosted mint-teal instead of neon slab)
+       - Unified palette: crisp white text + restrained ice-blue accent + soft coral
+       - Boosted timeline readability (Solves history contrast)
+       ============================================================ */
+
+    /* 1. Unify topbar & pills (remove clashing purple & noisy borders) */
+    .phase-pill,
+    .phase-pill.evening {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+      color: #c5cbe6 !important;
+    }
+
+    .ver-reset-btn {
+      border: none !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: #747ba3 !important;
+    }
+
+    .top-icon-btn {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: none !important;
+      color: #98e5ff !important;
+    }
+
+    .top-icon-btn.has-vault {
+      background: rgba(245, 198, 108, 0.14) !important;
+      border: none !important;
+      color: #f5c66c !important;
+    }
+
+    .strip-pill {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: none !important;
+      color: #b8c0e0 !important;
+    }
+
+    .soft-btn,
+    .soft-btn.active {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+      color: #d6dcf5 !important;
+    }
+
+    /* 2. Remove bright wireframe borders from main cards; use calm tonal layers */
+    #app.mode-wide .col-left,
+    #app.mode-short-wide .col-left,
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card,
+    .done-card {
+      background: rgba(28, 30, 54, 0.72) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    #app.mode-wide .col-right,
+    #app.mode-short-wide .col-right {
+      background: rgba(22, 24, 46, 0.65) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .board-top,
+    #app.mode-wide .board-top,
+    #app.mode-short-wide .board-top {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+
+    .morning-strip,
+    #app.mode-wide .morning-strip,
+    #app.mode-short-wide .morning-strip,
+    #app:not(.mode-wide):not(.mode-short-wide) .morning-strip {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: none !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-rows {
+      border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row,
+    #app.mode-wide .ledger-row,
+    #app.mode-short-wide .ledger-row {
+      border-right-color: rgba(255, 255, 255, 0.06) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* Calm, restrained Hero & KPI colors */
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-label,
+    #app.mode-wide .board-card .hero-label,
+    #app.mode-short-wide .board-card .hero-label {
+      color: #a6aed0 !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-yen,
+    #app.mode-wide .board-card .hero-yen,
+    #app.mode-short-wide .board-card .hero-yen {
+      color: #98e5ff !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-num,
+    #app.mode-wide .board-card .hero-num,
+    #app.mode-short-wide .board-card .hero-num {
+      color: #f7f9ff !important;
+    }
+
+    .ledger-val.out,
+    #app.mode-wide .ledger-val.out,
+    #app.mode-short-wide .ledger-val.out,
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val.out {
+      color: #e88795 !important;
+    }
+
+    /* 3. Borderless, high-contrast Solves-style Timeline */
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card {
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 6px !important;
+    }
+
+    .timeline-head,
+    #app.mode-wide .col-right .timeline-head,
+    #app.mode-short-wide .col-right .timeline-head {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+      padding-bottom: 6px;
+    }
+
+    .timeline-title {
+      color: #a2aad0 !important;
+    }
+
+    .timeline-count {
+      color: #848cb5 !important;
+    }
+
+    .tl-item.clickable,
+    #app.mode-wide .col-right .tl-item.clickable,
+    #app.mode-short-wide .col-right .tl-item.clickable {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .tl-tag.in {
+      background: rgba(152, 229, 255, 0.12) !important;
+      color: #98e5ff !important;
+    }
+
+    .tl-tag.out {
+      background: rgba(232, 135, 149, 0.14) !important;
+      color: #e88795 !important;
+    }
+
+    /* Crisp white readability for timeline rows (like Solves history) */
+    .tl-note,
+    #app.mode-wide .col-right .tl-note,
+    #app.mode-short-wide .col-right .tl-note,
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right .tl-note {
+      color: #eef1ff !important;
+      font-weight: 500 !important;
+    }
+
+    .tl-time,
+    #app.mode-wide .col-right .tl-time,
+    #app.mode-short-wide .col-right .tl-time {
+      color: #8d95bd !important;
+    }
+
+    .tl-amt.in,
+    #app.mode-wide .col-right .tl-amt.in,
+    #app.mode-short-wide .col-right .tl-amt.in,
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right .tl-amt.in {
+      color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+
+    .tl-amt.out,
+    #app.mode-wide .col-right .tl-amt.out,
+    #app.mode-short-wide .col-right .tl-amt.out {
+      color: #e88795 !important;
+      font-weight: 700 !important;
+    }
+
+    .tl-chevron {
+      color: #6b729c !important;
+    }
+
+    /* 4. Borderless Cash Drawer Trigger & Eye-Friendly Action Buttons (ZERO neon glare!) */
+    #app.mode-wide .col-right > .drawer-trigger,
+    #app.mode-short-wide .col-right > .drawer-trigger,
+    #app:not(.mode-wide):not(.mode-short-wide) .col-right > .drawer-trigger {
+      background: rgba(34, 37, 66, 0.85) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .drawer-icon-badge {
+      background: rgba(152, 229, 255, 0.12) !important;
+      border: none !important;
+      color: #98e5ff !important;
+    }
+
+    /* Tamed +打饭 button: deep frosted seafoam-emerald instead of blinding neon green slab */
+    .big-action-btn.cash-in,
+    #app.mode-wide .col-right .big-action-btn.cash-in,
+    #app.mode-short-wide .col-right .big-action-btn.cash-in,
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.cash-in {
+      background: #235347 !important;
+      border: 1px solid rgba(149, 245, 179, 0.22) !important;
+      color: #b7f7cc !important;
+      box-shadow: none !important;
+    }
+
+    .big-action-btn.cash-in .big-action-count {
+      background: rgba(149, 245, 179, 0.14) !important;
+      color: #b7f7cc !important;
+    }
+
+    /* Calm −退卡 button: soft midnight surface, no harsh pink wireframe */
+    .big-action-btn.refund,
+    #app.mode-wide .col-right .big-action-btn.refund,
+    #app.mode-short-wide .col-right .big-action-btn.refund,
+    #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.refund {
+      background: rgba(42, 34, 56, 0.82) !important;
+      border: 1px solid rgba(232, 135, 149, 0.16) !important;
+      color: #e88795 !important;
+      box-shadow: none !important;
+    }
+
+    .big-action-btn.refund .big-action-count {
+      background: rgba(232, 135, 149, 0.14) !important;
+      color: #e88795 !important;
+    }
+
+    /* Quiet, clean Settle button */
+    .settle-btn,
+    #app.mode-wide .settle-left-slot .settle-btn,
+    #app.mode-short-wide .settle-left-slot .settle-btn,
+    #app:not(.mode-wide):not(.mode-short-wide) .settle-btn {
+      background: rgba(34, 37, 66, 0.78) !important;
+      border: none !important;
+      color: #e6ebff !important;
+      box-shadow: none !important;
+    }
+
+  
+    /* ============================================================
+       v10.22: FULL-APP SOLVES EYE-COMFORT PASS (ALL MODALS, SHEETS & SUB-VIEWS)
+       ============================================================ */
+
+    /* A. All Modal Cards & Inner Boxes: Remove wireframe borders, use calm tonal layers */
+    .modal-mask {
+      background: rgba(8, 9, 20, 0.74) !important;
+    }
+
+    .modal-card {
+      background: #1a1c33 !important;
+      border: none !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+      color: #eef1ff !important;
+    }
+
+    .modal-title {
+      color: #f7f9ff !important;
+    }
+
+    .modal-desc {
+      color: #9ba3c7 !important;
+    }
+
+    .settle-hero-box,
+    .partial-panel,
+    .bill-sheet,
+    .plain-bill-box,
+    .log-detail-box,
+    .list-card,
+    .bill-handwriting-box,
+    .vault-banner {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .vault-banner {
+      background: rgba(245, 198, 108, 0.1) !important;
+    }
+
+    .list-card:active {
+      background: rgba(255, 255, 255, 0.09) !important;
+    }
+
+    .bill-sheet-tags,
+    .bill-sheet-row,
+    .bill-sheet-total {
+      border-color: rgba(255, 255, 255, 0.07) !important;
+    }
+
+    .bill-sheet-detail,
+    .list-card-meta-note,
+    .log-detail-label,
+    .bill-total-sub {
+      color: #9ba3c7 !important;
+    }
+
+    .list-card-title,
+    .bill-sheet-name,
+    .bill-sheet-val,
+    .bill-total-label,
+    .bh-text,
+    .log-detail-val {
+      color: #f4f6ff !important;
+    }
+
+    .bill-sheet-val.out,
+    .log-detail-val.out {
+      color: #e88795 !important;
+    }
+
+    .log-detail-val.in {
+      color: #95f5b3 !important;
+    }
+
+    .meta-tag {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #d6dcf5 !important;
+    }
+
+    .meta-tag.in {
+      background: rgba(152, 229, 255, 0.12) !important;
+      color: #98e5ff !important;
+    }
+
+    .meta-tag.out {
+      background: rgba(232, 135, 149, 0.14) !important;
+      color: #e88795 !important;
+    }
+
+    .tag-status.done {
+      background: rgba(149, 245, 179, 0.12) !important;
+      color: #a3f0bc !important;
+    }
+
+    .tag-status.keep {
+      background: rgba(245, 198, 108, 0.14) !important;
+      color: #f5c66c !important;
+    }
+
+    /* Inputs inside modals & sheets */
+    .partial-field input,
+    .partial-note-input,
+    .sheet-note-input,
+    .rename-bar input,
+    .solves-note-bar input {
+      background: rgba(12, 13, 28, 0.72) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: #f7f9ff !important;
+    }
+
+    .partial-field label {
+      color: #9ba3c7 !important;
+    }
+
+    .settle-actual-preview {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: none !important;
+      color: #cbd2eb !important;
+    }
+
+    /* B. Tame Glare on ALL Modal & Sheet Primary/Secondary/Danger Buttons */
+    .m-btn,
+    .settle-primary-btn,
+    .settle-sec-btn,
+    .partial-confirm-btn,
+    .archive-handover-btn,
+    .archive-edit-btn,
+    .done-bill-btn,
+    .done-reopen-btn {
+      border-radius: 999px !important;
+      box-shadow: none !important;
+    }
+
+    .m-btn.secondary,
+    .settle-sec-btn,
+    .archive-edit-btn,
+    .done-reopen-btn {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+      color: #dce1f7 !important;
+    }
+
+    .m-btn.primary,
+    .settle-primary-btn,
+    .partial-confirm-btn,
+    .archive-handover-btn,
+    .done-reopen-btn.primary {
+      background: #235347 !important;
+      border: 1px solid rgba(149, 245, 179, 0.22) !important;
+      color: #b7f7cc !important;
+    }
+
+    .m-btn.blue,
+    .done-bill-btn,
+    .vault-edit-btn {
+      background: rgba(152, 229, 255, 0.14) !important;
+      border: none !important;
+      color: #98e5ff !important;
+    }
+
+    .m-btn.danger {
+      background: #472533 !important;
+      border: 1px solid rgba(232, 135, 149, 0.24) !important;
+      color: #f29ca8 !important;
+    }
+
+    .archive-status-bar.pending {
+      background: rgba(245, 198, 108, 0.12) !important;
+      border: none !important;
+      color: #f5c66c !important;
+    }
+
+    .archive-status-bar.done {
+      background: rgba(149, 245, 179, 0.1) !important;
+      border: none !important;
+      color: #a3f0bc !important;
+    }
+
+    /* C. Keypad Sheet (记打饭 / 记退卡 / 改底金) & Morning Handover Sheet (早上交接) */
+    .keypad-sheet {
+      background: #141529 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+    }
+
+    .sheet-display,
+    .m-row,
+    .m-calc-bar {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: none !important;
+    }
+
+    .m-row.active {
+      background: rgba(152, 229, 255, 0.12) !important;
+      box-shadow: inset 0 0 0 1px rgba(152, 229, 255, 0.28) !important;
+    }
+
+    .m-row.active.is-out {
+      background: rgba(232, 135, 149, 0.12) !important;
+      box-shadow: inset 0 0 0 1px rgba(232, 135, 149, 0.28) !important;
+    }
+
+    .m-row-val.zero {
+      color: #6b729c !important;
+    }
+
+    .m-row-val.out {
+      color: #e88795 !important;
+    }
+
+    .sheet-pill-btn {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+      border-radius: 999px !important;
+      color: #d6dcf5 !important;
+    }
+
+    .sheet-pill-btn.done {
+      background: #235347 !important;
+      color: #b7f7cc !important;
+    }
+
+    .sheet-close-btn {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+      color: #cbd2eb !important;
+    }
+
+    .quick-pill {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: none !important;
+      border-radius: 999px !important;
+      color: #98e5ff !important;
+    }
+
+    /* Full-pill Solves-style keys for 记打饭/记退卡/早上交接 keypads (no harsh glare) */
+    .kp-btn {
+      border-radius: 999px !important;
+      background: #242642 !important;
+      border: none !important;
+      color: #f7f9ff !important;
+      box-shadow: none !important;
+    }
+
+    .kp-btn.fn {
+      background: #1d1f38 !important;
+      color: #cbd2eb !important;
+    }
+
+    .kp-btn.op {
+      background: rgba(152, 229, 255, 0.16) !important;
+      color: #98e5ff !important;
+    }
+
+    .kp-btn.again {
+      background: rgba(152, 229, 255, 0.12) !important;
+      color: #98e5ff !important;
+    }
+
+    .kp-btn.confirm-in {
+      background: #235347 !important;
+      color: #b7f7cc !important;
+    }
+
+    .kp-btn.confirm-out {
+      background: #472533 !important;
+      color: #f29ca8 !important;
+    }
+
+    .kp-btn.confirm-blue {
+      background: #1f3d56 !important;
+      color: #98e5ff !important;
+    }
+
+    /* D. Cash Drawer Sheet (钱箱盘点): Tame top confirm pill & remove Denom row borders */
+    .solves-top-back {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: none !important;
+    }
+
+    .solves-mode-seg {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: none !important;
+    }
+
+    .solves-top-confirm {
+      background: #235347 !important;
+      border: 1px solid rgba(149, 245, 179, 0.24) !important;
+      color: #b7f7cc !important;
+      box-shadow: none !important;
+    }
+
+    .denom-row {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: none !important;
+    }
+
+    .denom-tag {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+    }
+
+    .denom-btn {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: none !important;
+    }
+
+    .denom-btn.plus {
+      background: rgba(152, 229, 255, 0.2) !important;
+      color: #98e5ff !important;
+    }
+
+    .denom-btn.jump {
+      background: rgba(152, 229, 255, 0.1) !important;
+      border: none !important;
+      color: #98e5ff !important;
+    }
+
+    .denom-history-box,
+    .denom-hist-item {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: none !important;
+    }
+
+    /* Done Card & Edit Mode Banner */
+    .done-circle {
+      background: #235347 !important;
+      color: #b7f7cc !important;
+    }
+
+    .edit-mode-banner {
+      background: rgba(245, 198, 108, 0.12) !important;
+      border: none !important;
+      color: #f5c66c !important;
+    }
+
+    .edit-exit-btn {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: none !important;
+      color: #f7f9ff !important;
+    }
+
   </style>
 </head>
 <body>
@@ -8828,7 +9418,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.20</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.22</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
