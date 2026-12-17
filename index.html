@@ -7392,6 +7392,145 @@
       }
     }
 
+  
+    /* ============================================================
+       v10.12: SOLVES INTERACTIVE CARET + TAPE EDIT + FULLSCREEN KEYPAD PROPORTIONS
+       ============================================================ */
+    @keyframes solvesCaretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .solves-expr-line {
+      cursor: text;
+      user-select: none;
+      -webkit-user-select: none;
+      display: block;
+      text-align: right;
+    }
+
+    .solves-ch {
+      display: inline;
+      padding: 2px 0;
+    }
+
+    .solves-caret {
+      display: inline-block;
+      width: 2px;
+      height: 0.96em;
+      background: #ea580c;
+      border-radius: 2px;
+      vertical-align: -0.1em;
+      margin: 0 -1px;
+      animation: solvesCaretBlink 1.05s steps(1, end) infinite;
+      pointer-events: none;
+    }
+
+    .solves-tape-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding: 2px 0;
+      border-radius: 8px;
+      cursor: default;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .solves-tape-expr-btn {
+      border: none;
+      background: transparent;
+      color: #78716c;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
+      text-align: right;
+    }
+
+    .solves-tape-expr-btn:active {
+      background: #f2ede5;
+      color: #1c1917;
+    }
+
+    .solves-tape-res-btn {
+      border: 1px solid #ece6dc;
+      background: #faf8f5;
+      color: #1c1917;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .solves-tape-res-btn:active {
+      background: #e6f3ed;
+      border-color: #cbe3d8;
+      color: #0f6b53;
+    }
+
+    /* Fullscreen (Outer Screen & Inner Split Screens):
+       Pull bottom confirm bar down closer to edge & stretch keypad taller so keys are never flat! */
+    body.drawer-fullscreen #drawerSheetMask .drawer-sheet {
+      padding-top: calc(var(--safe-top) + 8px);
+      padding-bottom: max(6px, min(var(--safe-bottom), 12px));
+    }
+
+    body.drawer-fullscreen #drawerSheetMask .drawer-sheet-head {
+      margin-bottom: 7px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-body-grid {
+      gap: 8px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .lux-left-col {
+      flex: 0.78 1 0%;
+      min-height: 152px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage {
+      flex: 1.28 1 0%;
+      height: auto;
+      min-height: 328px;
+      max-height: none;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-kp-grid {
+      gap: 7px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-key {
+      font-size: 24px;
+      border-radius: 15px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-key.s-fn {
+      font-size: 18px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-confirm-bar {
+      margin-top: 2px;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-action-btn {
+      height: 46px;
+    }
+
+    /* Short-Wide (Top/Bottom Split): also tighten bottom padding */
+    body.drawer-fullscreen.sheet-wide #drawerSheetMask .drawer-sheet {
+      padding-top: calc(var(--safe-top) + 6px);
+      padding-bottom: max(6px, min(var(--safe-bottom), 10px));
+    }
+
   </style>
 </head>
 <body>
@@ -7404,7 +7543,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.10</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.12</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -7676,15 +7815,6 @@
         <div class="sheet-col drawer-mode-stage">
           <!-- 模式A：快速面额条 + Solves 经典 4×5 键盘 + 底部确认条 -->
           <div id="drawerCalcPanel">
-            <div class="bill-quick-strip" id="luxBillChips">
-              <button type="button" class="bill-chip b100" data-add="100">+100</button>
-              <button type="button" class="bill-chip b50" data-add="50">+50</button>
-              <button type="button" class="bill-chip b20" data-add="20">+20</button>
-              <button type="button" class="bill-chip b10" data-add="10">+10</button>
-              <button type="button" class="bill-chip b5" data-add="5">+5</button>
-              <button type="button" class="bill-chip b1" data-add="1">+1</button>
-            </div>
-
             <div class="solves-kp-grid" id="solvesKpGrid">
               <button type="button" class="solves-key s-fn s-ac" data-skey="ac">AC</button>
               <button type="button" class="solves-key s-fn" data-skey="paren">( )</button>
@@ -9542,7 +9672,7 @@
     document.getElementById('openBaseFundBtn').addEventListener('click', () => openKeypad('baseFund'));
 
     // ============================================================
-    // 2. SOLVES-STYLE CASH DRAWER CALCULATOR (钱箱盘点 · Solves 风格计算器)
+    // 2. SOLVES-STYLE CASH DRAWER CALCULATOR (钱箱盘点 · Solves 完整交互版)
     // ============================================================
     const drawerSheetMask = document.getElementById('drawerSheetMask');
     const luxDrawerTitle = document.getElementById('luxDrawerTitle');
@@ -9562,6 +9692,12 @@
     const drawerDenomPanel = document.getElementById('drawerDenomPanel');
 
     let solvesJustEvaluated = false;
+    let solvesCursor = 0; // Caret position inside drawerExprStr (0..drawerExprStr.length)
+
+    function clampSolvesCursor() {
+      if (solvesCursor < 0) solvesCursor = 0;
+      if (solvesCursor > drawerExprStr.length) solvesCursor = drawerExprStr.length;
+    }
 
     function getCalcTape() {
       if (!Array.isArray(state.calcHistory)) state.calcHistory = [];
@@ -9591,7 +9727,6 @@
       }
       if (openCount > 0) s += ')'.repeat(openCount);
 
-      // Tokenize
       const tokens = [];
       let i = 0;
       while (i < s.length) {
@@ -9612,7 +9747,7 @@
         }
       }
 
-      // Insert implicit multiplication: 2(3), (2)(3), (2)3, 50%(2), 50%2
+      // Implicit multiplication: 2(3), (2)(3), (2)3, 50%(2), 50%2
       const norm = [];
       for (let k = 0; k < tokens.length; k++) {
         const cur = tokens[k];
@@ -9637,14 +9772,13 @@
         let left = parseTerm();
         while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
           const op = consume().value;
-          // Solves/iOS smart percentage on + / -: e.g., 200 + 10% => 200 + (200 * 0.1)
           const savedPos = pos;
           let isPctTerm = false;
           if (peek() && peek().type === 'num' && norm[pos + 1] && norm[pos + 1].type === 'op' && norm[pos + 1].value === '%') {
             const nextAfterPct = norm[pos + 2];
             if (!nextAfterPct || (nextAfterPct.type === 'op' && (nextAfterPct.value === '+' || nextAfterPct.value === '-' || nextAfterPct.value === ')'))) {
               const pctNum = consume().value;
-              consume(); // '%'
+              consume();
               const delta = left * (pctNum / 100);
               left = op === '+' ? left + delta : left - delta;
               isPctTerm = true;
@@ -9723,34 +9857,46 @@
       return /[+\-*/()%]/.test(expr);
     }
 
-    function formatSolvesExprHtml(expr) {
-      if (!expr) return '0';
-      let out = '';
-      let numBuf = '';
-      const flushNum = () => {
-        if (!numBuf) return;
-        const parts = numBuf.split('.');
-        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        out += parts.length > 1 ? `${intPart}.${parts[1]}` : intPart;
-        numBuf = '';
-      };
-      for (let i = 0; i < expr.length; i++) {
-        const ch = expr[i];
-        if ((ch >= '0' && ch <= '9') || ch === '.') {
-          numBuf += ch;
+    // Build interactive character-indexed HTML with Solves caret and thousand separators
+    function formatSolvesExprInteractive(expr, cursorPos) {
+      if (!expr) return '<span class="solves-caret"></span>0';
+      // Pre-compute comma positions for integer parts of numbers
+      const commaBefore = new Set();
+      let idx = 0;
+      while (idx < expr.length) {
+        if (expr[idx] >= '0' && expr[idx] <= '9') {
+          const start = idx;
+          while (idx < expr.length && expr[idx] >= '0' && expr[idx] <= '9') idx++;
+          const end = idx;
+          // Only add commas if not immediately after a decimal point
+          const isDecimal = start > 0 && expr[start - 1] === '.';
+          if (!isDecimal && end - start > 3) {
+            for (let p = end - 3; p > start; p -= 3) {
+              commaBefore.add(p);
+            }
+          }
         } else {
-          flushNum();
-          if (ch === '+') out += '<span class="s-op">+</span>';
-          else if (ch === '-') out += '<span class="s-op">−</span>';
-          else if (ch === '*') out += '<span class="s-op">×</span>';
-          else if (ch === '/') out += '<span class="s-op">÷</span>';
-          else if (ch === '%') out += '<span class="s-op">%</span>';
-          else if (ch === '(' || ch === ')') out += `<span class="s-paren">${ch}</span>`;
-          else out += escapeHtml(ch);
+          idx++;
         }
       }
-      flushNum();
-      return out || '0';
+
+      let out = '';
+      for (let i = 0; i < expr.length; i++) {
+        if (i === cursorPos) out += '<span class="solves-caret"></span>';
+        if (commaBefore.has(i)) out += ',';
+        const ch = expr[i];
+        let cls = 'solves-ch';
+        let disp = escapeHtml(ch);
+        if (ch === '+') { cls += ' s-op'; disp = '+'; }
+        else if (ch === '-') { cls += ' s-op'; disp = '−'; }
+        else if (ch === '*') { cls += ' s-op'; disp = '×'; }
+        else if (ch === '/') { cls += ' s-op'; disp = '÷'; }
+        else if (ch === '%') { cls += ' s-op'; disp = '%'; }
+        else if (ch === '(' || ch === ')') { cls += ' s-paren'; }
+        out += `<span class="${cls}" data-idx="${i}">${disp}</span>`;
+      }
+      if (cursorPos >= expr.length) out += '<span class="solves-caret"></span>';
+      return out;
     }
 
     function formatSolvesExprPlain(expr) {
@@ -9759,6 +9905,14 @@
         .replace(/-/g, ' − ')
         .replace(/\*/g, ' × ')
         .replace(/\//g, ' ÷ ');
+    }
+
+    function plainToRawExpr(plain) {
+      return String(plain || '')
+        .replace(/\s+/g, '')
+        .replace(/−/g, '-')
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/');
     }
 
     function getDenomSum() {
@@ -9779,33 +9933,55 @@
       solvesClearTapeBtn.classList.toggle('hidden', tape.length === 0 || drawerTab !== 'calc');
       solvesTapeEl.innerHTML = '';
       if (tape.length === 0) {
-        solvesTapeEl.innerHTML = '<div class="solves-tape-empty">按 = 保存算式到历史纸带，点结果可复用</div>';
+        solvesTapeEl.innerHTML = '<div class="solves-tape-empty">按 = 存入纸带 · 点算式可编辑 · 点结果可复用</div>';
         return;
       }
       tape.forEach(item => {
         const row = document.createElement('div');
         row.className = 'solves-tape-item';
-        row.innerHTML = `
-          <span class="solves-tape-expr">${escapeHtml(item.expr)}</span>
-          <span class="solves-tape-res">= ${fmt(item.result)}</span>
-        `;
-        row.addEventListener('click', () => {
+
+        const exprBtn = document.createElement('button');
+        exprBtn.type = 'button';
+        exprBtn.className = 'solves-tape-expr-btn';
+        exprBtn.textContent = item.expr;
+        exprBtn.title = '点此粘贴整条算式继续编辑';
+        exprBtn.addEventListener('click', () => {
+          if (drawerTab !== 'calc') return;
+          const raw = item.rawExpr ? String(item.rawExpr) : plainToRawExpr(item.expr);
+          drawerExprStr = raw;
+          solvesCursor = drawerExprStr.length;
+          solvesJustEvaluated = false;
+          renderDrawerSheet();
+          showToast('已粘贴算式，可点中间修改');
+        });
+
+        const resBtn = document.createElement('button');
+        resBtn.type = 'button';
+        resBtn.className = 'solves-tape-res-btn';
+        resBtn.textContent = `= ${fmt(item.result)}`;
+        resBtn.title = '点此插入结果到当前算式';
+        resBtn.addEventListener('click', () => {
           if (drawerTab !== 'calc') return;
           const valStr = String(round2(num(item.result)));
           if (!drawerExprStr || solvesJustEvaluated) {
             drawerExprStr = valStr;
+            solvesCursor = drawerExprStr.length;
           } else {
-            const last = drawerExprStr.slice(-1);
-            if ('+-*/('.includes(last)) {
-              drawerExprStr += valStr;
-            } else {
-              drawerExprStr += '+' + valStr;
-            }
+            clampSolvesCursor();
+            const before = drawerExprStr.slice(0, solvesCursor);
+            const after = drawerExprStr.slice(solvesCursor);
+            const last = before.slice(-1);
+            const prefix = (before && !'+-*/('.includes(last)) ? '+' : '';
+            drawerExprStr = before + prefix + valStr + after;
+            solvesCursor = before.length + prefix.length + valStr.length;
           }
           solvesJustEvaluated = false;
           renderDrawerSheet();
           showToast(`已带入 ¥${fmt(item.result)}`);
         });
+
+        row.appendChild(exprBtn);
+        row.appendChild(resBtn);
         solvesTapeEl.appendChild(row);
       });
       solvesTapeEl.scrollTop = solvesTapeEl.scrollHeight;
@@ -9824,11 +10000,14 @@
       let hasValue = false;
 
       if (isCalc) {
+        clampSolvesCursor();
         hasValue = drawerExprStr.trim() !== '';
         const evalRes = evalSolvesExpr(drawerExprStr);
 
         solvesExprLine.classList.toggle('is-placeholder', !hasValue);
-        solvesExprLine.innerHTML = hasValue ? formatSolvesExprHtml(drawerExprStr) : '0';
+        solvesExprLine.innerHTML = hasValue
+          ? formatSolvesExprInteractive(drawerExprStr, solvesCursor)
+          : '<span class="solves-caret"></span>0';
 
         // Dynamic font sizing like Solves for long expressions
         const exprLen = drawerExprStr.length;
@@ -9895,11 +10074,33 @@
       }
     }
 
+    // Tap anywhere on the Solves expression line to place caret at exact character position
+    solvesExprLine.addEventListener('pointerdown', (e) => {
+      if (drawerTab !== 'calc' || !drawerExprStr) return;
+      const chSpan = e.target.closest('.solves-ch');
+      if (chSpan) {
+        const idx = Number(chSpan.getAttribute('data-idx'));
+        const rect = chSpan.getBoundingClientRect();
+        solvesCursor = (e.clientX < rect.left + rect.width / 2) ? idx : idx + 1;
+      } else {
+        // Tapped empty area to the left or right of expression
+        const firstSpan = solvesExprLine.querySelector('.solves-ch');
+        if (firstSpan && e.clientX < firstSpan.getBoundingClientRect().left) {
+          solvesCursor = 0;
+        } else {
+          solvesCursor = drawerExprStr.length;
+        }
+      }
+      solvesJustEvaluated = false;
+      renderDrawerSheet();
+    });
+
     function openDrawerSheet() {
       if (isSheetGuardActive()) return;
       luxDrawerTitle.textContent = state.phase === 'noon' ? '钱箱盘点' : '晚上钱箱盘点';
       luxShiftBadge.textContent = state.phase === 'noon' ? '✦ 中午钱箱现金' : '✦ 晚上钱箱现金';
       drawerExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
+      solvesCursor = drawerExprStr.length;
       solvesJustEvaluated = !!drawerExprStr;
       drawerTab = 'calc';
       renderDrawerSheet();
@@ -9933,8 +10134,11 @@
     }
 
     function handleSolvesKey(key) {
+      clampSolvesCursor();
+
       if (key === 'ac') {
         drawerExprStr = '';
+        solvesCursor = 0;
         solvesJustEvaluated = false;
         renderDrawerSheet();
         return;
@@ -9942,8 +10146,11 @@
 
       if (key === 'back') {
         solvesJustEvaluated = false;
-        drawerExprStr = drawerExprStr.slice(0, -1);
-        renderDrawerSheet();
+        if (solvesCursor > 0) {
+          drawerExprStr = drawerExprStr.slice(0, solvesCursor - 1) + drawerExprStr.slice(solvesCursor);
+          solvesCursor--;
+          renderDrawerSheet();
+        }
         return;
       }
 
@@ -9957,6 +10164,7 @@
         if (hasSolvesOp(drawerExprStr)) {
           const tape = getCalcTape();
           tape.push({
+            rawExpr: drawerExprStr,
             expr: formatSolvesExprPlain(drawerExprStr),
             result: res.value
           });
@@ -9964,39 +10172,44 @@
           saveState();
         }
         drawerExprStr = String(res.value);
+        solvesCursor = drawerExprStr.length;
         solvesJustEvaluated = true;
         renderDrawerSheet();
         return;
       }
 
       if (key === 'paren') {
-        if (solvesJustEvaluated) {
+        if (solvesJustEvaluated && solvesCursor === drawerExprStr.length) {
           drawerExprStr = '(';
+          solvesCursor = 1;
           solvesJustEvaluated = false;
           renderDrawerSheet();
           return;
         }
+        const before = drawerExprStr.slice(0, solvesCursor);
+        const after = drawerExprStr.slice(solvesCursor);
         let openC = 0;
         let closeC = 0;
-        for (let i = 0; i < drawerExprStr.length; i++) {
-          if (drawerExprStr[i] === '(') openC++;
-          else if (drawerExprStr[i] === ')') closeC++;
+        for (let i = 0; i < before.length; i++) {
+          if (before[i] === '(') openC++;
+          else if (before[i] === ')') closeC++;
         }
-        const last = drawerExprStr.slice(-1);
-        if (openC > closeC && last && /[0-9)%]/.test(last)) {
-          drawerExprStr += ')';
-        } else {
-          drawerExprStr += '(';
-        }
+        const last = before.slice(-1);
+        const ins = (openC > closeC && last && /[0-9)%]/.test(last)) ? ')' : '(';
+        drawerExprStr = before + ins + after;
+        solvesCursor++;
+        solvesJustEvaluated = false;
         renderDrawerSheet();
         return;
       }
 
       if (key === '%') {
-        if (!drawerExprStr) return;
-        const last = drawerExprStr.slice(-1);
-        if (/[0-9)]/.test(last)) {
-          drawerExprStr += '%';
+        const before = drawerExprStr.slice(0, solvesCursor);
+        const after = drawerExprStr.slice(solvesCursor);
+        const last = before.slice(-1);
+        if (last && /[0-9)]/.test(last)) {
+          drawerExprStr = before + '%' + after;
+          solvesCursor++;
           solvesJustEvaluated = false;
           renderDrawerSheet();
         }
@@ -10005,63 +10218,78 @@
 
       if ('+-*/'.includes(key)) {
         solvesJustEvaluated = false;
-        if (!drawerExprStr) {
+        const before = drawerExprStr.slice(0, solvesCursor);
+        const after = drawerExprStr.slice(solvesCursor);
+        if (!before) {
           if (key === '-') {
-            drawerExprStr = '-';
+            drawerExprStr = '-' + after;
+            solvesCursor = 1;
             renderDrawerSheet();
           }
           return;
         }
-        const last = drawerExprStr.slice(-1);
+        const last = before.slice(-1);
         if (last === '(') {
           if (key === '-') {
-            drawerExprStr += '-';
+            drawerExprStr = before + '-' + after;
+            solvesCursor++;
             renderDrawerSheet();
           }
           return;
         }
         if ('+-*/'.includes(last)) {
-          drawerExprStr = drawerExprStr.slice(0, -1) + key;
+          drawerExprStr = before.slice(0, -1) + key + after;
         } else if (last === '.') {
-          drawerExprStr = drawerExprStr.slice(0, -1) + key;
+          drawerExprStr = before.slice(0, -1) + key + after;
         } else {
-          drawerExprStr += key;
+          drawerExprStr = before + key + after;
+          solvesCursor++;
         }
         renderDrawerSheet();
         return;
       }
 
       // Digits 0-9 or '.'
-      if (solvesJustEvaluated) {
+      if (solvesJustEvaluated && solvesCursor === drawerExprStr.length) {
         drawerExprStr = key === '.' ? '0.' : key;
+        solvesCursor = drawerExprStr.length;
         solvesJustEvaluated = false;
         renderDrawerSheet();
         return;
       }
+      solvesJustEvaluated = false;
 
-      // Find current numeric segment
-      const segMatch = drawerExprStr.match(/[0-9.]*$/);
-      const seg = segMatch ? segMatch[0] : '';
+      const before = drawerExprStr.slice(0, solvesCursor);
+      const after = drawerExprStr.slice(solvesCursor);
+
+      // Find the numeric segment surrounding the cursor
+      const leftNum = (before.match(/[0-9.]*$/) || [''])[0];
+      const rightNum = (after.match(/^[0-9.]*/) || [''])[0];
+      const fullSeg = leftNum + rightNum;
 
       if (key === '.') {
-        if (seg.includes('.')) return;
-        drawerExprStr += seg === '' ? '0.' : '.';
+        if (fullSeg.includes('.')) return;
+        const ins = leftNum === '' ? '0.' : '.';
+        drawerExprStr = before + ins + after;
+        solvesCursor += ins.length;
         renderDrawerSheet();
         return;
       }
 
-      if (seg.includes('.')) {
-        const dec = seg.split('.')[1] || '';
-        if (dec.length >= 2) return;
-      } else if (seg.length >= 9) {
+      if (fullSeg.includes('.')) {
+        const afterDot = fullSeg.split('.')[1] || '';
+        const dotIdxInLeft = leftNum.indexOf('.');
+        if (dotIdxInLeft >= 0 && afterDot.length >= 2) return;
+      } else if (fullSeg.length >= 9) {
         return;
       }
 
-      if (seg === '0' && key === '0') return;
-      if (seg === '0' && key !== '.') {
-        drawerExprStr = drawerExprStr.slice(0, -1) + key;
+      if (leftNum === '0' && rightNum === '' && key === '0') return;
+      if (leftNum === '0' && rightNum === '' && key !== '.') {
+        drawerExprStr = before.slice(0, -1) + key + after;
       } else {
-        drawerExprStr += key;
+        drawerExprStr = before + key + after;
+        solvesCursor++;
       }
       renderDrawerSheet();
     }
@@ -10077,6 +10305,7 @@
         const dSum = getDenomSum();
         if (dSum > 0) {
           drawerExprStr = String(dSum);
+          solvesCursor = drawerExprStr.length;
           solvesJustEvaluated = true;
         }
       }
@@ -10099,31 +10328,13 @@
     document.getElementById('luxQuickClearBtn').addEventListener('click', () => {
       if (drawerTab === 'calc') {
         drawerExprStr = '';
+        solvesCursor = 0;
         solvesJustEvaluated = false;
       } else {
         DENOMS.forEach(d => { denomCounts[d] = 0; });
         persistDenomCounts();
       }
       renderDrawerSheet();
-    });
-
-    // Quick banknote add chips (+100 / +50 / +20 / +10 / +5 / +1)
-    document.querySelectorAll('#luxBillChips .bill-chip').forEach(btn => {
-      bindFastTap(btn, () => {
-        const addVal = btn.getAttribute('data-add');
-        solvesJustEvaluated = false;
-        if (!drawerExprStr) {
-          drawerExprStr = addVal;
-        } else {
-          const lastChar = drawerExprStr.slice(-1);
-          if ('+-*/('.includes(lastChar)) {
-            drawerExprStr += addVal;
-          } else {
-            drawerExprStr += '+' + addVal;
-          }
-        }
-        renderDrawerSheet();
-      });
     });
 
     // Solves 4x5 Keypad
@@ -10149,6 +10360,7 @@
       if (hasSolvesOp(cleaned)) {
         const tape = getCalcTape();
         tape.push({
+          rawExpr: cleaned,
           expr: formatSolvesExprPlain(cleaned),
           result: res.value
         });
@@ -10169,6 +10381,16 @@
       } else if (e.key === '(' || e.key === ')') {
         e.preventDefault();
         handleSolvesKey('paren');
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        solvesCursor = Math.max(0, solvesCursor - 1);
+        solvesJustEvaluated = false;
+        renderDrawerSheet();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        solvesCursor = Math.min(drawerExprStr.length, solvesCursor + 1);
+        solvesJustEvaluated = false;
+        renderDrawerSheet();
       } else if (e.key === 'Enter' || e.key === '=') {
         e.preventDefault();
         handleSolvesKey('=');
