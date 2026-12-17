@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.35-solves-1to1-scale';
+const CACHE_NAME = 'daily-cash-v10.36-solves-luminous-vi';
 const ASSETS = [
   './',
   './index.html',

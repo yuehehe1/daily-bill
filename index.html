@@ -10977,9 +10977,165 @@
       height: 18px;
     }
 
+  
+    /* ============================================================
+       v10.36: 1:1 LUMINOUS TYPOGRAPHY + EXACT SOLVES GAPS (17px x 19px) + EXACT VI SYMBOL
+       APPLIED ACROSS ALL PAGES
+       ============================================================ */
+
+    /* 1. Cash Drawer Keypad: Exact Solves H/V gaps & margins */
+    #solvesKpGrid {
+      padding: 0 clamp(18px, 6.2%, 25px) !important;
+      gap: 17px 19px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .lux-left-col {
+      flex: 0.72 1 0% !important;
+      min-height: 162px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage {
+      flex: 1.28 1 0% !important;
+      min-height: 356px !important;
+      max-height: 442px !important;
+    }
+
+    /* Luminous crisp white typography (fixes dim/thin text vs native Solves) */
+    #solvesKpGrid .solves-key,
+    .solves-unified-kp .kp-btn {
+      font-family: "SF Pro Rounded", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-weight: 500 !important;
+      color: #ffffff !important;
+      -webkit-font-smoothing: antialiased;
+      text-shadow: 0 0 1px rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 255, 255, 0.14) !important;
+    }
+
+    #solvesKpGrid .solves-key {
+      font-size: 33px !important;
+    }
+
+    #solvesKpGrid .solves-key.s-fn {
+      font-size: 30px !important;
+      font-weight: 400 !important;
+    }
+
+    #solvesKpGrid .solves-key.s-zero {
+      padding-left: calc(25% - 14px) !important;
+    }
+
+    /* Bold, crisp operator & equals symbols matching native Solves */
+    #solvesKpGrid .solves-key.s-op,
+    #solvesKpGrid .solves-key.s-eq,
+    .solves-unified-kp .kp-btn.op,
+    .solves-unified-kp .kp-btn.again,
+    .solves-unified-kp .kp-btn.confirm-in,
+    .solves-unified-kp .kp-btn.confirm-out,
+    .solves-unified-kp .kp-btn.confirm-blue {
+      text-shadow: none !important;
+    }
+
+    #solvesKpGrid .s-op-svg {
+      width: 25px !important;
+      height: 25px !important;
+    }
+
+    #solvesKpGrid .s-op-svg line,
+    .solves-unified-kp .s-op-svg line {
+      stroke-width: 2.8 !important;
+    }
+
+    /* Exact VI symbol sizing & subtle glow */
+    .s-vi-svg {
+      width: 34px !important;
+      height: 34px !important;
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.16));
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .s-vi-svg {
+      width: 30px !important;
+      height: 30px !important;
+    }
+
+    .solves-mini-kp .s-vi-svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    /* Display "= 723" & expression bright white luminescence */
+    .solves-preview-val {
+      color: #ffffff !important;
+      font-weight: 400 !important;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .solves-expr-line {
+      color: #ffffff !important;
+      font-weight: 500 !important;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* 2. Apply matching gaps & proportions to Meal/Refund/BaseFund/Morning keypads */
+    .solves-unified-kp:not(.solves-mini-kp) {
+      padding: 2px clamp(16px, 6%, 24px) !important;
+      gap: 15px 17px !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn {
+      height: 54px !important;
+      font-size: 29px !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.fn {
+      font-size: 23px !important;
+      font-weight: 400 !important;
+    }
+
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.again,
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.confirm-in,
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.confirm-out,
+    .solves-unified-kp:not(.solves-mini-kp) .kp-btn.confirm-blue {
+      font-size: 16px !important;
+      font-weight: 700 !important;
+    }
+
+    /* Compact modal keypads (Settle & Vault) */
+    .solves-mini-kp {
+      gap: 10px 11px !important;
+    }
+
+    .solves-mini-kp .kp-btn {
+      height: 44px !important;
+      font-size: 23px !important;
+    }
+
+    /* Short-wide split screen protection */
+    body.sheet-short #solvesKpGrid {
+      padding: 0 12px !important;
+      gap: 10px 12px !important;
+    }
+
+    body.sheet-short #solvesKpGrid .solves-key {
+      font-size: 22px !important;
+    }
+
+    body.sheet-short .s-vi-svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="solvesViGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="62%" stop-color="#f7f9ff"/>
+        <stop offset="100%" stop-color="#9ca1bc"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <div id="safeProbe" aria-hidden="true"></div>
 
   <div id="app">
@@ -10989,7 +11145,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.35</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.36</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -11187,7 +11343,7 @@
 
             <button type="button" class="kp-btn" data-key="4">4</button>
             <button type="button" class="kp-btn" data-key="5">5</button>
-            <button type="button" class="kp-btn s-vi-key" data-key="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 36 30" fill="none"><path d="M4.5 4.5H10.2L15.8 18.8L21.4 4.5H27.1L18.4 25.5H13.2L4.5 4.5Z" fill="#ffffff"/><rect x="25.2" y="12.2" width="5.2" height="13.3" rx="0.8" fill="rgba(220,224,242,0.72)"/></svg></button>
+            <button type="button" class="kp-btn s-vi-key" data-key="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
             <button type="button" class="kp-btn op" data-key="+" aria-label="加">
               <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
             </button>
@@ -11325,7 +11481,7 @@
               <button type="button" class="solves-key" data-skey="4">4</button>
               <button type="button" class="solves-key" data-skey="5">5</button>
               <button type="button" class="solves-key s-vi-key" data-skey="6" aria-label="6">
-                <svg class="s-vi-svg" viewBox="0 0 36 30" fill="none"><path d="M4.5 4.5H10.2L15.8 18.8L21.4 4.5H27.1L18.4 25.5H13.2L4.5 4.5Z" fill="#ffffff"/><rect x="25.2" y="12.2" width="5.2" height="13.3" rx="0.8" fill="rgba(220,224,242,0.72)"/></svg>
+                <svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg>
               </button>
               <button type="button" class="solves-key s-op" data-skey="-">
                 <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
@@ -11522,7 +11678,7 @@
 
             <button type="button" class="kp-btn" data-mkey="4">4</button>
             <button type="button" class="kp-btn" data-mkey="5">5</button>
-            <button type="button" class="kp-btn s-vi-key" data-mkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 36 30" fill="none"><path d="M4.5 4.5H10.2L15.8 18.8L21.4 4.5H27.1L18.4 25.5H13.2L4.5 4.5Z" fill="#ffffff"/><rect x="25.2" y="12.2" width="5.2" height="13.3" rx="0.8" fill="rgba(220,224,242,0.72)"/></svg></button>
+            <button type="button" class="kp-btn s-vi-key" data-mkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
             <button type="button" class="kp-btn op" data-mkey="+" aria-label="加">
               <svg class="s-op-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>
             </button>
@@ -11573,7 +11729,7 @@
           </button>
           <button type="button" class="kp-btn" data-nkey="4">4</button>
           <button type="button" class="kp-btn" data-nkey="5">5</button>
-          <button type="button" class="kp-btn" data-nkey="6">6</button>
+          <button type="button" class="kp-btn s-vi-key" data-nkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
           <button type="button" class="kp-btn fn" data-nkey="clear">C</button>
           <button type="button" class="kp-btn" data-nkey="1">1</button>
           <button type="button" class="kp-btn" data-nkey="2">2</button>
@@ -11631,7 +11787,7 @@
           </button>
           <button type="button" class="kp-btn" data-vkey="4">4</button>
           <button type="button" class="kp-btn" data-vkey="5">5</button>
-          <button type="button" class="kp-btn" data-vkey="6">6</button>
+          <button type="button" class="kp-btn s-vi-key" data-vkey="6" aria-label="6"><svg class="s-vi-svg" viewBox="0 0 40 40" fill="none"><path d="M5.5 13.5H12.2L18.8 27.2L26.2 4.5H32.8L21.6 35.5H16.2L5.5 13.5Z" fill="url(#solvesViGrad)"/><rect x="29.2" y="17.2" width="5.4" height="16.3" rx="0.9" fill="url(#solvesViGrad)"/></svg></button>
           <button type="button" class="kp-btn fn" data-vkey="clear">C</button>
           <button type="button" class="kp-btn" data-vkey="1">1</button>
           <button type="button" class="kp-btn" data-vkey="2">2</button>
