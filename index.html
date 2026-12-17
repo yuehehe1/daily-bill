@@ -6791,6 +6791,475 @@
       opacity: 1;
       transform: translate3d(-50%, 0, 0) scale(1);
     }
+  
+    /* ============================================================
+       v10.9: SOLVES-STYLE CASH DRAWER CALCULATOR (钱箱 Solves 风格计算器)
+       ============================================================ */
+    .drawer-sheet {
+      background: #f5f3ef;
+      border-top: 1px solid #e4dfd6;
+      padding-bottom: max(12px, var(--safe-bottom));
+    }
+
+    .drawer-sheet-head {
+      margin-bottom: 10px;
+    }
+
+    /* Equal-height lock on wide screen (356px); natural compact display on narrow outer screen */
+    body.sheet-wide .drawer-body-grid {
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
+      gap: 14px;
+    }
+
+    .drawer-mode-stage {
+      height: 356px;
+      min-height: 356px;
+      max-height: 356px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.sheet-wide .drawer-body-grid > .drawer-mode-stage,
+    body.sheet-wide .drawer-body-grid > .lux-left-col {
+      height: 356px;
+      min-height: 356px;
+      max-height: 356px;
+    }
+
+    body:not(.sheet-wide) .drawer-body-grid {
+      gap: 10px;
+    }
+
+    body:not(.sheet-wide) .drawer-body-grid > .lux-left-col {
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    body.sheet-short .drawer-mode-stage,
+    body.sheet-short.sheet-wide .drawer-body-grid > .drawer-mode-stage,
+    body.sheet-short.sheet-wide .drawer-body-grid > .lux-left-col {
+      height: 266px;
+      min-height: 266px;
+      max-height: 266px;
+    }
+
+    /* Solves Crisp Paper-White Display Card */
+    .solves-display-card {
+      flex: 1;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid #e5dfd5;
+      border-radius: 20px;
+      padding: 12px 15px 11px;
+      color: #1c1917;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.045), inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .solves-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .solves-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f6b53;
+      background: #f0f7f4;
+      border: 1px solid #cbe3d8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .solves-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .solves-mini-btn {
+      border: 1px solid #e5dfd5;
+      background: #faf8f5;
+      color: #78716c;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .solves-mini-btn:active {
+      background: #ece7de;
+      color: #1c1917;
+    }
+
+    /* Solves Signature Scrollable Calculation Tape (历史纸带) */
+    .solves-tape {
+      flex: 1;
+      min-height: 36px;
+      max-height: 124px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 2px 2px 4px;
+      border-bottom: 1px dashed #ece6dc;
+    }
+
+    body.sheet-wide .solves-tape {
+      max-height: none;
+    }
+
+    body:not(.sheet-wide) .solves-tape {
+      max-height: 64px;
+      min-height: 26px;
+    }
+
+    .solves-tape-empty {
+      font-size: 11px;
+      color: #b5aea5;
+      text-align: right;
+      padding: 2px 0;
+    }
+
+    .solves-tape-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.12s ease;
+    }
+
+    .solves-tape-item:active {
+      background: #f5f1eb;
+    }
+
+    .solves-tape-expr {
+      font-size: 12px;
+      color: #8a8178;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .solves-tape-res {
+      font-size: 13px;
+      font-weight: 700;
+      color: #44403c;
+      flex-shrink: 0;
+    }
+
+    /* Solves Live Expression & Instant Preview */
+    .solves-live-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      text-align: right;
+      padding: 4px 2px 2px;
+      min-height: 62px;
+      flex-shrink: 0;
+      font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    }
+
+    .solves-expr-line {
+      width: 100%;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.6px;
+      color: #1c1917;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+      max-height: 76px;
+      overflow-y: auto;
+    }
+
+    .solves-expr-line.is-medium {
+      font-size: 24px;
+    }
+
+    .solves-expr-line.is-small {
+      font-size: 19px;
+    }
+
+    .solves-expr-line .s-op {
+      color: #ea580c;
+      font-weight: 600;
+      padding: 0 2px;
+    }
+
+    .solves-expr-line .s-paren {
+      color: #9a8f85;
+      font-weight: 600;
+    }
+
+    .solves-expr-line.is-placeholder {
+      color: #c4bdb4;
+    }
+
+    .solves-preview-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 4px;
+      min-height: 24px;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .solves-preview-eq {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a8a29e;
+    }
+
+    .solves-preview-val {
+      font-size: 19px;
+      font-weight: 700;
+      color: #78716c;
+    }
+
+    .solves-preview-val.is-final {
+      color: #0f6b53;
+    }
+
+    .solves-preview-val.is-err {
+      color: #b83b3b;
+      font-size: 13px;
+    }
+
+    /* Compact Live Accounting Preview Strip inside Solves Display */
+    .solves-live-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-top: 8px;
+      border-top: 1px solid #f0ebe3;
+      flex-shrink: 0;
+    }
+
+    .solves-stat {
+      text-align: center;
+      padding: 0 4px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .solves-stat:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15%;
+      bottom: 15%;
+      width: 1px;
+      background: #ece6dc;
+    }
+
+    .solves-stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #8a8178;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .solves-stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1c1917;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .solves-stat-val.gold { color: #0f6b53; }
+    .solves-stat-val.emerald { color: #1c1917; }
+    .solves-stat-val.danger { color: #b83b3b; }
+
+    /* Solves 4x5 Iconic Tactile Keypad + Slim Banknote Strip + Confirm Row */
+    #drawerCalcPanel {
+      gap: 6px;
+    }
+
+    .solves-kp-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .solves-key {
+      border: 1px solid #e7e1d7;
+      background: #ffffff;
+      color: #1c1917;
+      font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1.5px 0 #dfd8cc;
+      transition: transform 0.06s ease, background 0.08s ease;
+    }
+
+    .solves-key.is-pressed {
+      background: #ece7de !important;
+      transform: translateY(1px) scale(0.98);
+      box-shadow: none !important;
+    }
+
+    .solves-key.s-fn {
+      background: #eae4da;
+      border-color: #dfd8cc;
+      color: #44403c;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 1.5px 0 #d7cfc2;
+    }
+
+    .solves-key.s-fn.s-ac {
+      color: #b83b3b;
+    }
+
+    .solves-key.s-op {
+      background: #fff3eb;
+      border-color: #fed7bc;
+      color: #ea580c;
+      font-size: 24px;
+      font-weight: 600;
+      box-shadow: 0 1.5px 0 #f8c6a2;
+    }
+
+    .solves-key.s-op.is-pressed {
+      background: #ffdec8 !important;
+    }
+
+    .solves-key.s-del {
+      font-size: 19px;
+      color: #57534e;
+    }
+
+    .solves-key.s-eq {
+      background: linear-gradient(160deg, #fb923c 0%, #ea580c 100%);
+      border-color: #c2410c;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25), 0 1.5px 0 #c2410c;
+    }
+
+    .solves-key.s-eq.is-pressed {
+      background: #c2410c !important;
+    }
+
+    .solves-confirm-bar {
+      display: grid;
+      grid-template-columns: 0.9fr 2.1fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .solves-action-btn {
+      height: 44px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .solves-action-btn.back {
+      background: #ffffff;
+      border: 1px solid #dfd8cc;
+      color: #44403c;
+      box-shadow: 0 1.5px 0 #d7cfc2;
+    }
+
+    .solves-action-btn.back:active {
+      background: #ece7de;
+    }
+
+    .solves-action-btn.confirm {
+      background: linear-gradient(155deg, #127a5f 0%, #0d614b 100%);
+      border: 1px solid #0a4d3b;
+      color: #ffffff;
+      font-size: 15px;
+      box-shadow: 0 5px 14px rgba(15, 107, 83, 0.22);
+    }
+
+    .solves-action-btn.confirm:active {
+      opacity: 0.88;
+    }
+
+    /* Short-wide / compact vertical tuning */
+    body.sheet-short .solves-display-card {
+      padding: 8px 12px;
+      gap: 4px;
+    }
+    body.sheet-short .solves-tape {
+      max-height: 46px;
+      min-height: 20px;
+    }
+    body.sheet-short .solves-live-area {
+      min-height: 44px;
+      padding: 2px 0;
+    }
+    body.sheet-short .solves-expr-line {
+      font-size: 24px;
+    }
+    body.sheet-short .solves-preview-val {
+      font-size: 15px;
+    }
+    body.sheet-short .solves-stat-val {
+      font-size: 13px;
+    }
+    body.sheet-short .solves-key {
+      font-size: 18px;
+      border-radius: 10px;
+    }
+    body.sheet-short .solves-key.s-fn {
+      font-size: 14px;
+    }
+    body.sheet-short .solves-action-btn {
+      height: 36px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+    body:not(.sheet-wide) .solves-top {
+      padding-right: var(--safe-right-dodge);
+    }
+
   </style>
 </head>
 <body>
@@ -6803,7 +7272,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.8</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.9</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -7012,7 +7481,7 @@
     </div>
   </div>
 
-  <!-- 2. 钱箱盘点 · 豪华收银台专属抽屉（黑金看板 + 实时试算 + 大号计算器 + 面额点钞） -->
+  <!-- 2. 钱箱盘点 · Solves 风格计算器 + 实时试算 + 面额点钞 -->
   <div class="sheet-mask" id="drawerSheetMask">
     <div class="keypad-sheet drawer-sheet">
       <div class="drawer-grabber"></div>
@@ -7020,7 +7489,7 @@
         <div class="drawer-head-left">
           <span class="drawer-head-title" id="luxDrawerTitle">钱箱盘点</span>
           <div class="drawer-seg">
-            <button type="button" class="drawer-seg-btn active" id="tabDrawerCalc">计算器</button>
+            <button type="button" class="drawer-seg-btn active" id="tabDrawerCalc">Solves 计算器</button>
             <button type="button" class="drawer-seg-btn" id="tabDrawerDenom">面额点钞</button>
           </div>
         </div>
@@ -7028,34 +7497,44 @@
       </div>
 
       <div class="drawer-body-grid">
-        <!-- 左/上：黑金实时核算总览卡 -->
+        <!-- 左/上：Solves 纸带历史 + 实时表达式屏 + 核算试算条 -->
         <div class="sheet-col lux-left-col">
-          <div class="lux-vault-card">
-            <div class="lux-top">
-              <span class="lux-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
-              <button type="button" class="lux-clear-btn" id="luxQuickClearBtn">归零重算</button>
-            </div>
-
-            <div class="lux-amount-wrap">
-              <div class="lux-expr" id="luxExpr">支持 + / − / × 混合连算（如 50×12+100）</div>
-              <div class="lux-total-row">
-                <span class="lux-yen">¥</span>
-                <span class="lux-total-num" id="luxTotalDisplay">0</span>
+          <div class="solves-display-card">
+            <div class="solves-top">
+              <span class="solves-badge" id="luxShiftBadge">✦ 中午钱箱现金</span>
+              <div class="solves-top-actions">
+                <button type="button" class="solves-mini-btn hidden" id="solvesClearTapeBtn">清历史</button>
+                <button type="button" class="solves-mini-btn" id="luxQuickClearBtn">归零</button>
               </div>
             </div>
 
-            <div class="lux-live-strip">
-              <div class="lux-stat">
-                <div class="lux-stat-label">当前底金</div>
-                <div class="lux-stat-val" id="luxLiveBase">¥500</div>
+            <!-- Solves 可滚动算式历史纸带（点击历史结果可直接带入继续算） -->
+            <div class="solves-tape" id="solvesTape">
+              <div class="solves-tape-empty">按 = 保存算式到历史纸带，点结果可复用</div>
+            </div>
+
+            <!-- Solves 实时算式 & 实时结果预览 -->
+            <div class="solves-live-area">
+              <div class="solves-expr-line is-placeholder" id="solvesExprLine">0</div>
+              <div class="solves-preview-row">
+                <span class="solves-preview-eq" id="solvesPreviewEq">=</span>
+                <span class="solves-preview-val" id="solvesPreviewVal">¥0</span>
               </div>
-              <div class="lux-stat">
-                <div class="lux-stat-label" id="luxLiveSurplusLabel">预计应交</div>
-                <div class="lux-stat-val gold" id="luxLiveSurplus">¥0</div>
+            </div>
+
+            <!-- 实时核算试算条（保留底金 / 应交 / 办卡联动） -->
+            <div class="solves-live-strip">
+              <div class="solves-stat">
+                <div class="solves-stat-label">当前底金</div>
+                <div class="solves-stat-val" id="luxLiveBase">¥500</div>
               </div>
-              <div class="lux-stat">
-                <div class="lux-stat-label">倒推办卡</div>
-                <div class="lux-stat-val emerald" id="luxLiveCard">¥0</div>
+              <div class="solves-stat">
+                <div class="solves-stat-label" id="luxLiveSurplusLabel">预计应交</div>
+                <div class="solves-stat-val gold" id="luxLiveSurplus">—</div>
+              </div>
+              <div class="solves-stat">
+                <div class="solves-stat-label">倒推办卡</div>
+                <div class="solves-stat-val emerald" id="luxLiveCard">—</div>
               </div>
             </div>
           </div>
@@ -7063,7 +7542,7 @@
 
         <!-- 右/下：模式切换区（等高锁定，切换不跳动） -->
         <div class="sheet-col drawer-mode-stage">
-          <!-- 模式A：快速面额累加条 + 超大号 4×4 收银键盘 -->
+          <!-- 模式A：快速面额条 + Solves 经典 4×5 键盘 + 底部确认条 -->
           <div id="drawerCalcPanel">
             <div class="bill-quick-strip" id="luxBillChips">
               <button type="button" class="bill-chip b100" data-add="100">+100</button>
@@ -7074,29 +7553,36 @@
               <button type="button" class="bill-chip b1" data-add="1">+1</button>
             </div>
 
-            <div class="lux-kp-grid" id="luxKpGrid">
-              <button type="button" class="lux-kp-btn" data-dkey="7">7</button>
-              <button type="button" class="lux-kp-btn" data-dkey="8">8</button>
-              <button type="button" class="lux-kp-btn" data-dkey="9">9</button>
-              <button type="button" class="lux-kp-btn fn" data-dkey="back">⌫</button>
+            <div class="solves-kp-grid" id="solvesKpGrid">
+              <button type="button" class="solves-key s-fn s-ac" data-skey="ac">AC</button>
+              <button type="button" class="solves-key s-fn" data-skey="paren">( )</button>
+              <button type="button" class="solves-key s-fn" data-skey="%">%</button>
+              <button type="button" class="solves-key s-op" data-skey="/">÷</button>
 
-              <button type="button" class="lux-kp-btn" data-dkey="4">4</button>
-              <button type="button" class="lux-kp-btn" data-dkey="5">5</button>
-              <button type="button" class="lux-kp-btn" data-dkey="6">6</button>
-              <button type="button" class="lux-kp-btn op" data-dkey="*">×</button>
+              <button type="button" class="solves-key" data-skey="7">7</button>
+              <button type="button" class="solves-key" data-skey="8">8</button>
+              <button type="button" class="solves-key" data-skey="9">9</button>
+              <button type="button" class="solves-key s-op" data-skey="*">×</button>
 
-              <button type="button" class="lux-kp-btn" data-dkey="1">1</button>
-              <button type="button" class="lux-kp-btn" data-dkey="2">2</button>
-              <button type="button" class="lux-kp-btn" data-dkey="3">3</button>
-              <button type="button" class="lux-kp-btn op" data-dkey="-">−</button>
+              <button type="button" class="solves-key" data-skey="4">4</button>
+              <button type="button" class="solves-key" data-skey="5">5</button>
+              <button type="button" class="solves-key" data-skey="6">6</button>
+              <button type="button" class="solves-key s-op" data-skey="-">−</button>
 
-              <button type="button" class="lux-kp-btn fn" data-dkey="clear">C</button>
-              <button type="button" class="lux-kp-btn" data-dkey="0">0</button>
-              <button type="button" class="lux-kp-btn" data-dkey=".">.</button>
-              <button type="button" class="lux-kp-btn op" data-dkey="+">+</button>
+              <button type="button" class="solves-key" data-skey="1">1</button>
+              <button type="button" class="solves-key" data-skey="2">2</button>
+              <button type="button" class="solves-key" data-skey="3">3</button>
+              <button type="button" class="solves-key s-op" data-skey="+">+</button>
 
-              <button type="button" class="lux-kp-btn back-lux" data-dkey="close">← 返回</button>
-              <button type="button" class="lux-kp-btn confirm-lux span-3" data-dkey="confirm">确认盘点入账</button>
+              <button type="button" class="solves-key" data-skey="0">0</button>
+              <button type="button" class="solves-key" data-skey=".">.</button>
+              <button type="button" class="solves-key s-del" data-skey="back">⌫</button>
+              <button type="button" class="solves-key s-eq" data-skey="=">=</button>
+            </div>
+
+            <div class="solves-confirm-bar">
+              <button type="button" class="solves-action-btn back" id="solvesBackBtn">← 返回</button>
+              <button type="button" class="solves-action-btn confirm" id="solvesConfirmBtn">确认盘点入账</button>
             </div>
           </div>
 
@@ -8923,13 +9409,16 @@
     document.getElementById('openBaseFundBtn').addEventListener('click', () => openKeypad('baseFund'));
 
     // ============================================================
-    // 2. LUXURY CASH DRAWER COUNT SHEET (钱箱盘点 · 豪华加大版)
+    // 2. SOLVES-STYLE CASH DRAWER CALCULATOR (钱箱盘点 · Solves 风格计算器)
     // ============================================================
     const drawerSheetMask = document.getElementById('drawerSheetMask');
     const luxDrawerTitle = document.getElementById('luxDrawerTitle');
     const luxShiftBadge = document.getElementById('luxShiftBadge');
-    const luxExprEl = document.getElementById('luxExpr');
-    const luxTotalDisplay = document.getElementById('luxTotalDisplay');
+    const solvesTapeEl = document.getElementById('solvesTape');
+    const solvesClearTapeBtn = document.getElementById('solvesClearTapeBtn');
+    const solvesExprLine = document.getElementById('solvesExprLine');
+    const solvesPreviewEq = document.getElementById('solvesPreviewEq');
+    const solvesPreviewVal = document.getElementById('solvesPreviewVal');
     const luxLiveBase = document.getElementById('luxLiveBase');
     const luxLiveSurplusLabel = document.getElementById('luxLiveSurplusLabel');
     const luxLiveSurplus = document.getElementById('luxLiveSurplus');
@@ -8938,6 +9427,206 @@
     const tabDrawerDenom = document.getElementById('tabDrawerDenom');
     const drawerCalcPanel = document.getElementById('drawerCalcPanel');
     const drawerDenomPanel = document.getElementById('drawerDenomPanel');
+
+    let solvesJustEvaluated = false;
+
+    function getCalcTape() {
+      if (!Array.isArray(state.calcHistory)) state.calcHistory = [];
+      return state.calcHistory;
+    }
+
+    // Safe zero-eval Solves expression evaluator (+, -, *, /, (), %, implicit multiply, auto-close parens)
+    function evalSolvesExpr(rawExpr) {
+      if (!rawExpr || !rawExpr.trim()) return { ok: true, value: 0, empty: true };
+      let s = rawExpr.replace(/\s+/g, '');
+
+      // Strip incomplete trailing operators or open parens for smooth live preview
+      while (s.length > 0 && /[+\-*/.(]$/.test(s)) {
+        if (s.endsWith('.')) {
+          s = s.slice(0, -1);
+          break;
+        }
+        s = s.slice(0, -1);
+      }
+      if (!s) return { ok: true, value: 0, empty: true };
+
+      // Auto-balance unclosed parentheses for live preview
+      let openCount = 0;
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === '(') openCount++;
+        else if (s[i] === ')') openCount = Math.max(0, openCount - 1);
+      }
+      if (openCount > 0) s += ')'.repeat(openCount);
+
+      // Tokenize
+      const tokens = [];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+          let numStr = '';
+          while (i < s.length && ((s[i] >= '0' && s[i] <= '9') || s[i] === '.')) {
+            numStr += s[i++];
+          }
+          const v = parseFloat(numStr);
+          if (!Number.isFinite(v)) return { ok: false, error: '算式有误' };
+          tokens.push({ type: 'num', value: v });
+        } else if ('+-*/()%'.includes(ch)) {
+          tokens.push({ type: 'op', value: ch });
+          i++;
+        } else {
+          return { ok: false, error: '算式有误' };
+        }
+      }
+
+      // Insert implicit multiplication: 2(3), (2)(3), (2)3, 50%(2), 50%2
+      const norm = [];
+      for (let k = 0; k < tokens.length; k++) {
+        const cur = tokens[k];
+        if (norm.length > 0) {
+          const prev = norm[norm.length - 1];
+          const prevEndsVal = prev.type === 'num' || (prev.type === 'op' && (prev.value === ')' || prev.value === '%'));
+          const curStartsVal = cur.type === 'num' || (cur.type === 'op' && cur.value === '(');
+          if (prevEndsVal && curStartsVal) {
+            norm.push({ type: 'op', value: '*' });
+          }
+        }
+        norm.push(cur);
+      }
+
+      let pos = 0;
+      let divZero = false;
+
+      function peek() { return norm[pos] || null; }
+      function consume() { return norm[pos++]; }
+
+      function parseExpr() {
+        let left = parseTerm();
+        while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+          const op = consume().value;
+          // Solves/iOS smart percentage on + / -: e.g., 200 + 10% => 200 + (200 * 0.1)
+          const savedPos = pos;
+          let isPctTerm = false;
+          if (peek() && peek().type === 'num' && norm[pos + 1] && norm[pos + 1].type === 'op' && norm[pos + 1].value === '%') {
+            const nextAfterPct = norm[pos + 2];
+            if (!nextAfterPct || (nextAfterPct.type === 'op' && (nextAfterPct.value === '+' || nextAfterPct.value === '-' || nextAfterPct.value === ')'))) {
+              const pctNum = consume().value;
+              consume(); // '%'
+              const delta = left * (pctNum / 100);
+              left = op === '+' ? left + delta : left - delta;
+              isPctTerm = true;
+            }
+          }
+          if (!isPctTerm) {
+            pos = savedPos;
+            const right = parseTerm();
+            left = op === '+' ? left + right : left - right;
+          }
+        }
+        return left;
+      }
+
+      function parseTerm() {
+        let left = parseUnary();
+        while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+          const op = consume().value;
+          const right = parseUnary();
+          if (op === '*') left *= right;
+          else {
+            if (Math.abs(right) < 1e-12) {
+              divZero = true;
+              return 0;
+            }
+            left /= right;
+          }
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().type === 'op' && peek().value === '+') {
+          consume();
+          return parseUnary();
+        }
+        if (peek() && peek().type === 'op' && peek().value === '-') {
+          consume();
+          return -parseUnary();
+        }
+        return parsePostfix();
+      }
+
+      function parsePostfix() {
+        let val = parsePrimary();
+        while (peek() && peek().type === 'op' && peek().value === '%') {
+          consume();
+          val = val / 100;
+        }
+        return val;
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) return 0;
+        if (tok.type === 'num') {
+          consume();
+          return tok.value;
+        }
+        if (tok.type === 'op' && tok.value === '(') {
+          consume();
+          const val = parseExpr();
+          if (peek() && peek().type === 'op' && peek().value === ')') consume();
+          return val;
+        }
+        return 0;
+      }
+
+      const result = parseExpr();
+      if (divZero) return { ok: false, error: '不能除以 0' };
+      if (!Number.isFinite(result)) return { ok: false, error: '超出范围' };
+      return { ok: true, value: round2(result), empty: false };
+    }
+
+    function hasSolvesOp(expr) {
+      return /[+\-*/()%]/.test(expr);
+    }
+
+    function formatSolvesExprHtml(expr) {
+      if (!expr) return '0';
+      let out = '';
+      let numBuf = '';
+      const flushNum = () => {
+        if (!numBuf) return;
+        const parts = numBuf.split('.');
+        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        out += parts.length > 1 ? `${intPart}.${parts[1]}` : intPart;
+        numBuf = '';
+      };
+      for (let i = 0; i < expr.length; i++) {
+        const ch = expr[i];
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+          numBuf += ch;
+        } else {
+          flushNum();
+          if (ch === '+') out += '<span class="s-op">+</span>';
+          else if (ch === '-') out += '<span class="s-op">−</span>';
+          else if (ch === '*') out += '<span class="s-op">×</span>';
+          else if (ch === '/') out += '<span class="s-op">÷</span>';
+          else if (ch === '%') out += '<span class="s-op">%</span>';
+          else if (ch === '(' || ch === ')') out += `<span class="s-paren">${ch}</span>`;
+          else out += escapeHtml(ch);
+        }
+      }
+      flushNum();
+      return out || '0';
+    }
+
+    function formatSolvesExprPlain(expr) {
+      return expr
+        .replace(/\+/g, ' + ')
+        .replace(/-/g, ' − ')
+        .replace(/\*/g, ' × ')
+        .replace(/\//g, ' ÷ ');
+    }
 
     function getDenomSum() {
       return DENOMS.reduce((acc, d) => acc + d * (denomCounts[d] || 0), 0);
@@ -8949,7 +9638,44 @@
         const c = denomCounts[d] || 0;
         if (c > 0) parts.push(`${d}×${c}`);
       });
-      return parts.length > 0 ? parts.join(' + ') : '点下方各面额 + / +5 累加张数';
+      return parts.length > 0 ? parts.join(' + ') : '';
+    }
+
+    function renderSolvesTape() {
+      const tape = getCalcTape();
+      solvesClearTapeBtn.classList.toggle('hidden', tape.length === 0 || drawerTab !== 'calc');
+      solvesTapeEl.innerHTML = '';
+      if (tape.length === 0) {
+        solvesTapeEl.innerHTML = '<div class="solves-tape-empty">按 = 保存算式到历史纸带，点结果可复用</div>';
+        return;
+      }
+      tape.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'solves-tape-item';
+        row.innerHTML = `
+          <span class="solves-tape-expr">${escapeHtml(item.expr)}</span>
+          <span class="solves-tape-res">= ${fmt(item.result)}</span>
+        `;
+        row.addEventListener('click', () => {
+          if (drawerTab !== 'calc') return;
+          const valStr = String(round2(num(item.result)));
+          if (!drawerExprStr || solvesJustEvaluated) {
+            drawerExprStr = valStr;
+          } else {
+            const last = drawerExprStr.slice(-1);
+            if ('+-*/('.includes(last)) {
+              drawerExprStr += valStr;
+            } else {
+              drawerExprStr += '+' + valStr;
+            }
+          }
+          solvesJustEvaluated = false;
+          renderDrawerSheet();
+          showToast(`已带入 ¥${fmt(item.result)}`);
+        });
+        solvesTapeEl.appendChild(row);
+      });
+      solvesTapeEl.scrollTop = solvesTapeEl.scrollHeight;
     }
 
     function renderDrawerSheet() {
@@ -8959,24 +9685,51 @@
       drawerCalcPanel.classList.toggle('hidden', !isCalc);
       drawerDenomPanel.classList.toggle('hidden', isCalc);
 
+      renderSolvesTape();
+
       let currentVal = 0;
       let hasValue = false;
 
       if (isCalc) {
         hasValue = drawerExprStr.trim() !== '';
-        currentVal = hasValue ? evalAddSub(drawerExprStr) : 0;
-        if (hasOperator(drawerExprStr)) {
-          luxExprEl.textContent = formatExprPretty(drawerExprStr);
-          luxTotalDisplay.textContent = fmt(currentVal);
+        const evalRes = evalSolvesExpr(drawerExprStr);
+
+        solvesExprLine.classList.toggle('is-placeholder', !hasValue);
+        solvesExprLine.innerHTML = hasValue ? formatSolvesExprHtml(drawerExprStr) : '0';
+
+        // Dynamic font sizing like Solves for long expressions
+        const exprLen = drawerExprStr.length;
+        solvesExprLine.classList.toggle('is-medium', exprLen > 12 && exprLen <= 20);
+        solvesExprLine.classList.toggle('is-small', exprLen > 20);
+
+        if (!hasValue) {
+          solvesPreviewEq.textContent = '=';
+          solvesPreviewVal.textContent = '¥0';
+          solvesPreviewVal.className = 'solves-preview-val';
+          currentVal = 0;
+        } else if (!evalRes.ok) {
+          solvesPreviewEq.textContent = '';
+          solvesPreviewVal.textContent = evalRes.error;
+          solvesPreviewVal.className = 'solves-preview-val is-err';
+          hasValue = false;
         } else {
-          luxExprEl.textContent = hasValue ? '支持 + / − / × 混合连算（如 50×12+100）' : '输入手里现金总数，或切到「面额点钞」';
-          luxTotalDisplay.textContent = hasValue ? drawerExprStr : '0';
+          currentVal = evalRes.value;
+          solvesPreviewEq.textContent = '=';
+          solvesPreviewVal.textContent = `¥${fmt(currentVal)}`;
+          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
         }
       } else {
         currentVal = getDenomSum();
         hasValue = currentVal > 0;
-        luxExprEl.textContent = getDenomSummaryExpr();
-        luxTotalDisplay.textContent = fmt(currentVal);
+        const dExpr = getDenomSummaryExpr();
+        solvesExprLine.classList.toggle('is-placeholder', !hasValue);
+        solvesExprLine.classList.toggle('is-medium', dExpr.length > 14 && dExpr.length <= 24);
+        solvesExprLine.classList.toggle('is-small', dExpr.length > 24);
+        solvesExprLine.textContent = hasValue ? dExpr : '点下方各面额 + / +5 累加';
+
+        solvesPreviewEq.textContent = '=';
+        solvesPreviewVal.textContent = `¥${fmt(currentVal)}`;
+        solvesPreviewVal.className = `solves-preview-val ${hasValue ? 'is-final' : ''}`;
 
         DENOMS.forEach(d => {
           const c = denomCounts[d] || 0;
@@ -8991,21 +9744,21 @@
         renderDenomHistory();
       }
 
-      // Live real-time accounting preview inside dark vault card
+      // Live real-time accounting preview inside display card
       const preview = computeShiftNumbers(hasValue ? currentVal : 0);
       luxLiveBase.textContent = `¥${fmt(preview.baseFund)}`;
       luxLiveSurplusLabel.textContent = preview.needTopUp ? '预计实交' : '预计应交';
 
       if (!hasValue) {
         luxLiveSurplus.textContent = '—';
-        luxLiveSurplus.className = 'lux-stat-val gold';
+        luxLiveSurplus.className = 'solves-stat-val gold';
         luxLiveCard.textContent = '—';
-        luxLiveCard.className = 'lux-stat-val emerald';
+        luxLiveCard.className = 'solves-stat-val emerald';
       } else {
         luxLiveSurplus.textContent = `¥${fmt(preview.surplus)}`;
-        luxLiveSurplus.className = `lux-stat-val ${preview.surplus < 0 ? 'danger' : 'gold'}`;
+        luxLiveSurplus.className = `solves-stat-val ${preview.surplus < 0 ? 'danger' : 'gold'}`;
         luxLiveCard.textContent = `¥${fmt(preview.cardOnly)}`;
-        luxLiveCard.className = `lux-stat-val ${preview.cardOnly < 0 ? 'danger' : 'emerald'}`;
+        luxLiveCard.className = `solves-stat-val ${preview.cardOnly < 0 ? 'danger' : 'emerald'}`;
       }
     }
 
@@ -9014,6 +9767,7 @@
       luxDrawerTitle.textContent = state.phase === 'noon' ? '钱箱盘点' : '晚上钱箱盘点';
       luxShiftBadge.textContent = state.phase === 'noon' ? '✦ 中午钱箱现金' : '✦ 晚上钱箱现金';
       drawerExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
+      solvesJustEvaluated = !!drawerExprStr;
       drawerTab = 'calc';
       renderDrawerSheet();
       drawerSheetMask.classList.add('show');
@@ -9045,6 +9799,140 @@
       showToast(`钱箱盘点已更新 ¥${fmt(rawVal)}`);
     }
 
+    function handleSolvesKey(key) {
+      if (key === 'ac') {
+        drawerExprStr = '';
+        solvesJustEvaluated = false;
+        renderDrawerSheet();
+        return;
+      }
+
+      if (key === 'back') {
+        solvesJustEvaluated = false;
+        drawerExprStr = drawerExprStr.slice(0, -1);
+        renderDrawerSheet();
+        return;
+      }
+
+      if (key === '=') {
+        if (!drawerExprStr.trim()) return;
+        const res = evalSolvesExpr(drawerExprStr);
+        if (!res.ok) {
+          showToast(res.error);
+          return;
+        }
+        if (hasSolvesOp(drawerExprStr)) {
+          const tape = getCalcTape();
+          tape.push({
+            expr: formatSolvesExprPlain(drawerExprStr),
+            result: res.value
+          });
+          if (tape.length > 25) state.calcHistory = tape.slice(-25);
+          saveState();
+        }
+        drawerExprStr = String(res.value);
+        solvesJustEvaluated = true;
+        renderDrawerSheet();
+        return;
+      }
+
+      if (key === 'paren') {
+        if (solvesJustEvaluated) {
+          drawerExprStr = '(';
+          solvesJustEvaluated = false;
+          renderDrawerSheet();
+          return;
+        }
+        let openC = 0;
+        let closeC = 0;
+        for (let i = 0; i < drawerExprStr.length; i++) {
+          if (drawerExprStr[i] === '(') openC++;
+          else if (drawerExprStr[i] === ')') closeC++;
+        }
+        const last = drawerExprStr.slice(-1);
+        if (openC > closeC && last && /[0-9)%]/.test(last)) {
+          drawerExprStr += ')';
+        } else {
+          drawerExprStr += '(';
+        }
+        renderDrawerSheet();
+        return;
+      }
+
+      if (key === '%') {
+        if (!drawerExprStr) return;
+        const last = drawerExprStr.slice(-1);
+        if (/[0-9)]/.test(last)) {
+          drawerExprStr += '%';
+          solvesJustEvaluated = false;
+          renderDrawerSheet();
+        }
+        return;
+      }
+
+      if ('+-*/'.includes(key)) {
+        solvesJustEvaluated = false;
+        if (!drawerExprStr) {
+          if (key === '-') {
+            drawerExprStr = '-';
+            renderDrawerSheet();
+          }
+          return;
+        }
+        const last = drawerExprStr.slice(-1);
+        if (last === '(') {
+          if (key === '-') {
+            drawerExprStr += '-';
+            renderDrawerSheet();
+          }
+          return;
+        }
+        if ('+-*/'.includes(last)) {
+          drawerExprStr = drawerExprStr.slice(0, -1) + key;
+        } else if (last === '.') {
+          drawerExprStr = drawerExprStr.slice(0, -1) + key;
+        } else {
+          drawerExprStr += key;
+        }
+        renderDrawerSheet();
+        return;
+      }
+
+      // Digits 0-9 or '.'
+      if (solvesJustEvaluated) {
+        drawerExprStr = key === '.' ? '0.' : key;
+        solvesJustEvaluated = false;
+        renderDrawerSheet();
+        return;
+      }
+
+      // Find current numeric segment
+      const segMatch = drawerExprStr.match(/[0-9.]*$/);
+      const seg = segMatch ? segMatch[0] : '';
+
+      if (key === '.') {
+        if (seg.includes('.')) return;
+        drawerExprStr += seg === '' ? '0.' : '.';
+        renderDrawerSheet();
+        return;
+      }
+
+      if (seg.includes('.')) {
+        const dec = seg.split('.')[1] || '';
+        if (dec.length >= 2) return;
+      } else if (seg.length >= 9) {
+        return;
+      }
+
+      if (seg === '0' && key === '0') return;
+      if (seg === '0' && key !== '.') {
+        drawerExprStr = drawerExprStr.slice(0, -1) + key;
+      } else {
+        drawerExprStr += key;
+      }
+      renderDrawerSheet();
+    }
+
     document.getElementById('openDrawerKpBtn').addEventListener('click', openDrawerSheet);
     document.getElementById('closeDrawerSheetBtn').addEventListener('click', closeDrawerSheet);
     drawerSheetMask.addEventListener('click', (e) => {
@@ -9054,7 +9942,10 @@
     tabDrawerCalc.addEventListener('click', () => {
       if (drawerTab === 'denom') {
         const dSum = getDenomSum();
-        if (dSum > 0) drawerExprStr = String(dSum);
+        if (dSum > 0) {
+          drawerExprStr = String(dSum);
+          solvesJustEvaluated = true;
+        }
       }
       drawerTab = 'calc';
       renderDrawerSheet();
@@ -9065,9 +9956,17 @@
       renderDrawerSheet();
     });
 
+    solvesClearTapeBtn.addEventListener('click', () => {
+      state.calcHistory = [];
+      saveState();
+      renderDrawerSheet();
+      showToast('已清空算式历史');
+    });
+
     document.getElementById('luxQuickClearBtn').addEventListener('click', () => {
       if (drawerTab === 'calc') {
         drawerExprStr = '';
+        solvesJustEvaluated = false;
       } else {
         DENOMS.forEach(d => { denomCounts[d] = 0; });
         persistDenomCounts();
@@ -9079,11 +9978,12 @@
     document.querySelectorAll('#luxBillChips .bill-chip').forEach(btn => {
       bindFastTap(btn, () => {
         const addVal = btn.getAttribute('data-add');
+        solvesJustEvaluated = false;
         if (!drawerExprStr) {
           drawerExprStr = addVal;
         } else {
           const lastChar = drawerExprStr.slice(-1);
-          if (lastChar === '+' || lastChar === '-' || lastChar === '*') {
+          if ('+-*/('.includes(lastChar)) {
             drawerExprStr += addVal;
           } else {
             drawerExprStr += '+' + addVal;
@@ -9093,26 +9993,59 @@
       });
     });
 
-    // Oversized 4x4 Drawer Keypad
-    document.querySelectorAll('#luxKpGrid .lux-kp-btn').forEach(btn => {
+    // Solves 4x5 Keypad
+    document.querySelectorAll('#solvesKpGrid .solves-key').forEach(btn => {
       bindFastTap(btn, () => {
-        const key = btn.getAttribute('data-dkey');
-        if (key === 'close') {
-          closeDrawerSheet();
-          return;
-        }
-        if (key === 'confirm') {
-          const cleaned = drawerExprStr.trim();
-          if (cleaned === '') {
-            commitDrawerValue(0, true);
-          } else {
-            commitDrawerValue(evalAddSub(cleaned), false);
-          }
-          return;
-        }
-        drawerExprStr = appendCalcKey(drawerExprStr, key, true, true);
-        renderDrawerSheet();
+        const key = btn.getAttribute('data-skey');
+        handleSolvesKey(key);
       });
+    });
+
+    document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
+    document.getElementById('solvesConfirmBtn').addEventListener('click', () => {
+      const cleaned = drawerExprStr.trim();
+      if (cleaned === '') {
+        commitDrawerValue(0, true);
+        return;
+      }
+      const res = evalSolvesExpr(cleaned);
+      if (!res.ok) {
+        showToast(res.error);
+        return;
+      }
+      if (hasSolvesOp(cleaned)) {
+        const tape = getCalcTape();
+        tape.push({
+          expr: formatSolvesExprPlain(cleaned),
+          result: res.value
+        });
+        if (tape.length > 25) state.calcHistory = tape.slice(-25);
+        saveState();
+      }
+      commitDrawerValue(res.value, false);
+    });
+
+    // Hardware keyboard support when Solves drawer calculator is open
+    document.addEventListener('keydown', (e) => {
+      if (!drawerSheetMask.classList.contains('show') || drawerTab !== 'calc') return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+      if ((e.key >= '0' && e.key <= '9') || '+-*/.%'.includes(e.key)) {
+        e.preventDefault();
+        handleSolvesKey(e.key);
+      } else if (e.key === '(' || e.key === ')') {
+        e.preventDefault();
+        handleSolvesKey('paren');
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        handleSolvesKey('=');
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleSolvesKey('back');
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDrawerSheet();
+      }
     });
 
     function persistDenomCounts() {
