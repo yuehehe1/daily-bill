@@ -8749,6 +8749,73 @@
       padding: 4px 11px !important;
     }
 
+  
+    /* ============================================================
+       v10.20: TOP-BAR BACK + CONFIRM PILL (PURE 5-ROW SOLVES KEYPAD)
+       ============================================================ */
+    .solves-icon-group {
+      gap: 6px !important;
+      min-width: 0;
+    }
+
+    .solves-top-back {
+      color: #cbd2eb !important;
+      background: rgba(34, 36, 66, 0.72) !important;
+      border: 1px solid rgba(152, 229, 255, 0.14) !important;
+      width: 32px !important;
+      height: 32px !important;
+    }
+
+    .solves-top-confirm {
+      border: none;
+      background: #95f5b3;
+      color: #0c1824;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(149, 245, 179, 0.24);
+      transition: transform 0.08s ease, opacity 0.1s ease;
+    }
+
+    .solves-top-confirm svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .solves-top-confirm:active {
+      transform: scale(0.94);
+      opacity: 0.88;
+    }
+
+    /* Rebalance vertical proportion now that the 6th bottom row is gone */
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .lux-left-col {
+      flex: 0.92 1 0% !important;
+      min-height: 168px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage {
+      flex: 1.08 1 0% !important;
+      min-height: 292px !important;
+      max-height: 372px !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-sheet {
+      padding-bottom: max(10px, min(var(--safe-bottom), 18px)) !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-kp-grid {
+      gap: 9px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -8761,7 +8828,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.19</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.20</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -8980,9 +9047,13 @@
     <div class="keypad-sheet drawer-sheet">
       <div class="drawer-grabber"></div>
 
-      <!-- 单行极简 Solves 图标工具栏（去重：删掉重复标题、重复标签、重复右上角关闭） -->
+      <!-- 单行极简 Solves 图标工具栏：左返回 + 中间图标 + 右上角紧凑入账，彻底解放底部键盘 -->
       <div class="drawer-sheet-head solves-icon-bar">
         <div class="solves-icon-group">
+          <button type="button" class="solves-icon-btn solves-top-back" id="solvesBackBtn" title="返回" aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
           <div class="drawer-seg solves-mode-seg" role="tablist" aria-label="盘点模式">
             <button type="button" class="drawer-seg-btn solves-icon-seg active" id="tabDrawerCalc" title="计算器" aria-label="计算器">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="8.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.9" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="0.9" fill="currentColor" stroke="none"/></svg>
@@ -9010,8 +9081,9 @@
           </button>
         </div>
 
-        <button type="button" class="solves-icon-btn solves-wide-close" id="closeDrawerSheetBtn" title="关闭" aria-label="关闭">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button type="button" class="solves-top-confirm" id="solvesConfirmBtn" title="确认盘点入账" aria-label="确认入账">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>入账</span>
         </button>
       </div>
 
@@ -9091,12 +9163,7 @@
               <button type="button" class="solves-key s-eq" data-skey="=">=</button>
             </div>
 
-            <div class="solves-confirm-bar">
-              <button type="button" class="solves-action-btn back" id="solvesBackBtn" aria-label="返回">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button type="button" class="solves-action-btn confirm" id="solvesConfirmBtn">✓ 确认入账</button>
-            </div>
+
           </div>
 
           <!-- 模式B：人民币面额点钞台 -->
@@ -9191,15 +9258,7 @@
               </div>
             </div>
 
-            <div class="denom-confirm-bar">
-              <button type="button" class="denom-confirm-btn reset" id="denomBackBtn" aria-label="返回">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button type="button" class="denom-confirm-btn reset" id="denomResetBtn" aria-label="清空">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-              </button>
-              <button type="button" class="denom-confirm-btn ok" id="denomConfirmBtn">✓ 确认入账</button>
-            </div>
+
           </div>
         </div>
       </div>
@@ -11779,7 +11838,6 @@
     }
 
     document.getElementById('openDrawerKpBtn').addEventListener('click', openDrawerSheet);
-    document.getElementById('closeDrawerSheetBtn').addEventListener('click', closeDrawerSheet);
     drawerSheetMask.addEventListener('click', (e) => {
       if (e.target === drawerSheetMask) closeDrawerSheet();
     });
@@ -11955,6 +12013,12 @@
 
     document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
     document.getElementById('solvesConfirmBtn').addEventListener('click', () => {
+      if (drawerTab === 'denom') {
+        const sum = getDenomSum();
+        recordDenomHistory(sum);
+        commitDrawerValue(sum, sum === 0);
+        return;
+      }
       const cleaned = drawerExprStr.trim();
       if (cleaned === '') {
         commitDrawerValue(0, true);
@@ -12093,18 +12157,7 @@
       });
     });
 
-    document.getElementById('denomBackBtn').addEventListener('click', closeDrawerSheet);
-    document.getElementById('denomResetBtn').addEventListener('click', () => {
-      DENOMS.forEach(d => { denomCounts[d] = 0; });
-      persistDenomCounts();
-      renderDrawerSheet();
-    });
 
-    document.getElementById('denomConfirmBtn').addEventListener('click', () => {
-      const sum = getDenomSum();
-      recordDenomHistory(sum);
-      commitDrawerValue(sum, sum === 0);
-    });
 
     // ============================================================
     // 3. MORNING HANDOVER INTEGRATED CALCULATOR SHEET

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.19-airy-main';
+const CACHE_NAME = 'daily-cash-v10.20-pure-keypad';
 const ASSETS = [
   './',
   './index.html',
