@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v12.0-cursorlock-swipefix-layoutfix';
+const CACHE_NAME = 'daily-cash-v12.1-clean-css-drawer-pos';
 const ASSETS = [
   './',
   './index.html',
