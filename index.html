@@ -13478,6 +13478,38 @@
       height: 38px !important;
     }
 
+  
+    /* ============================================================
+       v10.46: SUBTLE CASH-DRAWER BOTTOM LIFT (+10px ANTI-MIS-TOUCH) + STATUS-RING CLEARANCE
+       ============================================================ */
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .wide-right-pane,
+    body:not(.sheet-wide) #drawerSheetMask .wide-right-pane {
+      padding-bottom: 6.3dvh !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage,
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad,
+    body:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage,
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad {
+      height: min(79.34cqi, 54.0dvh) !important;
+    }
+
+    body:not(.sheet-short) #drawerSheetMask .solves-live-area {
+      padding: 0 6.35% 1.15dvh 6.35% !important;
+    }
+
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-row {
+      padding-bottom: 1.0dvh !important;
+    }
+
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-val {
+      font-size: clamp(42px, 13.0cqi, 70px) !important;
+    }
+
+    body:not(.sheet-short) #drawerSheetMask .solves-live-divider {
+      margin: 0 0 1.0dvh auto !important;
+    }
+
   </style>
 </head>
 <body>
@@ -13499,7 +13531,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.45</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.46</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -14476,6 +14508,7 @@
       eveningArchiveSnapshot: null,
       data: {
         cashTotal: '',
+        cashExpr: '',
         baseFund: '500',
         morningCash: '',
         morningRefund: '',
@@ -14913,6 +14946,7 @@
             state = Object.assign(state, parsed);
             state.data = Object.assign({
               cashTotal: '',
+        cashExpr: '',
               baseFund: '500',
               morningCash: '',
               morningRefund: '',
@@ -16726,9 +16760,11 @@
 
     function openDrawerSheet() {
       if (isSheetGuardActive()) return;
-      drawerExprStr = state.data.cashTotal ? String(state.data.cashTotal) : '';
+      drawerExprStr = state.data.cashExpr
+        ? String(state.data.cashExpr)
+        : (state.data.cashTotal ? String(state.data.cashTotal) : '');
       solvesCursor = drawerExprStr.length;
-      solvesJustEvaluated = !!drawerExprStr;
+      solvesJustEvaluated = false;
       solvesNoteText = '';
       solvesEditingTapeIdx = -1;
       solvesNoteInput.value = '';
@@ -16748,13 +16784,33 @@
       setTimeout(() => checkAndHealViewport(true), 80);
     }
 
-    function commitDrawerValue(rawVal, isEmpty) {
+    function archiveSolvesExpr(rawExpr, val, noteText = '') {
+      const cleaned = String(rawExpr || '').trim();
+      const curNote = String(noteText || '').trim();
+      if (!cleaned || (!hasSolvesOp(cleaned) && !curNote)) return;
+      const tape = getCalcTape();
+      const newEntry = {
+        rawExpr: cleaned,
+        expr: formatSolvesExprPlain(cleaned),
+        result: round2(val),
+        note: curNote
+      };
+      const lastEntry = tape[tape.length - 1];
+      if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
+        tape.push(newEntry);
+      }
+      if (tape.length > 25) state.calcHistory = tape.slice(-25);
+      saveState();
+      markSolvesTapeDirty();
+    }
+
+    function commitDrawerValue(rawVal, isEmpty, rawExpr = '') {
       if (isEmpty) {
         state.data.cashTotal = '';
+        state.data.cashExpr = '';
         saveState();
         calculate();
         closeDrawerSheet();
-        
         return;
       }
       if (rawVal < 0) {
@@ -16762,16 +16818,21 @@
         return;
       }
       state.data.cashTotal = String(round2(rawVal));
+      state.data.cashExpr = String(rawExpr || '').trim();
       saveState();
       calculate();
       closeDrawerSheet();
-      
     }
 
     function handleSolvesKey(key) {
       clampSolvesCursor();
 
       if (key === 'ac') {
+        const prev = drawerExprStr.trim();
+        if (prev) {
+          const prevRes = evalSolvesExpr(prev);
+          if (prevRes.ok) archiveSolvesExpr(prev, prevRes.value, solvesNoteText.trim());
+        }
         drawerExprStr = '';
         solvesCursor = 0;
         solvesJustEvaluated = false;
@@ -16790,40 +16851,8 @@
       }
 
       if (key === '=') {
-        const cleaned = drawerExprStr.trim();
-        // If empty or already a single total (no operator), pressing '=' immediately confirms & returns!
-        if (cleaned === '' || !hasSolvesOp(cleaned)) {
-          confirmDrawerAndClose();
-          return;
-        }
-        const res = evalSolvesExpr(cleaned);
-        if (!res.ok) {
-          showToast(res.error);
-          return;
-        }
-        const curNote = solvesNoteText.trim();
-        const tape = getCalcTape();
-        const newEntry = {
-          rawExpr: cleaned,
-          expr: formatSolvesExprPlain(cleaned),
-          result: res.value,
-          note: curNote
-        };
-        const lastEntry = tape[tape.length - 1];
-        if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
-          tape.push(newEntry);
-        }
-        if (tape.length > 25) state.calcHistory = tape.slice(-25);
-        saveState();
-        markSolvesTapeDirty();
-        solvesNoteText = '';
-        solvesEditingTapeIdx = -1;
-        solvesNoteInput.value = '';
-        solvesNoteBar.classList.add('hidden');
-        drawerExprStr = String(res.value);
-        solvesCursor = drawerExprStr.length;
-        solvesJustEvaluated = true;
-        renderDrawerSheet();
+        // Live result is already shown above the line; pressing '=' confirms immediately while keeping the formula intact!
+        confirmDrawerAndClose();
         return;
       }
 
@@ -16995,6 +17024,11 @@
 
     document.getElementById('luxQuickClearBtn').addEventListener('click', () => {
       if (drawerTab === 'calc') {
+        const prev = drawerExprStr.trim();
+        if (prev) {
+          const prevRes = evalSolvesExpr(prev);
+          if (prevRes.ok) archiveSolvesExpr(prev, prevRes.value, solvesNoteText.trim());
+        }
         drawerExprStr = '';
         solvesCursor = 0;
         solvesJustEvaluated = false;
@@ -17219,12 +17253,12 @@
       if (drawerTab === 'denom') {
         const sum = getDenomSum();
         recordDenomHistory(sum);
-        commitDrawerValue(sum, sum === 0);
+        commitDrawerValue(sum, sum === 0, '');
         return;
       }
       const cleaned = drawerExprStr.trim();
       if (cleaned === '') {
-        commitDrawerValue(0, true);
+        commitDrawerValue(0, true, '');
         return;
       }
       const res = evalSolvesExpr(cleaned);
@@ -17233,27 +17267,12 @@
         return;
       }
       const curNote = solvesNoteText.trim();
-      if (hasSolvesOp(cleaned) || curNote) {
-        const tape = getCalcTape();
-        const newEntry = {
-          rawExpr: cleaned,
-          expr: formatSolvesExprPlain(cleaned),
-          result: res.value,
-          note: curNote
-        };
-        const lastEntry = tape[tape.length - 1];
-        if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
-          tape.push(newEntry);
-        }
-        if (tape.length > 25) state.calcHistory = tape.slice(-25);
-        saveState();
-        markSolvesTapeDirty();
-      }
+      archiveSolvesExpr(cleaned, res.value, curNote);
       solvesNoteText = '';
       solvesEditingTapeIdx = -1;
       solvesNoteInput.value = '';
       solvesNoteBar.classList.add('hidden');
-      commitDrawerValue(res.value, false);
+      commitDrawerValue(res.value, false, cleaned);
     }
 
     document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
@@ -17935,6 +17954,7 @@
       if (backup && backup.data) {
         state.data = Object.assign({
           cashTotal: '',
+        cashExpr: '',
           baseFund: '500',
           morningCash: '',
           morningRefund: '',
@@ -17988,6 +18008,7 @@
       state.phase = nextPhase;
       state.data = {
         cashTotal: '',
+        cashExpr: '',
         baseFund: keepBase,
         morningCash: '',
         morningRefund: '',
@@ -18261,6 +18282,7 @@
       state.eveningArchiveSnapshot = null;
       state.data = {
         cashTotal: '',
+        cashExpr: '',
         baseFund: '500',
         morningCash: '',
         morningRefund: '',

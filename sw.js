@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.45-morning-split-refund-detail';
+const CACHE_NAME = 'daily-cash-v10.46-drawer-keep-expr-lift';
 const ASSETS = [
   './',
   './index.html',
