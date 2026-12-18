@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.48-morning-5full-stretch';
+const CACHE_NAME = 'daily-cash-v11.0-clean-refactor';
 const ASSETS = [
   './',
   './index.html',
