@@ -1031,7 +1031,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <button type="button" class="phase-pill is-switchable" id="phasePill" title="点此切换中午/晚上">中午 ⇄</button>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.6</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.7</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2401,7 +2401,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       }, 95);
     }
 
-    // v11.6: Native iOS UIControlEventTouchUpInside + Home-Indicator / App-Switcher Anti-Mistouch
+    // v12.7: 0ms Instant Touchstart Keypad Engine + Smart Bottom-Bar Home-Indicator Guard
     function bindFastTap(el, handler) {
       const activeTouches = new Map();
       let activePtr = null;
@@ -2412,7 +2412,6 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       };
 
       const abortAllOnEl = () => {
-        activeTouches.forEach(entry => clearTimeout(entry.visualTimer));
         activeTouches.clear();
         activePtr = null;
         clearPressVisual();
@@ -2427,12 +2426,13 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         handler(e);
       };
 
-      const isInsideSlop = (x, y, rect, isBottomEdge) => {
-        const slopX = 10;
-        const slopTop = 10;
-        const slopBottom = isBottomEdge ? 2 : 10;
-        return x >= rect.left - slopX && x <= rect.right + slopX &&
-               y >= rect.top - slopTop && y <= rect.bottom + slopBottom;
+      const isInsideSlop = (x, y, rect) => {
+        return x >= rect.left - 22 && x <= rect.right + 22 &&
+               y >= rect.top - 20 && y <= rect.bottom + 14;
+      };
+
+      const isHomeBarSwipe = (dx, dy) => {
+        return dy < -24 && Math.abs(dy) > Math.abs(dx) * 1.35;
       };
 
       el.addEventListener('touchstart', (e) => {
@@ -2440,33 +2440,32 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         if (document.visibilityState !== 'visible') return;
         const rect = el.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-        const isBottomEdge = rect.bottom >= vh - 68;
+        // Only defer to touchend when button physically hugs the bottom Home Indicator strip
+        const isBottomEdge = rect.bottom >= vh - 46;
 
+        if (!isBottomEdge) {
+          // 0ms instant fire on press for all upper rows & controls -> zero dropped rapid taps!
+          e.preventDefault();
+          e.stopPropagation();
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            commitTap(e);
+          }
+          return;
+        }
+
+        // Bottom-row keys (0 / . / =): instant visual press, commit on lift with generous tolerance
+        clearTimeout(el._pressTimer);
+        el.classList.add('is-pressed');
         for (let i = 0; i < e.changedTouches.length; i++) {
           const t = e.changedTouches[i];
-          const entry = {
+          activeTouches.set(t.identifier, {
             startX: t.clientX,
             startY: t.clientY,
             rect,
-            isBottomEdge,
-            cancelled: false,
-            visualTimer: null
-          };
-          if (isBottomEdge) {
-            // Defer press highlight slightly near Home Indicator so window-switch swipes never flash '0' or '.'
-            entry.visualTimer = setTimeout(() => {
-              if (!entry.cancelled && activeTouches.has(t.identifier)) {
-                clearTimeout(el._pressTimer);
-                el.classList.add('is-pressed');
-              }
-            }, 45);
-          } else {
-            clearTimeout(el._pressTimer);
-            el.classList.add('is-pressed');
-          }
-          activeTouches.set(t.identifier, entry);
+            cancelled: false
+          });
         }
-      }, { passive: true });
+      }, { passive: false });
 
       el.addEventListener('touchmove', (e) => {
         if (activeTouches.size === 0) return;
@@ -2477,11 +2476,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           const dx = t.clientX - entry.startX;
           const dy = t.clientY - entry.startY;
           const dist = Math.hypot(dx, dy);
-          const maxMove = entry.isBottomEdge ? 10 : 14;
-          const upwardEdgeSwipe = entry.isBottomEdge && dy < -7;
-          if (dist > maxMove || upwardEdgeSwipe || !isInsideSlop(t.clientX, t.clientY, entry.rect, entry.isBottomEdge)) {
+          if (dist > 28 || isHomeBarSwipe(dx, dy) || !isInsideSlop(t.clientX, t.clientY, entry.rect)) {
             entry.cancelled = true;
-            clearTimeout(entry.visualTimer);
             if (!Array.from(activeTouches.values()).some(v => !v.cancelled)) {
               clearPressVisual();
             }
@@ -2491,27 +2487,25 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
       el.addEventListener('touchend', (e) => {
         _lastTouchStamp = Date.now();
-        let shouldCommit = false;
+        if (activeTouches.size === 0) return;
+        let commitCount = 0;
         for (let i = 0; i < e.changedTouches.length; i++) {
           const t = e.changedTouches[i];
           const entry = activeTouches.get(t.identifier);
           if (!entry) continue;
-          clearTimeout(entry.visualTimer);
           activeTouches.delete(t.identifier);
           if (entry.cancelled || document.visibilityState !== 'visible') continue;
           const dx = t.clientX - entry.startX;
           const dy = t.clientY - entry.startY;
           const dist = Math.hypot(dx, dy);
-          const maxMove = entry.isBottomEdge ? 10 : 14;
-          const upwardEdgeSwipe = entry.isBottomEdge && dy < -7;
-          if (dist <= maxMove && !upwardEdgeSwipe && isInsideSlop(t.clientX, t.clientY, entry.rect, entry.isBottomEdge)) {
-            shouldCommit = true;
+          if (dist <= 28 && !isHomeBarSwipe(dx, dy) && isInsideSlop(t.clientX, t.clientY, entry.rect)) {
+            commitCount++;
           }
         }
-        if (shouldCommit) {
+        if (commitCount > 0) {
           e.preventDefault();
           e.stopPropagation();
-          commitTap(e);
+          for (let k = 0; k < commitCount; k++) commitTap(e);
         } else if (activeTouches.size === 0) {
           clearPressVisual();
         }
@@ -2519,54 +2513,27 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
       el.addEventListener('touchcancel', (e) => {
         for (let i = 0; i < e.changedTouches.length; i++) {
-          const t = e.changedTouches[i];
-          const entry = activeTouches.get(t.identifier);
-          if (entry) {
-            clearTimeout(entry.visualTimer);
-            activeTouches.delete(t.identifier);
-          }
+          activeTouches.delete(e.changedTouches[i].identifier);
         }
         if (activeTouches.size === 0) clearPressVisual();
       }, { passive: true });
 
-      // Desktop / mouse / trackpad pointer path (also touchUpInside, skips touch to avoid double-fire)
+      // Desktop / mouse / trackpad pointer path (instant on pointerdown, skips touch to avoid double-fire)
       el.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'touch' || (Date.now() - _lastTouchStamp < 500)) return;
         if (e.button && e.button !== 0) return;
         e.preventDefault();
         e.stopPropagation();
-        activePtr = { id: e.pointerId, startX: e.clientX, startY: e.clientY, rect: el.getBoundingClientRect(), cancelled: false };
-        clearTimeout(el._pressTimer);
-        el.classList.add('is-pressed');
+        activePtr = e.pointerId;
+        commitTap(e);
       });
-      el.addEventListener('pointermove', (e) => {
-        if (!activePtr || e.pointerId !== activePtr.id || activePtr.cancelled) return;
-        const dist = Math.hypot(e.clientX - activePtr.startX, e.clientY - activePtr.startY);
-        if (dist > 14 || !isInsideSlop(e.clientX, e.clientY, activePtr.rect, false)) {
-          activePtr.cancelled = true;
-          clearPressVisual();
-        }
-      });
-      el.addEventListener('pointerup', (e) => {
-        if (!activePtr || e.pointerId !== activePtr.id) return;
-        const ptr = activePtr;
-        activePtr = null;
-        if (!ptr.cancelled && isInsideSlop(e.clientX, e.clientY, ptr.rect, false)) {
-          e.preventDefault();
-          e.stopPropagation();
-          commitTap(e);
-        } else {
-          clearPressVisual();
-        }
-      });
-      const cancelPtr = (e) => {
-        if (activePtr && (!e || e.pointerId === activePtr.id)) {
+      const clearPtr = (e) => {
+        if (activePtr !== null && (!e || e.pointerId === activePtr)) {
           activePtr = null;
-          clearPressVisual();
         }
       };
-      el.addEventListener('pointercancel', cancelPtr);
-      el.addEventListener('pointerleave', cancelPtr);
+      el.addEventListener('pointerup', clearPtr);
+      el.addEventListener('pointercancel', clearPtr);
     }
 
     let _debouncedSaveTimer = null;
@@ -4236,6 +4203,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       solvesNoteInput.value = solvesNoteText;
       solvesNoteBar.classList.remove('hidden');
       syncSolvesNoteUI();
+      invalidateKeypadRectCaches();
       setTimeout(() => solvesNoteInput.focus(), 30);
     }
 
@@ -4244,6 +4212,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       solvesNoteBar.classList.add('hidden');
       solvesEditingTapeIdx = -1;
       syncSolvesNoteUI();
+      invalidateKeypadRectCaches();
       setTimeout(() => checkAndHealViewport(true), 80);
     }
 
@@ -4987,6 +4956,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       drawerTab = 'calc';
       markSolvesTapeDirty();
       renderDrawerSheet();
+      invalidateKeypadRectCaches();
     });
 
     tabDrawerDenom.addEventListener('click', () => {
@@ -5248,16 +5218,16 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const findNearestInternalGap = (clientX, clientY) => {
         const c = getCache();
         // Strictly ignore touches outside the keypad outer hull (Home Indicator strip below 0/./= & screen edges!)
-        if (clientX < c.minL || clientX > c.maxR || clientY < c.minT || clientY > c.maxB) return null;
-        let bestBtn = null, bestDist = Infinity;
+        if (clientX < c.minL - 8 || clientX > c.maxR + 8 || clientY < c.minT - 6 || clientY > c.maxB) return null;
+        let bestEntry = null, bestDist = Infinity;
         for (let i = 0; i < c.entries.length; i++) {
           const r = c.entries[i].r;
           const cx = clientX < r.left ? r.left : (clientX > r.right ? r.right : clientX);
           const cy = clientY < r.top ? r.top : (clientY > r.bottom ? r.bottom : clientY);
           const d = Math.hypot(clientX - cx, clientY - cy);
-          if (d < bestDist) { bestDist = d; bestBtn = c.entries[i].el; }
+          if (d < bestDist) { bestDist = d; bestEntry = c.entries[i]; }
         }
-        return (bestBtn && bestDist <= 14) ? bestBtn : null;
+        return (bestEntry && bestDist <= 22) ? bestEntry : null;
       };
 
       const pendingGaps = new Map();
@@ -5274,14 +5244,26 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
       gridEl.addEventListener('touchstart', (e) => {
         if (e.target.closest(selector) || document.visibilityState !== 'visible') return;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        let firedInstant = false;
         for (let i = 0; i < e.changedTouches.length; i++) {
           const t = e.changedTouches[i];
-          const hit = findNearestInternalGap(t.clientX, t.clientY);
-          if (!hit) continue;
-          hit.classList.add('is-pressed');
-          pendingGaps.set(t.identifier, { startX: t.clientX, startY: t.clientY, hit, cancelled: false });
+          const found = findNearestInternalGap(t.clientX, t.clientY);
+          if (!found) continue;
+          const isBottomEdge = found.r.bottom >= vh - 46;
+          if (!isBottomEdge) {
+            firedInstant = true;
+            onHit(found.el);
+          } else {
+            found.el.classList.add('is-pressed');
+            pendingGaps.set(t.identifier, { startX: t.clientX, startY: t.clientY, hit: found.el, cancelled: false });
+          }
         }
-      }, { passive: true });
+        if (firedInstant) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, { passive: false });
 
       gridEl.addEventListener('touchmove', (e) => {
         if (pendingGaps.size === 0) return;
@@ -5289,7 +5271,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           const t = e.changedTouches[i];
           const entry = pendingGaps.get(t.identifier);
           if (!entry || entry.cancelled) continue;
-          if (Math.hypot(t.clientX - entry.startX, t.clientY - entry.startY) > 11) {
+          const dx = t.clientX - entry.startX;
+          const dy = t.clientY - entry.startY;
+          if (Math.hypot(dx, dy) > 28 || (dy < -24 && Math.abs(dy) > Math.abs(dx) * 1.35)) {
             entry.cancelled = true;
             entry.hit.classList.remove('is-pressed');
           }
@@ -5307,7 +5291,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
             entry.hit.classList.remove('is-pressed');
             continue;
           }
-          if (Math.hypot(t.clientX - entry.startX, t.clientY - entry.startY) <= 11) {
+          const dx = t.clientX - entry.startX;
+          const dy = t.clientY - entry.startY;
+          if (Math.hypot(dx, dy) <= 28 && !(dy < -24 && Math.abs(dy) > Math.abs(dx) * 1.35)) {
             e.preventDefault();
             onHit(entry.hit);
           } else {
@@ -5330,10 +5316,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         if (e.pointerType === 'touch' || (Date.now() - _lastTouchStamp < 500)) return;
         if (e.button && e.button !== 0) return;
         if (e.target.closest(selector)) return;
-        const hit = findNearestInternalGap(e.clientX, e.clientY);
-        if (!hit) return;
+        const found = findNearestInternalGap(e.clientX, e.clientY);
+        if (!found) return;
         e.preventDefault();
-        onHit(hit);
+        onHit(found.el);
       });
     }
 
@@ -7853,6 +7839,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         if (target && target.closest) {
           // Never hijack text editing inputs
           if (target.closest('input, textarea, select')) return;
+          // Never hijack rapid keypad typing unless swipe clearly originates at the strict left screen edge (<= 26px)
+          if (target.closest('#solvesKpGrid, #mainKpGrid, #morningKpGrid, #settleModalKp, #vaultModalKp, .denom-ctrl') && t.clientX > 26) {
+            return;
+          }
           // Only yield to expression line when there is ACTUALLY overflowing text to scroll left-to-right!
           const exprLine = target.closest('.solves-expr-line');
           if (exprLine && (exprLine.scrollWidth > exprLine.clientWidth + 4) && exprLine.scrollLeft > 2) {
@@ -7897,7 +7887,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
         if (active.state === 'pending') {
           // Only commit to swipe-back once clearly rightward; tolerate natural one-handed thumb arc!
-          if (rawDx >= 9 && rawDx > absDy * 1.1) {
+          if (rawDx >= 14 && rawDx > absDy * 1.2) {
             active.state = 'drag';
             active.dragOriginX = t.clientX;
             if (typeof cancelAllFastTaps === 'function') cancelAllFastTaps();

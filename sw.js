@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v12.6-direct-shift-switch';
+const CACHE_NAME = 'daily-cash-v12.7-instant-keypad-fix';
 const ASSETS = [
   './',
   './index.html',
