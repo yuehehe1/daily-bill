@@ -3,7 +3,7 @@
   "short_name": "每日交账",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#131426",
-  "theme_color": "#131426",
+  "background_color": "#141529",
+  "theme_color": "#141529",
   "orientation": "any"
 }

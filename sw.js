@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.4-solves-micro-polish';
+const CACHE_NAME = 'daily-cash-v11.5-all-solves-unified';
 const ASSETS = [
   './',
   './index.html',
