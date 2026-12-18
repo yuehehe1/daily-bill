@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" style="background:#141529">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -1784,15 +1784,51 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       color: #f5a3ae !important;
     }
 
-    /* iOS interactive swipe-right-to-back subtle edge shadow */
-    .is-swipe-backing {
-      box-shadow: -14px 0 38px rgba(0, 0, 0, 0.52) !important;
+    /* v11.9: 120fps Native iOS Swipe-Back GPU Layer Pre-Promotion (Zero Blur Repaint) */
+    .sheet-mask.show,
+    .modal-mask.show,
+    .fs-page-mask.show,
+    .fs-modal-page.show,
+    .solves-hist-overlay.show,
+    .solves-menu-mask.show {
+      transform: translate3d(0, 0, 0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .is-swipe-backing,
+    .is-swipe-under {
       will-change: transform;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    #iosSwipeScrim {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+      will-change: opacity;
+    }
+
+    #iosSwipeEdge {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: -18px;
+      width: 18px;
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.44), rgba(0, 0, 0, 0));
+      pointer-events: none;
+      display: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
   </style>
 </head>
-<body>
+<body style="background:#141529">
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
       <linearGradient id="solvesViGrad" x1="0" y1="0" x2="0" y2="1">
@@ -1811,7 +1847,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.8</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.9</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -7754,10 +7790,9 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
   
     // ============================================================
-    // v11.8: iOS INTERACTIVE LEFT-HALF SWIPE-RIGHT-TO-GO-BACK ENGINE
+    // v11.9: 120FPS NATIVE iOS PARALLAX SWIPE-RIGHT-TO-GO-BACK ENGINE
     // ============================================================
     (function initInteractiveSwipeBack() {
-      // Ordered strictly from highest z-index layer down to lowest so nested views always pop 1 layer at a time
       const LAYERS = [
         { id: 'solvesRecordMenuMask', close: () => closeSolvesRecordMenu() },
         { id: 'solvesHistoryOverlay', close: () => closeSolvesHistoryOverlay() },
@@ -7773,33 +7808,109 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         { id: 'clearConfirmModal',    close: () => { clearConfirmModal.classList.remove('show'); } }
       ];
 
-      function getTopActiveLayer() {
+      const scrimEl = document.createElement('div');
+      scrimEl.id = 'iosSwipeScrim';
+      const edgeEl = document.createElement('div');
+      edgeEl.id = 'iosSwipeEdge';
+      document.body.appendChild(scrimEl);
+      document.body.appendChild(edgeEl);
+
+      function getTopAndUnderLayers() {
+        let top = null;
+        let underEl = null;
         for (let i = 0; i < LAYERS.length; i++) {
           const el = document.getElementById(LAYERS[i].id);
           if (el && el.classList.contains('show')) {
-            return { el, close: LAYERS[i].close };
+            if (!top) {
+              top = { el, close: LAYERS[i].close };
+            } else {
+              underEl = el;
+              break;
+            }
           }
         }
-        return null;
+        if (!top) return null;
+        if (!underEl) underEl = document.getElementById('app');
+        return { top, underEl };
       }
 
-      let active = null; // { el, close, id, touchId, startX, startY, startT, state: 'pending'|'drag'|'ignore', lastDx }
+      let active = null;
+      let rafId = 0;
       let settlingTimer = null;
+      let settlingCleanup = null;
 
-      function clearInlineSwipeStyle(el) {
-        if (!el) return;
-        el.style.transition = '';
-        el.style.transform = '';
-        el.classList.remove('is-swipe-backing');
+      function resetVisualState(topEl, underEl) {
+        if (topEl) {
+          topEl.style.transition = '';
+          topEl.style.transform = '';
+          topEl.style.zIndex = '';
+          topEl.classList.remove('is-swipe-backing');
+        }
+        if (underEl) {
+          underEl.style.transition = '';
+          underEl.style.transform = '';
+          underEl.classList.remove('is-swipe-under');
+        }
+        scrimEl.style.transition = '';
+        scrimEl.style.opacity = '0';
+        scrimEl.style.display = 'none';
+        scrimEl.style.zIndex = '';
+        edgeEl.style.transition = '';
+        edgeEl.style.transform = 'translate3d(0, 0, 0)';
+        edgeEl.style.display = 'none';
+        edgeEl.style.zIndex = '';
+      }
+
+      function cancelSettling() {
+        if (settlingTimer) {
+          clearTimeout(settlingTimer);
+          settlingTimer = null;
+        }
+        if (settlingCleanup) {
+          settlingCleanup();
+          settlingCleanup = null;
+        }
       }
 
       function abortSwipeImmediately() {
-        if (!active) return;
-        clearTimeout(settlingTimer);
-        if (active.state === 'drag') {
-          clearInlineSwipeStyle(active.el);
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
         }
-        active = null;
+        cancelSettling();
+        if (active) {
+          if (active.state === 'drag') {
+            resetVisualState(active.el, active.underEl);
+          }
+          active = null;
+        }
+      }
+
+      function applyDragFrame(cur, dx) {
+        const clamped = Math.max(0, Math.min(cur.vw, dx));
+        const p = clamped / cur.vw;
+        const underX = -cur.parallax * (1 - p);
+        const scrimOp = 0.40 * (1 - p);
+        const tx = clamped.toFixed(1);
+        cur.el.style.transform = `translate3d(${tx}px, 0, 0)`;
+        edgeEl.style.transform = `translate3d(${tx}px, 0, 0)`;
+        if (cur.underEl) {
+          cur.underEl.style.transform = `translate3d(${underX.toFixed(1)}px, 0, 0)`;
+        }
+        scrimEl.style.opacity = scrimOp.toFixed(3);
+      }
+
+      function computeRecentVelocity(samples, nowX, nowT) {
+        if (!samples || samples.length === 0) return 0;
+        // Pick earliest sample within the last 85ms for true instantaneous flick velocity
+        let ref = samples[0];
+        for (let i = samples.length - 1; i >= 0; i--) {
+          ref = samples[i];
+          if (nowT - ref.t >= 55) break;
+        }
+        const dt = nowT - ref.t;
+        if (dt < 4) return 0;
+        return (nowX - ref.x) / dt;
       }
 
       document.addEventListener('touchstart', (e) => {
@@ -7807,37 +7918,38 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
           abortSwipeImmediately();
           return;
         }
-        const top = getTopActiveLayer();
-        if (!top) return;
+        const found = getTopAndUnderLayers();
+        if (!found) return;
 
         const t = e.changedTouches[0];
         if (!t) return;
 
         const vw = window.innerWidth || document.documentElement.clientWidth || 390;
-        // Left 62% of the app window (covers left half + comfortable right-thumb reach, avoids right-edge split bar)
         if (t.clientX > vw * 0.62) return;
 
         const target = e.target;
-        // Never hijack expression horizontal scrolling, swipe-up clear area, or text inputs
         if (target && target.closest) {
           if (target.closest('.solves-live-area, .solves-expr-row, .solves-expr-line, input, textarea, select')) {
             return;
           }
         }
 
-        clearTimeout(settlingTimer);
-        clearInlineSwipeStyle(top.el);
+        cancelSettling();
 
         active = {
-          el: top.el,
-          close: top.close,
+          el: found.top.el,
+          close: found.top.close,
+          underEl: found.underEl,
           touchId: t.identifier,
           startX: t.clientX,
           startY: t.clientY,
-          startT: Date.now(),
+          dragOriginX: t.clientX,
           vw,
+          parallax: Math.round(vw * 0.24),
           state: 'pending',
-          lastDx: 0
+          lastDx: 0,
+          pendingDx: 0,
+          samples: [{ x: t.clientX, t: Date.now() }]
         };
       }, { passive: true, capture: true });
 
@@ -7852,22 +7964,41 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         }
         if (!t) return;
 
-        const dx = t.clientX - active.startX;
-        const dy = t.clientY - active.startY;
-        const absDx = Math.abs(dx);
-        const absDy = Math.abs(dy);
+        const rawDx = t.clientX - active.startX;
+        const rawDy = t.clientY - active.startY;
+        const absDx = Math.abs(rawDx);
+        const absDy = Math.abs(rawDy);
 
         if (active.state === 'pending') {
-          if (Math.hypot(dx, dy) < 12) return;
-          if (dx > 12 && dx > absDy * 1.45) {
+          if (Math.hypot(rawDx, rawDy) < 7) return;
+          if (rawDx > 6 && rawDx > absDy * 1.25) {
             active.state = 'drag';
-            // Immediately cancel any keypad touchstart so dragging across 0/1/4/7 never mistouches a key!
+            // Zero-jump origin: peel smoothly starting from 0px instead of teleporting 12-20px
+            active.dragOriginX = t.clientX;
             if (typeof cancelAllFastTaps === 'function') cancelAllFastTaps();
             if (document.activeElement && document.activeElement.tagName === 'INPUT') {
               document.activeElement.blur();
             }
+
+            const baseZ = parseInt(window.getComputedStyle(active.el).zIndex, 10) || 60;
+            active.el.style.zIndex = String(baseZ + 2);
             active.el.style.transition = 'none';
             active.el.classList.add('is-swipe-backing');
+
+            if (active.underEl) {
+              active.underEl.style.transition = 'none';
+              active.underEl.classList.add('is-swipe-under');
+            }
+
+            scrimEl.style.zIndex = String(baseZ + 1);
+            scrimEl.style.transition = 'none';
+            scrimEl.style.display = 'block';
+
+            edgeEl.style.zIndex = String(baseZ + 2);
+            edgeEl.style.transition = 'none';
+            edgeEl.style.display = 'block';
+
+            applyDragFrame(active, 0);
           } else {
             active.state = 'ignore';
             return;
@@ -7876,48 +8007,124 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
         if (active.state === 'drag') {
           e.preventDefault();
-          const clampedDx = Math.max(0, Math.min(active.vw, dx));
-          active.lastDx = clampedDx;
-          active.el.style.transform = `translate3d(${clampedDx.toFixed(1)}px, 0, 0)`;
+          const now = Date.now();
+          const dragDx = Math.max(0, Math.min(active.vw, t.clientX - active.dragOriginX));
+          active.lastDx = dragDx;
+          active.pendingDx = dragDx;
+
+          active.samples.push({ x: t.clientX, t: now });
+          while (active.samples.length > 6 && now - active.samples[0].t > 120) {
+            active.samples.shift();
+          }
+
+          if (!rafId) {
+            const cur = active;
+            rafId = requestAnimationFrame(() => {
+              rafId = 0;
+              if (active === cur && cur.state === 'drag') {
+                applyDragFrame(cur, cur.pendingDx);
+              }
+            });
+          }
         }
       }, { passive: false, capture: true });
 
       function finishSwipe(e, isCancel) {
         if (!active) return;
         let matched = isCancel;
+        let endX = active.dragOriginX + active.lastDx;
         if (!matched && e && e.changedTouches) {
           for (let i = 0; i < e.changedTouches.length; i++) {
             if (e.changedTouches[i].identifier === active.touchId) {
               matched = true;
+              endX = e.changedTouches[i].clientX;
               break;
             }
           }
         }
         if (!matched) return;
 
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+
         const cur = active;
         active = null;
-
         if (cur.state !== 'drag') return;
 
-        const elapsed = Math.max(1, Date.now() - cur.startT);
-        const velocity = cur.lastDx / elapsed; // px per ms
-        const shouldCommit = !isCancel && (cur.lastDx >= cur.vw * 0.28 || (cur.lastDx >= 52 && velocity >= 0.38));
+        const now = Date.now();
+        const finalDx = Math.max(0, Math.min(cur.vw, endX - cur.dragOriginX));
+        const velocity = computeRecentVelocity(cur.samples, endX, now);
+
+        // Native iOS decision: quick right flick commits; quick left flick cancels; otherwise > 26% width commits
+        const shouldCommit = !isCancel && velocity > -0.22 && (
+          finalDx >= cur.vw * 0.26 ||
+          (finalDx >= 36 && velocity >= 0.32)
+        );
+
+        // Apple UINavigationController deceleration curve
+        const ease = 'cubic-bezier(0.32, 0.72, 0, 1)';
+        let finished = false;
 
         if (shouldCommit) {
           armSheetCloseGuard();
-          cur.el.style.transition = 'transform 0.20s cubic-bezier(0.22, 1, 0.36, 1)';
+          const remaining = Math.max(1, cur.vw - finalDx);
+          const speed = Math.max(1.15, velocity * 1.15);
+          const dur = Math.round(Math.max(155, Math.min(255, remaining / speed)));
+          const tr = `transform ${dur}ms ${ease}`;
+
+          cur.el.style.transition = tr;
+          edgeEl.style.transition = tr;
+          if (cur.underEl) cur.underEl.style.transition = tr;
+          scrimEl.style.transition = `opacity ${dur}ms linear`;
+
+          // Flush final animated target
           cur.el.style.transform = `translate3d(${cur.vw}px, 0, 0)`;
-          settlingTimer = setTimeout(() => {
+          edgeEl.style.transform = `translate3d(${cur.vw}px, 0, 0)`;
+          if (cur.underEl) cur.underEl.style.transform = 'translate3d(0, 0, 0)';
+          scrimEl.style.opacity = '0';
+
+          const completeClose = () => {
+            if (finished) return;
+            finished = true;
+            cur.el.removeEventListener('transitionend', onEnd);
+            if (settlingTimer) { clearTimeout(settlingTimer); settlingTimer = null; }
+            settlingCleanup = null;
+            // Hide top page BEFORE clearing its transform -> zero 1-frame flash!
             cur.close();
-            clearInlineSwipeStyle(cur.el);
-          }, 205);
+            resetVisualState(cur.el, cur.underEl);
+          };
+          const onEnd = (ev) => { if (ev.target === cur.el && ev.propertyName === 'transform') completeClose(); };
+          cur.el.addEventListener('transitionend', onEnd);
+          settlingCleanup = completeClose;
+          settlingTimer = setTimeout(completeClose, dur + 50);
         } else {
-          cur.el.style.transition = 'transform 0.21s cubic-bezier(0.22, 1, 0.36, 1)';
+          const dur = Math.round(Math.max(170, Math.min(250, 160 + (finalDx / cur.vw) * 110)));
+          const tr = `transform ${dur}ms ${ease}`;
+
+          cur.el.style.transition = tr;
+          edgeEl.style.transition = tr;
+          if (cur.underEl) cur.underEl.style.transition = tr;
+          scrimEl.style.transition = `opacity ${dur}ms linear`;
+
           cur.el.style.transform = 'translate3d(0, 0, 0)';
-          settlingTimer = setTimeout(() => {
-            clearInlineSwipeStyle(cur.el);
-          }, 215);
+          edgeEl.style.transform = 'translate3d(0, 0, 0)';
+          if (cur.underEl) cur.underEl.style.transform = `translate3d(${-cur.parallax}px, 0, 0)`;
+          scrimEl.style.opacity = '0.40';
+
+          const completeRevert = () => {
+            if (finished) return;
+            finished = true;
+            cur.el.removeEventListener('transitionend', onEnd);
+            if (settlingTimer) { clearTimeout(settlingTimer); settlingTimer = null; }
+            settlingCleanup = null;
+            resetVisualState(cur.el, cur.underEl);
+          };
+          const onEnd = (ev) => { if (ev.target === cur.el && ev.propertyName === 'transform') completeRevert(); };
+          cur.el.addEventListener('transitionend', onEnd);
+          settlingCleanup = completeRevert;
+          settlingTimer = setTimeout(completeRevert, dur + 50);
         }
       }
 
@@ -7928,7 +8135,6 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         if (document.visibilityState !== 'visible') abortSwipeImmediately();
       });
     })();
-
   </script>
 </body>
 </html>

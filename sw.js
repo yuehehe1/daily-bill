@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.8-swipeback-solvespalm-blankkp';
+const CACHE_NAME = 'daily-cash-v11.9-instant-launch-silky-swipe';
 const ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,8 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// v11.9: 0ms Instant Cache-First Launch (Zero White Screen) + Silent Background Revalidate
+// New versions are still picked up immediately via register('./sw.js', { updateViaCache: 'none' }) + controllerchange reload!
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -36,18 +38,12 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  const isDocOrCore =
-    req.mode === 'navigate' ||
-    url.pathname.endsWith('/') ||
-    url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/manifest.json');
-
-  if (isDocOrCore) {
-    event.respondWith(
-      Promise.race([
-        fetch(new Request(req.url, { cache: 'no-cache' })),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
-      ])
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) {
+        return cached;
+      }
+      return fetch(new Request(req.url, { cache: 'no-cache' }))
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
@@ -55,30 +51,10 @@ self.addEventListener('fetch', (event) => {
               cache.put(req, copy.clone());
               if (req.mode === 'navigate') cache.put('./index.html', copy);
             });
-            return response;
-          }
-          return caches.match(req, { ignoreSearch: true }).then((c) => c || response);
-        })
-        .catch(() =>
-          caches.match(req, { ignoreSearch: true }).then((c) => c || caches.match('./index.html'))
-        )
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const networkUpdate = fetch(new Request(req.url, { cache: 'no-cache' }))
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return response;
         })
-        .catch(() => null);
-
-      return cached || networkUpdate;
+        .catch(() => caches.match('./index.html'));
     })
   );
 });
