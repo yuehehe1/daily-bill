@@ -13429,7 +13429,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.43</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.44</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -13626,7 +13626,7 @@
             </button>
           </div>
 
-          <button type="button" class="solves-icon-btn solves-top-confirm" id="kpTopConfirmBtn" aria-label="确认记上">
+          <button type="button" class="solves-icon-btn solves-top-confirm hidden" id="kpTopConfirmBtn" aria-label="确认记上">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
         </div>
@@ -15785,12 +15785,14 @@
     function renderKeypadDisplay() {
       const val = evalAddSub(kpExprStr);
       if (hasOperator(kpExprStr)) {
-        kpSign.textContent = kpMode === 'refund' ? '−' : '=';
+        kpSign.textContent = '=';
+        kpSign.classList.remove('hidden');
         kpDisplay.textContent = fmt(val);
         kpExpr.innerHTML = formatKpExprHtml(kpExprStr);
         kpExpr.classList.remove('is-placeholder');
       } else {
-        kpSign.textContent = kpMode === 'refund' ? '−' : '¥';
+        kpSign.textContent = kpMode === 'refund' ? '' : '¥';
+        kpSign.classList.toggle('hidden', !kpSign.textContent);
         kpDisplay.textContent = kpExprStr ? kpExprStr : '0';
         kpExpr.innerHTML = '';
         kpExpr.classList.add('is-placeholder');
@@ -15946,7 +15948,11 @@
 
       const val = evalAddSub(kpExprStr);
       if (val <= 0) {
-        showToast('请先输入大于 0 的金额');
+        kpExprStr = '';
+        kpNoteInput.value = '';
+        kpNoteBar.classList.add('hidden');
+        renderKeypadDisplay();
+        if (!keepOpen) closeKeypad();
         return;
       }
       const note = kpNoteInput.value.trim();

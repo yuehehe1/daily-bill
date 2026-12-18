@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.43-solves-touch-perf-polish';
+const CACHE_NAME = 'daily-cash-v10.44-refund-zero-confirm';
 const ASSETS = [
   './',
   './index.html',
