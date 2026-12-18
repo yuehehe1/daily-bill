@@ -13268,6 +13268,146 @@
       row-gap: 8px !important;
     }
 
+  
+    /* ============================================================
+       v10.43: OUTER-SCREEN ZERO OVERLAP + MORNING PAGE 1:1 PROPORTIONS + 120FPS KEYPAD FEEL
+       ============================================================ */
+
+    /* 1. Outer Screen & Split Screen: Shift "= 1,588" cleanly below floating status ring (08:14 + 30) */
+    body:not(.sheet-short) .solves-live-area {
+      padding: 0 6.35% 1.8dvh 6.35% !important;
+      touch-action: none !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-row {
+      gap: 3.6cqi !important;
+      padding-bottom: 1.5dvh !important;
+      padding-right: 0.4cqi !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-eq {
+      font-size: clamp(28px, 9.2cqi, 48px) !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-val {
+      font-size: clamp(44px, 14.2cqi, 74px) !important;
+      line-height: 0.98 !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-val.is-long {
+      font-size: clamp(36px, 11.6cqi, 60px) !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-val.is-xlong {
+      font-size: clamp(28px, 9.2cqi, 48px) !important;
+    }
+
+    body:not(.sheet-short) .solves-live-divider {
+      width: 50% !important;
+      margin: 0 0 1.4dvh auto !important;
+    }
+
+    body:not(.sheet-short) .solves-expr-row {
+      min-height: clamp(30px, 5.4dvh, 44px) !important;
+      touch-action: none !important;
+    }
+
+    /* 2. MORNING PAGE (#morningSheetMask) 1:1 PROPORTION FIX (Fixes 0px bottom edge & inward-pushed 0s!) */
+    body:not(.sheet-wide) #morningSheetMask .keypad-sheet.morning-split-shell {
+      padding-top: calc(var(--safe-top) + 6px) !important;
+      padding-bottom: 4.75dvh !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      justify-content: space-between !important;
+    }
+
+    body:not(.sheet-wide) #morningSheetMask .morning-left-pane {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      padding-left: 6.35% !important;
+      padding-right: 6.35% !important;
+      padding-bottom: 2.2dvh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+    }
+
+    body:not(.sheet-wide) #morningSheetMask .wide-left-topbar {
+      padding-left: 0 !important;
+      padding-right: var(--safe-right-dodge) !important;
+      margin-bottom: 0 !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* Position 5 morning rows cleanly below the floating 08:16 + 30 ring with balanced vertical breathing room */
+    body:not(.sheet-wide) #morningSheetMask .morning-solves-list {
+      flex: 1 1 0% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      padding: max(9dvh, 54px) 0 0 0 !important;
+      margin: 0 !important;
+      gap: 2px !important;
+    }
+
+    body:not(.sheet-wide) #morningGrid .m-row {
+      min-height: clamp(44px, 6.2dvh, 56px) !important;
+      padding: 10px 10px !important;
+      border-radius: 14px !important;
+    }
+
+    /* Remove awkward inward right-dodge on the 5 rows (they are completely below 08:16 ring!) */
+    #morningGrid .m-row-right {
+      padding-right: 0 !important;
+    }
+
+    body:not(.sheet-wide) #morningGrid .m-row-name {
+      font-size: clamp(15px, 4.1cqi, 17px) !important;
+    }
+
+    body:not(.sheet-wide) #morningGrid .m-row-val {
+      font-size: clamp(22px, 6.0cqi, 26px) !important;
+    }
+
+    /* 3. 120FPS ZERO-JANK KEY PRESS FEEDBACK (Eliminates expensive CSS filter: brightness!) */
+    #solvesKpGrid .solves-key,
+    .solves-unified-kp .kp-btn {
+      transition: transform 0.06s ease-out, background-color 0.08s ease-out !important;
+      will-change: transform;
+    }
+
+    #solvesKpGrid .solves-key.is-pressed,
+    #solvesKpGrid .solves-key.is-flash,
+    .solves-unified-kp .kp-btn.is-pressed {
+      transform: scale3d(0.945, 0.945, 1) !important;
+      filter: none !important;
+      background-color: #3a3d5e !important;
+    }
+
+    #solvesKpGrid .solves-key.s-op.is-pressed,
+    #solvesKpGrid .solves-key.s-op.is-flash,
+    .solves-unified-kp .kp-btn.op.is-pressed,
+    .solves-unified-kp .kp-btn.again.is-pressed {
+      transform: scale3d(0.945, 0.945, 1) !important;
+      filter: none !important;
+      background-color: #c8f1fc !important;
+    }
+
+    #solvesKpGrid .solves-key.s-eq.is-pressed,
+    #solvesKpGrid .solves-key.s-eq.is-flash,
+    .solves-unified-kp .kp-btn.confirm-in.is-pressed,
+    .solves-unified-kp .kp-btn.confirm-blue.is-pressed {
+      transform: scale3d(0.945, 0.945, 1) !important;
+      filter: none !important;
+      background-color: #cbfad9 !important;
+    }
+
+    .solves-unified-kp .kp-btn.confirm-out.is-pressed {
+      transform: scale3d(0.945, 0.945, 1) !important;
+      filter: none !important;
+      background-color: #fac4cc !important;
+    }
+
   </style>
 </head>
 <body>
@@ -13289,7 +13429,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.42</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.43</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -14618,24 +14758,65 @@
       return expr.replace(/\+/g, ' + ').replace(/-/g, ' − ').replace(/\*/g, ' × ');
     }
 
+    let _lastTouchStamp = 0;
+    function flashKeyImmediate(el) {
+      el.classList.add('is-pressed');
+      clearTimeout(el._pressTimer);
+      el._pressTimer = setTimeout(() => {
+        el.classList.remove('is-pressed');
+      }, 95);
+    }
+
     function bindFastTap(el, handler) {
-      el.addEventListener('pointerdown', (e) => {
-        if (e.button && e.button !== 0) return;
-        e.preventDefault();
-        e.stopPropagation();
+      const fire = (e) => {
         if (document.activeElement && document.activeElement.tagName === 'INPUT') {
           document.activeElement.blur();
         }
-        el.classList.add('is-pressed');
+        flashKeyImmediate(el);
         handler(e);
+      };
+      el.addEventListener('touchstart', (e) => {
+        _lastTouchStamp = Date.now();
+        e.preventDefault();
+        e.stopPropagation();
+        fire(e);
+      }, { passive: false });
+      el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || (Date.now() - _lastTouchStamp < 500)) return;
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        fire(e);
       });
       const release = () => {
         el.classList.remove('is-pressed');
       };
+      el.addEventListener('touchend', release, { passive: true });
+      el.addEventListener('touchcancel', release, { passive: true });
       el.addEventListener('pointerup', release);
       el.addEventListener('pointercancel', release);
       el.addEventListener('pointerleave', release);
     }
+
+    let _debouncedSaveTimer = null;
+    function scheduleSaveState() {
+      clearTimeout(_debouncedSaveTimer);
+      _debouncedSaveTimer = setTimeout(() => {
+        _debouncedSaveTimer = null;
+        saveState();
+      }, 260);
+    }
+    function flushPendingSave() {
+      if (_debouncedSaveTimer) {
+        clearTimeout(_debouncedSaveTimer);
+        _debouncedSaveTimer = null;
+        saveState();
+      }
+    }
+    window.addEventListener('pagehide', flushPendingSave);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushPendingSave();
+    });
 
     function getFieldTotal(field) {
       const list = Array.isArray(state.logs[field]) ? state.logs[field] : [];
@@ -15779,22 +15960,27 @@
       if (!keepOpen) closeKeypad();
     }
 
+    function triggerMainKpBtn(btn) {
+      const key = btn.getAttribute('data-key');
+      playSolvesClick(key === 'confirm' ? 'eq' : ((key === 'back' || key === 'clear') ? 'del' : ((key === '+' || key === '-' || key === 'again') ? 'op' : 'num')));
+      flashKeyImmediate(btn);
+      if (key === 'confirm') {
+        handleKpCommit(false);
+        return;
+      }
+      if (key === 'again') {
+        handleKpCommit(true);
+        return;
+      }
+      const allowMinus = kpMode === 'baseFund';
+      kpExprStr = appendCalcKey(kpExprStr, key, allowMinus);
+      renderKeypadDisplay();
+    }
+
     document.querySelectorAll('#mainKpGrid .kp-btn').forEach(btn => {
-      bindFastTap(btn, () => {
-        const key = btn.getAttribute('data-key');
-        if (key === 'confirm') {
-          handleKpCommit(false);
-          return;
-        }
-        if (key === 'again') {
-          handleKpCommit(true);
-          return;
-        }
-        const allowMinus = kpMode === 'baseFund';
-        kpExprStr = appendCalcKey(kpExprStr, key, allowMinus);
-        renderKeypadDisplay();
-      });
+      bindFastTap(btn, () => triggerMainKpBtn(btn));
     });
+    attachZeroDeadZone(document.getElementById('mainKpGrid'), '.kp-btn', triggerMainKpBtn);
 
     document.getElementById('openCashInKpBtn').addEventListener('click', () => openKeypad('cashIn'));
     document.getElementById('openRefundKpBtn').addEventListener('click', () => openKeypad('refund'));
@@ -15817,33 +16003,51 @@
     } catch (e) {}
 
     let solvesAudioCtx = null;
+    let solvesClickBuffers = null;
+    function ensureSolvesAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!solvesAudioCtx) {
+          solvesAudioCtx = new AudioCtx();
+          const sr = solvesAudioCtx.sampleRate || 44100;
+          const makeBuf = (startF, endF, amp) => {
+            const len = Math.floor(sr * 0.02);
+            const buf = solvesAudioCtx.createBuffer(1, len, sr);
+            const data = buf.getChannelData(0);
+            let phase = 0;
+            for (let i = 0; i < len; i++) {
+              const t = i / len;
+              const f = startF * Math.pow(endF / startF, t);
+              phase += (2 * Math.PI * f) / sr;
+              const env = t < 0.12 ? (t / 0.12) : Math.pow(1 - (t - 0.12) / 0.88, 2.2);
+              data[i] = Math.sin(phase) * env * amp;
+            }
+            return buf;
+          };
+          solvesClickBuffers = {
+            num: makeBuf(860, 320, 0.075),
+            op:  makeBuf(980, 320, 0.078),
+            eq:  makeBuf(1150, 420, 0.095),
+            del: makeBuf(680, 240, 0.075)
+          };
+        }
+        if (solvesAudioCtx.state === 'suspended') {
+          solvesAudioCtx.resume().catch(() => {});
+        }
+        return solvesAudioCtx;
+      } catch (e) { return null; }
+    }
+    document.addEventListener('touchstart', () => { if (solvesSoundOn) ensureSolvesAudio(); }, { once: true, passive: true });
     function playSolvesClick(type) {
       if (!solvesSoundOn) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!solvesAudioCtx) solvesAudioCtx = new AudioCtx();
-        if (solvesAudioCtx.state === 'suspended') solvesAudioCtx.resume();
-
-        const now = solvesAudioCtx.currentTime;
-        const osc = solvesAudioCtx.createOscillator();
-        const gain = solvesAudioCtx.createGain();
-        osc.type = 'sine';
-
-        // Crisp subtle iOS-like tactile tick: slightly different pitch for ops/eq/del
-        const startFreq = type === 'eq' ? 1150 : (type === 'op' ? 980 : (type === 'del' ? 680 : 860));
-        const endFreq = type === 'eq' ? 420 : (type === 'del' ? 240 : 320);
-        osc.frequency.setValueAtTime(startFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.016);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(type === 'eq' ? 0.095 : 0.075, now + 0.002);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.019);
-
-        osc.connect(gain);
-        gain.connect(solvesAudioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.022);
+        const ctx = ensureSolvesAudio();
+        if (!ctx || !solvesClickBuffers) return;
+        const src = ctx.createBufferSource();
+        src.buffer = solvesClickBuffers[type] || solvesClickBuffers.num;
+        src.connect(ctx.destination);
+        src.start(0);
       } catch (e) {}
     }
 
@@ -16366,8 +16570,10 @@
           currentVal = evalRes.value;
           if (previewRowEl) previewRowEl.classList.remove('is-empty');
           solvesPreviewEq.textContent = '=';
-          solvesPreviewVal.textContent = fmt(currentVal);
-          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
+          const pText = fmt(currentVal);
+          solvesPreviewVal.textContent = pText;
+          const pLen = pText.length;
+          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''} ${pLen > 9 ? 'is-xlong' : (pLen > 6 ? 'is-long' : '')}`;
         }
       } else {
         currentVal = getDenomSum();
@@ -16415,18 +16621,17 @@
       }
     }
 
-    // Tap anywhere on the Solves expression line to place caret at exact character position
-    solvesExprLine.addEventListener('pointerdown', (e) => {
+    // Place caret helper (invoked only on clean tap, never interrupts swipe-up clear)
+    function placeSolvesCaretAtPoint(clientX, target) {
       if (drawerTab !== 'calc' || !drawerExprStr) return;
-      const chSpan = e.target.closest('.solves-ch');
+      const chSpan = target && target.closest ? target.closest('.solves-ch') : null;
       if (chSpan) {
         const idx = Number(chSpan.getAttribute('data-idx'));
         const rect = chSpan.getBoundingClientRect();
-        solvesCursor = (e.clientX < rect.left + rect.width / 2) ? idx : idx + 1;
+        solvesCursor = (clientX < rect.left + rect.width / 2) ? idx : idx + 1;
       } else {
-        // Tapped empty area to the left or right of expression
         const firstSpan = solvesExprLine.querySelector('.solves-ch');
-        if (firstSpan && e.clientX < firstSpan.getBoundingClientRect().left) {
+        if (firstSpan && clientX < firstSpan.getBoundingClientRect().left) {
           solvesCursor = 0;
         } else {
           solvesCursor = drawerExprStr.length;
@@ -16434,7 +16639,7 @@
       }
       solvesJustEvaluated = false;
       renderDrawerSheet();
-    });
+    }
 
     function openDrawerSheet() {
       if (isSheetGuardActive()) return;
@@ -16714,134 +16919,215 @@
       renderDrawerSheet();
     });
 
-    // Solves inline backspace: tap = delete 1 char, long-press (420ms) = clear entire expression
+    // Unified Full-Row Swipe-Up Clear + Inline Delete + Caret Placement on Cash Drawer (#drawerSheetMask)
     const solvesInlineDelBtn = document.getElementById('solvesInlineDelBtn');
-    if (solvesInlineDelBtn) {
-      let delHoldTimer = null;
-      let delDidClear = false;
-      solvesInlineDelBtn.addEventListener('pointerdown', (e) => {
-        if (e.button && e.button !== 0) return;
-        e.preventDefault();
-        e.stopPropagation();
-        solvesInlineDelBtn.classList.add('is-pressed');
-        delDidClear = false;
-        clearTimeout(delHoldTimer);
-        delHoldTimer = setTimeout(() => {
-          if (drawerTab === 'calc' && drawerExprStr) {
-            delDidClear = true;
-            playSolvesClick('del');
-            handleSolvesKey('ac');
-            
-          }
-        }, 420);
-      });
-      const finishDel = () => {
-        clearTimeout(delHoldTimer);
-        if (solvesInlineDelBtn.classList.contains('is-pressed')) {
-          solvesInlineDelBtn.classList.remove('is-pressed');
-          if (!delDidClear && drawerTab === 'calc') {
-            playSolvesClick('del');
-            handleSolvesKey('back');
-          }
-        }
-      };
-      const cancelDel = () => {
-        clearTimeout(delHoldTimer);
-        solvesInlineDelBtn.classList.remove('is-pressed');
-      };
-      solvesInlineDelBtn.addEventListener('pointerup', finishDel);
-      solvesInlineDelBtn.addEventListener('pointercancel', cancelDel);
-      solvesInlineDelBtn.addEventListener('pointerleave', cancelDel);
-    }
-
-    // Solves signature swipe-up gesture on the live expression area to clear current input
-    const solvesLiveArea = document.querySelector('.solves-live-area');
+    const solvesLiveArea = document.querySelector('#drawerSheetMask .solves-live-area');
     if (solvesLiveArea) {
       let swipeStartY = null;
       let swipeStartX = null;
+      let swipeTarget = null;
+      let startedOnDel = false;
       let swipeTriggered = false;
+      let delHoldTimer = null;
+      let delDidClear = false;
+      let swipeTouchStamp = 0;
 
-      solvesLiveArea.addEventListener('pointerdown', (e) => {
+      const startLiveGesture = (clientX, clientY, target) => {
         if (drawerTab !== 'calc') return;
-        if (e.target.closest('.solves-inline-del')) return;
-        swipeStartY = e.clientY;
-        swipeStartX = e.clientX;
+        swipeStartX = clientX;
+        swipeStartY = clientY;
+        swipeTarget = target;
         swipeTriggered = false;
-      });
+        delDidClear = false;
+        startedOnDel = !!(target && target.closest && target.closest('.solves-inline-del'));
+        clearTimeout(delHoldTimer);
+        if (startedOnDel && solvesInlineDelBtn) {
+          solvesInlineDelBtn.classList.add('is-pressed');
+          delHoldTimer = setTimeout(() => {
+            if (!swipeTriggered && drawerTab === 'calc' && drawerExprStr) {
+              delDidClear = true;
+              playSolvesClick('del');
+              handleSolvesKey('ac');
+            }
+          }, 420);
+        }
+      };
 
-      solvesLiveArea.addEventListener('pointermove', (e) => {
+      const moveLiveGesture = (clientX, clientY) => {
         if (swipeStartY === null || swipeTriggered || drawerTab !== 'calc') return;
-        const dy = swipeStartY - e.clientY; // positive = swiping up
-        const dx = Math.abs(e.clientX - swipeStartX);
-        if (dy > 34 && dy > dx * 1.2) {
+        const dy = swipeStartY - clientY; // positive = swiping UP
+        const dx = Math.abs(clientX - swipeStartX);
+        if (dy > 24 && dy > dx * 1.1) {
           swipeTriggered = true;
+          clearTimeout(delHoldTimer);
+          if (solvesInlineDelBtn) solvesInlineDelBtn.classList.remove('is-pressed');
           if (drawerExprStr) {
+            playSolvesClick('del');
             solvesLiveArea.classList.add('is-swiping-up');
             setTimeout(() => {
               handleSolvesKey('ac');
               solvesLiveArea.classList.remove('is-swiping-up');
-              
-            }, 130);
+            }, 110);
           }
         }
-      });
+      };
 
-      const resetSwipe = () => {
+      const endLiveGesture = (clientX, isCancel) => {
+        clearTimeout(delHoldTimer);
+        if (solvesInlineDelBtn) solvesInlineDelBtn.classList.remove('is-pressed');
+        if (!isCancel && !swipeTriggered && swipeStartY !== null && drawerTab === 'calc') {
+          if (startedOnDel) {
+            if (!delDidClear) {
+              playSolvesClick('del');
+              handleSolvesKey('back');
+            }
+          } else if (swipeTarget && swipeTarget.closest && swipeTarget.closest('.solves-expr-row')) {
+            placeSolvesCaretAtPoint(clientX, swipeTarget);
+          }
+        }
         swipeStartY = null;
         swipeStartX = null;
+        swipeTarget = null;
+        startedOnDel = false;
         swipeTriggered = false;
       };
-      solvesLiveArea.addEventListener('pointerup', resetSwipe);
-      solvesLiveArea.addEventListener('pointercancel', resetSwipe);
+
+      solvesLiveArea.addEventListener('touchstart', (e) => {
+        if (drawerTab !== 'calc') return;
+        swipeTouchStamp = Date.now();
+        const t = e.changedTouches[0];
+        if (!t) return;
+        e.preventDefault();
+        startLiveGesture(t.clientX, t.clientY, e.target);
+      }, { passive: false });
+
+      solvesLiveArea.addEventListener('touchmove', (e) => {
+        if (swipeStartY === null) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        e.preventDefault();
+        moveLiveGesture(t.clientX, t.clientY);
+      }, { passive: false });
+
+      solvesLiveArea.addEventListener('touchend', (e) => {
+        const t = e.changedTouches[0];
+        endLiveGesture(t ? t.clientX : swipeStartX, false);
+      }, { passive: true });
+
+      solvesLiveArea.addEventListener('touchcancel', () => endLiveGesture(0, true), { passive: true });
+
+      solvesLiveArea.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || (Date.now() - swipeTouchStamp < 500)) return;
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        startLiveGesture(e.clientX, e.clientY, e.target);
+      });
+      solvesLiveArea.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' || swipeStartY === null) return;
+        moveLiveGesture(e.clientX, e.clientY);
+      });
+      solvesLiveArea.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch') return;
+        endLiveGesture(e.clientX, false);
+      });
+      solvesLiveArea.addEventListener('pointercancel', (e) => {
+        if (e.pointerType === 'touch') return;
+        endLiveGesture(0, true);
+      });
+    }
+
+    // Also allow full-row swipe-up clear on Meal / Refund / BaseFund (#keypadSheetMask)
+    const kpLiveArea = document.querySelector('#keypadSheetMask .solves-live-area');
+    if (kpLiveArea) {
+      let kpSwipeY = null, kpSwipeX = null, kpSwiped = false;
+      kpLiveArea.addEventListener('touchstart', (e) => {
+        const t = e.changedTouches[0];
+        if (!t) return;
+        kpSwipeY = t.clientY; kpSwipeX = t.clientX; kpSwiped = false;
+      }, { passive: true });
+      kpLiveArea.addEventListener('touchmove', (e) => {
+        if (kpSwipeY === null || kpSwiped) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        const dy = kpSwipeY - t.clientY;
+        const dx = Math.abs(t.clientX - kpSwipeX);
+        if (dy > 26 && dy > dx * 1.1) {
+          kpSwiped = true;
+          if (kpExprStr) {
+            playSolvesClick('del');
+            kpLiveArea.classList.add('is-swiping-up');
+            setTimeout(() => {
+              kpExprStr = '';
+              renderKeypadDisplay();
+              kpLiveArea.classList.remove('is-swiping-up');
+            }, 110);
+          }
+        }
+      }, { passive: true });
+      const resetKpSwipe = () => { kpSwipeY = null; kpSwipeX = null; kpSwiped = false; };
+      kpLiveArea.addEventListener('touchend', resetKpSwipe, { passive: true });
+      kpLiveArea.addEventListener('touchcancel', resetKpSwipe, { passive: true });
     }
 
     function triggerSolvesBtn(btn) {
       const key = btn.getAttribute('data-skey');
       const soundType = key === '=' ? 'eq' : ('+-*/'.includes(key) ? 'op' : 'num');
       playSolvesClick(soundType);
-
-      // Guaranteed visible highlight flash even on ultra-fast 20ms taps
-      btn.classList.remove('is-flash');
-      void btn.offsetWidth;
-      btn.classList.add('is-flash');
-      clearTimeout(btn._flashTimer);
-      btn._flashTimer = setTimeout(() => {
-        btn.classList.remove('is-flash');
-      }, 120);
-
+      flashKeyImmediate(btn);
       handleSolvesKey(key);
     }
 
-    // Solves 4x5 Keypad with guaranteed flash + sound
+    // Cached-rect zero dead-zone gap snapper for ALL Solves keypads (zero layout thrash!)
+    const _gridRectCache = new WeakMap();
+    function invalidateKeypadRectCaches() {
+      ['solvesKpGrid', 'mainKpGrid', 'morningKpGrid'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) _gridRectCache.delete(el);
+      });
+    }
+    window.addEventListener('resize', invalidateKeypadRectCaches);
+
+    function attachZeroDeadZone(gridEl, selector, onHit) {
+      if (!gridEl) return;
+      const findNearest = (clientX, clientY) => {
+        let entries = _gridRectCache.get(gridEl);
+        if (!entries) {
+          entries = Array.from(gridEl.querySelectorAll(selector)).map(k => ({ el: k, r: k.getBoundingClientRect() }));
+          _gridRectCache.set(gridEl, entries);
+        }
+        let bestBtn = null, bestDist = Infinity;
+        for (let i = 0; i < entries.length; i++) {
+          const r = entries[i].r;
+          const cx = clientX < r.left ? r.left : (clientX > r.right ? r.right : clientX);
+          const cy = clientY < r.top ? r.top : (clientY > r.bottom ? r.bottom : clientY);
+          const d = Math.hypot(clientX - cx, clientY - cy);
+          if (d < bestDist) { bestDist = d; bestBtn = entries[i].el; }
+        }
+        return (bestBtn && bestDist <= 20) ? bestBtn : null;
+      };
+      gridEl.addEventListener('touchstart', (e) => {
+        if (e.target.closest(selector)) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        e.preventDefault();
+        const hit = findNearest(t.clientX, t.clientY);
+        if (hit) onHit(hit);
+      }, { passive: false });
+      gridEl.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || (Date.now() - _lastTouchStamp < 500)) return;
+        if (e.button && e.button !== 0) return;
+        if (e.target.closest(selector)) return;
+        e.preventDefault();
+        const hit = findNearest(e.clientX, e.clientY);
+        if (hit) onHit(hit);
+      });
+    }
+
+    // Solves 4x5 Keypad with 0ms multi-touch + cached zero dead-zone
     document.querySelectorAll('#solvesKpGrid .solves-key[data-skey]').forEach(btn => {
       bindFastTap(btn, () => triggerSolvesBtn(btn));
     });
-
-    // Zero dead-zone fallback: if a rapid tap lands in the gap between buttons, snap to nearest key!
-    const solvesKpGridEl = document.getElementById('solvesKpGrid');
-    if (solvesKpGridEl) {
-      solvesKpGridEl.addEventListener('pointerdown', (e) => {
-        if (e.button && e.button !== 0) return;
-        if (e.target.closest('.solves-key')) return;
-        e.preventDefault();
-        const keys = solvesKpGridEl.querySelectorAll('.solves-key[data-skey]');
-        let bestBtn = null;
-        let bestDist = Infinity;
-        keys.forEach(k => {
-          const r = k.getBoundingClientRect();
-          const cx = Math.max(r.left, Math.min(e.clientX, r.right));
-          const cy = Math.max(r.top, Math.min(e.clientY, r.bottom));
-          const d = Math.hypot(e.clientX - cx, e.clientY - cy);
-          if (d < bestDist) {
-            bestDist = d;
-            bestBtn = k;
-          }
-        });
-        if (bestBtn && bestDist <= 18) {
-          triggerSolvesBtn(bestBtn);
-        }
-      });
-    }
+    attachZeroDeadZone(document.getElementById('solvesKpGrid'), '.solves-key[data-skey]', triggerSolvesBtn);
 
     document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
     document.getElementById('solvesConfirmBtn').addEventListener('click', () => {
@@ -17013,14 +17299,26 @@
       return '';
     }
 
+    const _morningDomCache = {};
+    MORNING_FIELDS.forEach(field => {
+      _morningDomCache[field] = {
+        row: document.querySelector(`#morningGrid .m-row[data-field="${field}"]`),
+        valEl: document.getElementById('mVal_' + field),
+        exprEl: document.getElementById('mExpr_' + field)
+      };
+    });
+    const _mLabelJianbei = document.getElementById('mLabel_jianbei');
+    const _mLabelSunday = document.getElementById('mLabel_sundayLeftover');
+
     function renderMorningSheet() {
-      document.getElementById('mLabel_jianbei').textContent = (state.data.jianbeiLabel || '').trim() || '建北订饭';
-      document.getElementById('mLabel_sundayLeftover').textContent = (state.data.sundayLeftoverLabel || '').trim() || '周日遗留';
+      if (_mLabelJianbei) _mLabelJianbei.textContent = (state.data.jianbeiLabel || '').trim() || '建北订饭';
+      if (_mLabelSunday) _mLabelSunday.textContent = (state.data.sundayLeftoverLabel || '').trim() || '周日遗留';
 
       MORNING_FIELDS.forEach(field => {
-        const row = document.querySelector(`#morningGrid .m-row[data-field="${field}"]`);
-        const valEl = document.getElementById('mVal_' + field);
-        const exprEl = document.getElementById('mExpr_' + field);
+        const cached = _morningDomCache[field];
+        const row = cached && cached.row;
+        const valEl = cached && cached.valEl;
+        const exprEl = cached && cached.exprEl;
         if (!row || !valEl) return;
 
         const isActive = field === morningActiveField;
@@ -17062,6 +17360,8 @@
     }
 
     function closeMorningSheet() {
+      flushPendingSave();
+      calculate();
       armSheetCloseGuard();
       morningRenameInput.blur();
       morningRenameBar.classList.add('hidden');
@@ -17125,28 +17425,32 @@
       }
     });
 
-    document.querySelectorAll('#morningKpGrid .kp-btn').forEach(btn => {
-      bindFastTap(btn, () => {
-        const key = btn.getAttribute('data-mkey');
-        if (key === 'next') {
-          const idx = MORNING_FIELDS.indexOf(morningActiveField);
-          const nextField = MORNING_FIELDS[(idx + 1) % MORNING_FIELDS.length];
-          selectMorningField(nextField);
-          return;
-        }
+    function triggerMorningKpBtn(btn) {
+      const key = btn.getAttribute('data-mkey');
+      playSolvesClick(key === 'next' ? 'eq' : ((key === 'back' || key === 'clear') ? 'del' : ((key === '+' || key === '-') ? 'op' : 'num')));
+      flashKeyImmediate(btn);
+      if (key === 'next') {
+        const idx = MORNING_FIELDS.indexOf(morningActiveField);
+        const nextField = MORNING_FIELDS[(idx + 1) % MORNING_FIELDS.length];
+        selectMorningField(nextField);
+        return;
+      }
 
-        morningExprStr = appendCalcKey(morningExprStr, key, true);
-        if (morningExprStr === '') {
-          state.data[morningActiveField] = '';
-        } else {
-          const val = Math.max(0, evalAddSub(morningExprStr));
-          state.data[morningActiveField] = val === 0 && !morningExprStr.includes('.') ? '' : String(val);
-        }
-        saveState();
-        renderMorningSheet();
-        calculate();
-      });
+      morningExprStr = appendCalcKey(morningExprStr, key, true);
+      if (morningExprStr === '') {
+        state.data[morningActiveField] = '';
+      } else {
+        const val = Math.max(0, evalAddSub(morningExprStr));
+        state.data[morningActiveField] = val === 0 && !morningExprStr.includes('.') ? '' : String(val);
+      }
+      scheduleSaveState();
+      renderMorningSheet();
+    }
+
+    document.querySelectorAll('#morningKpGrid .kp-btn').forEach(btn => {
+      bindFastTap(btn, () => triggerMorningKpBtn(btn));
     });
+    attachZeroDeadZone(document.getElementById('morningKpGrid'), '.kp-btn', triggerMorningKpBtn);
 
     // ============================================================
     // 4. SETTLE / VAULT / HISTORY / ARCHIVE MODALS
@@ -18083,16 +18387,7 @@
       return s + key;
     }
 
-    // Bind Solves sound to mainKpGrid and morningKpGrid
-    document.querySelectorAll('#mainKpGrid .kp-btn, #morningKpGrid .kp-btn').forEach(btn => {
-      btn.addEventListener('pointerdown', () => {
-        const k = btn.getAttribute('data-key') || btn.getAttribute('data-mkey') || '';
-        if (k === 'confirm' || k === 'next') playSolvesClick('eq');
-        else if (k === 'back' || k === 'clear') playSolvesClick('del');
-        else if (k === '+' || k === '-' || k === 'again') playSolvesClick('op');
-        else playSolvesClick('num');
-      });
-    });
+    // Sound for mainKpGrid & morningKpGrid is integrated directly inside triggerMainKpBtn / triggerMorningKpBtn
 
     // Bind #settleModalKp -> #settlePaidInput
     document.querySelectorAll('#settleModalKp .kp-btn').forEach(btn => {
@@ -18628,25 +18923,52 @@
       }
     }
 
-    // Hook into existing render functions cleanly without breaking anything
+    // Zero-thrash wide sync hooks: never rebuild hidden left-pane DOM on every digit tap!
+    let _lastWideTapeKey = '';
     const _v39_renderDrawerSheet = renderDrawerSheet;
     renderDrawerSheet = function() {
       _v39_renderDrawerSheet();
-      syncDrawerWideStats();
-      renderDrawerWideHistory();
+      if (document.body.classList.contains('sheet-wide')) {
+        syncDrawerWideStats();
+        const tape = getCalcTape();
+        const last = tape.length ? tape[tape.length - 1] : null;
+        const key = tape.length + ':' + (last ? (last.expr + '|' + last.result + '|' + (last.note || '') + '|' + (last.color || '')) : '');
+        if (key !== _lastWideTapeKey) {
+          _lastWideTapeKey = key;
+          renderDrawerWideHistory();
+        }
+      }
     };
 
+    let _lastWideKpKey = '';
     const _v39_renderKeypadDisplay = renderKeypadDisplay;
     renderKeypadDisplay = function() {
       _v39_renderKeypadDisplay();
-      renderKpWideLogs();
+      if (document.body.classList.contains('sheet-wide')) {
+        const list = (kpMode === 'cashIn' || kpMode === 'refund') ? (state.logs[kpMode] || []) : [];
+        const key = kpMode + ':' + state.phase + ':' + list.length + ':' + state.data.baseFund;
+        if (key !== _lastWideKpKey) {
+          _lastWideKpKey = key;
+          renderKpWideLogs();
+        }
+      }
     };
 
     const _v39_renderMorningSheet = renderMorningSheet;
     renderMorningSheet = function() {
       _v39_renderMorningSheet();
-      syncMorningWideDisplay();
+      if (document.body.classList.contains('sheet-wide')) {
+        syncMorningWideDisplay();
+      }
     };
+
+    // Invalidate cached keypad rects when any sheet opens so zero-dead-zone snapping is 100% accurate
+    const _v43_openDrawer = openDrawerSheet;
+    openDrawerSheet = function() { _lastWideTapeKey = ''; _v43_openDrawer(); invalidateKeypadRectCaches(); };
+    const _v43_openKeypad = openKeypad;
+    openKeypad = function(m) { _lastWideKpKey = ''; _v43_openKeypad(m); invalidateKeypadRectCaches(); };
+    const _v43_openMorning = openMorningSheet;
+    openMorningSheet = function() { _v43_openMorning(); invalidateKeypadRectCaches(); };
 
     const _v39_renderTimeline = renderTimeline;
     renderTimeline = function() {
