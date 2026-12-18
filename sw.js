@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.44-refund-zero-confirm';
+const CACHE_NAME = 'daily-cash-v10.45-morning-split-refund-detail';
 const ASSETS = [
   './',
   './index.html',

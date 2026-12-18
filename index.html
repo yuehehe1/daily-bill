@@ -13408,6 +13408,76 @@
       background-color: #fac4cc !important;
     }
 
+  
+    /* ============================================================
+       v10.45: SEPARATED MORNING STRIP + UNDER-VALUE REFUND BREAKDOWN + INSTANT DRAWER CONFIRM
+       ============================================================ */
+
+    /* 1. Morning strip: crisp spacing for 早上打饭 / 早上办卡 / 早上退卡 */
+    #app:not(.mode-wide):not(.mode-short-wide) .morning-strip {
+      gap: 5px 12px !important;
+      padding: 8px 12px !important;
+      justify-content: space-between !important;
+    }
+
+    .morning-strip .m-chip {
+      white-space: nowrap;
+      font-size: 12px !important;
+    }
+
+    .morning-strip .m-chip strong {
+      font-size: 15px !important;
+    }
+
+    /* 2. Outer / Split Screen 3-col KPI: Name (top) -> Big Number (middle, level!) -> Breakdown Sub (bottom!) */
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row {
+      justify-content: flex-start !important;
+      padding: 6px 4px 3px !important;
+      gap: 3px !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-row-left {
+      display: contents !important;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-name {
+      order: 1;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-val {
+      order: 2;
+      line-height: 1.12;
+    }
+
+    #app:not(.mode-wide):not(.mode-short-wide) .ledger-sub {
+      order: 3;
+      max-width: 100%;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      word-break: break-all;
+      line-height: 1.25;
+      font-size: 11px !important;
+      font-variant-numeric: tabular-nums;
+      color: #8f96ba !important;
+    }
+
+    #kpiRefundSub {
+      color: #c88c96 !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      word-break: break-all;
+    }
+
+    /* 3. Ensure #solvesConfirmBtn has generous, unobstructed hit area */
+    #solvesConfirmBtn {
+      position: relative;
+      z-index: 6;
+      width: 40px !important;
+      height: 38px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -13429,7 +13499,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.44</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.45</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -13968,7 +14038,7 @@
               <span class="m-icon in" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8.5 11.5 12 8l3.5 3.5"/></svg>
               </span>
-              <span class="m-row-name">零钱</span>
+              <span class="m-row-name">打饭</span>
             </div>
             <div class="m-row-right">
               <span class="m-row-expr" id="mExpr_morningCash"></span>
@@ -13981,7 +14051,7 @@
               <span class="m-icon out" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
               </span>
-              <span class="m-row-name">退钱</span>
+              <span class="m-row-name">退卡</span>
             </div>
             <div class="m-row-right">
               <span class="m-row-expr" id="mExpr_morningRefund"></span>
@@ -14040,7 +14110,7 @@
       <!-- 右栏（外屏为下半键盘区）：内屏显示完整 Solves 大数字 + 4×4 键盘 -->
       <div class="wide-right-pane">
         <div class="fs-topbar solves-icon-bar show-only-wide">
-          <span class="fs-mode-chip" id="morningWideActiveTag">零钱</span>
+          <span class="fs-mode-chip" id="morningWideActiveTag">打饭</span>
           <button type="button" class="solves-icon-btn solves-top-confirm" id="morningWideDoneBtn" aria-label="完成">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -15110,6 +15180,7 @@
       return {
         phase: state.phase,
         shortDate,
+        morningCash: r.morningCash,
         morningInTotal: r.morningInTotal,
         morningRefund: r.morningRefund,
         morningCard: r.morningCard,
@@ -15146,9 +15217,10 @@
         if (snap.sundayLeftover > 0) {
           metaTags.push(`<span class="meta-tag in">${escapeHtml(snap.sundayLabel)} ${fmt(snap.sundayLeftover)}</span>`);
         }
-        const richCardNote = snap.morningCard > 0 ? `（含办卡 ${fmt(snap.morningCard)}）` : '';
-        metaTags.push(`<span class="meta-tag in">早上收 ${fmt(snap.morningInTotal)}${richCardNote}</span>`);
-        metaTags.push(`<span class="meta-tag out">早上退 ${fmt(snap.morningRefund)}</span>`);
+        const snapMorningCash = snap.morningCash !== undefined ? num(snap.morningCash) : Math.max(0, round2(num(snap.morningInTotal) - num(snap.morningCard)));
+        metaTags.push(`<span class="meta-tag in">早上打饭 ${fmt(snapMorningCash)}</span>`);
+        metaTags.push(`<span class="meta-tag in">早上办卡 ${fmt(snap.morningCard)}</span>`);
+        metaTags.push(`<span class="meta-tag out">早上退卡 ${fmt(snap.morningRefund)}</span>`);
         if (snap.jianbei > 0) {
           metaTags.push(`<span class="meta-tag in">${escapeHtml(snap.otherLabel)} ${fmt(snap.jianbei)}</span>`);
         }
@@ -15550,9 +15622,9 @@
         if (morningRow) {
           morningRow.classList.remove('hidden');
           const mChips = [];
-          const cardNote = morningCard > 0 ? `<span class="m-chip-sub">（含办卡 ${fmt(morningCard)}）</span>` : '';
-          mChips.push(`<span class="m-chip">早上收 <strong class="in">${fmt(morningInTotal)}</strong>${cardNote}</span>`);
-          mChips.push(`<span class="m-chip">早上退 <strong class="out">${fmt(morningRefund)}</strong></span>`);
+          mChips.push(`<span class="m-chip">早上打饭 <strong class="in">${fmt(morningCash)}</strong></span>`);
+          mChips.push(`<span class="m-chip">早上办卡 <strong class="in">${fmt(morningCard)}</strong></span>`);
+          mChips.push(`<span class="m-chip">早上退卡 <strong class="out">${fmt(morningRefund)}</strong></span>`);
           if (jianbei > 0) mChips.push(`<span class="m-chip">${escapeHtml(otherLabel)} <strong class="in">${fmt(jianbei)}</strong></span>`);
           if (sundayLeftover > 0) mChips.push(`<span class="m-chip">${escapeHtml(sundayLabel)} <strong class="in">${fmt(sundayLeftover)}</strong></span>`);
           morningRow.innerHTML = mChips.join('');
@@ -15587,9 +15659,15 @@
       kpiCashInSub.textContent = `${cashInCount} 笔`;
       kpiCardVal.textContent = fmt(cardOnly);
       kpiRefundVal.textContent = fmt(refund);
-      kpiRefundSub.textContent = refund !== billRefund
-        ? `算账按 ${fmt(billRefund)} 元`
-        : `${refundCount} 笔`;
+      const refundLogs = Array.isArray(state.logs.refund) ? state.logs.refund : [];
+      if (refundLogs.length >= 2) {
+        const refParts = refundLogs.map(i => fmt(num(i.amount))).join('+');
+        kpiRefundSub.textContent = refund !== billRefund ? `${refParts}（按${fmt(billRefund)}）` : refParts;
+      } else if (refund !== billRefund) {
+        kpiRefundSub.textContent = `算账按 ${fmt(billRefund)} 元`;
+      } else {
+        kpiRefundSub.textContent = `${refundCount} 笔`;
+      }
 
       document.getElementById('cashInBtnCount').textContent = `${cashInCount}笔`;
       document.getElementById('refundBtnCount').textContent = `${refundCount}笔`;
@@ -15658,7 +15736,7 @@
       }
 
       return {
-        hasTotal, cashTotal, baseFund, needTopUp, topUp, shiftSurplus, morningInTotal, morningRefund, morningCard,
+        hasTotal, cashTotal, baseFund, needTopUp, topUp, shiftSurplus, morningCash, morningInTotal, morningRefund, morningCard,
         cashIn, jianbei, sundayLeftover, sundayLabel, otherLabel, refund, surplus, cardOnly
       };
     }
@@ -15680,11 +15758,10 @@
       const shortDate = getShortDate();
 
       if (state.phase === 'noon') {
-        const earlyCardNote = r.morningCard > 0 ? `（含办卡 ${fmt(r.morningCard)} 元）` : '';
         const sundayStr = r.sundayLeftover > 0 ? `  ｜  ${r.sundayLabel}：${fmt(r.sundayLeftover)} 元` : '';
         const otherStr = r.jianbei > 0 ? `  ｜  ${r.otherLabel}：${fmt(r.jianbei)} 元` : '';
         const lines = [
-          `${shortDate}${sundayStr}  ｜  早上收：${fmt(r.morningInTotal)} 元${earlyCardNote}  ｜  退：${fmt(r.morningRefund)} 元${otherStr}`,
+          `${shortDate}${sundayStr}  ｜  早上打饭：${fmt(r.morningCash)} 元  ｜  早上办卡：${fmt(r.morningCard)} 元  ｜  早上退卡：${fmt(r.morningRefund)} 元${otherStr}`,
           `• 中午打饭收入：${fmt(r.cashIn)} 元${formatLogDetail('cashIn')}`,
           `• 办卡收入（中午经手）：${fmt(r.cardOnly)} 元`,
           `• 退卡支出（中午经手）：${fmt(r.refund)} 元${formatLogDetail('refund')}`
@@ -16713,29 +16790,32 @@
       }
 
       if (key === '=') {
-        if (!drawerExprStr.trim()) return;
-        const res = evalSolvesExpr(drawerExprStr);
+        const cleaned = drawerExprStr.trim();
+        // If empty or already a single total (no operator), pressing '=' immediately confirms & returns!
+        if (cleaned === '' || !hasSolvesOp(cleaned)) {
+          confirmDrawerAndClose();
+          return;
+        }
+        const res = evalSolvesExpr(cleaned);
         if (!res.ok) {
           showToast(res.error);
           return;
         }
         const curNote = solvesNoteText.trim();
-        if (hasSolvesOp(drawerExprStr) || curNote) {
-          const tape = getCalcTape();
-          const newEntry = {
-            rawExpr: drawerExprStr,
-            expr: formatSolvesExprPlain(drawerExprStr),
-            result: res.value,
-            note: curNote
-          };
-          const lastEntry = tape[tape.length - 1];
-          if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
-            tape.push(newEntry);
-          }
-          if (tape.length > 25) state.calcHistory = tape.slice(-25);
-          saveState();
-          markSolvesTapeDirty();
+        const tape = getCalcTape();
+        const newEntry = {
+          rawExpr: cleaned,
+          expr: formatSolvesExprPlain(cleaned),
+          result: res.value,
+          note: curNote
+        };
+        const lastEntry = tape[tape.length - 1];
+        if (!lastEntry || lastEntry.expr !== newEntry.expr || lastEntry.result !== newEntry.result || lastEntry.note !== newEntry.note) {
+          tape.push(newEntry);
         }
+        if (tape.length > 25) state.calcHistory = tape.slice(-25);
+        saveState();
+        markSolvesTapeDirty();
         solvesNoteText = '';
         solvesEditingTapeIdx = -1;
         solvesNoteInput.value = '';
@@ -17135,8 +17215,7 @@
     });
     attachZeroDeadZone(document.getElementById('solvesKpGrid'), '.solves-key[data-skey]', triggerSolvesBtn);
 
-    document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
-    document.getElementById('solvesConfirmBtn').addEventListener('click', () => {
+    function confirmDrawerAndClose() {
       if (drawerTab === 'denom') {
         const sum = getDenomSum();
         recordDenomHistory(sum);
@@ -17175,6 +17254,12 @@
       solvesNoteInput.value = '';
       solvesNoteBar.classList.add('hidden');
       commitDrawerValue(res.value, false);
+    }
+
+    document.getElementById('solvesBackBtn').addEventListener('click', closeDrawerSheet);
+    bindFastTap(document.getElementById('solvesConfirmBtn'), () => {
+      playSolvesClick('eq');
+      confirmDrawerAndClose();
     });
 
     // Hardware keyboard support when Solves drawer calculator is open
@@ -17297,8 +17382,8 @@
     const morningRenameInput = document.getElementById('morningRenameInput');
 
     function getMorningFieldDisplayName(field) {
-      if (field === 'morningCash') return '早上零钱（收）';
-      if (field === 'morningRefund') return '早上退钱（退）';
+      if (field === 'morningCash') return '早上打饭';
+      if (field === 'morningRefund') return '早上退卡';
       if (field === 'morningCard') return '早上办卡';
       if (field === 'jianbei') return (state.data.jianbeiLabel || '').trim() || '建北订饭';
       if (field === 'sundayLeftover') return (state.data.sundayLeftoverLabel || '').trim() || '周日遗留';
@@ -18923,9 +19008,10 @@
       }
 
       if (morningWideSummary) {
-        const mIn = round2(num(state.data.morningCash) + num(state.data.morningCard));
+        const mCash = round2(num(state.data.morningCash));
+        const mCard = round2(num(state.data.morningCard));
         const mRef = round2(num(state.data.morningRefund));
-        morningWideSummary.innerHTML = `<span>早上收 <strong>¥${fmt(mIn)}</strong></span><span>早上退 <strong class="is-out">¥${fmt(mRef)}</strong></span>`;
+        morningWideSummary.innerHTML = `<span>打饭 <strong>¥${fmt(mCash)}</strong></span><span>办卡 <strong>¥${fmt(mCard)}</strong></span><span>退卡 <strong class="is-out">¥${fmt(mRef)}</strong></span>`;
       }
     }
 
