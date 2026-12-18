@@ -1334,6 +1334,76 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       touch-action: none !important;
     }
 
+  
+    /* v11.3: Exact 1:1 Original Solves (图二右) Font Scale + True 6.35% Alignment + Clean Status-Ring Clearance (图一) */
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .wide-right-pane,
+    body:not(.sheet-wide) #drawerSheetMask .wide-right-pane {
+      padding-bottom: 4.75dvh !important;
+    }
+
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage,
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad,
+    body:not(.sheet-wide) #drawerSheetMask .drawer-mode-stage,
+    body:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad {
+      height: min(79.34cqi, 54.4dvh) !important;
+    }
+
+    body:not(.sheet-short) #drawerSheetMask .solves-live-area {
+      padding: 0 0 0.9dvh 0 !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-row,
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-row,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-row {
+      padding-left: 6.35% !important;
+      padding-right: 6.35% !important;
+      padding-bottom: 0.6dvh !important;
+      gap: 3.4cqi !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-eq,
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-eq,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-eq {
+      font-size: clamp(32px, 12.0cqi, 64px) !important;
+      font-weight: 300 !important;
+      line-height: 1 !important;
+      flex-shrink: 0 !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-val,
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-val,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-val,
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .solves-preview-val {
+      font-size: clamp(48px, 18.8cqi, 98px) !important;
+      font-weight: 300 !important;
+      line-height: 0.96 !important;
+      letter-spacing: -0.025em !important;
+      flex-shrink: 0 !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-val.is-err,
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-val.is-err {
+      font-size: clamp(20px, 6.2cqi, 28px) !important;
+    }
+
+    body:not(.sheet-short) .solves-live-divider,
+    body:not(.sheet-short) #drawerSheetMask .solves-live-divider,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-live-divider {
+      width: 52% !important;
+      margin: 0 6.35% 0.65dvh auto !important;
+    }
+
+    body:not(.sheet-short) .solves-expr-row,
+    body:not(.sheet-short) #drawerSheetMask .solves-expr-row {
+      padding-left: 0 !important;
+      padding-right: 6.35% !important;
+      min-height: clamp(32px, 4.3dvh, 42px) !important;
+      height: clamp(32px, 4.3dvh, 42px) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1355,7 +1425,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.1</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.3</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -3743,9 +3813,8 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         kpExpr.innerHTML = '';
         kpExpr.classList.add('is-placeholder');
       }
-      const dLen = (kpDisplay.textContent || '').length;
-      kpDisplay.classList.toggle('is-long', dLen >= 7 && dLen < 10);
-      kpDisplay.classList.toggle('is-xlong', dLen >= 10);
+      kpDisplay.classList.remove('is-long', 'is-xlong');
+      fitSolvesPreviewRow(kpDisplay.parentElement, kpSign, kpDisplay);
       syncKpNoteIndicator();
     }
 
@@ -3807,6 +3876,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
       renderKeypadDisplay();
       keypadSheetMask.classList.add('show');
+      requestAnimationFrame(() => fitSolvesPreviewRow(kpDisplay.parentElement, kpSign, kpDisplay));
     }
 
     function closeKeypad() {
@@ -4361,6 +4431,30 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       if (typeof updateSolvesHistDot === 'function') updateSolvesHistDot();
     }
 
+    function fitSolvesPreviewRow(rowEl, eqEl, valEl) {
+      if (!rowEl || !valEl) return;
+      valEl.style.removeProperty('font-size');
+      if (eqEl) eqEl.style.removeProperty('font-size');
+      if (!valEl.textContent) return;
+      const cs = window.getComputedStyle(rowEl);
+      const padH = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const availW = rowEl.clientWidth - padH;
+      if (availW <= 0) return;
+      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      const eqW = (eqEl && eqEl.textContent && !eqEl.classList.contains('hidden')) ? eqEl.getBoundingClientRect().width : 0;
+      const valW = valEl.getBoundingClientRect().width;
+      const contentW = valW + (eqW > 0 ? eqW + gap : 0);
+      if (contentW > availW + 0.5) {
+        const ratio = Math.max(0.42, (availW - 2) / contentW);
+        const curValFs = parseFloat(window.getComputedStyle(valEl).fontSize) || 72;
+        valEl.style.setProperty('font-size', (curValFs * ratio).toFixed(1) + 'px', 'important');
+        if (eqEl && eqEl.textContent) {
+          const curEqFs = parseFloat(window.getComputedStyle(eqEl).fontSize) || 46;
+          eqEl.style.setProperty('font-size', (curEqFs * ratio).toFixed(1) + 'px', 'important');
+        }
+      }
+    }
+
     function syncSolvesExprScroll(prevScrollLeft) {
       if (!solvesExprLine) return;
       if (solvesCursor >= drawerExprStr.length) {
@@ -4429,8 +4523,8 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
           solvesPreviewEq.textContent = '=';
           const pText = fmt(currentVal);
           solvesPreviewVal.textContent = pText;
-          const pLen = pText.length;
-          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''} ${pLen > 9 ? 'is-xlong' : (pLen > 6 ? 'is-long' : '')}`;
+          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
+          fitSolvesPreviewRow(previewRowEl, solvesPreviewEq, solvesPreviewVal);
         }
       } else {
         currentVal = getDenomSum();
@@ -4448,6 +4542,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         solvesPreviewEq.textContent = hasValue ? '=' : '';
         solvesPreviewVal.textContent = hasValue ? fmt(currentVal) : '';
         solvesPreviewVal.className = `solves-preview-val ${hasValue ? 'is-final' : ''}`;
+        fitSolvesPreviewRow(previewRowEl, solvesPreviewEq, solvesPreviewVal);
 
         DENOMS.forEach(d => {
           const c = denomCounts[d] || 0;
@@ -4517,6 +4612,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       drawerSheetMask.classList.add('show');
       requestAnimationFrame(() => {
         if (solvesExprLine) solvesExprLine.scrollLeft = solvesExprLine.scrollWidth;
+        fitSolvesPreviewRow(document.getElementById('solvesPreviewRow'), solvesPreviewEq, solvesPreviewVal);
       });
     }
 
@@ -4977,7 +5073,15 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         if (el) _gridRectCache.delete(el);
       });
     }
-    window.addEventListener('resize', invalidateKeypadRectCaches);
+    window.addEventListener('resize', () => {
+      invalidateKeypadRectCaches();
+      if (drawerSheetMask && drawerSheetMask.classList.contains('show')) {
+        fitSolvesPreviewRow(document.getElementById('solvesPreviewRow'), solvesPreviewEq, solvesPreviewVal);
+      }
+      if (keypadSheetMask && keypadSheetMask.classList.contains('show')) {
+        fitSolvesPreviewRow(kpDisplay.parentElement, kpSign, kpDisplay);
+      }
+    });
 
     function attachZeroDeadZone(gridEl, selector, onHit) {
       if (!gridEl) return;

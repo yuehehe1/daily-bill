@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.1-solves-single-line-expr';
+const CACHE_NAME = 'daily-cash-v11.3-solves-exact-autofit';
 const ASSETS = [
   './',
   './index.html',
