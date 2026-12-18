@@ -1707,6 +1707,23 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       font-size: 20px !important;
     }
 
+  
+    /* v11.6: iOS Native TouchUpInside Anti-Mistouch Support (Zero Layout Change) */
+    button, .solves-key, .kp-btn {
+      -webkit-touch-callout: none;
+    }
+
+    #mainKpGrid .kp-btn[data-key="clear"]::before,
+    #mainKpGrid .kp-btn[data-key="0"]::before,
+    #mainKpGrid .kp-btn[data-key="."]::before,
+    #mainKpGrid .kp-btn[data-key="confirm"]::before,
+    #morningKpGrid .kp-btn[data-mkey="clear"]::before,
+    #morningKpGrid .kp-btn[data-mkey="0"]::before,
+    #morningKpGrid .kp-btn[data-mkey="."]::before,
+    #morningKpGrid .kp-btn[data-mkey="next"]::before {
+      bottom: 0px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1728,7 +1745,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.5</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.6</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -3046,6 +3063,16 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
     }
 
     let _lastTouchStamp = 0;
+    const _activeFastTaps = new Set();
+    function cancelAllFastTaps() {
+      _activeFastTaps.forEach(fn => { try { fn(); } catch (e) {} });
+    }
+    window.addEventListener('blur', cancelAllFastTaps);
+    window.addEventListener('pagehide', cancelAllFastTaps);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') cancelAllFastTaps();
+    });
+
     function flashKeyImmediate(el) {
       el.classList.add('is-pressed');
       clearTimeout(el._pressTimer);
@@ -3054,35 +3081,172 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       }, 95);
     }
 
+    // v11.6: Native iOS UIControlEventTouchUpInside + Home-Indicator / App-Switcher Anti-Mistouch
     function bindFastTap(el, handler) {
-      const fire = (e) => {
+      const activeTouches = new Map();
+      let activePtr = null;
+
+      const clearPressVisual = () => {
+        clearTimeout(el._pressTimer);
+        el.classList.remove('is-pressed');
+      };
+
+      const abortAllOnEl = () => {
+        activeTouches.forEach(entry => clearTimeout(entry.visualTimer));
+        activeTouches.clear();
+        activePtr = null;
+        clearPressVisual();
+      };
+      _activeFastTaps.add(abortAllOnEl);
+
+      const commitTap = (e) => {
         if (document.activeElement && document.activeElement.tagName === 'INPUT') {
           document.activeElement.blur();
         }
         flashKeyImmediate(el);
         handler(e);
       };
+
+      const isInsideSlop = (x, y, rect, isBottomEdge) => {
+        const slopX = 10;
+        const slopTop = 10;
+        const slopBottom = isBottomEdge ? 2 : 10;
+        return x >= rect.left - slopX && x <= rect.right + slopX &&
+               y >= rect.top - slopTop && y <= rect.bottom + slopBottom;
+      };
+
       el.addEventListener('touchstart', (e) => {
         _lastTouchStamp = Date.now();
-        e.preventDefault();
-        e.stopPropagation();
-        fire(e);
+        if (document.visibilityState !== 'visible') return;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const isBottomEdge = rect.bottom >= vh - 68;
+
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const entry = {
+            startX: t.clientX,
+            startY: t.clientY,
+            rect,
+            isBottomEdge,
+            cancelled: false,
+            visualTimer: null
+          };
+          if (isBottomEdge) {
+            // Defer press highlight slightly near Home Indicator so window-switch swipes never flash '0' or '.'
+            entry.visualTimer = setTimeout(() => {
+              if (!entry.cancelled && activeTouches.has(t.identifier)) {
+                clearTimeout(el._pressTimer);
+                el.classList.add('is-pressed');
+              }
+            }, 45);
+          } else {
+            clearTimeout(el._pressTimer);
+            el.classList.add('is-pressed');
+          }
+          activeTouches.set(t.identifier, entry);
+        }
+      }, { passive: true });
+
+      el.addEventListener('touchmove', (e) => {
+        if (activeTouches.size === 0) return;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const entry = activeTouches.get(t.identifier);
+          if (!entry || entry.cancelled) continue;
+          const dx = t.clientX - entry.startX;
+          const dy = t.clientY - entry.startY;
+          const dist = Math.hypot(dx, dy);
+          const maxMove = entry.isBottomEdge ? 10 : 14;
+          const upwardEdgeSwipe = entry.isBottomEdge && dy < -7;
+          if (dist > maxMove || upwardEdgeSwipe || !isInsideSlop(t.clientX, t.clientY, entry.rect, entry.isBottomEdge)) {
+            entry.cancelled = true;
+            clearTimeout(entry.visualTimer);
+            if (!Array.from(activeTouches.values()).some(v => !v.cancelled)) {
+              clearPressVisual();
+            }
+          }
+        }
+      }, { passive: true });
+
+      el.addEventListener('touchend', (e) => {
+        _lastTouchStamp = Date.now();
+        let shouldCommit = false;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const entry = activeTouches.get(t.identifier);
+          if (!entry) continue;
+          clearTimeout(entry.visualTimer);
+          activeTouches.delete(t.identifier);
+          if (entry.cancelled || document.visibilityState !== 'visible') continue;
+          const dx = t.clientX - entry.startX;
+          const dy = t.clientY - entry.startY;
+          const dist = Math.hypot(dx, dy);
+          const maxMove = entry.isBottomEdge ? 10 : 14;
+          const upwardEdgeSwipe = entry.isBottomEdge && dy < -7;
+          if (dist <= maxMove && !upwardEdgeSwipe && isInsideSlop(t.clientX, t.clientY, entry.rect, entry.isBottomEdge)) {
+            shouldCommit = true;
+          }
+        }
+        if (shouldCommit) {
+          e.preventDefault();
+          e.stopPropagation();
+          commitTap(e);
+        } else if (activeTouches.size === 0) {
+          clearPressVisual();
+        }
       }, { passive: false });
+
+      el.addEventListener('touchcancel', (e) => {
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const entry = activeTouches.get(t.identifier);
+          if (entry) {
+            clearTimeout(entry.visualTimer);
+            activeTouches.delete(t.identifier);
+          }
+        }
+        if (activeTouches.size === 0) clearPressVisual();
+      }, { passive: true });
+
+      // Desktop / mouse / trackpad pointer path (also touchUpInside, skips touch to avoid double-fire)
       el.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'touch' || (Date.now() - _lastTouchStamp < 500)) return;
         if (e.button && e.button !== 0) return;
         e.preventDefault();
         e.stopPropagation();
-        fire(e);
+        activePtr = { id: e.pointerId, startX: e.clientX, startY: e.clientY, rect: el.getBoundingClientRect(), cancelled: false };
+        clearTimeout(el._pressTimer);
+        el.classList.add('is-pressed');
       });
-      const release = () => {
-        el.classList.remove('is-pressed');
+      el.addEventListener('pointermove', (e) => {
+        if (!activePtr || e.pointerId !== activePtr.id || activePtr.cancelled) return;
+        const dist = Math.hypot(e.clientX - activePtr.startX, e.clientY - activePtr.startY);
+        if (dist > 14 || !isInsideSlop(e.clientX, e.clientY, activePtr.rect, false)) {
+          activePtr.cancelled = true;
+          clearPressVisual();
+        }
+      });
+      el.addEventListener('pointerup', (e) => {
+        if (!activePtr || e.pointerId !== activePtr.id) return;
+        const ptr = activePtr;
+        activePtr = null;
+        if (!ptr.cancelled && isInsideSlop(e.clientX, e.clientY, ptr.rect, false)) {
+          e.preventDefault();
+          e.stopPropagation();
+          commitTap(e);
+        } else {
+          clearPressVisual();
+        }
+      });
+      const cancelPtr = (e) => {
+        if (activePtr && (!e || e.pointerId === activePtr.id)) {
+          activePtr = null;
+          clearPressVisual();
+        }
       };
-      el.addEventListener('touchend', release, { passive: true });
-      el.addEventListener('touchcancel', release, { passive: true });
-      el.addEventListener('pointerup', release);
-      el.addEventListener('pointercancel', release);
-      el.addEventListener('pointerleave', release);
+      el.addEventListener('pointercancel', cancelPtr);
+      el.addEventListener('pointerleave', cancelPtr);
     }
 
     let _debouncedSaveTimer = null;
@@ -5416,37 +5580,114 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
     function attachZeroDeadZone(gridEl, selector, onHit) {
       if (!gridEl) return;
-      const findNearest = (clientX, clientY) => {
-        let entries = _gridRectCache.get(gridEl);
-        if (!entries) {
-          entries = Array.from(gridEl.querySelectorAll(selector)).map(k => ({ el: k, r: k.getBoundingClientRect() }));
-          _gridRectCache.set(gridEl, entries);
+      const getCache = () => {
+        let cached = _gridRectCache.get(gridEl);
+        if (!cached) {
+          const entries = Array.from(gridEl.querySelectorAll(selector)).map(k => ({ el: k, r: k.getBoundingClientRect() }));
+          let minL = Infinity, maxR = -Infinity, minT = Infinity, maxB = -Infinity;
+          for (let i = 0; i < entries.length; i++) {
+            const r = entries[i].r;
+            if (r.width === 0 || r.height === 0) continue;
+            if (r.left < minL) minL = r.left;
+            if (r.right > maxR) maxR = r.right;
+            if (r.top < minT) minT = r.top;
+            if (r.bottom > maxB) maxB = r.bottom;
+          }
+          cached = { entries, minL, maxR, minT, maxB };
+          if (minL < maxR) _gridRectCache.set(gridEl, cached);
         }
+        return cached;
+      };
+
+      const findNearestInternalGap = (clientX, clientY) => {
+        const c = getCache();
+        // Strictly ignore touches outside the keypad outer hull (Home Indicator strip below 0/./= & screen edges!)
+        if (clientX < c.minL || clientX > c.maxR || clientY < c.minT || clientY > c.maxB) return null;
         let bestBtn = null, bestDist = Infinity;
-        for (let i = 0; i < entries.length; i++) {
-          const r = entries[i].r;
+        for (let i = 0; i < c.entries.length; i++) {
+          const r = c.entries[i].r;
           const cx = clientX < r.left ? r.left : (clientX > r.right ? r.right : clientX);
           const cy = clientY < r.top ? r.top : (clientY > r.bottom ? r.bottom : clientY);
           const d = Math.hypot(clientX - cx, clientY - cy);
-          if (d < bestDist) { bestDist = d; bestBtn = entries[i].el; }
+          if (d < bestDist) { bestDist = d; bestBtn = c.entries[i].el; }
         }
-        return (bestBtn && bestDist <= 20) ? bestBtn : null;
+        return (bestBtn && bestDist <= 14) ? bestBtn : null;
       };
+
+      const pendingGaps = new Map();
+      const abortAllGaps = () => {
+        pendingGaps.forEach(entry => {
+          if (entry.hit) {
+            clearTimeout(entry.hit._pressTimer);
+            entry.hit.classList.remove('is-pressed');
+          }
+        });
+        pendingGaps.clear();
+      };
+      _activeFastTaps.add(abortAllGaps);
+
       gridEl.addEventListener('touchstart', (e) => {
-        if (e.target.closest(selector)) return;
-        const t = e.changedTouches[0];
-        if (!t) return;
-        e.preventDefault();
-        const hit = findNearest(t.clientX, t.clientY);
-        if (hit) onHit(hit);
+        if (e.target.closest(selector) || document.visibilityState !== 'visible') return;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const hit = findNearestInternalGap(t.clientX, t.clientY);
+          if (!hit) continue;
+          hit.classList.add('is-pressed');
+          pendingGaps.set(t.identifier, { startX: t.clientX, startY: t.clientY, hit, cancelled: false });
+        }
+      }, { passive: true });
+
+      gridEl.addEventListener('touchmove', (e) => {
+        if (pendingGaps.size === 0) return;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const entry = pendingGaps.get(t.identifier);
+          if (!entry || entry.cancelled) continue;
+          if (Math.hypot(t.clientX - entry.startX, t.clientY - entry.startY) > 11) {
+            entry.cancelled = true;
+            entry.hit.classList.remove('is-pressed');
+          }
+        }
+      }, { passive: true });
+
+      gridEl.addEventListener('touchend', (e) => {
+        if (pendingGaps.size === 0) return;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const entry = pendingGaps.get(t.identifier);
+          if (!entry) continue;
+          pendingGaps.delete(t.identifier);
+          if (entry.cancelled || document.visibilityState !== 'visible') {
+            entry.hit.classList.remove('is-pressed');
+            continue;
+          }
+          if (Math.hypot(t.clientX - entry.startX, t.clientY - entry.startY) <= 11) {
+            e.preventDefault();
+            onHit(entry.hit);
+          } else {
+            entry.hit.classList.remove('is-pressed');
+          }
+        }
       }, { passive: false });
+
+      gridEl.addEventListener('touchcancel', (e) => {
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const entry = pendingGaps.get(e.changedTouches[i].identifier);
+          if (entry) {
+            entry.hit.classList.remove('is-pressed');
+            pendingGaps.delete(e.changedTouches[i].identifier);
+          }
+        }
+      }, { passive: true });
+
       gridEl.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'touch' || (Date.now() - _lastTouchStamp < 500)) return;
         if (e.button && e.button !== 0) return;
         if (e.target.closest(selector)) return;
+        const hit = findNearestInternalGap(e.clientX, e.clientY);
+        if (!hit) return;
         e.preventDefault();
-        const hit = findNearest(e.clientX, e.clientY);
-        if (hit) onHit(hit);
+        onHit(hit);
       });
     }
 

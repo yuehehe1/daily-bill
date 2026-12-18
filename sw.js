@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.5-all-solves-unified';
+const CACHE_NAME = 'daily-cash-v11.6-ios-touchup-antimistouch';
 const ASSETS = [
   './',
   './index.html',
