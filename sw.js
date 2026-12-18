@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.9-instant-launch-silky-swipe';
+const CACHE_NAME = 'daily-cash-v12.0-cursorlock-swipefix-layoutfix';
 const ASSETS = [
   './',
   './index.html',

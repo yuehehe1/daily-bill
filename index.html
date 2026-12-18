@@ -1826,6 +1826,39 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       transform: translate3d(0, 0, 0);
     }
 
+  
+    /* v12.0: Permanent Bottom Cursor Lock (Inner 钱箱/打饭/退卡) + Balanced Display Height (Outer & Inner 打饭/退卡) */
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .solves-display-card,
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .solves-display-card,
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .wide-calc-display,
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .wide-calc-display {
+      justify-content: flex-end !important;
+      padding: 0 !important;
+    }
+
+    /* Fix specificity loss to L1343 (min-height: 0) so preview slot never collapses and cursor NEVER jumps */
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-row,
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .solves-preview-row,
+    body:not(.sheet-short) #keypadSheetMask #kpPreviewRow,
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask #kpPreviewRow {
+      min-height: clamp(54px, 18.6cqi, 96px) !important;
+    }
+
+    /* Inner Screen 钱箱: anchor cursor & expression cleanly right above the 5-row keypad */
+    body.sheet-wide:not(.sheet-short) #drawerSheetMask .solves-live-area {
+      padding: 0 0 1.2dvh 0 !important;
+    }
+
+    /* Inner Screen 打饭/退卡: drop display down right above the 4-row keypad & clear top-right status ring */
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .fs-kp-live-area {
+      padding: 0 0 2.4dvh 0 !important;
+    }
+
+    /* Outer Screen & Split Screen 打饭/退卡: lift display up from bottom-hugging 1.1dvh to balanced height while staying below status ring */
+    body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area {
+      padding: 0 0 6.2dvh 0 !important;
+    }
+
   </style>
 </head>
 <body style="background:#141529">
@@ -1847,7 +1880,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.9</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.0</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -5642,6 +5675,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       }, { passive: true });
 
       solvesLiveArea.addEventListener('touchcancel', () => endLiveGesture(0, true), { passive: true });
+      window._cancelSolvesLiveGesture = () => endLiveGesture(0, true);
 
       solvesLiveArea.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'touch' || (Date.now() - swipeTouchStamp < 500)) return;
@@ -5692,6 +5726,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         }
       }, { passive: true });
       const resetKpSwipe = () => { kpSwipeY = null; kpSwipeX = null; kpSwiped = false; };
+      window._cancelKpLiveGesture = resetKpSwipe;
       kpLiveArea.addEventListener('touchend', resetKpSwipe, { passive: true });
       kpLiveArea.addEventListener('touchcancel', resetKpSwipe, { passive: true });
     }
@@ -7790,7 +7825,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
   
     // ============================================================
-    // v11.9: 120FPS NATIVE iOS PARALLAX SWIPE-RIGHT-TO-GO-BACK ENGINE
+    // v12.0: 120FPS UNIVERSAL iOS PARALLAX SWIPE-BACK (OUTER + SPLIT + INNER)
     // ============================================================
     (function initInteractiveSwipeBack() {
       const LAYERS = [
@@ -7843,7 +7878,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         if (topEl) {
           topEl.style.transition = '';
           topEl.style.transform = '';
-          topEl.style.zIndex = '';
+          topEl.style.removeProperty('z-index');
           topEl.classList.remove('is-swipe-backing');
         }
         if (underEl) {
@@ -7854,11 +7889,11 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         scrimEl.style.transition = '';
         scrimEl.style.opacity = '0';
         scrimEl.style.display = 'none';
-        scrimEl.style.zIndex = '';
+        scrimEl.style.removeProperty('z-index');
         edgeEl.style.transition = '';
         edgeEl.style.transform = 'translate3d(0, 0, 0)';
         edgeEl.style.display = 'none';
-        edgeEl.style.zIndex = '';
+        edgeEl.style.removeProperty('z-index');
       }
 
       function cancelSettling() {
@@ -7902,7 +7937,6 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
       function computeRecentVelocity(samples, nowX, nowT) {
         if (!samples || samples.length === 0) return 0;
-        // Pick earliest sample within the last 85ms for true instantaneous flick velocity
         let ref = samples[0];
         for (let i = samples.length - 1; i >= 0; i--) {
           ref = samples[i];
@@ -7925,11 +7959,16 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         if (!t) return;
 
         const vw = window.innerWidth || document.documentElement.clientWidth || 390;
-        if (t.clientX > vw * 0.62) return;
+        // Wide 85% reach so outer screen, narrow split-screen, and inner screen all work effortlessly one-handed
+        if (t.clientX > vw * 0.85) return;
 
         const target = e.target;
         if (target && target.closest) {
-          if (target.closest('.solves-live-area, .solves-expr-row, .solves-expr-line, input, textarea, select')) {
+          // Never hijack text editing inputs
+          if (target.closest('input, textarea, select')) return;
+          // Only yield to expression line when there is ACTUALLY overflowing text to scroll left-to-right!
+          const exprLine = target.closest('.solves-expr-line');
+          if (exprLine && (exprLine.scrollWidth > exprLine.clientWidth + 4) && exprLine.scrollLeft > 2) {
             return;
           }
         }
@@ -7970,18 +8009,19 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         const absDy = Math.abs(rawDy);
 
         if (active.state === 'pending') {
-          if (Math.hypot(rawDx, rawDy) < 7) return;
-          if (rawDx > 6 && rawDx > absDy * 1.25) {
+          // Only commit to swipe-back once clearly rightward; tolerate natural one-handed thumb arc!
+          if (rawDx >= 9 && rawDx > absDy * 1.1) {
             active.state = 'drag';
-            // Zero-jump origin: peel smoothly starting from 0px instead of teleporting 12-20px
             active.dragOriginX = t.clientX;
             if (typeof cancelAllFastTaps === 'function') cancelAllFastTaps();
+            if (typeof window._cancelSolvesLiveGesture === 'function') window._cancelSolvesLiveGesture();
+            if (typeof window._cancelKpLiveGesture === 'function') window._cancelKpLiveGesture();
             if (document.activeElement && document.activeElement.tagName === 'INPUT') {
               document.activeElement.blur();
             }
 
             const baseZ = parseInt(window.getComputedStyle(active.el).zIndex, 10) || 60;
-            active.el.style.zIndex = String(baseZ + 2);
+            active.el.style.setProperty('z-index', String(baseZ + 2), 'important');
             active.el.style.transition = 'none';
             active.el.classList.add('is-swipe-backing');
 
@@ -7990,17 +8030,20 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
               active.underEl.classList.add('is-swipe-under');
             }
 
-            scrimEl.style.zIndex = String(baseZ + 1);
+            scrimEl.style.setProperty('z-index', String(baseZ + 1), 'important');
             scrimEl.style.transition = 'none';
             scrimEl.style.display = 'block';
 
-            edgeEl.style.zIndex = String(baseZ + 2);
+            edgeEl.style.setProperty('z-index', String(baseZ + 2), 'important');
             edgeEl.style.transition = 'none';
             edgeEl.style.display = 'block';
 
             applyDragFrame(active, 0);
-          } else {
+          } else if ((absDy >= 16 && absDy > absDx * 1.35) || rawDx <= -12) {
+            // Clearly vertical scroll / swipe-up clear, or leftward swipe -> yield cleanly
             active.state = 'ignore';
+            return;
+          } else {
             return;
           }
         }
@@ -8057,13 +8100,11 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         const finalDx = Math.max(0, Math.min(cur.vw, endX - cur.dragOriginX));
         const velocity = computeRecentVelocity(cur.samples, endX, now);
 
-        // Native iOS decision: quick right flick commits; quick left flick cancels; otherwise > 26% width commits
         const shouldCommit = !isCancel && velocity > -0.22 && (
           finalDx >= cur.vw * 0.26 ||
-          (finalDx >= 36 && velocity >= 0.32)
+          (finalDx >= 34 && velocity >= 0.30)
         );
 
-        // Apple UINavigationController deceleration curve
         const ease = 'cubic-bezier(0.32, 0.72, 0, 1)';
         let finished = false;
 
@@ -8079,7 +8120,6 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
           if (cur.underEl) cur.underEl.style.transition = tr;
           scrimEl.style.transition = `opacity ${dur}ms linear`;
 
-          // Flush final animated target
           cur.el.style.transform = `translate3d(${cur.vw}px, 0, 0)`;
           edgeEl.style.transform = `translate3d(${cur.vw}px, 0, 0)`;
           if (cur.underEl) cur.underEl.style.transform = 'translate3d(0, 0, 0)';
@@ -8091,7 +8131,6 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
             cur.el.removeEventListener('transitionend', onEnd);
             if (settlingTimer) { clearTimeout(settlingTimer); settlingTimer = null; }
             settlingCleanup = null;
-            // Hide top page BEFORE clearing its transform -> zero 1-frame flash!
             cur.close();
             resetVisualState(cur.el, cur.underEl);
           };
