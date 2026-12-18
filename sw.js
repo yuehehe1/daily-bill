@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.0-clean-refactor';
+const CACHE_NAME = 'daily-cash-v11.1-solves-single-line-expr';
 const ASSETS = [
   './',
   './index.html',

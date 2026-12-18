@@ -1225,6 +1225,115 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 .list-del-btn { width: 28px !important; height: 28px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; background: rgba(149, 245, 179, 0.14) !important; color: #95f5b3 !important; }
 .list-del-btn svg { width: 15px; height: 15px; display: block; }
 .vault-edit-btn { border-radius: 999px !important; padding: 5px 10px !important; }
+  
+    /* v11.1: 1:1 Solves Single-Line Horizontal-Scroll Input (Zero Line Wrap, Full Left-Edge Bleed) */
+    .solves-live-area,
+    body.drawer-fullscreen:not(.sheet-wide) #drawerSheetMask .solves-live-area,
+    body:not(.sheet-wide) #drawerSheetMask .solves-live-area,
+    body:not(.sheet-wide) #keypadSheetMask .fs-kp-live-area,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-live-area,
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .fs-kp-live-area,
+    body.sheet-wide:not(.sheet-short) #morningSheetMask .fs-kp-live-area {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    body:not(.sheet-short) #drawerSheetMask .solves-live-area {
+      padding-top: 0 !important;
+      padding-bottom: 1.45dvh !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    .solves-preview-row {
+      padding-left: 6.35% !important;
+      padding-right: 6.35% !important;
+      white-space: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none;
+    }
+
+    .solves-preview-row::-webkit-scrollbar,
+    .solves-expr-line::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .solves-live-divider,
+    body:not(.sheet-short) .solves-live-divider,
+    body:not(.sheet-short) #drawerSheetMask .solves-live-divider {
+      width: 52% !important;
+      margin-left: auto !important;
+      margin-right: 6.35% !important;
+    }
+
+    .solves-expr-row,
+    body:not(.sheet-short) .solves-expr-row {
+      padding-left: 0 !important;
+      padding-right: 6.35% !important;
+      gap: 2.8cqi !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      min-height: clamp(34px, 5.6dvh, 46px) !important;
+      height: clamp(34px, 5.6dvh, 46px) !important;
+      touch-action: pan-x !important;
+    }
+
+    .solves-expr-line,
+    body:not(.sheet-short) .solves-expr-line,
+    body.sheet-wide .wide-calc-display .solves-expr-line {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      width: auto !important;
+      max-height: none !important;
+      white-space: nowrap !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior-x: contain !important;
+      touch-action: pan-x !important;
+      scrollbar-width: none !important;
+      padding: 2px 2px 2px 6.35% !important;
+      font-size: clamp(22px, 6.4cqi, 31px) !important;
+      font-weight: 500 !important;
+      line-height: 1.25 !important;
+      letter-spacing: 0.015em !important;
+      text-align: right !important;
+    }
+
+    body.sheet-short .solves-expr-row {
+      min-height: 30px !important;
+      height: 30px !important;
+    }
+
+    body.sheet-short .solves-expr-line {
+      font-size: 19px !important;
+      padding: 1px 2px 1px 4.5% !important;
+    }
+
+    .solves-expr-track {
+      display: inline-block;
+      min-width: 100%;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .solves-caret {
+      width: 2px !important;
+      height: 1.22em !important;
+      background: #9ee3f7 !important;
+      vertical-align: -0.18em !important;
+      margin: 0 0 0 1.5px !important;
+    }
+
+    .solves-inline-del {
+      touch-action: none !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1246,7 +1355,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.0</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.1</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -3624,8 +3733,9 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         kpSign.textContent = '=';
         kpSign.classList.remove('hidden');
         kpDisplay.textContent = fmt(val);
-        kpExpr.innerHTML = formatKpExprHtml(kpExprStr);
+        kpExpr.innerHTML = `<span class="solves-expr-track">${formatKpExprHtml(kpExprStr)}</span>`;
         kpExpr.classList.remove('is-placeholder');
+        kpExpr.scrollLeft = kpExpr.scrollWidth;
       } else {
         kpSign.textContent = kpMode === 'refund' ? '' : '¥';
         kpSign.classList.toggle('hidden', !kpSign.textContent);
@@ -4197,7 +4307,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         out += `<span class="${cls}" data-idx="${i}">${disp}</span>`;
       }
       if (cursorPos >= expr.length) out += '<span class="solves-caret"></span>';
-      return out;
+      return `<span class="solves-expr-track">${out}</span>`;
     }
 
     function formatSolvesExprPlain(expr) {
@@ -4251,6 +4361,25 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       if (typeof updateSolvesHistDot === 'function') updateSolvesHistDot();
     }
 
+    function syncSolvesExprScroll(prevScrollLeft) {
+      if (!solvesExprLine) return;
+      if (solvesCursor >= drawerExprStr.length) {
+        solvesExprLine.scrollLeft = solvesExprLine.scrollWidth;
+        return;
+      }
+      solvesExprLine.scrollLeft = prevScrollLeft;
+      const caretEl = solvesExprLine.querySelector('.solves-caret');
+      if (!caretEl) return;
+      const cRect = solvesExprLine.getBoundingClientRect();
+      const kRect = caretEl.getBoundingClientRect();
+      const pad = 26;
+      if (kRect.left < cRect.left + pad) {
+        solvesExprLine.scrollLeft -= (cRect.left + pad - kRect.left);
+      } else if (kRect.right > cRect.right - pad) {
+        solvesExprLine.scrollLeft += (kRect.right - (cRect.right - pad));
+      }
+    }
+
     function renderDrawerSheet() {
       const isCalc = drawerTab === 'calc';
       tabDrawerCalc.classList.toggle('active', isCalc);
@@ -4271,16 +4400,15 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         clampSolvesCursor();
         hasValue = drawerExprStr.trim() !== '';
         const evalRes = evalSolvesExpr(drawerExprStr);
+        const prevScrollLeft = solvesExprLine.scrollLeft;
 
         solvesExprLine.classList.toggle('is-placeholder', !hasValue);
+        solvesExprLine.classList.remove('is-medium', 'is-small');
         solvesExprLine.innerHTML = hasValue
           ? formatSolvesExprInteractive(drawerExprStr, solvesCursor)
-          : '<span class="solves-caret"></span>';
+          : '<span class="solves-expr-track"><span class="solves-caret"></span></span>';
 
-        // Dynamic font sizing like Solves for long expressions
-        const exprLen = drawerExprStr.length;
-        solvesExprLine.classList.toggle('is-medium', exprLen > 12 && exprLen <= 20);
-        solvesExprLine.classList.toggle('is-small', exprLen > 20);
+        syncSolvesExprScroll(prevScrollLeft);
 
         const previewRowEl = document.getElementById('solvesPreviewRow');
         if (!hasValue) {
@@ -4309,11 +4437,13 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         hasValue = currentVal > 0;
         const dExpr = getDenomSummaryExpr();
         solvesExprLine.classList.toggle('is-placeholder', !hasValue);
-        solvesExprLine.classList.toggle('is-medium', dExpr.length > 14 && dExpr.length <= 24);
-        solvesExprLine.classList.toggle('is-small', dExpr.length > 24);
+        solvesExprLine.classList.remove('is-medium', 'is-small');
         const previewRowEl = document.getElementById('solvesPreviewRow');
         if (previewRowEl) previewRowEl.classList.toggle('is-empty', !hasValue);
-        solvesExprLine.textContent = hasValue ? dExpr : '';
+        solvesExprLine.innerHTML = hasValue
+          ? `<span class="solves-expr-track">${escapeHtml(dExpr)}</span>`
+          : '<span class="solves-expr-track"></span>';
+        solvesExprLine.scrollLeft = solvesExprLine.scrollWidth;
 
         solvesPreviewEq.textContent = hasValue ? '=' : '';
         solvesPreviewVal.textContent = hasValue ? fmt(currentVal) : '';
@@ -4385,6 +4515,9 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       markSolvesTapeDirty();
       renderDrawerSheet();
       drawerSheetMask.classList.add('show');
+      requestAnimationFrame(() => {
+        if (solvesExprLine) solvesExprLine.scrollLeft = solvesExprLine.scrollWidth;
+      });
     }
 
     function closeDrawerSheet() {
@@ -4643,14 +4776,18 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       renderDrawerSheet();
     });
 
-    // Unified Full-Row Swipe-Up Clear + Inline Delete + Caret Placement on Cash Drawer (#drawerSheetMask)
+    // Unified 1:1 Solves Gesture Engine: Native Horizontal Scroll + Swipe-Up Clear + Inline Delete + Caret Placement
     const solvesInlineDelBtn = document.getElementById('solvesInlineDelBtn');
     const solvesLiveArea = document.querySelector('#drawerSheetMask .solves-live-area');
     if (solvesLiveArea) {
       let swipeStartY = null;
       let swipeStartX = null;
+      let swipeStartScroll = 0;
       let swipeTarget = null;
       let startedOnDel = false;
+      let startedOnExpr = false;
+      let gestureLock = null; // null | 'scroll-x' | 'swipe-up'
+      let didMove = false;
       let swipeTriggered = false;
       let delHoldTimer = null;
       let delDidClear = false;
@@ -4660,10 +4797,14 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         if (drawerTab !== 'calc') return;
         swipeStartX = clientX;
         swipeStartY = clientY;
+        swipeStartScroll = solvesExprLine ? solvesExprLine.scrollLeft : 0;
         swipeTarget = target;
+        gestureLock = null;
+        didMove = false;
         swipeTriggered = false;
         delDidClear = false;
         startedOnDel = !!(target && target.closest && target.closest('.solves-inline-del'));
+        startedOnExpr = !startedOnDel && !!(target && target.closest && target.closest('.solves-expr-line'));
         clearTimeout(delHoldTimer);
         if (startedOnDel && solvesInlineDelBtn) {
           solvesInlineDelBtn.classList.add('is-pressed');
@@ -4677,12 +4818,33 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         }
       };
 
-      const moveLiveGesture = (clientX, clientY) => {
+      const moveLiveGesture = (clientX, clientY, isMouse) => {
         if (swipeStartY === null || swipeTriggered || drawerTab !== 'calc') return;
         const dy = swipeStartY - clientY; // positive = swiping UP
-        const dx = Math.abs(clientX - swipeStartX);
-        if (dy > 24 && dy > dx * 1.1) {
+        const rawDx = clientX - swipeStartX;
+        const absDx = Math.abs(rawDx);
+        const absDy = Math.abs(dy);
+        if (absDx > 7 || absDy > 7) didMove = true;
+
+        if (startedOnExpr) {
+          if (!gestureLock) {
+            if (absDx > 8 && absDx >= absDy * 0.9) {
+              gestureLock = 'scroll-x';
+            } else if (dy > 24 && dy > absDx * 1.15) {
+              gestureLock = 'swipe-up';
+            }
+          }
+          if (gestureLock === 'scroll-x') {
+            if (isMouse && solvesExprLine) {
+              solvesExprLine.scrollLeft = swipeStartScroll - rawDx;
+            }
+            return;
+          }
+        }
+
+        if ((gestureLock === 'swipe-up' || (!startedOnExpr && dy > 24 && dy > absDx * 1.1))) {
           swipeTriggered = true;
+          gestureLock = 'swipe-up';
           clearTimeout(delHoldTimer);
           if (solvesInlineDelBtn) solvesInlineDelBtn.classList.remove('is-pressed');
           if (drawerExprStr) {
@@ -4705,7 +4867,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
               playSolvesClick('del');
               handleSolvesKey('back');
             }
-          } else if (swipeTarget && swipeTarget.closest && swipeTarget.closest('.solves-expr-row')) {
+          } else if (!didMove && gestureLock === null && swipeTarget && swipeTarget.closest && swipeTarget.closest('.solves-expr-row')) {
             placeSolvesCaretAtPoint(clientX, swipeTarget);
           }
         }
@@ -4713,6 +4875,9 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         swipeStartX = null;
         swipeTarget = null;
         startedOnDel = false;
+        startedOnExpr = false;
+        gestureLock = null;
+        didMove = false;
         swipeTriggered = false;
       };
 
@@ -4721,7 +4886,8 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         swipeTouchStamp = Date.now();
         const t = e.changedTouches[0];
         if (!t) return;
-        e.preventDefault();
+        const onExpr = !!(e.target && e.target.closest && e.target.closest('.solves-expr-line'));
+        if (!onExpr) e.preventDefault();
         startLiveGesture(t.clientX, t.clientY, e.target);
       }, { passive: false });
 
@@ -4729,8 +4895,10 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         if (swipeStartY === null) return;
         const t = e.changedTouches[0];
         if (!t) return;
-        e.preventDefault();
-        moveLiveGesture(t.clientX, t.clientY);
+        moveLiveGesture(t.clientX, t.clientY, false);
+        if (!startedOnExpr || gestureLock === 'swipe-up') {
+          e.preventDefault();
+        }
       }, { passive: false });
 
       solvesLiveArea.addEventListener('touchend', (e) => {
@@ -4748,7 +4916,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       });
       solvesLiveArea.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch' || swipeStartY === null) return;
-        moveLiveGesture(e.clientX, e.clientY);
+        moveLiveGesture(e.clientX, e.clientY, true);
       });
       solvesLiveArea.addEventListener('pointerup', (e) => {
         if (e.pointerType === 'touch') return;
@@ -6692,8 +6860,9 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
       if (morningExprStr && hasOperator(morningExprStr)) {
         morningWideDisplay.textContent = fmt(Math.max(0, evalAddSub(morningExprStr)));
-        morningWideExpr.innerHTML = formatKpExprHtml(morningExprStr);
+        morningWideExpr.innerHTML = `<span class="solves-expr-track">${formatKpExprHtml(morningExprStr)}</span>`;
         morningWideExpr.classList.remove('is-placeholder');
+        morningWideExpr.scrollLeft = morningWideExpr.scrollWidth;
       } else {
         morningWideDisplay.textContent = morningExprStr ? morningExprStr : fmt(nVal);
         morningWideExpr.innerHTML = '';
