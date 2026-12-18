@@ -986,6 +986,21 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 .tl-amt.out { color: #a8707d; }
 .tl-chevron { font-size: 12px; font-weight: 400; color: #3e4462; }
 #app .hidden, .hidden { display: none !important; }
+.settle-dup-guard { background: rgba(245, 198, 108, 0.12); border: 1px solid rgba(245, 198, 108, 0.30); color: #f5c66c; border-radius: 13px; padding: 10px 12px; font-size: 12px; font-weight: 600; line-height: 1.5; margin-bottom: 12px; text-align: left; }
+.fs-confirm-actions { display: flex; flex-direction: column; gap: 10px; }
+.m-btn.subtle { background: rgba(255, 255, 255, 0.06) !important; border: none !important; color: #9aa3c7 !important; }
+.archive-backup-box { margin-top: 4px; margin-bottom: 12px; padding: 11px 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.035); }
+.archive-backup-head { font-size: 11px; font-weight: 700; color: #8c94b8; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+.archive-backup-list { display: flex; flex-direction: column; gap: 6px; }
+.archive-backup-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); cursor: pointer; }
+.archive-backup-item:active { background: rgba(255, 255, 255, 0.08); }
+.archive-backup-meta { font-size: 12px; color: #cbd2eb; font-weight: 600; font-variant-numeric: tabular-nums; }
+.archive-backup-sub { font-size: 11px; color: #7e86a8; margin-top: 2px; }
+.archive-backup-act { font-size: 11px; font-weight: 700; color: #98e5ff; flex-shrink: 0; }
+.archive-del-btn { width: 100%; height: 40px; margin-top: 2px; margin-bottom: 6px; border: none; border-radius: 999px; background: transparent; color: #787fa3; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.14s ease, color 0.14s ease; }
+.archive-del-btn.is-armed { background: #472533 !important; border: 1px solid rgba(232, 135, 149, 0.30) !important; color: #f29ca8 !important; font-weight: 700; }
+.archive-restore-btn { width: 100%; height: 44px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 10px; border-radius: 999px; background: rgba(149, 245, 179, 0.14); border: 1px solid rgba(149, 245, 179, 0.28); color: #b7f7cc; }
+.tag-status.extra { background: rgba(152, 229, 255, 0.12) !important; color: #98e5ff !important; }
 @media (display-mode: standalone), (display-mode: fullscreen) { html, body, #app { height: 100vh; height: max(100%, 100dvh, 100vh); } }
 @media (max-width: 390px) { body #drawerSheetMask .drawer-seg-btn { font-size: 11px; padding: 4px 8px; } }
 @keyframes solvesCaretBlink { 0%, 46% { opacity: 1; }
@@ -1011,7 +1026,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.3</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.4</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -1666,6 +1681,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       </div>
       <div class="fs-modal-body scroll-y">
         <div class="fs-modal-inner">
+          <div class="settle-dup-guard hidden" id="settleDupGuard"></div>
           <div class="settle-hero-box">
             <div class="settle-hero-label" id="settleHeroLabel">本次应交老板</div>
             <div class="settle-hero-num" id="settleHeroNum">¥0</div>
@@ -1793,7 +1809,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           <button type="button" class="solves-icon-btn solves-top-back" id="cancelClearBtn" aria-label="返回">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <h3 class="fs-page-title">清空今日</h3>
+          <h3 class="fs-page-title" id="clearModalPageTitle">清空记账台</h3>
         </div>
       </div>
       <div class="fs-modal-body fs-center-body">
@@ -1801,10 +1817,11 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           <div class="fs-warn-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </div>
-          <h3 class="modal-title">确定清空今天记账页面吗？</h3>
-          <p class="modal-desc">会重置回到中午时段并清空今天填的数字（已存入「待交留存」的跨天账款不会被误删）。</p>
+          <h3 class="modal-title" id="clearModalTitle">清空当前班次未结数字？</h3>
+          <p class="modal-desc" id="clearModalDesc">只清空当前记账台未结的数字，已结好的历史账单、待交留存和钱箱计算记录全部保留，不会被删除或覆盖。</p>
           <div class="fs-confirm-actions">
-            <button type="button" class="m-btn danger fs-full-btn" id="confirmClearBtn">确认清空</button>
+            <button type="button" class="m-btn danger fs-full-btn" id="confirmClearBtn">确认清空当前班次</button>
+            <button type="button" class="m-btn subtle fs-full-btn hidden" id="confirmFullResetBtn">重置回空白中午（保留历史账单）</button>
           </div>
         </div>
       </div>
@@ -1853,7 +1870,16 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           <div id="archiveRichView" class="bill-sheet hidden"></div>
           <div id="archivePreviewText" class="plain-bill-box hidden">暂无记录</div>
           <button type="button" class="archive-handover-btn hidden" id="archiveMarkPaidBtn">已交给老板（移出待交）</button>
+          <button type="button" class="archive-restore-btn hidden" id="archiveRestoreBackupBtn">恢复此原版备份为正式账单</button>
           <button type="button" class="archive-edit-btn hidden" id="archiveEditTodayBtn">修改这笔当日账目</button>
+          <div class="archive-backup-box hidden" id="archiveBackupBox">
+            <div class="archive-backup-head">
+              <span>修改前原版备份（防误改）</span>
+              <span id="archiveBackupCount">0 份</span>
+            </div>
+            <div class="archive-backup-list" id="archiveBackupList"></div>
+          </div>
+          <button type="button" class="archive-del-btn hidden" id="archiveDeleteBtn">删除这条历史记录</button>
         </div>
       </div>
       <div class="fs-modal-footer">
@@ -1998,7 +2024,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       denomHistory: [],
       noonBackup: null,
       eveningBackup: null,
-      returnPhase: null
+      returnPhase: null,
+      editingHistoryId: null
     };
 
     let vault = [];
@@ -2602,6 +2629,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
             state.noonBackup = parsed.noonBackup || null;
             state.eveningBackup = parsed.eveningBackup || null;
             state.returnPhase = parsed.returnPhase || null;
+            state.editingHistoryId = parsed.editingHistoryId || null;
           }
         }
       } catch (e) {}
@@ -2694,7 +2722,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         calcHistory: [],
         noonBackup: null,
         eveningBackup: null,
-        returnPhase: null
+        returnPhase: null,
+        editingHistoryId: null
       };
     }
 
@@ -2738,7 +2767,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     }
 
     function getCurrentShiftBillId() {
-      return `${getTodayKey()}_${state.phase}`;
+      return state.editingHistoryId || `${getTodayKey()}_${state.phase}`;
     }
 
     function getMergeableVaultItems() {
@@ -2769,7 +2798,78 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       } catch (e) {}
     }
 
+    function findExistingShiftBill(dateKey, phase) {
+      const baseId = `${dateKey}_${phase}`;
+      return historyList.find(x => x.id === baseId) || historyList.find(x => x.dateKey === dateKey && x.phase === phase) || null;
+    }
+
+    function makeUniqueShiftBillId(dateKey, phase) {
+      const baseId = `${dateKey}_${phase}`;
+      if (!historyList.some(x => x.id === baseId)) return baseId;
+      const d = new Date();
+      const stamp = `${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}${String(d.getSeconds()).padStart(2, '0')}`;
+      let cand = `${baseId}_${stamp}`;
+      let n = 2;
+      while (historyList.some(x => x.id === cand)) {
+        cand = `${baseId}_${stamp}_${n++}`;
+      }
+      return cand;
+    }
+
+    function snapshotToShiftBackup(snap) {
+      if (!snap) return null;
+      const toLogs = (arr) => Array.isArray(arr) ? arr.map((item, idx) => ({
+        amount: round2(num(item.amount)),
+        note: String(item.note || ''),
+        time: '',
+        ts: Date.now() - (arr.length - idx) * 1000
+      })) : [];
+      const cLogs = toLogs(snap.cashInLogs);
+      const rLogs = toLogs(snap.refundLogs);
+      const mCash = snap.morningCash !== undefined ? num(snap.morningCash) : Math.max(0, round2(num(snap.morningInTotal) - num(snap.morningCard)));
+      return {
+        data: {
+          cashTotal: snap.cashTotal ? String(round2(num(snap.cashTotal))) : '',
+          cashExpr: '',
+          baseFund: (snap.baseFund !== undefined && snap.baseFund !== '') ? String(round2(num(snap.baseFund))) : '500',
+          morningCash: mCash > 0 ? String(round2(mCash)) : '',
+          morningRefund: num(snap.morningRefund) > 0 ? String(round2(num(snap.morningRefund))) : '',
+          morningCard: num(snap.morningCard) > 0 ? String(round2(num(snap.morningCard))) : '',
+          cashIn: num(snap.cashIn) > 0 ? String(round2(num(snap.cashIn))) : '',
+          jianbeiLabel: snap.otherLabel || '建北订饭',
+          jianbei: num(snap.jianbei) > 0 ? String(round2(num(snap.jianbei))) : '',
+          sundayLeftoverLabel: snap.sundayLabel || '周日遗留',
+          sundayLeftover: num(snap.sundayLeftover) > 0 ? String(round2(num(snap.sundayLeftover))) : '',
+          refund: num(snap.refund) > 0 ? String(round2(num(snap.refund))) : ''
+        },
+        logs: {
+          cashIn: cLogs,
+          refund: rLogs
+        },
+        denomCounts: { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 },
+        denomHistory: []
+      };
+    }
+
     function upsertHistoryItem(id, dateKey, label, phase, status, amount, text, snapshot, settledAt = '', extra = null) {
+      const idx = historyList.findIndex(x => x.id === id);
+      let prevBackups = [];
+      if (idx >= 0) {
+        const old = historyList[idx];
+        prevBackups = Array.isArray(old.backups) ? old.backups.slice() : [];
+        const changed = (old.text !== text) || (round2(num(old.amount)) !== round2(num(amount))) || (old.status !== status);
+        if (changed && (old.text || old.snapshot)) {
+          prevBackups.unshift({
+            savedAt: old.settledAt || getFullTimeLabel(),
+            archivedAt: getFullTimeLabel(),
+            amount: round2(num(old.amount)),
+            status: old.status || '已交',
+            text: old.text || '',
+            snapshot: old.snapshot ? JSON.parse(JSON.stringify(old.snapshot)) : null
+          });
+          if (prevBackups.length > 8) prevBackups = prevBackups.slice(0, 8);
+        }
+      }
       const entry = Object.assign({
         id,
         dateKey,
@@ -2780,9 +2880,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         amount: round2(num(amount)),
         text,
         snapshot,
+        backups: prevBackups,
         updatedAt: Date.now()
       }, extra || {});
-      const idx = historyList.findIndex(x => x.id === id);
       if (idx >= 0) {
         historyList[idx] = entry;
       } else {
@@ -3061,49 +3161,122 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       `;
     }
 
+    let _archiveDelArmedTimer = null;
+    function resetArchiveDeleteBtn() {
+      clearTimeout(_archiveDelArmedTimer);
+      _archiveDelArmedTimer = null;
+      const delBtn = document.getElementById('archiveDeleteBtn');
+      if (delBtn) {
+        delBtn.classList.remove('is-armed');
+        delBtn.textContent = '删除这条历史记录';
+      }
+    }
+
     function openArchiveModal(title, text, snapshot = null, meta = null) {
       activeArchiveText = text || '';
       activeArchiveMeta = meta || null;
+      resetArchiveDeleteBtn();
       document.getElementById('archiveModalTitle').textContent = title;
 
       const statusBar = document.getElementById('archiveStatusBar');
       const paidBtn = document.getElementById('archiveMarkPaidBtn');
       const editTodayBtn = document.getElementById('archiveEditTodayBtn');
+      const restoreBtn = document.getElementById('archiveRestoreBackupBtn');
+      const backupBox = document.getElementById('archiveBackupBox');
+      const backupListEl = document.getElementById('archiveBackupList');
+      const backupCntEl = document.getElementById('archiveBackupCount');
+      const delBtn = document.getElementById('archiveDeleteBtn');
+
+      const isBackupPreview = !!(meta && meta.isBackupPreview);
       const todayKey = getTodayKey();
       const isToday = !!(meta && meta.dateKey === todayKey);
-      const vaultObj = meta && meta.id ? vault.find(v => v.id === meta.id) : null;
+      const histObj = (!isBackupPreview && meta && meta.id) ? historyList.find(x => x.id === meta.id) : null;
+      const vaultObj = (!isBackupPreview && meta && meta.id) ? vault.find(v => v.id === meta.id) : null;
       const inVault = !!vaultObj;
-      const isPending = (meta && (meta.status === '待交' || meta.status === '部分待交')) || inVault;
+      const isPending = !isBackupPreview && ((meta && (meta.status === '待交' || meta.status === '部分待交')) || inVault);
 
-      if (meta && (isPending || meta.status === '已交')) {
-        if (isPending) {
-          statusBar.className = 'archive-status-bar pending';
-          if (vaultObj && num(vaultObj.paidAmount) > 0) {
-            const noteStr = vaultObj.note ? ` · ${escapeHtml(vaultObj.note)}` : '';
-            statusBar.innerHTML = `<span>部分待交 · 剩 ¥${fmt(vaultObj.amount)}</span><span>已交/换出 ¥${fmt(vaultObj.paidAmount)}${noteStr}</span>`;
-            paidBtn.textContent = `剩余 ¥${fmt(vaultObj.amount)} 已交老板（移出待交）`;
+      if (isBackupPreview) {
+        statusBar.className = 'archive-status-bar pending';
+        statusBar.innerHTML = `<span>修改前原版备份</span><span>备份于 ${escapeHtml(meta.archivedAt || '')}</span>`;
+        paidBtn.classList.add('hidden');
+        editTodayBtn.classList.add('hidden');
+        restoreBtn.classList.remove('hidden');
+        backupBox.classList.add('hidden');
+        delBtn.classList.add('hidden');
+      } else {
+        restoreBtn.classList.add('hidden');
+        if (meta && (isPending || meta.status === '已交')) {
+          if (isPending) {
+            statusBar.className = 'archive-status-bar pending';
+            if (vaultObj && num(vaultObj.paidAmount) > 0) {
+              const noteStr = vaultObj.note ? ` · ${escapeHtml(vaultObj.note)}` : '';
+              statusBar.innerHTML = `<span>部分待交 · 剩 ¥${fmt(vaultObj.amount)}</span><span>已交/换出 ¥${fmt(vaultObj.paidAmount)}${noteStr}</span>`;
+              paidBtn.textContent = `剩余 ¥${fmt(vaultObj.amount)} 已交老板（移出待交）`;
+            } else {
+              statusBar.innerHTML = '<span>待交留存（未给老板）</span><span>可点下方标记已交</span>';
+              paidBtn.textContent = '已交给老板（移出待交）';
+            }
+            paidBtn.classList.remove('hidden');
           } else {
-            statusBar.innerHTML = '<span>待交留存（未给老板）</span><span>可点下方标记已交</span>';
-            paidBtn.textContent = '已交给老板（移出待交）';
+            statusBar.className = 'archive-status-bar done';
+            const tsText = meta.settledAt ? `交账时间 ${escapeHtml(meta.settledAt)}` : '已交给老板';
+            statusBar.innerHTML = `<span>已交老板</span><span>${tsText}</span>`;
+            paidBtn.classList.add('hidden');
           }
-          paidBtn.classList.remove('hidden');
         } else {
-          statusBar.className = 'archive-status-bar done';
-          const tsText = meta.settledAt ? `交账时间 ${escapeHtml(meta.settledAt)}` : '已交给老板';
-          statusBar.innerHTML = `<span>已交老板</span><span>${tsText}</span>`;
+          statusBar.className = 'archive-status-bar hidden';
           paidBtn.classList.add('hidden');
         }
-      } else {
-        statusBar.className = 'archive-status-bar hidden';
-        paidBtn.classList.add('hidden');
-      }
 
-      // Strictly ONLY today's bill can be edited; past days NEVER show edit button
-      if (isToday && meta && (meta.phase === 'noon' || meta.phase === 'evening')) {
-        editTodayBtn.textContent = meta.phase === 'noon' ? '修改今日中午账目' : '修改今日晚上账目';
-        editTodayBtn.classList.remove('hidden');
-      } else {
-        editTodayBtn.classList.add('hidden');
+        // Strictly ONLY today's bill can be edited; past days NEVER show edit button
+        if (isToday && meta && (meta.phase === 'noon' || meta.phase === 'evening')) {
+          editTodayBtn.textContent = meta.phase === 'noon' ? '修改今日中午账目' : '修改今日晚上账目';
+          editTodayBtn.classList.remove('hidden');
+        } else {
+          editTodayBtn.classList.add('hidden');
+        }
+
+        // Show pre-edit backup versions if any exist on this history bill
+        const backups = (histObj && Array.isArray(histObj.backups)) ? histObj.backups : [];
+        if (backups.length > 0) {
+          backupBox.classList.remove('hidden');
+          backupCntEl.textContent = `${backups.length} 份`;
+          backupListEl.innerHTML = '';
+          backups.forEach((bak, bIdx) => {
+            const bRow = document.createElement('div');
+            bRow.className = 'archive-backup-item';
+            bRow.innerHTML = `
+              <div>
+                <div class="archive-backup-meta">原结余 ¥${fmt(bak.amount)} · ${escapeHtml(bak.status || '已交')}</div>
+                <div class="archive-backup-sub">原时间 ${escapeHtml(bak.savedAt || '—')} · 改前留存</div>
+              </div>
+              <span class="archive-backup-act">查看 ›</span>
+            `;
+            bRow.addEventListener('click', () => {
+              openArchiveModal(
+                `${title}（改前备份）`,
+                bak.text,
+                bak.snapshot || null,
+                {
+                  isBackupPreview: true,
+                  parentId: histObj.id,
+                  backupIdx: bIdx,
+                  archivedAt: bak.archivedAt || bak.savedAt || ''
+                }
+              );
+            });
+            backupListEl.appendChild(bRow);
+          });
+        } else {
+          backupBox.classList.add('hidden');
+        }
+
+        // Show 2-step safe delete button when viewing a saved history item
+        if (histObj) {
+          delBtn.classList.remove('hidden');
+        } else {
+          delBtn.classList.add('hidden');
+        }
       }
 
       const richEl = document.getElementById('archiveRichView');
@@ -3142,20 +3315,34 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       strip.innerHTML = '';
 
       if (state.phase !== 'done') {
-        if (state.noonArchiveText) {
+        const todayKey = getTodayKey();
+        const noonHist = findExistingShiftBill(todayKey, 'noon');
+        const eveHist = findExistingShiftBill(todayKey, 'evening');
+        const noonText = state.noonArchiveText || (noonHist ? noonHist.text : '');
+        const noonSnap = state.noonArchiveSnapshot || (noonHist ? noonHist.snapshot : null);
+        const eveText = state.eveningArchiveText || (eveHist ? eveHist.text : '');
+        const eveSnap = state.eveningArchiveSnapshot || (eveHist ? eveHist.snapshot : null);
+
+        if (noonText) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'strip-pill';
           btn.textContent = '中午账单 ›';
-          btn.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_noon'); openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' }); });
+          btn.addEventListener('click', () => {
+            const h = findExistingShiftBill(getTodayKey(), 'noon');
+            openArchiveModal('今日中午已结账单', h ? h.text : noonText, h ? h.snapshot : noonSnap, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' });
+          });
           strip.appendChild(btn);
         }
-        if (state.eveningArchiveText) {
+        if (eveText) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'strip-pill';
           btn.textContent = '晚上账单 ›';
-          btn.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_evening'); openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' }); });
+          btn.addEventListener('click', () => {
+            const h = findExistingShiftBill(getTodayKey(), 'evening');
+            openArchiveModal('今日晚上已结账单', h ? h.text : eveText, h ? h.snapshot : eveSnap, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' });
+          });
           strip.appendChild(btn);
         }
       }
@@ -5482,7 +5669,18 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const isNoon = state.phase === 'noon';
       const shiftName = isNoon ? '中午' : '晚上';
 
-      settleTitle.textContent = `${shiftName}结账确认`;
+      const isExplicitEdit = !!(state.returnPhase || state.editingHistoryId);
+      const dupGuardEl = document.getElementById('settleDupGuard');
+      const existingSameShift = !isExplicitEdit ? findExistingShiftBill(getTodayKey(), state.phase) : null;
+      if (dupGuardEl) {
+        if (existingSameShift) {
+          dupGuardEl.innerHTML = `防覆盖保护：今天${shiftName}已有已结账单（¥${fmt(existingSameShift.amount)}，${escapeHtml(existingSameShift.settledAt || '已归档')}）。本次结账会另存为新记录，不会覆盖原账单。`;
+          dupGuardEl.classList.remove('hidden');
+        } else {
+          dupGuardEl.classList.add('hidden');
+        }
+      }
+      settleTitle.textContent = isExplicitEdit ? `保存${shiftName}修改` : `${shiftName}结账确认`;
 
       if (r.hasTotal && expectedPay < 0) {
         const carryBase = round2(Math.max(0, r.cashTotal + (mergeVault ? existingVault : 0)));
@@ -5619,8 +5817,22 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const shortDate = getShortDate();
       const timeLabel = getFullTimeLabel();
       const isNoon = state.phase === 'noon';
-      const id = isNoon ? `${todayKey}_noon` : `${todayKey}_evening`;
-      const label = isNoon ? `${shortDate} 中午` : `${shortDate} 晚上`;
+      const baseId = isNoon ? `${todayKey}_noon` : `${todayKey}_evening`;
+      const baseLabel = isNoon ? `${shortDate} 中午` : `${shortDate} 晚上`;
+      const isExplicitEdit = !!(state.returnPhase || state.editingHistoryId);
+      let id = baseId;
+      let label = baseLabel;
+      let isExtraCopy = false;
+      if (isExplicitEdit) {
+        id = state.editingHistoryId || baseId;
+        const oldEntry = historyList.find(x => x.id === id);
+        if (oldEntry && oldEntry.label) label = oldEntry.label;
+      } else if (historyList.some(x => x.id === baseId)) {
+        // Anti-overwrite protection: NEVER overwrite an already-settled shift bill from a fresh/test board!
+        id = makeUniqueShiftBillId(todayKey, state.phase);
+        label = `${baseLabel} (${getNowTime()})`;
+        isExtraCopy = true;
+      }
       const { mergeableItems, existingVault, mergeVault, shiftStdPay, expectedPay, baseLeftIfExact } = getExpectedPayInfo(r);
       const preserveEveCarry = !!(isNoon && state.returnPhase === 'done' && baseCarry && baseCarry.fromDateKey === todayKey && baseCarry.fromPhase === 'evening');
       const safeSaveBaseCarry = (obj) => { if (!preserveEveCarry) saveBaseCarry(obj); };
@@ -5828,11 +6040,15 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 • 手抄备注：${summaryLine}` : buildCopyText();
 
       if (isNoon) {
-        state.noonArchiveText = copyStr;
-        state.noonArchiveSnapshot = snap;
+        if (!isExtraCopy || !state.noonArchiveText) {
+          state.noonArchiveText = copyStr;
+          state.noonArchiveSnapshot = snap;
+        }
       } else {
-        state.eveningArchiveText = copyStr;
-        state.eveningArchiveSnapshot = snap;
+        if (!isExtraCopy || !state.eveningArchiveText) {
+          state.eveningArchiveText = copyStr;
+          state.eveningArchiveSnapshot = snap;
+        }
       }
 
       upsertHistoryItem(id, todayKey, label, state.phase, histStatus, r.shiftSurplus, copyStr, snap, histStatus === '已交' ? timeLabel : '', {
@@ -5842,7 +6058,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         overpaid,
         nextBaseFund,
         partialNote: note,
-        summaryLine
+        summaryLine,
+        isExtraCopy
       });
 
       if (shortfall > 0) {
@@ -5860,22 +6077,26 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
       closeSettleModal();
 
+      const extraNotice = isExtraCopy ? '（已另存新记录，原账单未覆盖）' : '';
       if (isNoon) {
         if (state.returnPhase) {
-          state.noonBackup = makeShiftBackup();
-          if (state.eveningBackup && state.eveningBackup.data) {
+          if (!isExtraCopy && id === baseId) state.noonBackup = makeShiftBackup();
+          if (state.eveningBackup && state.eveningBackup.data && !isExtraCopy) {
             state.eveningBackup.data.baseFund = String(nextBaseFund);
           }
           exitEditMode();
-          showToast(toastMsg || `中午修改已保存`);
+          showToast((toastMsg || '中午修改已保存') + '（已备份原版）');
         } else {
+          state.editingHistoryId = null;
           clearCurrentInputs('evening', nextBaseFund);
-          showToast(toastMsg || (mode === 'keep' ? `中午已存待交，累计待交 ¥${fmt(getVaultTotal())}` : '中午已结账，进入晚上'));
+          showToast((toastMsg || (mode === 'keep' ? `中午已存待交，累计待交 ¥${fmt(getVaultTotal())}` : '中午已结账，进入晚上')) + extraNotice);
         }
       } else {
+        const wasEdit = !!state.returnPhase;
         state.returnPhase = null;
+        state.editingHistoryId = null;
         clearCurrentInputs('done', nextBaseFund);
-        showToast(toastMsg || (mode === 'keep' ? `今日已结完，累计待交 ¥${fmt(getVaultTotal())}` : '今日账目已全部结完'));
+        showToast((toastMsg || (mode === 'keep' ? `今日已结完，累计待交 ¥${fmt(getVaultTotal())}` : '今日账目已全部结完')) + (wasEdit ? '（已备份原版）' : extraNotice));
       }
     }
 
@@ -5897,15 +6118,25 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       };
     }
 
-    function reopenShift(targetPhase) {
+    function reopenShift(targetPhase, targetHistId = null) {
       const prevPhase = state.phase;
-      if (prevPhase === 'done' || (prevPhase === 'evening' && targetPhase === 'noon')) {
-        if (prevPhase === 'evening') {
+      if (prevPhase === 'done' || (prevPhase === 'evening' && targetPhase === 'noon') || prevPhase === targetPhase) {
+        if (prevPhase === 'evening' && targetPhase === 'noon') {
           state.eveningBackup = makeShiftBackup();
         }
-        state.returnPhase = prevPhase;
+        state.returnPhase = prevPhase === targetPhase ? (state.returnPhase || prevPhase) : prevPhase;
       }
-      const backup = targetPhase === 'noon' ? state.noonBackup : state.eveningBackup;
+      const baseId = `${getTodayKey()}_${targetPhase}`;
+      const chosenId = targetHistId || baseId;
+      state.editingHistoryId = chosenId;
+      const histItem = historyList.find(x => x.id === chosenId);
+      let backup = null;
+      if (chosenId === baseId) {
+        backup = targetPhase === 'noon' ? state.noonBackup : state.eveningBackup;
+      }
+      if ((!backup || !backup.data) && histItem && histItem.snapshot) {
+        backup = snapshotToShiftBackup(histItem.snapshot);
+      }
       state.phase = targetPhase;
       if (backup && backup.data) {
         state.data = Object.assign({
@@ -5935,6 +6166,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     function exitEditMode() {
       const targetReturn = state.returnPhase || 'done';
       state.returnPhase = null;
+      state.editingHistoryId = null;
       if (targetReturn === 'evening' && state.eveningBackup && state.eveningBackup.data) {
         state.phase = 'evening';
         state.data = Object.assign({}, state.eveningBackup.data);
@@ -6237,27 +6469,55 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       if (e.target === vaultModal) vaultModal.classList.remove('show');
     });
 
-    // Clear Confirm Modal
+    // Clear Confirm Modal (Safe Current-Shift Clear + Protected History)
     const clearConfirmModal = document.getElementById('clearConfirmModal');
-    document.getElementById('clearBtn').addEventListener('click', () => {
+    const clearModalPageTitle = document.getElementById('clearModalPageTitle');
+    const clearModalTitle = document.getElementById('clearModalTitle');
+    const clearModalDesc = document.getElementById('clearModalDesc');
+    const confirmClearBtn = document.getElementById('confirmClearBtn');
+    const confirmFullResetBtn = document.getElementById('confirmFullResetBtn');
+
+    function openClearConfirmModal() {
       historyModal.classList.remove('show');
+      if (state.phase === 'evening') {
+        clearModalPageTitle.textContent = '清空晚上页面';
+        clearModalTitle.textContent = '只清空晚上未结的数字吗？';
+        clearModalDesc.textContent = '会清空当前「晚上」记账台还没结账的数字；已结好的「中午账单」、所有历史账单、待交留存和钱箱计算记录都会完整保留。';
+        confirmClearBtn.textContent = '只清空晚上页面';
+        confirmFullResetBtn.textContent = '重置回空白中午（保留历史账单）';
+        confirmFullResetBtn.classList.remove('hidden');
+      } else if (state.phase === 'done') {
+        clearModalPageTitle.textContent = '打开空白记账台';
+        clearModalTitle.textContent = '要打开空白记账台吗？';
+        clearModalDesc.textContent = '今日已结好的历史账单、待交留存都会完整保留；之后若再次结账会自动另存为新记录，绝不会覆盖原账单。';
+        confirmClearBtn.textContent = '打开空白中午页面（不删历史）';
+        confirmFullResetBtn.classList.add('hidden');
+      } else {
+        clearModalPageTitle.textContent = '清空当前页面';
+        clearModalTitle.textContent = '确定清空当前中午页面吗？';
+        clearModalDesc.textContent = '只清空当前记账台未结的数字，已经结过账的历史账单、待交留存和钱箱计算记录不会被删除或覆盖。';
+        confirmClearBtn.textContent = '确认清空当前页面';
+        confirmFullResetBtn.classList.add('hidden');
+      }
       clearConfirmModal.classList.add('show');
-    });
-    document.getElementById('cancelClearBtn').addEventListener('click', () => {
-      clearConfirmModal.classList.remove('show');
-    });
-    document.getElementById('confirmClearBtn').addEventListener('click', () => {
+    }
+
+    function performSafeBoardClear(resetToNoon) {
       const keepLabel = state.data.jianbeiLabel || '建北订饭';
       const keepSundayLabel = state.data.sundayLeftoverLabel || '周日遗留';
-      state.phase = 'noon';
-      state.noonArchiveText = '';
-      state.eveningArchiveText = '';
-      state.noonArchiveSnapshot = null;
-      state.eveningArchiveSnapshot = null;
+      const keepBase = (resetToNoon || state.phase === 'noon')
+        ? ((baseCarry && baseCarry.fromDateKey !== getTodayKey() && num(baseCarry.baseFund) < 500) ? String(round2(num(baseCarry.baseFund))) : '500')
+        : (state.data.baseFund !== undefined && state.data.baseFund !== '' ? String(state.data.baseFund) : '500');
+
+      if (resetToNoon || state.phase === 'done') {
+        state.phase = 'noon';
+      }
+      state.returnPhase = null;
+      state.editingHistoryId = null;
       state.data = {
         cashTotal: '',
         cashExpr: '',
-        baseFund: '500',
+        baseFund: keepBase,
         morningCash: '',
         morningRefund: '',
         morningCard: '',
@@ -6275,16 +6535,22 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       DENOMS.forEach(d => { denomCounts[d] = 0; });
       state.denomCounts = Object.assign({}, denomCounts);
       state.denomHistory = [];
-      state.noonBackup = null;
-      state.eveningBackup = null;
-      state.returnPhase = null;
-      if (baseCarry && baseCarry.fromDateKey === getTodayKey()) {
-        clearBaseCarry();
-      }
+      // NEVER wipe historyList, vault, or today's already-settled noonBackup/noonArchiveSnapshot!
       saveState();
       clearConfirmModal.classList.remove('show');
       populateFields();
-      showToast('已重置到中午并清空');
+      showToast(state.phase === 'evening' ? '已清空晚上页面（中午与历史已保留）' : '已清空记账台（历史账单已保留）');
+    }
+
+    document.getElementById('clearBtn').addEventListener('click', openClearConfirmModal);
+    document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      clearConfirmModal.classList.remove('show');
+    });
+    confirmClearBtn.addEventListener('click', () => {
+      performSafeBoardClear(state.phase === 'done');
+    });
+    confirmFullResetBtn.addEventListener('click', () => {
+      performSafeBoardClear(true);
     });
     clearConfirmModal.addEventListener('click', (e) => {
       if (e.target === clearConfirmModal) clearConfirmModal.classList.remove('show');
@@ -6316,7 +6582,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
             : (item.status === '待交' ? '未交老板 · 点开可标记已交 ›' : '点此查看详单 ›'));
         el.innerHTML = `
           <div>
-            <div class="list-card-title">${escapeHtml(item.label)}<span class="tag-status ${statusCls}">${escapeHtml(item.status || '已结')}</span></div>
+            <div class="list-card-title">${escapeHtml(item.label)}<span class="tag-status ${statusCls}">${escapeHtml(item.status || '已结')}</span>${item.isExtraCopy ? '<span class="tag-status extra">另存</span>' : ''}</div>
             <div class="list-card-sub">${timeNote}</div>
           </div>
           <div class="list-card-right">
@@ -6368,7 +6634,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       archiveModal.classList.remove('show');
       historyModal.classList.remove('show');
       vaultModal.classList.remove('show');
-      if (targetPhase === 'noon' || targetPhase === 'evening') reopenShift(targetPhase);
+      if (targetPhase === 'noon' || targetPhase === 'evening') reopenShift(targetPhase, activeArchiveMeta.id || null);
     });
     document.getElementById('archiveMarkPaidBtn').addEventListener('click', () => {
       if (!activeArchiveMeta || !activeArchiveMeta.id) return;
@@ -6380,6 +6646,97 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       statusBar.innerHTML = `<span>已交老板</span><span>交账时间 ${escapeHtml(paidTime)}</span>`;
       document.getElementById('archiveMarkPaidBtn').classList.add('hidden');
       showToast(`已交老板（${paidTime}）`);
+    });
+
+    // Restore a pre-edit backup snapshot back into the main history bill
+    document.getElementById('archiveRestoreBackupBtn').addEventListener('click', () => {
+      if (!activeArchiveMeta || !activeArchiveMeta.isBackupPreview) return;
+      const parentIdx = historyList.findIndex(x => x.id === activeArchiveMeta.parentId);
+      if (parentIdx < 0) return;
+      const parent = historyList[parentIdx];
+      const bak = Array.isArray(parent.backups) ? parent.backups[activeArchiveMeta.backupIdx] : null;
+      if (!bak) return;
+
+      // Save current version into backups before restoring so restore itself is reversible!
+      const newBackups = parent.backups.filter((_, i) => i !== activeArchiveMeta.backupIdx);
+      newBackups.unshift({
+        savedAt: parent.settledAt || getFullTimeLabel(),
+        archivedAt: getFullTimeLabel(),
+        amount: round2(num(parent.amount)),
+        status: parent.status || '已交',
+        text: parent.text || '',
+        snapshot: parent.snapshot ? JSON.parse(JSON.stringify(parent.snapshot)) : null
+      });
+
+      parent.amount = round2(num(bak.amount));
+      parent.status = bak.status || '已交';
+      parent.text = bak.text || '';
+      parent.snapshot = bak.snapshot ? JSON.parse(JSON.stringify(bak.snapshot)) : null;
+      parent.settledAt = bak.savedAt || parent.settledAt;
+      parent.backups = newBackups.slice(0, 8);
+      parent.updatedAt = Date.now();
+      saveHistory();
+
+      // Sync today's archive quick-view if this is today's main shift bill
+      if (parent.id === `${getTodayKey()}_noon`) {
+        state.noonArchiveText = parent.text;
+        state.noonArchiveSnapshot = parent.snapshot;
+        state.noonBackup = snapshotToShiftBackup(parent.snapshot);
+        saveState();
+      } else if (parent.id === `${getTodayKey()}_evening`) {
+        state.eveningArchiveText = parent.text;
+        state.eveningArchiveSnapshot = parent.snapshot;
+        state.eveningBackup = snapshotToShiftBackup(parent.snapshot);
+        saveState();
+      }
+
+      renderTopAndQuickStrip();
+      if (historyModal.classList.contains('show')) renderHistoryModal();
+      openArchiveModal(
+        `${parent.label} 账单`,
+        parent.text,
+        parent.snapshot || null,
+        { id: parent.id, dateKey: parent.dateKey || '', phase: parent.phase || '', status: parent.status, settledAt: parent.settledAt || '' }
+      );
+      showToast('已恢复原版账单');
+    });
+
+    // Safe 2-step delete for removing a single test bill without touching any other record
+    document.getElementById('archiveDeleteBtn').addEventListener('click', () => {
+      if (!activeArchiveMeta || !activeArchiveMeta.id || activeArchiveMeta.isBackupPreview) return;
+      const delBtn = document.getElementById('archiveDeleteBtn');
+      if (!delBtn.classList.contains('is-armed')) {
+        delBtn.classList.add('is-armed');
+        delBtn.textContent = '再点一次确认删除（3秒后取消）';
+        clearTimeout(_archiveDelArmedTimer);
+        _archiveDelArmedTimer = setTimeout(resetArchiveDeleteBtn, 3200);
+        return;
+      }
+      const delId = activeArchiveMeta.id;
+      resetArchiveDeleteBtn();
+      historyList = historyList.filter(x => x.id !== delId);
+      saveHistory();
+      removeVaultItem(delId);
+
+      if (delId === `${getTodayKey()}_noon`) {
+        state.noonArchiveText = '';
+        state.noonArchiveSnapshot = null;
+        state.noonBackup = null;
+        saveState();
+      } else if (delId === `${getTodayKey()}_evening`) {
+        state.eveningArchiveText = '';
+        state.eveningArchiveSnapshot = null;
+        state.eveningBackup = null;
+        saveState();
+      }
+
+      archiveModal.classList.remove('show');
+      renderTopAndQuickStrip();
+      if (vaultModal.classList.contains('show')) renderVaultModal();
+      if (historyModal.classList.contains('show')) renderHistoryModal();
+      if (state.phase === 'done') renderDoneCard();
+      else calculate();
+      showToast('已删除该条历史记录');
     });
 
     // Log Detail Modal (Tap timeline item -> inspect / delete)

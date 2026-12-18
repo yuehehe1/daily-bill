@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v12.3-accounting-audit-fixes';
+const CACHE_NAME = 'daily-cash-v12.4-anti-overwrite-protection';
 const ASSETS = [
   './',
   './index.html',
