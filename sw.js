@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v10.41-solves-pixel-polish';
+const CACHE_NAME = 'daily-cash-v10.42-solves-exact-1to1-ratio';
 const ASSETS = [
   './',
   './index.html',
