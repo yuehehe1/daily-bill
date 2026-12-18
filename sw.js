@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v12.5-zero-guard-secret-del-icon';
+const CACHE_NAME = 'daily-cash-v12.6-direct-shift-switch';
 const ASSETS = [
   './',
   './index.html',

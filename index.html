@@ -1002,6 +1002,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 .archive-del-btn.is-armed { background: #472533 !important; border: 1px solid rgba(232, 135, 149, 0.30) !important; color: #f29ca8 !important; font-weight: 700; }
 .archive-restore-btn { width: 100%; height: 44px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 10px; border-radius: 999px; background: rgba(149, 245, 179, 0.14); border: 1px solid rgba(149, 245, 179, 0.28); color: #b7f7cc; }
 .tag-status.extra { background: rgba(152, 229, 255, 0.12) !important; color: #98e5ff !important; }
+.phase-pill.is-switchable { cursor: pointer; display: inline-flex; align-items: center; gap: 3px; transition: background 0.12s ease, transform 0.08s ease; }
+.phase-pill.is-switchable:active { transform: scale(0.94); background: rgba(152, 229, 255, 0.16) !important; }
+.phase-pill.is-switchable .phase-swap-ico { font-size: 10px; opacity: 0.72; line-height: 1; }
+.phase-pill.evening.is-switchable { background: rgba(152, 229, 255, 0.12) !important; color: #b7ebff !important; }
 @media (display-mode: standalone), (display-mode: fullscreen) { html, body, #app { height: 100vh; height: max(100%, 100dvh, 100vh); } }
 @media (max-width: 390px) { body #drawerSheetMask .drawer-seg-btn { font-size: 11px; padding: 4px 8px; } }
 @keyframes solvesCaretBlink { 0%, 46% { opacity: 1; }
@@ -1026,8 +1030,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       <header class="topbar">
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
-          <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.5</button>
+          <button type="button" class="phase-pill is-switchable" id="phasePill" title="点此切换中午/晚上">中午 ⇄</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.6</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2025,6 +2029,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       denomHistory: [],
       noonBackup: null,
       eveningBackup: null,
+      noonDraft: null,
+      eveningDraft: null,
       returnPhase: null,
       editingHistoryId: null
     };
@@ -2629,6 +2635,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
             state.denomHistory = Array.isArray(parsed.denomHistory) ? parsed.denomHistory : [];
             state.noonBackup = parsed.noonBackup || null;
             state.eveningBackup = parsed.eveningBackup || null;
+            state.noonDraft = parsed.noonDraft || null;
+            state.eveningDraft = parsed.eveningDraft || null;
             state.returnPhase = parsed.returnPhase || null;
             state.editingHistoryId = parsed.editingHistoryId || null;
           }
@@ -2723,6 +2731,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         calcHistory: [],
         noonBackup: null,
         eveningBackup: null,
+        noonDraft: null,
+        eveningDraft: null,
         returnPhase: null,
         editingHistoryId: null
       };
@@ -3364,31 +3374,59 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     }
 
     function renderDoneCard() {
+      const todayKey = getTodayKey();
+      const noonHist = findExistingShiftBill(todayKey, 'noon');
+      const eveHist = findExistingShiftBill(todayKey, 'evening');
+      const noonText = state.noonArchiveText || (noonHist ? noonHist.text : '');
+      const noonSnap = state.noonArchiveSnapshot || (noonHist ? noonHist.snapshot : null);
+      const eveText = state.eveningArchiveText || (eveHist ? eveHist.text : '');
+      const eveSnap = state.eveningArchiveSnapshot || (eveHist ? eveHist.snapshot : null);
+      const hasNoon = !!noonText;
+      const hasEve = !!eveText;
+
+      const titleEl = document.querySelector('#doneCard .done-title');
+      if (titleEl) {
+        titleEl.textContent = (!hasNoon && hasEve) ? '今日晚上账目已结完' : '今日账目已结完';
+      }
+
       const vTotal = getVaultTotal();
       const subEl = document.getElementById('doneSubText');
       if (vault.length > 0 && vTotal > 0) {
         subEl.textContent = `今日账目已结完，当前共有 ${fmt(vTotal)} 元待交留存；明天打开会自动开启新一天。`;
+      } else if (!hasNoon && hasEve) {
+        subEl.textContent = '晚上账目已归档（中午未记账，如需补记可点下方按钮）；明天打开会自动开启新一天。';
       } else {
         subEl.textContent = '今日中午和晚上账目都已结清，明天打开会自动开启新一天。';
       }
 
+      const reopenEveBtn = document.getElementById('reopenEveningBtn');
+      const reopenNoonBtn = document.getElementById('reopenNoonBtn');
+      if (reopenEveBtn) reopenEveBtn.textContent = hasEve ? '修改晚上账目' : '去记晚上账目';
+      if (reopenNoonBtn) reopenNoonBtn.textContent = hasNoon ? '修改中午账目' : '补记中午账目';
+
       const billsWrap = document.getElementById('doneBills');
       billsWrap.innerHTML = '';
 
-      if (state.noonArchiveText) {
+      if (hasNoon) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'done-bill-btn';
         b.textContent = '中午账单 ›';
-        b.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_noon'); openArchiveModal('今日中午已结账单', state.noonArchiveText, state.noonArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' }); });
+        b.addEventListener('click', () => {
+          const h = findExistingShiftBill(getTodayKey(), 'noon');
+          openArchiveModal('今日中午已结账单', h ? h.text : noonText, h ? h.snapshot : noonSnap, h ? { id: h.id, dateKey: h.dateKey, phase: 'noon', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_noon', dateKey: getTodayKey(), phase: 'noon', status: '' });
+        });
         billsWrap.appendChild(b);
       }
-      if (state.eveningArchiveText) {
+      if (hasEve) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'done-bill-btn';
         b.textContent = '晚上账单 ›';
-        b.addEventListener('click', () => { const h = historyList.find(x => x.id === getTodayKey() + '_evening'); openArchiveModal('今日晚上已结账单', state.eveningArchiveText, state.eveningArchiveSnapshot, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' }); });
+        b.addEventListener('click', () => {
+          const h = findExistingShiftBill(getTodayKey(), 'evening');
+          openArchiveModal('今日晚上已结账单', h ? h.text : eveText, h ? h.snapshot : eveSnap, h ? { id: h.id, dateKey: h.dateKey, phase: 'evening', status: h.status, settledAt: h.settledAt || '' } : { id: getTodayKey() + '_evening', dateKey: getTodayKey(), phase: 'evening', status: '' });
+        });
         billsWrap.appendChild(b);
       }
     }
@@ -3405,7 +3443,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         doneCard.classList.remove('hidden');
         workingArea.classList.add('hidden');
         phasePill.textContent = '已结完';
-        phasePill.classList.remove('evening');
+        phasePill.classList.remove('evening', 'is-switchable');
         renderDoneCard();
         return;
       }
@@ -3434,14 +3472,15 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       }
 
       drawerTitle.textContent = '钱箱盘点';
+      phasePill.classList.toggle('is-switchable', !isEditing);
       if (state.phase === 'noon') {
-        phasePill.textContent = isEditing ? '改中午' : '中午';
+        phasePill.innerHTML = isEditing ? '改中午' : '中午 <span class="phase-swap-ico" aria-hidden="true">⇄</span>';
         openMorningBtn.classList.remove('hidden');
         const noonBtnText = isEditing ? '保存修改' : '中午结账 →';
         btnLeft.textContent = noonBtnText;
         btnMobile.textContent = noonBtnText;
       } else {
-        phasePill.textContent = isEditing ? '改晚上' : '晚上';
+        phasePill.innerHTML = isEditing ? '改晚上' : '晚上 <span class="phase-swap-ico" aria-hidden="true">⇄</span>';
         phasePill.classList.add('evening');
         openMorningBtn.classList.add('hidden');
         const eveBtnText = isEditing ? '保存修改' : '晚上结账';
@@ -5682,7 +5721,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
     function validateBeforeSettle(r) {
       if (!r.hasTotal || r.cashTotal <= 0) {
-        return { ok: false, reason: '请先完成钱箱盘点，不能保存 0 元空账单' };
+        const hint = state.phase === 'noon'
+          ? '请先盘点钱箱；点顶部「中午 ⇄」可切晚上'
+          : '请先完成钱箱盘点，不能保存 0 元空账单';
+        return { ok: false, reason: hint };
       }
       const hasAnyActivity =
         r.cashIn > 0 ||
@@ -6151,8 +6193,13 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           showToast((toastMsg || '中午修改已保存') + '（已备份原版）');
         } else {
           state.editingHistoryId = null;
-          clearCurrentInputs('evening', nextBaseFund);
-          showToast((toastMsg || (mode === 'keep' ? `中午已存待交，累计待交 ¥${fmt(getVaultTotal())}` : '中午已结账，进入晚上')) + extraNotice);
+          const eveAlreadyDone = !!findExistingShiftBill(todayKey, 'evening') && !(state.eveningDraft && state.eveningDraft.data);
+          const nextPhaseAfterNoon = eveAlreadyDone ? 'done' : 'evening';
+          clearCurrentInputs(nextPhaseAfterNoon, nextBaseFund);
+          const defaultNoonMsg = eveAlreadyDone
+            ? '中午账目已补记归档'
+            : (mode === 'keep' ? `中午已存待交，累计待交 ¥${fmt(getVaultTotal())}` : '中午已结账，进入晚上');
+          showToast((toastMsg || defaultNoonMsg) + extraNotice);
         }
       } else {
         const wasEdit = !!state.returnPhase;
@@ -6245,46 +6292,153 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       
     }
 
+    function hasCurrentShiftInput() {
+      const d = state.data || {};
+      const cLogs = Array.isArray(state.logs && state.logs.cashIn) ? state.logs.cashIn : [];
+      const rLogs = Array.isArray(state.logs && state.logs.refund) ? state.logs.refund : [];
+      if (String(d.cashTotal || '').trim() !== '' || String(d.cashExpr || '').trim() !== '') return true;
+      if (cLogs.length > 0 || rLogs.length > 0) return true;
+      if (num(d.cashIn) > 0 || num(d.refund) > 0) return true;
+      if (state.phase === 'noon') {
+        if (num(d.morningCash) > 0 || num(d.morningRefund) > 0 || num(d.morningCard) > 0 || num(d.jianbei) > 0 || num(d.sundayLeftover) > 0) {
+          return true;
+        }
+      }
+      if (DENOMS.some(k => (denomCounts[k] || 0) > 0)) return true;
+      return false;
+    }
+
+    function applyShiftDataFromBackup(backup, fallbackBase) {
+      const keepLabel = (state.data && state.data.jianbeiLabel) || '建北订饭';
+      const keepSundayLabel = (state.data && state.data.sundayLeftoverLabel) || '周日遗留';
+      if (backup && backup.data) {
+        state.data = Object.assign({
+          cashTotal: '',
+          cashExpr: '',
+          baseFund: fallbackBase,
+          morningCash: '',
+          morningRefund: '',
+          morningCard: '',
+          cashIn: '',
+          jianbeiLabel: keepLabel,
+          jianbei: '',
+          sundayLeftoverLabel: keepSundayLabel,
+          sundayLeftover: '',
+          refund: ''
+        }, backup.data);
+        state.data.jianbeiLabel = state.data.jianbeiLabel || keepLabel;
+        state.data.sundayLeftoverLabel = state.data.sundayLeftoverLabel || keepSundayLabel;
+        state.logs = Object.assign({ cashIn: [], refund: [] }, backup.logs || {});
+        denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, backup.denomCounts || {});
+        state.denomCounts = Object.assign({}, denomCounts);
+        state.denomHistory = Array.isArray(backup.denomHistory) ? backup.denomHistory : [];
+      } else {
+        state.data = {
+          cashTotal: '',
+          cashExpr: '',
+          baseFund: fallbackBase,
+          morningCash: '',
+          morningRefund: '',
+          morningCard: '',
+          cashIn: '',
+          jianbeiLabel: keepLabel,
+          jianbei: '',
+          sundayLeftoverLabel: keepSundayLabel,
+          sundayLeftover: '',
+          refund: ''
+        };
+        state.logs = { cashIn: [], refund: [] };
+        DENOMS.forEach(d => { denomCounts[d] = 0; });
+        state.denomCounts = Object.assign({}, denomCounts);
+        state.denomHistory = [];
+      }
+    }
+
+    function switchWorkingPhase(targetPhase) {
+      if (targetPhase !== 'noon' && targetPhase !== 'evening') return;
+      if (state.returnPhase || state.editingHistoryId) {
+        showToast('正在修改已结账目，请先点「退出修改」');
+        return;
+      }
+      if (state.phase === targetPhase) return;
+
+      const prevPhase = state.phase;
+      const hadPrevInput = (prevPhase === 'noon' || prevPhase === 'evening') && hasCurrentShiftInput();
+      if (prevPhase === 'noon') {
+        state.noonDraft = hadPrevInput ? makeShiftBackup() : null;
+      } else if (prevPhase === 'evening') {
+        state.eveningDraft = hadPrevInput ? makeShiftBackup() : null;
+      }
+
+      const defaultBase = (baseCarry && num(baseCarry.baseFund) >= 0 && num(baseCarry.baseFund) < 500)
+        ? String(round2(num(baseCarry.baseFund)))
+        : '500';
+      const targetDraft = targetPhase === 'evening' ? state.eveningDraft : state.noonDraft;
+      const restoredDraft = !!(targetDraft && targetDraft.data);
+
+      state.phase = targetPhase;
+      applyShiftDataFromBackup(restoredDraft ? targetDraft : null, defaultBase);
+      if (targetPhase === 'evening') state.eveningDraft = null;
+      else state.noonDraft = null;
+
+      saveState();
+      populateFields();
+
+      const todayKey = getTodayKey();
+      if (targetPhase === 'evening') {
+        if (hadPrevInput) showToast('已切到晚上（中午未结数字已暂存）');
+        else if (restoredDraft) showToast('已切到晚上（已恢复暂存草稿）');
+        else showToast('已直接切到晚上记账');
+      } else {
+        if (hadPrevInput) showToast('已切到中午（晚上未结数字已暂存）');
+        else if (restoredDraft) showToast('已切到中午（已恢复暂存草稿）');
+        else if (findExistingShiftBill(todayKey, 'noon')) showToast('已切到中午（改原账请点「中午账单」）');
+        else showToast('已切到中午记账');
+      }
+    }
+
     function clearCurrentInputs(nextPhase, explicitNextBase) {
       if (state.phase === 'noon') {
         state.noonBackup = makeShiftBackup();
+        state.noonDraft = null;
       } else if (state.phase === 'evening') {
         state.eveningBackup = makeShiftBackup();
+        state.eveningDraft = null;
       }
       const keepBase = (explicitNextBase !== undefined && explicitNextBase !== null)
         ? String(round2(explicitNextBase))
         : (baseCarry && num(baseCarry.baseFund) < 500 ? String(round2(num(baseCarry.baseFund))) : '500');
-      const keepLabel = state.data.jianbeiLabel || '建北订饭';
-      const keepSundayLabel = state.data.sundayLeftoverLabel || '周日遗留';
       state.phase = nextPhase;
-      state.data = {
-        cashTotal: '',
-        cashExpr: '',
-        baseFund: keepBase,
-        morningCash: '',
-        morningRefund: '',
-        morningCard: '',
-        cashIn: '',
-        jianbeiLabel: keepLabel,
-        jianbei: '',
-        sundayLeftoverLabel: keepSundayLabel,
-        sundayLeftover: '',
-        refund: ''
-      };
-      state.logs = {
-        cashIn: [],
-        refund: []
-      };
-      DENOMS.forEach(d => { denomCounts[d] = 0; });
-      state.denomCounts = Object.assign({}, denomCounts);
-      state.denomHistory = [];
+      if (nextPhase === 'evening' && state.eveningDraft && state.eveningDraft.data) {
+        applyShiftDataFromBackup(state.eveningDraft, keepBase);
+        state.data.baseFund = keepBase;
+        state.eveningDraft = null;
+      } else {
+        applyShiftDataFromBackup(null, keepBase);
+      }
       saveState();
       populateFields();
     }
 
+    document.getElementById('phasePill').addEventListener('click', () => {
+      if (state.phase === 'done') return;
+      if (state.returnPhase || state.editingHistoryId) {
+        showToast('正在修改已结账目，请先点「退出修改」');
+        return;
+      }
+      switchWorkingPhase(state.phase === 'noon' ? 'evening' : 'noon');
+    });
     document.getElementById('exitEditModeBtn').addEventListener('click', exitEditMode);
-    document.getElementById('reopenEveningBtn').addEventListener('click', () => reopenShift('evening'));
-    document.getElementById('reopenNoonBtn').addEventListener('click', () => reopenShift('noon'));
+    document.getElementById('reopenEveningBtn').addEventListener('click', () => {
+      const hasEve = !!(state.eveningArchiveText || findExistingShiftBill(getTodayKey(), 'evening'));
+      if (hasEve) reopenShift('evening');
+      else switchWorkingPhase('evening');
+    });
+    document.getElementById('reopenNoonBtn').addEventListener('click', () => {
+      const hasNoon = !!(state.noonArchiveText || findExistingShiftBill(getTodayKey(), 'noon'));
+      if (hasNoon) reopenShift('noon');
+      else switchWorkingPhase('noon');
+    });
     document.getElementById('stageActionBtnLeft').addEventListener('click', openSettleModal);
     document.getElementById('stageActionBtnMobile').addEventListener('click', openSettleModal);
 
@@ -6574,6 +6728,12 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
       if (resetToNoon || state.phase === 'done') {
         state.phase = 'noon';
+        state.noonDraft = null;
+        state.eveningDraft = null;
+      } else if (state.phase === 'evening') {
+        state.eveningDraft = null;
+      } else {
+        state.noonDraft = null;
       }
       state.returnPhase = null;
       state.editingHistoryId = null;
