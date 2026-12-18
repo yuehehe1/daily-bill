@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v12.2-outer-cursor-morning-quiet-tl';
+const CACHE_NAME = 'daily-cash-v12.3-accounting-audit-fixes';
 const ASSETS = [
   './',
   './index.html',

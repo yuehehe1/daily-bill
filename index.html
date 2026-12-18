@@ -1011,7 +1011,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.2</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.3</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2026,9 +2026,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     let drawerExprStr = '';
     let denomCounts = { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 };
 
-    // Morning integrated calculator state
+    // Morning integrated calculator state (isolated draft: only commits on ✓ confirm!)
     let morningActiveField = 'morningCash';
     let morningExprStr = '';
+    let morningDraft = null;
     let morningRenameTarget = null;
 
     // ============================================================
@@ -2170,10 +2171,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       widthHeightCache.clear();
       scheduleHealCheck();
     });
-    window.addEventListener('pageshow', () => scheduleHealCheck());
-    window.addEventListener('focus', () => scheduleHealCheck());
+    window.addEventListener('pageshow', () => { checkDayRollover(); scheduleHealCheck(); });
+    window.addEventListener('focus', () => { checkDayRollover(); scheduleHealCheck(); });
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) scheduleHealCheck();
+      if (!document.hidden) { checkDayRollover(); scheduleHealCheck(); }
     });
     document.addEventListener('focusout', () => {
       setTimeout(() => checkAndHealViewport(true), 100);
@@ -2260,7 +2261,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     }
 
     function round2(n) {
-      return Math.round((n + Number.EPSILON) * 100) / 100;
+      if (!Number.isFinite(n)) return 0;
+      const r = Math.round((n + Math.sign(n) * Number.EPSILON) * 100) / 100;
+      return r === 0 ? 0 : r;
     }
 
     function fmt(n) {
@@ -2660,9 +2663,66 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       saveBaseCarry(null);
     }
 
+    function createFreshDayState(keepLabel, keepSundayLabel) {
+      const carryBase = (baseCarry && num(baseCarry.baseFund) >= 0 && num(baseCarry.baseFund) < 500)
+        ? String(round2(num(baseCarry.baseFund)))
+        : '500';
+      return {
+        date: getTodayKey(),
+        phase: 'noon',
+        noonArchiveText: '',
+        eveningArchiveText: '',
+        noonArchiveSnapshot: null,
+        eveningArchiveSnapshot: null,
+        data: {
+          cashTotal: '',
+          cashExpr: '',
+          baseFund: carryBase,
+          morningCash: '',
+          morningRefund: '',
+          morningCard: '',
+          cashIn: '',
+          jianbeiLabel: keepLabel || '建北订饭',
+          jianbei: '',
+          sundayLeftoverLabel: keepSundayLabel || '周日遗留',
+          sundayLeftover: '',
+          refund: ''
+        },
+        logs: { cashIn: [], refund: [] },
+        denomCounts: { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 },
+        denomHistory: [],
+        calcHistory: [],
+        noonBackup: null,
+        eveningBackup: null,
+        returnPhase: null
+      };
+    }
+
+    function checkDayRollover() {
+      const today = getTodayKey();
+      if (state.date && state.date !== today) {
+        const keepLabel = (state.data && state.data.jianbeiLabel) || '建北订饭';
+        const keepSundayLabel = (state.data && state.data.sundayLeftoverLabel) || '周日遗留';
+        state = createFreshDayState(keepLabel, keepSundayLabel);
+        denomCounts = { 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 };
+        // Close any stale open sheets/modals safely
+        ['keypadSheetMask', 'drawerSheetMask', 'morningSheetMask', 'settleModal', 'vaultModal', 'vaultEditModal', 'clearConfirmModal', 'historyModal', 'archiveModal', 'logDetailModal', 'solvesHistoryOverlay', 'solvesRecordMenuMask'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('show');
+        });
+        const dtEl = document.getElementById('dateText');
+        if (dtEl) dtEl.textContent = getHeaderDate();
+        saveState();
+        populateFields();
+        showToast(`已开启新一天（${getShortDate()}）`);
+        return true;
+      }
+      return false;
+    }
+
     function saveState() {
       try {
-        state.date = getTodayKey();
+        if (!state.date) state.date = getTodayKey();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
@@ -2762,6 +2822,12 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       removeVaultItem(id);
       const hIdx = historyList.findIndex(x => x.id === id);
       if (hIdx >= 0) {
+        const prevPending = round2(num(historyList[hIdx].pendingAmount));
+        if (prevPending > 0) {
+          const newPaid = round2(num(historyList[hIdx].paidAmount) + prevPending);
+          historyList[hIdx].paidAmount = newPaid;
+          historyList[hIdx].actualPaid = newPaid;
+        }
         historyList[hIdx].status = '已交';
         historyList[hIdx].pendingAmount = 0;
         historyList[hIdx].settledAt = paidTime;
@@ -3465,7 +3531,11 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         ];
         if (r.needTopUp) {
           lines.push(`• 补足底金：${fmt(r.topUp)} 元（原底金 ${fmt(r.baseFund)} → 补齐 500）`);
-          lines.push(`• 中午结余（实交）：${fmt(r.surplus)} 元（本班结余 ${fmt(r.shiftSurplus)} - 补底金 ${fmt(r.topUp)}）`);
+          if (r.surplus < 0) {
+            lines.push(`• 中午结余（实交）：0 元（钱箱 ${fmt(r.cashTotal)} 元，尚差 ${fmt(Math.abs(r.surplus))} 元补齐底金 500）`);
+          } else {
+            lines.push(`• 中午结余（实交）：${fmt(r.surplus)} 元（本班结余 ${fmt(r.shiftSurplus)} - 补底金 ${fmt(r.topUp)}）`);
+          }
         } else {
           lines.push(`• 中午结余（应交）：${fmt(r.surplus)} 元（手里现金 ${fmt(r.cashTotal)} - 底金 ${fmt(r.baseFund)}）`);
         }
@@ -3480,7 +3550,11 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       ];
       if (r.needTopUp) {
         lines.push(`• 补足底金：${fmt(r.topUp)} 元（原底金 ${fmt(r.baseFund)} → 补齐 500）`);
-        lines.push(`• 晚上结余（实交）：${fmt(r.surplus)} 元（本班结余 ${fmt(r.shiftSurplus)} - 补底金 ${fmt(r.topUp)}）`);
+        if (r.surplus < 0) {
+          lines.push(`• 晚上结余（实交）：0 元（钱箱 ${fmt(r.cashTotal)} 元，尚差 ${fmt(Math.abs(r.surplus))} 元补齐底金 500）`);
+        } else {
+          lines.push(`• 晚上结余（实交）：${fmt(r.surplus)} 元（本班结余 ${fmt(r.shiftSurplus)} - 补底金 ${fmt(r.topUp)}）`);
+        }
       } else {
         lines.push(`• 晚上结余（应交）：${fmt(r.surplus)} 元（手里现金 ${fmt(r.cashTotal)} - 底金 ${fmt(r.baseFund)}）`);
       }
@@ -3985,13 +4059,18 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       }
       if (!s) return { ok: true, value: 0, empty: true };
 
-      // Auto-balance unclosed parentheses for live preview
+      // Strict parenthesis validation: extra ')' MUST error instead of silently dropping trailing numbers!
+      if (s.includes('()')) return { ok: false, error: '括号内不能为空' };
       let openCount = 0;
       for (let i = 0; i < s.length; i++) {
         if (s[i] === '(') openCount++;
-        else if (s[i] === ')') openCount = Math.max(0, openCount - 1);
+        else if (s[i] === ')') {
+          openCount--;
+          if (openCount < 0) return { ok: false, error: '括号不匹配' };
+        }
       }
       if (openCount > 0) s += ')'.repeat(openCount);
+      if (s.includes('()')) return { ok: false, error: '括号内不能为空' };
 
       const tokens = [];
       let i = 0;
@@ -4116,6 +4195,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
       const result = parseExpr();
       if (divZero) return { ok: false, error: '不能除以 0' };
+      if (pos < norm.length) return { ok: false, error: '算式有误' };
       if (!Number.isFinite(result)) return { ok: false, error: '超出范围' };
       return { ok: true, value: round2(result), empty: false };
     }
@@ -4408,6 +4488,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
     function openDrawerSheet() {
       if (isSheetGuardActive()) return;
+      denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, state.denomCounts || {});
       drawerExprStr = state.data.cashExpr
         ? String(state.data.cashExpr)
         : (state.data.cashTotal ? String(state.data.cashTotal) : '');
@@ -4429,6 +4510,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
 
     function closeDrawerSheet() {
       armSheetCloseGuard();
+      // Discard any unconfirmed denomination edits when returning without confirming
+      denomCounts = Object.assign({ 100: 0, 50: 0, 20: 0, 10: 0, 5: 0, 1: 0 }, state.denomCounts || {});
       solvesNoteInput.blur();
       solvesNoteBar.classList.add('hidden');
       solvesEditingTapeIdx = -1;
@@ -4678,7 +4761,6 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         solvesJustEvaluated = false;
       } else {
         DENOMS.forEach(d => { denomCounts[d] = 0; });
-        persistDenomCounts();
       }
       renderDrawerSheet();
     });
@@ -5018,6 +5100,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     function confirmDrawerAndClose() {
       if (drawerTab === 'denom') {
         const sum = getDenomSum();
+        persistDenomCounts();
         recordDenomHistory(sum);
         commitDrawerValue(sum, sum === 0, '');
         return;
@@ -5030,6 +5113,14 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const res = evalSolvesExpr(cleaned);
       if (!res.ok) {
         showToast(res.error);
+        return;
+      }
+      if (res.empty) {
+        commitDrawerValue(0, true, '');
+        return;
+      }
+      if (res.value < 0) {
+        showToast('现金总数不能为负数');
         return;
       }
       const curNote = solvesNoteText.trim();
@@ -5131,9 +5222,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         `;
         el.addEventListener('click', () => {
           DENOMS.forEach(d => { denomCounts[d] = (item.counts && item.counts[d]) ? item.counts[d] : 0; });
-          persistDenomCounts();
           renderDrawerSheet();
-          
         });
         listEl.appendChild(el);
       });
@@ -5149,7 +5238,6 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           if (act === 'dec') denomCounts[denom] = Math.max(0, cur - 1);
           if (act === 'inc') denomCounts[denom] = cur + 1;
           if (act === 'inc5') denomCounts[denom] = cur + 5;
-          persistDenomCounts();
           renderDrawerSheet();
         });
       });
@@ -5184,7 +5272,12 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     const _mLabelJianbei = document.getElementById('mLabel_jianbei');
     const _mLabelSunday = document.getElementById('mLabel_sundayLeftover');
 
+    function getMorningStore() {
+      return morningDraft || state.data;
+    }
+
     function renderMorningSheet() {
+      const store = getMorningStore();
       if (_mLabelJianbei) _mLabelJianbei.textContent = (state.data.jianbeiLabel || '').trim() || '建北订饭';
       if (_mLabelSunday) _mLabelSunday.textContent = (state.data.sundayLeftoverLabel || '').trim() || '周日遗留';
 
@@ -5198,13 +5291,13 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         const isActive = field === morningActiveField;
         row.classList.toggle('active', isActive);
 
-        const rawVal = state.data[field];
+        const rawVal = store[field];
         const nVal = num(rawVal);
         if (isActive && morningExprStr) {
           if (hasOperator(morningExprStr)) {
             const endsOp = /[+\-]$/.test(morningExprStr);
             if (exprEl) exprEl.innerHTML = formatKpExprHtml(morningExprStr) + (endsOp ? '' : '<span class="s-op">=</span>');
-            valEl.textContent = fmt(Math.max(0, evalAddSub(morningExprStr)));
+            valEl.textContent = fmt(evalAddSub(morningExprStr));
           } else {
             if (exprEl) exprEl.innerHTML = '';
             valEl.textContent = morningExprStr;
@@ -5219,23 +5312,54 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     }
 
     function selectMorningField(field) {
+      const store = getMorningStore();
       morningActiveField = field;
-      const cur = state.data[field];
+      const cur = store[field];
       morningExprStr = (cur !== undefined && cur !== '' && num(cur) !== 0) ? String(cur) : '';
       renderMorningSheet();
     }
 
     function openMorningSheet() {
       if (isSheetGuardActive() || state.phase !== 'noon') return;
+      morningDraft = {};
+      MORNING_FIELDS.forEach(f => { morningDraft[f] = state.data[f] || ''; });
       morningRenameBar.classList.add('hidden');
       morningRenameTarget = null;
       selectMorningField('morningCash');
       morningSheetMask.classList.add('show');
     }
 
+    // Back / Swipe-Back: discard unconfirmed morning draft without touching ledger!
     function closeMorningSheet() {
-      flushPendingSave();
-      calculate();
+      morningDraft = null;
+      morningExprStr = '';
+      armSheetCloseGuard();
+      morningRenameInput.blur();
+      morningRenameBar.classList.add('hidden');
+      morningSheetMask.classList.remove('show');
+      setTimeout(() => checkAndHealViewport(true), 80);
+    }
+
+    // Explicit ✓ Confirm: validate non-negative & commit morning draft to ledger!
+    function confirmMorningSheet() {
+      if (morningDraft) {
+        if (morningExprStr && evalAddSub(morningExprStr) < 0) {
+          showToast(`${getMorningFieldDisplayName(morningActiveField)}不能为负数`);
+          return;
+        }
+        for (let i = 0; i < MORNING_FIELDS.length; i++) {
+          const f = MORNING_FIELDS[i];
+          if (num(morningDraft[f]) < 0) {
+            showToast(`${getMorningFieldDisplayName(f)}不能为负数`);
+            return;
+          }
+        }
+        MORNING_FIELDS.forEach(f => { state.data[f] = morningDraft[f]; });
+        saveState();
+        calculate();
+      }
+      morningDraft = null;
+      morningExprStr = '';
       armSheetCloseGuard();
       morningRenameInput.blur();
       morningRenameBar.classList.add('hidden');
@@ -5249,7 +5373,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       calculate();
     });
     document.getElementById('morningSummaryRow').addEventListener('click', openMorningSheet);
-    document.getElementById('closeMorningBtn').addEventListener('click', closeMorningSheet);
+    document.getElementById('closeMorningBtn').addEventListener('click', confirmMorningSheet);
     document.getElementById('morningBackBtn').addEventListener('click', closeMorningSheet);
     morningSheetMask.addEventListener('click', (e) => {
       if (e.target === morningSheetMask) closeMorningSheet();
@@ -5310,14 +5434,14 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         return;
       }
 
+      const store = getMorningStore();
       morningExprStr = appendCalcKey(morningExprStr, key, true);
       if (morningExprStr === '') {
-        state.data[morningActiveField] = '';
+        store[morningActiveField] = '';
       } else {
-        const val = Math.max(0, evalAddSub(morningExprStr));
-        state.data[morningActiveField] = val === 0 && !morningExprStr.includes('.') ? '' : String(val);
+        const val = evalAddSub(morningExprStr);
+        store[morningActiveField] = val === 0 && !morningExprStr.includes('.') ? '' : String(val);
       }
-      scheduleSaveState();
       renderMorningSheet();
     }
 
@@ -5338,16 +5462,17 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     function getExpectedPayInfo(r) {
       const mergeableItems = getMergeableVaultItems();
       const existingVault = getMergeableVaultTotal();
-      const mergeVault = mergeableItems.length > 0 && existingVault > 0 && includeVaultInSettle;
-      const shiftStdPay = r.hasTotal ? round2(r.surplus) : 0; // cashTotal - 500 (after replenishing baseFund)
+      const mergeVault = !!(r.hasTotal && mergeableItems.length > 0 && existingVault > 0 && includeVaultInSettle);
+      const shiftStdPay = r.hasTotal ? round2(r.surplus) : 0; // cashTotal - max(500, baseFund)
       const expectedPay = round2(shiftStdPay + (mergeVault ? existingVault : 0));
-      return { mergeableItems, existingVault, mergeVault, shiftStdPay, expectedPay };
+      const baseLeftIfExact = Math.max(500, r.baseFund);
+      return { mergeableItems, existingVault, mergeVault, shiftStdPay, expectedPay, baseLeftIfExact };
     }
 
     function openSettleModal() {
       if (isSheetGuardActive()) return;
       const r = calculate();
-      const { existingVault, mergeVault, expectedPay } = getExpectedPayInfo(r);
+      const { existingVault, mergeVault, expectedPay, baseLeftIfExact } = getExpectedPayInfo(r);
       const fromStr = (baseCarry && r.needTopUp && baseCarry.fromLabel && baseCarry.fromLabel !== '手动调整')
         ? baseCarry.fromLabel + ' '
         : '';
@@ -5460,10 +5585,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         settlePartialConfirmBtn.textContent = `确认：实交 ¥${fmt(actual)} · 存待交 ¥${fmt(shortfall)}`;
       } else {
         const over = diff;
-        const nextBase = round2(500 - over);
+        const nextBase = round2(baseLeftIfExact - over);
         if (nextBase < 0) {
           settleActualPreview.className = 'settle-actual-preview danger';
-          settleActualPreview.textContent = `多交 ¥${fmt(over)} 已超过底金 500 元，请核对金额`;
+          settleActualPreview.textContent = `多交 ¥${fmt(over)} 已超过底金 ${fmt(baseLeftIfExact)} 元，请核对金额`;
           settlePartialConfirmBtn.textContent = '金额超出底金';
         } else {
           settleActualPreview.className = 'settle-actual-preview warn';
@@ -5496,7 +5621,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const isNoon = state.phase === 'noon';
       const id = isNoon ? `${todayKey}_noon` : `${todayKey}_evening`;
       const label = isNoon ? `${shortDate} 中午` : `${shortDate} 晚上`;
-      const { mergeableItems, existingVault, mergeVault, shiftStdPay, expectedPay } = getExpectedPayInfo(r);
+      const { mergeableItems, existingVault, mergeVault, shiftStdPay, expectedPay, baseLeftIfExact } = getExpectedPayInfo(r);
+      const preserveEveCarry = !!(isNoon && state.returnPhase === 'done' && baseCarry && baseCarry.fromDateKey === todayKey && baseCarry.fromPhase === 'evening');
+      const safeSaveBaseCarry = (obj) => { if (!preserveEveCarry) saveBaseCarry(obj); };
+      const safeClearBaseCarry = () => { if (!preserveEveCarry) clearBaseCarry(); };
       const prevCarryLabel = (baseCarry && r.needTopUp && baseCarry.fromLabel && baseCarry.fromLabel !== '手动调整')
         ? baseCarry.fromLabel
         : '';
@@ -5517,18 +5645,23 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         actualPaid = 0;
         if (r.hasTotal && shiftStdPay > 0) {
           shortfall = shiftStdPay;
-          nextBaseFund = 500;
-          clearBaseCarry();
+          nextBaseFund = baseLeftIfExact;
+          safeClearBaseCarry();
           histStatus = '待交';
           if (r.needTopUp) {
             summaryParts.push(`未交老板，补 ${prevCarryLabel ? prevCarryLabel + ' ' : ''}底金 ${fmt(r.topUp)} 元后留存待交 ${fmt(shortfall)} 元（底金回 500）`);
           } else {
-            summaryParts.push(`未交老板，${fmt(shortfall)} 元存入待交（底金留 500）`);
+            summaryParts.push(`未交老板，${fmt(shortfall)} 元存入待交（底金留 ${fmt(nextBaseFund)}）`);
           }
+        } else if (r.hasTotal && shiftStdPay === 0) {
+          nextBaseFund = baseLeftIfExact;
+          safeClearBaseCarry();
+          histStatus = '已交';
+          summaryParts.push(`应交 0 元，底金正好留 ${fmt(nextBaseFund)} 元`);
         } else if (r.hasTotal && r.cashTotal < 500) {
           nextBaseFund = round2(Math.max(0, r.cashTotal));
           if (nextBaseFund < 500) {
-            saveBaseCarry({
+            safeSaveBaseCarry({
               baseFund: nextBaseFund,
               diff: round2(500 - nextBaseFund),
               fromLabel: prevCarryLabel || label,
@@ -5541,9 +5674,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           histStatus = '已交';
           summaryParts.push(`钱箱仅 ${fmt(r.cashTotal)} 元，留作下班底金`);
         } else {
-          nextBaseFund = r.baseFund < 500 ? r.baseFund : 500;
+          nextBaseFund = r.baseFund;
           histStatus = '待交';
-          summaryParts.push('未交老板');
+          summaryParts.push('未盘点，暂存待交');
         }
       } else if (mode === 'done' && r.hasTotal && expectedPay < 0) {
         // Drawer cash (+ merged vault if checked) still below 500 -> pay 0, carry actual cash to next baseFund
@@ -5566,7 +5699,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         }
         nextBaseFund = round2(Math.min(500, Math.max(0, r.cashTotal + (mergedVaultForBill ? existingVault : 0))));
         if (nextBaseFund < 500) {
-          saveBaseCarry({
+          safeSaveBaseCarry({
             baseFund: nextBaseFund,
             diff: round2(500 - nextBaseFund),
             fromLabel: prevCarryLabel || label,
@@ -5576,7 +5709,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
             note: '钱箱不足 500 结转'
           });
         } else {
-          clearBaseCarry();
+          safeClearBaseCarry();
         }
         histStatus = '已交';
         summaryParts.push(`钱箱仅 ${fmt(r.cashTotal)} 元${mergedVaultForBill ? `（合并待交 ${fmt(existingVault)} 元）` : ''}，实交 0 元，下班底金留 ${fmt(nextBaseFund)} 元`);
@@ -5588,13 +5721,13 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           return;
         }
         const diff = round2(actualPaid - expectedPay);
-        if (diff > 0 && round2(500 - diff) < 0) {
-          showToast('多交金额超过底金 500 元，请核对');
+        if (diff > 0 && round2(baseLeftIfExact - diff) < 0) {
+          showToast(`多交金额超过底金 ${fmt(baseLeftIfExact)} 元，请核对`);
           return;
         }
 
         // If merging existing vault, settle ONLY the mergeable old vault items (never self)
-        if (mergeVault && (r.hasTotal || actualPaid > 0)) {
+        if (mergeVault && r.hasTotal) {
           mergedVaultForBill = true;
           const mergeIds = new Set(mergeableItems.map(v => v.id));
           mergeableItems.forEach(v => {
@@ -5612,23 +5745,27 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         }
 
         if (!r.hasTotal && !mergedVaultForBill) {
-          nextBaseFund = r.baseFund < 500 ? r.baseFund : 500;
+          nextBaseFund = r.baseFund;
           histStatus = '已交';
           summaryParts.push(note ? `已结账，${note}` : '已结账');
           toastMsg = isNoon ? '中午已结账，进入晚上' : '今日账目已全部结完';
         } else if (diff > 0) {
-          // Overpaid / rounded up -> deduct from next shift base fund & persist cross-day
+          // Overpaid / rounded up -> deduct from drawer float & persist cross-day if < 500
           overpaid = diff;
-          nextBaseFund = round2(500 - overpaid);
-          saveBaseCarry({
-            baseFund: nextBaseFund,
-            diff: overpaid,
-            fromLabel: label,
-            fromDateKey: todayKey,
-            fromPhase: state.phase,
-            fromTime: timeLabel,
-            note: note || `凑整多交 ${fmt(overpaid)} 元`
-          });
+          nextBaseFund = round2(baseLeftIfExact - overpaid);
+          if (nextBaseFund < 500) {
+            safeSaveBaseCarry({
+              baseFund: nextBaseFund,
+              diff: round2(500 - nextBaseFund),
+              fromLabel: label,
+              fromDateKey: todayKey,
+              fromPhase: state.phase,
+              fromTime: timeLabel,
+              note: note || `凑整多交 ${fmt(overpaid)} 元`
+            });
+          } else {
+            safeClearBaseCarry();
+          }
           histStatus = '已交';
           const parts = [`实交 ${fmt(actualPaid)} 元`];
           if (mergedVaultForBill) parts.push(`含待交 ${fmt(existingVault)} 元`);
@@ -5638,10 +5775,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           summaryParts.push(parts.join('，'));
           toastMsg = `实交 ¥${fmt(actualPaid)}，多交 ¥${fmt(overpaid)}，下班底金自动变为 ¥${fmt(nextBaseFund)}`;
         } else if (diff < 0) {
-          // Underpaid / partial -> store shortfall in vault, drawer stays 500
+          // Underpaid / partial -> store shortfall in vault, drawer stays at baseLeftIfExact
           shortfall = round2(Math.abs(diff));
-          nextBaseFund = 500;
-          clearBaseCarry();
+          nextBaseFund = baseLeftIfExact;
+          safeClearBaseCarry();
           histStatus = '部分待交';
           const parts = [`实交 ${fmt(actualPaid)} 元`];
           if (mergedVaultForBill) parts.push(`含合并旧待交 ${fmt(existingVault)} 元`);
@@ -5651,16 +5788,16 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
           summaryParts.push(parts.join('，'));
           toastMsg = `实交 ¥${fmt(actualPaid)}，剩余 ¥${fmt(shortfall)} 已存待交`;
         } else {
-          // Exact payment -> drawer back to 500
-          nextBaseFund = 500;
-          clearBaseCarry();
+          // Exact payment -> drawer keeps baseLeftIfExact (500 normally)
+          nextBaseFund = baseLeftIfExact;
+          safeClearBaseCarry();
           histStatus = '已交';
           const parts = [];
           if (r.hasTotal) {
             parts.push(`实交 ${fmt(actualPaid)} 元`);
             if (mergedVaultForBill) parts.push(`含待交 ${fmt(existingVault)} 元`);
             if (r.needTopUp) parts.push(`补 ${prevCarryLabel ? prevCarryLabel + ' ' : ''}底金 ${fmt(r.topUp)} 元，底金回 500`);
-            else parts.push('已交清，底金留 500');
+            else parts.push(`已交清，底金留 ${fmt(nextBaseFund)}`);
           } else {
             parts.push('已结账');
           }
@@ -6010,6 +6147,14 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const item = vault[activeVaultEditIdx];
       if (!item) return;
       const curAmt = round2(num(item.amount));
+      if (vaultRemainInput.value.trim() === '') {
+        showToast('请输入剩余待交金额');
+        return;
+      }
+      if (vaultDeductInput.value.trim() !== '' && round2(num(vaultDeductInput.value)) > curAmt) {
+        showToast(`交走金额不能超过当前待交 ¥${fmt(curAmt)}`);
+        return;
+      }
       const remain = round2(num(vaultRemainInput.value));
       if (remain < 0) {
         showToast('剩余待交不能为负数');
@@ -6032,7 +6177,8 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         return;
       }
       const note = vaultEditNote.value.trim();
-      const origAmt = num(item.origAmount) > 0 ? round2(num(item.origAmount)) : curAmt;
+      const rawOrig = num(item.origAmount) > 0 ? round2(num(item.origAmount)) : curAmt;
+      const origAmt = Math.max(rawOrig, remain);
       const paidAmt = round2(Math.max(0, origAmt - remain));
       item.origAmount = origAmt;
       item.paidAmount = paidAmt;
@@ -6726,7 +6872,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     if (kpWideBackBtn) kpWideBackBtn.addEventListener('click', closeKeypad);
 
     const morningWideDoneBtn = document.getElementById('morningWideDoneBtn');
-    if (morningWideDoneBtn) morningWideDoneBtn.addEventListener('click', closeMorningSheet);
+    if (morningWideDoneBtn) morningWideDoneBtn.addEventListener('click', confirmMorningSheet);
 
     function renderDrawerWideHistory() {
       if (!drawerWideHistoryList) return;
@@ -6864,8 +7010,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const fieldName = getMorningFieldDisplayName(morningActiveField).replace(/（.*?）/g, '');
       if (morningWideActiveTag) morningWideActiveTag.textContent = fieldName;
 
+      const store = getMorningStore();
       const isOut = morningActiveField === 'morningRefund';
-      const rawVal = state.data[morningActiveField];
+      const rawVal = store[morningActiveField];
       const nVal = num(rawVal);
 
       if (morningWideSign) {
@@ -6878,7 +7025,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       const mHasOp = !!(morningExprStr && hasOperator(morningExprStr));
       if (mWideDiv) mWideDiv.classList.toggle('is-empty', !mHasOp);
       if (mHasOp) {
-        morningWideDisplay.textContent = fmt(Math.max(0, evalAddSub(morningExprStr)));
+        morningWideDisplay.textContent = fmt(evalAddSub(morningExprStr));
         morningWideExpr.innerHTML = `<span class="solves-expr-track">${formatKpExprHtml(morningExprStr)}<span class="solves-caret"></span></span>`;
         morningWideExpr.classList.remove('is-placeholder');
         morningWideExpr.scrollLeft = morningWideExpr.scrollWidth;
@@ -6890,9 +7037,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       fitSolvesPreviewRow(morningWideDisplay.parentElement, morningWideSign, morningWideDisplay);
 
       if (morningWideSummary) {
-        const mCash = round2(num(state.data.morningCash));
-        const mCard = round2(num(state.data.morningCard));
-        const mRef = round2(num(state.data.morningRefund));
+        const mCash = round2(num(store.morningCash));
+        const mCard = round2(num(store.morningCard));
+        const mRef = round2(num(store.morningRefund));
         morningWideSummary.innerHTML = `<span>打饭 <strong>¥${fmt(mCash)}</strong></span><span>办卡 <strong>¥${fmt(mCard)}</strong></span><span>退卡 <strong class="is-out">¥${fmt(mRef)}</strong></span>`;
       }
     }
