@@ -1745,7 +1745,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.6</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.7</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2930,8 +2930,26 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       ro.observe(appEl);
     }
 
-    // Manual Reset Button (Spec Section V.4)
+    // Manual Reset Button (Spec Section V.4) + Double-Tap Force Update (LocalStorage 100% Safe)
+    let _verLastTapAt = 0;
     document.getElementById('resetViewportBtn').addEventListener('click', () => {
+      const now = Date.now();
+      if (now - _verLastTapAt < 420) {
+        _verLastTapAt = 0;
+        showToast('正在拉取最新版…');
+        const tasks = [];
+        if ('caches' in window) {
+          tasks.push(caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {}));
+        }
+        if ('serviceWorker' in navigator) {
+          tasks.push(navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.update().catch(() => {})))).catch(() => {}));
+        }
+        Promise.all(tasks).finally(() => {
+          setTimeout(() => window.location.reload(), 180);
+        });
+        return;
+      }
+      _verLastTapAt = now;
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
@@ -2940,7 +2958,6 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       forceReflowPreserveScroll();
       const { w, h, cw, effRight } = getRealViewportMetrics();
       const modeName = updateLayoutModes(cw, h);
-      
     });
 
     // ============================================================
@@ -6991,8 +7008,22 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
     populateFields();
 
     if ('serviceWorker' in navigator) {
+      const hadController = !!navigator.serviceWorker.controller;
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+          reg.update().catch(() => {});
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              reg.update().catch(() => {});
+            }
+          });
+        }).catch(() => {});
       });
     }
   
