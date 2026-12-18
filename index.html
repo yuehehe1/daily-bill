@@ -85,12 +85,7 @@ button { font-family: inherit; touch-action: manipulation; user-select: none; -w
 .timeline-list { display: flex; flex-direction: column; }
 .tl-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
 .tl-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.tl-tag { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 7px; flex-shrink: 0; }
-.tl-meta { display: flex; flex-direction: column; min-width: 0; }
-.tl-note { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tl-time { font-size: 11px; font-variant-numeric: tabular-nums; }
 .tl-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
-.tl-amt { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .settle-btn { width: 100%; letter-spacing: 0.2px; cursor: pointer; }
 .settle-btn:active { opacity: 0.88; }
 .hidden { display: none !important; }
@@ -162,9 +157,7 @@ body.sheet-short .denom-btn { height: 30px; min-width: 30px; }
 .done-reopen-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; max-width: 340px; }
 .done-reopen-btn { font-size: 13px; font-weight: 700; padding: 9px 15px; cursor: pointer; }
 .done-reopen-btn:active { opacity: 0.85; }
-.tl-item.clickable { cursor: pointer; padding: 8px 4px; border-radius: 10px; transition: background 0.12s ease; }
 .tl-item.clickable:active { background: rgba(255, 255, 255, 0.06); }
-.tl-chevron { font-size: 16px; font-weight: 600; margin-left: 2px; }
 .archive-status-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
 .archive-handover-btn { width: 100%; height: 46px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
 .archive-handover-btn:active { opacity: 0.88; }
@@ -290,12 +283,6 @@ body.sheet-short .denom-btn { height: 30px; min-width: 30px; }
 #app.mode-wide .col-right .timeline-head, #app.mode-short-wide .col-right .timeline-head { margin-bottom: 4px; }
 #app.mode-wide .col-right .timeline-title, #app.mode-short-wide .col-right .timeline-title { font-size: 12px; font-weight: 600; }
 #app.mode-wide .col-right .timeline-count, #app.mode-short-wide .col-right .timeline-count { font-size: 11px; }
-#app.mode-wide .col-right .tl-item.clickable, #app.mode-short-wide .col-right .tl-item.clickable { padding: 6px 4px; }
-#app.mode-wide .col-right .tl-item.clickable:active, #app.mode-short-wide .col-right .tl-item.clickable:active { background: rgba(15, 23, 42, 0.04); }
-#app.mode-wide .col-right .tl-tag, #app.mode-short-wide .col-right .tl-tag { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 600; }
-#app.mode-wide .col-right .tl-note, #app.mode-short-wide .col-right .tl-note { font-size: 12px; }
-#app.mode-wide .col-right .tl-time, #app.mode-short-wide .col-right .tl-time { font-size: 10px; }
-#app.mode-wide .col-right .tl-amt.in, #app.mode-short-wide .col-right .tl-amt.in, #app.mode-wide .col-right .tl-amt.out, #app.mode-short-wide .col-right .tl-amt.out, #app.mode-wide .col-right .tl-chevron, #app.mode-short-wide .col-right .tl-chevron { font-size: 13px; }
 #app.mode-wide .col-right > .drawer-trigger, #app.mode-short-wide .col-right > .drawer-trigger { order: 2; flex-shrink: 0; }
 #app.mode-short-wide .col-right .drawer-val { font-size: 21px; }
 #app.mode-wide .col-right > .action-row, #app.mode-short-wide .col-right > .action-row { order: 3; padding-top: 2px; }
@@ -335,8 +322,6 @@ html.is-standalone, html.is-standalone body, html.is-standalone #app { height: m
 .hero-vault-bar { border-top: 1px dashed rgba(15, 107, 83, 0.24); }
 #app.mode-wide .col-left > .settle-left-slot, #app.mode-short-wide .col-left > .settle-left-slot { border-top: 1px solid #f0ebe3; }
 #app.mode-wide .col-right, #app.mode-short-wide .col-right { flex: 0.88 1 0%; border-radius: 20px; }
-#app.mode-wide .col-right .tl-tag.in, #app.mode-short-wide .col-right .tl-tag.in { background: #eae5dc !important; color: #6b635b !important; }
-#app.mode-wide .col-right .tl-tag.out, #app.mode-short-wide .col-right .tl-tag.out { background: #f4e6e6 !important; color: #a64949 !important; }
 #app.mode-wide .col-right > .drawer-trigger:active, #app.mode-short-wide .col-right > .drawer-trigger:active { transform: translateY(1px); }
 #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card { box-shadow: none; }
 .denom-row, .denom-history-box { color: #f1f5ff; }
@@ -521,7 +506,8 @@ body #drawerSheetMask .drawer-sheet { background-repeat: no-repeat !important; b
 #app.mode-wide .col-left, #app.mode-short-wide .col-left, #app:not(.mode-wide):not(.mode-short-wide) .board-card, .done-card { background: rgba(28, 30, 54, 0.72) !important; border: none !important; box-shadow: none !important; }
 #app.mode-wide .col-right, #app.mode-short-wide .col-right { background: rgba(22, 24, 46, 0.65) !important; border: none !important; box-shadow: none !important; }
 .board-top, #app.mode-wide .board-top, #app.mode-short-wide .board-top { border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important; }
-#app.mode-wide .morning-strip, #app.mode-short-wide .morning-strip, #app:not(.mode-wide):not(.mode-short-wide) .morning-strip { background: rgba(255, 255, 255, 0.04) !important; border: none !important; }
+#app.mode-wide .morning-strip, #app.mode-short-wide .morning-strip { background: rgba(255, 255, 255, 0.035) !important; border: none !important; }
+#app:not(.mode-wide):not(.mode-short-wide) .morning-strip { background: transparent !important; border: none !important; border-top: 1px solid rgba(255, 255, 255, 0.05) !important; border-radius: 0 !important; }
 #app:not(.mode-wide):not(.mode-short-wide) .ledger-rows { border-top: 1px solid rgba(255, 255, 255, 0.06) !important; }
 #app:not(.mode-wide):not(.mode-short-wide) .ledger-row, #app.mode-wide .ledger-row, #app.mode-short-wide .ledger-row { border-right-color: rgba(255, 255, 255, 0.06) !important; border-bottom-color: rgba(255, 255, 255, 0.06) !important; }
 #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-label, #app.mode-wide .board-card .hero-label, #app.mode-short-wide .board-card .hero-label { color: #a6aed0 !important; }
@@ -529,17 +515,6 @@ body #drawerSheetMask .drawer-sheet { background-repeat: no-repeat !important; b
 #app:not(.mode-wide):not(.mode-short-wide) .board-card .hero-num, #app.mode-wide .board-card .hero-num, #app.mode-short-wide .board-card .hero-num { color: #f7f9ff !important; }
 #app.mode-wide .ledger-val.out, #app.mode-short-wide .ledger-val.out, #app:not(.mode-wide):not(.mode-short-wide) .ledger-val.out { color: #e88795 !important; }
 #app:not(.mode-wide):not(.mode-short-wide) .col-right > .timeline-card { background: transparent !important; border: none !important; padding: 4px 6px !important; }
-.timeline-head, #app.mode-wide .col-right .timeline-head, #app.mode-short-wide .col-right .timeline-head { border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important; padding-bottom: 6px; }
-.timeline-title { color: #a2aad0 !important; }
-.timeline-count { color: #848cb5 !important; }
-.tl-item.clickable, #app.mode-wide .col-right .tl-item.clickable, #app.mode-short-wide .col-right .tl-item.clickable { border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important; }
-.tl-tag.in { background: rgba(152, 229, 255, 0.12) !important; color: #98e5ff !important; }
-.tl-tag.out { background: rgba(232, 135, 149, 0.14) !important; color: #e88795 !important; }
-#app.mode-wide .col-right .tl-note, #app.mode-short-wide .col-right .tl-note, #app:not(.mode-wide):not(.mode-short-wide) .col-right .tl-note { color: #eef1ff !important; font-weight: 500 !important; }
-.tl-time, #app.mode-wide .col-right .tl-time, #app.mode-short-wide .col-right .tl-time { color: #8d95bd !important; }
-#app.mode-wide .col-right .tl-amt.in, #app.mode-short-wide .col-right .tl-amt.in, #app:not(.mode-wide):not(.mode-short-wide) .col-right .tl-amt.in { color: #ffffff !important; font-weight: 700 !important; }
-.tl-amt.out, #app.mode-wide .col-right .tl-amt.out, #app.mode-short-wide .col-right .tl-amt.out { color: #e88795 !important; font-weight: 700 !important; }
-.tl-chevron { color: #6b729c !important; }
 #app.mode-wide .col-right > .drawer-trigger, #app.mode-short-wide .col-right > .drawer-trigger, #app:not(.mode-wide):not(.mode-short-wide) .col-right > .drawer-trigger { background: rgba(34, 37, 66, 0.85) !important; border: none !important; box-shadow: none !important; }
 .drawer-icon-badge { background: rgba(152, 229, 255, 0.12) !important; border: none !important; color: #98e5ff !important; }
 #app.mode-wide .col-right .big-action-btn.cash-in, #app.mode-short-wide .col-right .big-action-btn.cash-in, #app:not(.mode-wide):not(.mode-short-wide) .big-action-btn.cash-in { background: #235347 !important; border: 1px solid rgba(149, 245, 179, 0.22) !important; color: #b7f7cc !important; box-shadow: none !important; }
@@ -884,8 +859,11 @@ body:not(.sheet-wide) #morningGrid .m-row-val { font-size: clamp(22px, 6.0cqi, 2
 #app:not(.mode-wide):not(.mode-short-wide) .ledger-sub { order: 3; max-width: 100%; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-all; line-height: 1.25; font-size: 11px !important; font-variant-numeric: tabular-nums; color: #8f96ba !important; }
 #kpiRefundSub { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-all; }
 #solvesConfirmBtn { position: relative; z-index: 6; width: 40px !important; height: 38px !important; }
-#app.mode-wide .morning-strip { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow: hidden !important; gap: 0 !important; }
-#app.mode-short-wide .morning-strip, #app:not(.mode-wide):not(.mode-short-wide) .morning-strip { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow: hidden !important; padding: 8px 12px !important; gap: 0 !important; }
+#app.mode-wide .morning-strip:not(.hidden) { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; overflow: hidden !important; gap: 6px !important; }
+#app.mode-short-wide .morning-strip:not(.hidden) { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; overflow: hidden !important; padding: 7px 10px !important; gap: 6px !important; }
+#app:not(.mode-wide):not(.mode-short-wide) .morning-strip:not(.hidden) { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; overflow: hidden !important; padding: 8px 2px 2px !important; gap: 6px !important; }
+.morning-strip .m-placeholder { color: #676e91 !important; font-weight: 500 !important; font-size: 12px !important; }
+.morning-strip .m-arrow { color: #52597a; font-size: 14px; font-weight: 500; flex-shrink: 0; margin-left: auto; line-height: 1; }
 .morning-strip-inner { display: inline-flex; align-items: baseline; flex-wrap: nowrap; white-space: nowrap; transform-origin: left center; flex-shrink: 0; }
 .morning-strip.m-cnt-3 .morning-strip-inner { gap: 15px; }
 .morning-strip.m-cnt-3 .m-chip { font-size: 12px !important; gap: 4px !important; }
@@ -925,7 +903,7 @@ body.sheet-short .solves-expr-line { font-size: 19px !important; padding: 1px 2p
 .solves-inline-del { touch-action: none !important; }
 body:not(.sheet-wide) #drawerSheetMask .wide-right-pane { padding-bottom: 4.75dvh !important; }
 body:not(.sheet-wide) #drawerSheetMask .wide-calc-keypad { height: min(79.34cqi, 54.4dvh) !important; }
-body:not(.sheet-short) #drawerSheetMask .solves-live-area { padding: 0 0 0.9dvh 0 !important; }
+body:not(.sheet-short) #drawerSheetMask .solves-live-area { padding: 0 0 3.0dvh 0 !important; }
 body:not(.sheet-short) .solves-preview-row { padding-left: 6.35% !important; padding-right: 6.35% !important; padding-bottom: 0.6dvh !important; min-height: 0 !important; overflow: hidden !important; white-space: nowrap !important; }
 body:not(.sheet-short) #drawerSheetMask .solves-preview-row { padding-left: 6.35% !important; padding-right: 6.35% !important; padding-bottom: 0.6dvh !important; gap: 3.4cqi !important; overflow: hidden !important; white-space: nowrap !important; }
 body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-row { padding-left: 6.35% !important; padding-right: 6.35% !important; padding-bottom: 0.6dvh !important; min-height: 0 !important; overflow: hidden !important; white-space: nowrap !important; }
@@ -987,9 +965,27 @@ body.sheet-short #kpPreviewRow { min-height: 40px !important; }
 #iosSwipeEdge { position: fixed; top: 0; bottom: 0; left: -18px; width: 18px; background: linear-gradient(to left, rgba(0, 0, 0, 0.44), rgba(0, 0, 0, 0)); pointer-events: none; display: none; will-change: transform; transform: translate3d(0, 0, 0); }
 body.sheet-wide:not(.sheet-short) #drawerSheetMask .wide-calc-display, body.sheet-wide:not(.sheet-short) #keypadSheetMask .wide-calc-display { justify-content: flex-end !important; padding: 0 !important; }
 body:not(.sheet-short) #drawerSheetMask .solves-preview-row, body.sheet-wide:not(.sheet-short) #drawerSheetMask .solves-preview-row, body:not(.sheet-short) #keypadSheetMask #kpPreviewRow, body.sheet-wide:not(.sheet-short) #keypadSheetMask #kpPreviewRow { min-height: clamp(54px, 18.6cqi, 96px) !important; }
-body.sheet-wide:not(.sheet-short) #drawerSheetMask .solves-live-area { padding: 0 0 3.0dvh 0 !important; }
 body.sheet-wide:not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padding: 0 0 2.4dvh 0 !important; }
 body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padding: 0 0 6.2dvh 0 !important; }
+.timeline-head { border-bottom: 1px solid rgba(255, 255, 255, 0.038); padding-bottom: 5px; margin-bottom: 2px; }
+.timeline-title { font-size: 11px !important; font-weight: 500 !important; color: #5b6285 !important; letter-spacing: 0.3px; }
+.timeline-count { font-size: 11px !important; font-weight: 400 !important; color: #4c5373 !important; }
+.timeline-empty { color: #4b5170 !important; font-size: 11px; }
+.tl-item.clickable { cursor: pointer; padding: 6px 2px; border-radius: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.025); transition: background 0.12s ease; }
+.tl-item.clickable:last-child { border-bottom: none; }
+.tl-item.clickable:active { background: rgba(255, 255, 255, 0.04); }
+.tl-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.tl-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.tl-dot.in { background: rgba(152, 229, 255, 0.45); }
+.tl-dot.out { background: rgba(232, 135, 149, 0.50); }
+.tl-note { font-size: 12px; font-weight: 400; color: #7e86a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-time { font-size: 11px; font-weight: 400; color: #4b5272; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.tl-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.tl-amt { font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-amt.in { color: #8c94b8; }
+.tl-amt.out { color: #a8707d; }
+.tl-chevron { font-size: 12px; font-weight: 400; color: #3e4462; }
+#app .hidden, .hidden { display: none !important; }
 @media (display-mode: standalone), (display-mode: fullscreen) { html, body, #app { height: 100vh; height: max(100%, 100dvh, 100vh); } }
 @media (max-width: 390px) { body #drawerSheetMask .drawer-seg-btn { font-size: 11px; padding: 4px 8px; } }
 @keyframes solvesCaretBlink { 0%, 46% { opacity: 1; }
@@ -1015,7 +1011,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.1</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v12.2</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -2831,18 +2827,17 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         const isIn = entry.type === 'cashIn';
         const el = document.createElement('div');
         el.className = 'tl-item clickable';
-        const noteText = entry.item.note ? escapeHtml(entry.item.note) : (isIn ? '打饭收款' : '退卡支出');
+        const baseLabel = isIn ? '打饭' : '退卡';
+        const labelText = entry.item.note ? `${baseLabel} · ${escapeHtml(entry.item.note)}` : baseLabel;
         const timeText = entry.item.time ? escapeHtml(entry.item.time) : '刚刚';
         el.innerHTML = `
           <div class="tl-left">
-            <span class="tl-tag ${isIn ? 'in' : 'out'}">${isIn ? '打饭' : '退卡'}</span>
-            <div class="tl-meta">
-              <span class="tl-note">${noteText}</span>
-              <span class="tl-time">${timeText}</span>
-            </div>
+            <span class="tl-dot ${isIn ? 'in' : 'out'}" aria-hidden="true"></span>
+            <span class="tl-note">${labelText}</span>
+            <span class="tl-time">${timeText}</span>
           </div>
           <div class="tl-right">
-            <span class="tl-amt ${isIn ? 'in' : 'out'}">${isIn ? '+' : '-'}¥${fmt(entry.item.amount)}</span>
+            <span class="tl-amt ${isIn ? 'in' : 'out'}">${isIn ? '+' : '−'}${fmt(entry.item.amount)}</span>
             <span class="tl-chevron">›</span>
           </div>
         `;
@@ -3235,7 +3230,9 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
       inner.style.transform = '';
       const cs = window.getComputedStyle(strip);
       const padH = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      const availW = strip.clientWidth - padH;
+      const arrowEl = strip.querySelector('.m-arrow');
+      const arrowW = arrowEl ? (arrowEl.offsetWidth + 8) : 0;
+      const availW = strip.clientWidth - padH - arrowW;
       if (availW <= 0) return;
       const contentW = inner.scrollWidth;
       if (contentW > availW + 0.5) {
@@ -3315,15 +3312,19 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         const morningRow = document.getElementById('morningSummaryRow');
         if (morningRow) {
           morningRow.classList.remove('hidden', 'm-cnt-3', 'm-cnt-4', 'm-cnt-5');
-          const mChips = [];
-          mChips.push(`<span class="m-chip">早上打饭 <strong class="in">${fmt(morningCash)}</strong></span>`);
-          mChips.push(`<span class="m-chip">早上办卡 <strong class="in">${fmt(morningCard)}</strong></span>`);
-          mChips.push(`<span class="m-chip">早上退卡 <strong class="out">${fmt(morningRefund)}</strong></span>`);
-          if (jianbei > 0) mChips.push(`<span class="m-chip">${escapeHtml(otherLabel)} <strong class="in">${fmt(jianbei)}</strong></span>`);
-          if (sundayLeftover > 0) mChips.push(`<span class="m-chip">${escapeHtml(sundayLabel)} <strong class="in">${fmt(sundayLeftover)}</strong></span>`);
-          const cntCls = mChips.length >= 5 ? 'm-cnt-5' : (mChips.length === 4 ? 'm-cnt-4' : 'm-cnt-3');
-          morningRow.classList.add(cntCls);
-          morningRow.innerHTML = `<div class="morning-strip-inner">${mChips.join('')}</div>`;
+          if (!hasMorningData) {
+            morningRow.innerHTML = `<div class="morning-strip-inner"><span class="m-chip m-placeholder">早上交接 · 未填</span></div><span class="m-arrow" aria-hidden="true">›</span>`;
+          } else {
+            const mChips = [];
+            mChips.push(`<span class="m-chip">早上打饭 <strong class="in">${fmt(morningCash)}</strong></span>`);
+            mChips.push(`<span class="m-chip">早上办卡 <strong class="in">${fmt(morningCard)}</strong></span>`);
+            mChips.push(`<span class="m-chip">早上退卡 <strong class="out">${fmt(morningRefund)}</strong></span>`);
+            if (jianbei > 0) mChips.push(`<span class="m-chip">${escapeHtml(otherLabel)} <strong class="in">${fmt(jianbei)}</strong></span>`);
+            if (sundayLeftover > 0) mChips.push(`<span class="m-chip">${escapeHtml(sundayLabel)} <strong class="in">${fmt(sundayLeftover)}</strong></span>`);
+            const cntCls = mChips.length >= 5 ? 'm-cnt-5' : (mChips.length === 4 ? 'm-cnt-4' : 'm-cnt-3');
+            morningRow.classList.add(cntCls);
+            morningRow.innerHTML = `<div class="morning-strip-inner">${mChips.join('')}</div><span class="m-arrow" aria-hidden="true">›</span>`;
+          }
           fitMorningStrip();
         }
 
@@ -3338,7 +3339,10 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
         cardOnly = hasTotal ? round2(shiftSurplus + billRefund - cashIn) : 0;
         boardMetaLine.innerHTML = `${getShortDate()} · 晚上`;
         const morningRow = document.getElementById('morningSummaryRow');
-        if (morningRow) morningRow.classList.add('hidden');
+        if (morningRow) {
+          morningRow.innerHTML = '';
+          morningRow.classList.add('hidden');
+        }
 
         kpiCashInLabel.textContent = '打饭';
         kpiCardSub.textContent = hasTotal ? '经手' : '待盘点';
@@ -5222,7 +5226,7 @@ body:not(.sheet-wide):not(.sheet-short) #keypadSheetMask .fs-kp-live-area { padd
     }
 
     function openMorningSheet() {
-      if (isSheetGuardActive()) return;
+      if (isSheetGuardActive() || state.phase !== 'noon') return;
       morningRenameBar.classList.add('hidden');
       morningRenameTarget = null;
       selectMorningField('morningCash');
