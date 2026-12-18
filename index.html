@@ -13510,6 +13510,116 @@
       margin: 0 0 1.0dvh auto !important;
     }
 
+  
+    /* ============================================================
+       v10.47: LEFT-ALIGNED COMPACT MORNING STRIP (SINGLE-LINE AUTO-FIT FOR 3~5 TAGS)
+       ============================================================ */
+    .morning-strip,
+    #app.mode-wide .morning-strip,
+    #app.mode-short-wide .morning-strip,
+    #app:not(.mode-wide):not(.mode-short-wide) .morning-strip {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      flex-wrap: nowrap !important;
+      overflow: hidden !important;
+      padding: 8px 12px !important;
+      gap: 0 !important;
+    }
+
+    .morning-strip-inner {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      transform-origin: left center;
+      flex-shrink: 0;
+    }
+
+    /* 3 tags (not full): left-aligned, comfortable balanced gap, compact eye-scan range */
+    .morning-strip.m-cnt-3 .morning-strip-inner {
+      gap: 15px;
+    }
+
+    .morning-strip.m-cnt-3 .m-chip {
+      font-size: 12px !important;
+      gap: 4px !important;
+    }
+
+    .morning-strip.m-cnt-3 .m-chip strong {
+      font-size: 15px !important;
+    }
+
+    /* 4 tags: left-aligned, slightly tighter gap so all 4 stay crisp on 1 line */
+    .morning-strip.m-cnt-4 .morning-strip-inner {
+      gap: 10px;
+    }
+
+    .morning-strip.m-cnt-4 .m-chip {
+      font-size: 11.5px !important;
+      gap: 3px !important;
+    }
+
+    .morning-strip.m-cnt-4 .m-chip strong {
+      font-size: 14px !important;
+    }
+
+    /* 5 tags (full): tightly squeezed onto 1 single line (+ JS auto-scale fallback if super narrow) */
+    .morning-strip.m-cnt-5 .morning-strip-inner {
+      gap: 7px;
+    }
+
+    .morning-strip.m-cnt-5 .m-chip {
+      font-size: 10.5px !important;
+      gap: 2.5px !important;
+    }
+
+    .morning-strip.m-cnt-5 .m-chip strong {
+      font-size: 12.5px !important;
+    }
+
+    /* Wide inner landscape screen: slightly more generous spacing while staying left-aligned */
+    #app.mode-wide .morning-strip {
+      padding: 10px 15px !important;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-3 .morning-strip-inner {
+      gap: 20px;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-4 .morning-strip-inner {
+      gap: 15px;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-5 .morning-strip-inner {
+      gap: 11px;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-3 .m-chip {
+      font-size: 13px !important;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-3 .m-chip strong {
+      font-size: 17px !important;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-4 .m-chip {
+      font-size: 12.5px !important;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-4 .m-chip strong {
+      font-size: 16px !important;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-5 .m-chip {
+      font-size: 12px !important;
+    }
+
+    #app.mode-wide .morning-strip.m-cnt-5 .m-chip strong {
+      font-size: 15px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -13531,7 +13641,7 @@
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.46</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v10.47</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -14628,6 +14738,7 @@
       document.body.classList.toggle('sheet-wide', isWide || isShortWide || (cw >= 580 && h < 700));
       document.body.classList.toggle('sheet-short', h < 520);
       document.body.classList.add('drawer-fullscreen');
+      if (typeof fitMorningStrip === 'function') requestAnimationFrame(fitMorningStrip);
 
       if (isWide) return '内屏双栏';
       if (isShortWide) return '上下分屏';
@@ -15583,6 +15694,23 @@
       return { baseFund, needTopUp, topUp, shiftSurplus, surplus, cardOnly };
     }
 
+    function fitMorningStrip() {
+      const strip = document.getElementById('morningSummaryRow');
+      if (!strip || strip.classList.contains('hidden')) return;
+      const inner = strip.querySelector('.morning-strip-inner');
+      if (!inner) return;
+      inner.style.transform = '';
+      const cs = window.getComputedStyle(strip);
+      const padH = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const availW = strip.clientWidth - padH;
+      if (availW <= 0) return;
+      const contentW = inner.scrollWidth;
+      if (contentW > availW) {
+        const scale = Math.max(0.62, (availW - 1) / contentW);
+        inner.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+    }
+
     function calculate() {
       const rawCashTotal = String(state.data.cashTotal || '').trim();
       const cashTotal = num(rawCashTotal);
@@ -15654,14 +15782,17 @@
         boardMetaLine.innerHTML = `${getShortDate()} · 中午`;
         const morningRow = document.getElementById('morningSummaryRow');
         if (morningRow) {
-          morningRow.classList.remove('hidden');
+          morningRow.classList.remove('hidden', 'm-cnt-3', 'm-cnt-4', 'm-cnt-5');
           const mChips = [];
           mChips.push(`<span class="m-chip">早上打饭 <strong class="in">${fmt(morningCash)}</strong></span>`);
           mChips.push(`<span class="m-chip">早上办卡 <strong class="in">${fmt(morningCard)}</strong></span>`);
           mChips.push(`<span class="m-chip">早上退卡 <strong class="out">${fmt(morningRefund)}</strong></span>`);
           if (jianbei > 0) mChips.push(`<span class="m-chip">${escapeHtml(otherLabel)} <strong class="in">${fmt(jianbei)}</strong></span>`);
           if (sundayLeftover > 0) mChips.push(`<span class="m-chip">${escapeHtml(sundayLabel)} <strong class="in">${fmt(sundayLeftover)}</strong></span>`);
-          morningRow.innerHTML = mChips.join('');
+          const cntCls = mChips.length >= 5 ? 'm-cnt-5' : (mChips.length === 4 ? 'm-cnt-4' : 'm-cnt-3');
+          morningRow.classList.add(cntCls);
+          morningRow.innerHTML = `<div class="morning-strip-inner">${mChips.join('')}</div>`;
+          fitMorningStrip();
         }
 
         kpiCashInLabel.textContent = '打饭';
