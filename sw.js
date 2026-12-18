@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-cash-v11.7-network-first-autoupdate';
+const CACHE_NAME = 'daily-cash-v11.8-swipeback-solvespalm-blankkp';
 const ASSETS = [
   './',
   './index.html',
