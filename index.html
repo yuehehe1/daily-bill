@@ -1404,6 +1404,94 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       height: clamp(32px, 4.3dvh, 42px) !important;
     }
 
+  
+    /* v11.4: 1:1 Solves Micro-Interaction & Optical Polish (Video Frame-by-Frame Pass) */
+    #drawerSheetMask .solves-preview-row {
+      visibility: visible !important;
+      align-items: center !important;
+      gap: 2.6cqi !important;
+      min-height: clamp(54px, 18.6cqi, 96px) !important;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.16s ease-out, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #drawerSheetMask .solves-preview-row.is-empty {
+      visibility: visible !important;
+      opacity: 0 !important;
+      transform: translate3d(0, 6px, 0) !important;
+      pointer-events: none !important;
+    }
+
+    #solvesLiveDivider {
+      opacity: 1;
+      transform: scaleX(1);
+      transform-origin: right center;
+      transition: opacity 0.16s ease-out, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #solvesLiveDivider.is-empty {
+      opacity: 0 !important;
+      transform: scaleX(0.86) !important;
+      pointer-events: none !important;
+    }
+
+    body.sheet-short #drawerSheetMask .solves-preview-row {
+      min-height: 40px !important;
+    }
+
+    .solves-preview-row,
+    body:not(.sheet-short) .solves-preview-row {
+      align-items: center !important;
+    }
+
+    body:not(.sheet-short) .solves-preview-eq,
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-eq,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-eq {
+      transform: translateY(-0.04em);
+    }
+
+    body:not(.sheet-short) .solves-preview-val,
+    body:not(.sheet-short) #drawerSheetMask .solves-preview-val,
+    body.sheet-wide:not(.sheet-short) .wide-calc-display .solves-preview-val,
+    body.sheet-wide:not(.sheet-short) #keypadSheetMask .solves-preview-val {
+      font-weight: 400 !important;
+    }
+
+    .solves-expr-line .s-op {
+      padding: 0 0.2em !important;
+    }
+
+    .solves-expr-line .s-op.s-pct {
+      padding: 0 0.06em 0 0.04em !important;
+    }
+
+    #solvesInlineDelBtn {
+      opacity: 0.9;
+      transition: opacity 0.14s ease, transform 0.08s ease, color 0.1s ease !important;
+    }
+
+    #solvesInlineDelBtn.is-empty {
+      opacity: 0.42 !important;
+    }
+
+    body:not(.sheet-short) #solvesKpGrid .solves-key.s-dot-key,
+    body:not(.sheet-short) .fs-4x4-kp .kp-btn[data-key="."],
+    body:not(.sheet-short) .fs-4x4-kp .kp-btn[data-mkey="."] {
+      padding-top: 0 !important;
+      padding-bottom: 0.14em !important;
+    }
+
+    @keyframes solvesCaretBlink {
+      0%, 46% { opacity: 1; }
+      54%, 100% { opacity: 0; }
+    }
+
+    .solves-caret {
+      border-radius: 99px !important;
+      animation: solvesCaretBlink 1.05s ease-in-out infinite !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1425,7 +1513,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         <div class="topbar-left">
           <h1 class="brand-title">每日交账</h1>
           <span class="phase-pill" id="phasePill">中午</span>
-          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.3</button>
+          <button type="button" class="ver-reset-btn" id="resetViewportBtn" title="点击归位">v11.4</button>
           <span class="date-label" id="dateText"></span>
         </div>
         <div class="topbar-right">
@@ -1752,11 +1840,11 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
 
 
             <div class="solves-live-area">
-              <div class="solves-preview-row" id="solvesPreviewRow">
+              <div class="solves-preview-row is-empty" id="solvesPreviewRow">
                 <span class="solves-preview-eq" id="solvesPreviewEq"></span>
                 <span class="solves-preview-val" id="solvesPreviewVal"></span>
               </div>
-              <div class="solves-live-divider"></div>
+              <div class="solves-live-divider is-empty" id="solvesLiveDivider"></div>
               <div class="solves-expr-row">
                 <div class="solves-expr-line is-placeholder" id="solvesExprLine"></div>
                 <button type="button" class="solves-inline-del" id="solvesInlineDelBtn" aria-label="删除">
@@ -4338,6 +4426,18 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
       return /[+\-*/()%]/.test(expr);
     }
 
+    function shouldShowSolvesResult(rawExpr) {
+      let s = String(rawExpr || '').replace(/\s+/g, '');
+      while (s.length > 0 && /[+\-*/.(]$/.test(s)) {
+        if (s.endsWith('.')) { s = s.slice(0, -1); break; }
+        s = s.slice(0, -1);
+      }
+      if (!s) return false;
+      if (/^[+-]?\d+(\.\d+)?$/.test(s)) return false;
+      if (/^\([+-]?\d+(\.\d+)?\)$/.test(s)) return false;
+      return true;
+    }
+
     // Build interactive character-indexed HTML with Solves caret and thousand separators
     function formatSolvesExprInteractive(expr, cursorPos) {
       if (!expr) return '<span class="solves-caret"></span>0';
@@ -4372,7 +4472,7 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         else if (ch === '-') { cls += ' s-op'; disp = '−'; }
         else if (ch === '*') { cls += ' s-op'; disp = '×'; }
         else if (ch === '/') { cls += ' s-op'; disp = '÷'; }
-        else if (ch === '%') { cls += ' s-op'; disp = '%'; }
+        else if (ch === '%') { cls += ' s-op s-pct'; disp = '%'; }
         else if (ch === '(' || ch === ')') { cls += ' s-paren'; }
         out += `<span class="${cls}" data-idx="${i}">${disp}</span>`;
       }
@@ -4505,26 +4605,33 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         syncSolvesExprScroll(prevScrollLeft);
 
         const previewRowEl = document.getElementById('solvesPreviewRow');
+        const dividerEl = document.getElementById('solvesLiveDivider');
+        const delBtnEl = document.getElementById('solvesInlineDelBtn');
+        if (delBtnEl) delBtnEl.classList.toggle('is-empty', !hasValue);
+
         if (!hasValue) {
           if (previewRowEl) previewRowEl.classList.add('is-empty');
-          solvesPreviewEq.textContent = '';
-          solvesPreviewVal.textContent = '';
-          solvesPreviewVal.className = 'solves-preview-val';
+          if (dividerEl) dividerEl.classList.add('is-empty');
           currentVal = 0;
         } else if (!evalRes.ok) {
           if (previewRowEl) previewRowEl.classList.remove('is-empty');
+          if (dividerEl) dividerEl.classList.remove('is-empty');
           solvesPreviewEq.textContent = '';
           solvesPreviewVal.textContent = evalRes.error;
           solvesPreviewVal.className = 'solves-preview-val is-err';
           hasValue = false;
         } else {
           currentVal = evalRes.value;
-          if (previewRowEl) previewRowEl.classList.remove('is-empty');
-          solvesPreviewEq.textContent = '=';
-          const pText = fmt(currentVal);
-          solvesPreviewVal.textContent = pText;
-          solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
-          fitSolvesPreviewRow(previewRowEl, solvesPreviewEq, solvesPreviewVal);
+          const showPreview = shouldShowSolvesResult(drawerExprStr);
+          if (previewRowEl) previewRowEl.classList.toggle('is-empty', !showPreview);
+          if (dividerEl) dividerEl.classList.toggle('is-empty', !showPreview);
+          if (showPreview) {
+            solvesPreviewEq.textContent = '=';
+            const pText = fmt(currentVal);
+            solvesPreviewVal.textContent = pText;
+            solvesPreviewVal.className = `solves-preview-val ${solvesJustEvaluated ? 'is-final' : ''}`;
+            fitSolvesPreviewRow(previewRowEl, solvesPreviewEq, solvesPreviewVal);
+          }
         }
       } else {
         currentVal = getDenomSum();
@@ -4533,16 +4640,22 @@ body:not(.sheet-short) #drawerSheetMask .solves-live-divider { margin: 0 0 1.0dv
         solvesExprLine.classList.toggle('is-placeholder', !hasValue);
         solvesExprLine.classList.remove('is-medium', 'is-small');
         const previewRowEl = document.getElementById('solvesPreviewRow');
+        const dividerEl = document.getElementById('solvesLiveDivider');
+        const delBtnEl = document.getElementById('solvesInlineDelBtn');
+        if (delBtnEl) delBtnEl.classList.toggle('is-empty', !hasValue);
         if (previewRowEl) previewRowEl.classList.toggle('is-empty', !hasValue);
+        if (dividerEl) dividerEl.classList.toggle('is-empty', !hasValue);
         solvesExprLine.innerHTML = hasValue
           ? `<span class="solves-expr-track">${escapeHtml(dExpr)}</span>`
           : '<span class="solves-expr-track"></span>';
         solvesExprLine.scrollLeft = solvesExprLine.scrollWidth;
 
-        solvesPreviewEq.textContent = hasValue ? '=' : '';
-        solvesPreviewVal.textContent = hasValue ? fmt(currentVal) : '';
-        solvesPreviewVal.className = `solves-preview-val ${hasValue ? 'is-final' : ''}`;
-        fitSolvesPreviewRow(previewRowEl, solvesPreviewEq, solvesPreviewVal);
+        if (hasValue) {
+          solvesPreviewEq.textContent = '=';
+          solvesPreviewVal.textContent = fmt(currentVal);
+          solvesPreviewVal.className = 'solves-preview-val is-final';
+          fitSolvesPreviewRow(previewRowEl, solvesPreviewEq, solvesPreviewVal);
+        }
 
         DENOMS.forEach(d => {
           const c = denomCounts[d] || 0;
